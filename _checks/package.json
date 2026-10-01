@@ -3,8 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "playwright test",
-    "check:live": "SITE=live playwright test",
+    "clean": "node -e \"require('node:fs').rmSync('artifacts',{recursive:true,force:true})\"",
+    "check": "npm run -s clean && playwright test",
+    "check:live": "npm run -s clean && SITE=live playwright test",
     "setup": "playwright install chromium webkit"
   },
   "devDependencies": {
