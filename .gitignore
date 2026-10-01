@@ -1,0 +1,5 @@
+_checks/node_modules/
+_checks/artifacts/
+_checks/test-results/
+.vscode/
+.DS_Store
