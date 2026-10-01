@@ -1,0 +1,11 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Kratzer;Florian;;;
+FN:Florian Kratzer
+TITLE:KI & Prozesse - hands-on vor Ort
+EMAIL;TYPE=INTERNET,WORK:webmaster@florian-kratzer.com
+URL:https://florian-kratzer.com
+URL;TYPE=LinkedIn:https://www.linkedin.com/in/florian-kratzer-74a351205/
+ADR;TYPE=WORK:;;;Augsburg;;;Deutschland
+NOTE:KI im Unternehmen, aber sinnvoll. Weniger Chaos, mehr funktionierende Prozesse.
+END:VCARD
