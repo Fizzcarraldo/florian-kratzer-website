@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Florian Kratzer</title>
+  <link rel="canonical" href="https://florian-kratzer.com/links/">
+  <!-- Tracking-Route fuer Visitenkarte v1: zaehlt diesen Aufruf in umami als /karte-v1,
+       dann Weiterleitung auf die normale Link-Seite. -->
+  <script defer src="https://stats.scanventure.de/script.js" data-website-id="b85b6f55-c445-4ee0-b3a5-51a88c743d86"></script>
+  <style>html,body{margin:0;height:100%;background:#f5f0e7}</style>
+</head>
+<body>
+  <noscript><meta http-equiv="refresh" content="0;url=/links/"></noscript>
+  <script>
+    (function () {
+      var go = function () { location.replace('/links/'); };
+      var s = document.querySelector('script[data-website-id]');
+      if (s) {
+        s.addEventListener('load', function () { setTimeout(go, 400); }); // nach dem umami-Beacon
+        s.addEventListener('error', go);                                  // z.B. Tracker geblockt
+      }
+      setTimeout(go, 1500);                                               // Fallback
+    })();
+  </script>
+</body>
+</html>

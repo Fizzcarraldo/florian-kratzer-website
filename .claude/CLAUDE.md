@@ -11,6 +11,7 @@ ist der Stand öffentlich. Es gibt keine Staging-Umgebung, also wird vor dem Pus
 | `index.html` | Startseite. Gebündelter Export (ca. 4 MB): der eigentliche Inhalt steckt als escapter JSON-String in der Datei und wird im Browser per JavaScript aufgebaut. Nur gezielt und klein ändern, nie von Hand neu formatieren. |
 | `links/index.html` | Link-Seite (Ziel des QR-Codes), handgeschriebenes HTML |
 | `qr/index.html` | QR-Code zum Vorzeigen im Gespräch |
+| `karte-v1/index.html` | Tracking-Route der gedruckten Visitenkarte: zählt den Scan in umami als `/karte-v1` und leitet auf `/links` weiter (Reichweitenmessung je Kartenversion) |
 | `florian-kratzer.vcf` | Visitenkarte zum Speichern |
 | `_checks/` | Prüf-Harness (Playwright) |
 | `.claude/` | diese Datei und die Verifier-Rolle |
@@ -32,6 +33,8 @@ Handgriffen zur Kontaktaufnahme. Daraus folgt, in dieser Reihenfolge:
 4. **Startseite:** lädt fehlerfrei, jeder Text ist lesbar, jeder Abschnitt ist per
    Direktlink (`/#kontakt` usw.) erreichbar, das Kontaktformular ist vollständig.
 5. **QR-Seite:** der Code ist scanbar, führt auf `/links` und steht ohne Scrollen im Bild.
+6. **Karten-Tracking:** `/karte-v1` leitet auf `/links` weiter und zählt den Aufruf in umami,
+   damit sich die Scans der gedruckten Visitenkarte je Version messen lassen.
 
 Ändert eine Aufgabe dieses Verhalten bewusst, werden Vertrag und Tests in derselben
 Änderung angepasst. Bei Widerspruch zwischen Seite und Vertrag gewinnt der Vertrag.
