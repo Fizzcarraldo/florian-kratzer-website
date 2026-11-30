@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 188" width="220" height="188">
+  <rect width="220" height="188" fill="#eee9da"/>
+  <path d="M16 12h188v164H16z" fill="#fcfbf8" stroke="#244c4b" stroke-width="2"/>
+  <path d="M32 61h156m-156 34h156m-156 34h156" fill="none" stroke="#244c4b"/>
+  <g fill="#222925" font-family="sans-serif" font-size="16">
+    <text x="32" y="46" font-weight="bold">03 · Prüfliste</text>
+    <text x="32" y="82">Menge abweichend</text>
+    <text x="32" y="116" fill="#803522">Zur Prüfung</text>
+    <text x="32" y="150">Entscheidung im Team</text>
+  </g>
+</svg>

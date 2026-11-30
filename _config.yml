@@ -1,0 +1,7 @@
+exclude:
+  - AGENTS.md
+  - PLANS.md
+  - Gemfile
+  - Gemfile.lock
+  - _checks
+  - _docs

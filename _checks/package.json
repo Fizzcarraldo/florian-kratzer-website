@@ -5,10 +5,12 @@
   "scripts": {
     "clean": "node -e \"require('node:fs').rmSync('artifacts',{recursive:true,force:true})\"",
     "check": "npm run -s clean && playwright test",
+    "check:build": "SITE_ROOT=_site npm run check --",
     "check:live": "npm run -s clean && SITE=live playwright test",
     "setup": "playwright install chromium webkit"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.50.0",
     "jsqr": "^1.4.0",
     "pngjs": "^7.0.0"

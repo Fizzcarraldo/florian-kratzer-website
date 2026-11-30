@@ -8,7 +8,12 @@ export const LIVE = process.env.SITE === 'live';
 
 const CHECKS = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(CHECKS, '..');
+const SITE_ROOT = path.resolve(ROOT, process.env.SITE_ROOT || '.');
 const ARTIFACTS = path.join(CHECKS, 'artifacts');
+
+if (!LIVE && process.env.SITE_ROOT && !fs.existsSync(path.join(SITE_ROOT, 'index.html'))) {
+  throw new Error(`Kein Website-Build in ${SITE_ROOT}. Zuerst bundle exec jekyll build ausführen.`);
+}
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -17,6 +22,8 @@ const TYPES = {
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
   '.css': 'text/css; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
   '.woff2': 'font/woff2',
 };
@@ -28,16 +35,19 @@ const ALLOWED_HOSTS = ['florian-kratzer.com', 'fonts.googleapis.com', 'fonts.gst
 // Lokal-Modus: beantwortet florian-kratzer.com aus dem Arbeitsverzeichnis, so wie GitHub
 // Pages es ausliefern würde. Die Seite läuft damit unter ihrer echten Adresse, absolute
 // Links funktionieren, und geprüft wird der Stand VOR dem Push.
-async function serveFromDisk(route) {
+export async function serveFromDisk(route, { preview = false } = {}) {
   const url = new URL(route.request().url());
-  let rel = decodeURIComponent(url.pathname);
+  const rel = decodeURIComponent(url.pathname);
+  const root = preview ? ROOT : SITE_ROOT;
+  // Die Designstudie wird separat aus den Vorschauquellen geprüft.
   // Pages (Jekyll) veröffentlicht nichts, was mit "." oder "_" beginnt.
-  if (rel.split('/').some((s) => s.startsWith('.') || s.startsWith('_'))) return route.fulfill({ status: 404, body: 'Not Found' });
-  let file = path.join(ROOT, rel);
-  if (!file.startsWith(ROOT)) return route.fulfill({ status: 404, body: 'Not Found' });
+  if (rel.split('/').some((segment) => segment.startsWith('.') || (segment.startsWith('_') && !preview))) return route.fulfill({ status: 404, body: 'Not Found' });
+  let file = path.resolve(root, '.' + rel);
+  const relative = path.relative(root, file);
+  if (relative === '..' || relative.startsWith('..' + path.sep) || path.isAbsolute(relative)) return route.fulfill({ status: 404, body: 'Not Found' });
   // Pages leitet "/links" auf "/links/" um; hier reicht es, direkt die index.html zu liefern.
   if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
-  if (!fs.existsSync(file)) return route.fulfill({ status: 404, body: 'Not Found' });
+  if (!fs.existsSync(file) || !fs.statSync(file).isFile()) return route.fulfill({ status: 404, body: 'Not Found' });
   return route.fulfill({ path: file, contentType: TYPES[path.extname(file)] ?? 'application/octet-stream' });
 }
 
