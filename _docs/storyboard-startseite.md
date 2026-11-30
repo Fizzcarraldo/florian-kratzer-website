@@ -1,0 +1,34 @@
+# Visuelles Storyboard Startseite v0.1
+30.11.2026 · Kreativer Arbeitsentwurf, keine finale Layout-, Copy- oder Assetfreigabe. Grundlage: Main Storytelling v0.2 und Art Direction v0.7. Sitemap und Launch-Wellen unverändert.
+
+## Regie
+Editorial Craft: sorgfältig komponierte redaktionelle Publikation, die punktuell zum interaktiven Arbeitsinstrument wird. Materielle Wärme, konstruktive Präzision, funktionale Klarheit. Der rote Faden ist lokal in der Mastersequenz semantisch begründet, kein obligatorischer Seitenstrich. Drei Lesetiefen, eigenständige mobile Komposition und direkte Navigation. Unterschiedliche Abschnittsgrößen und Gewichte; keine acht gleichartigen Module.
+
+| Szene | Komposition Desktop / Blickführung | Mobile / Interaktion | Material / Assets |
+|---|---|---|---|
+| 01 Orientierung | Asymmetrischer Hero, H1 und Nutzen zuerst, CTA und Leistungen direkt, kleines authentisches Porträt als Vertrauenssignal, rechts inward gerichtete Illustration | H1, Zielgruppe, CTA vor großer Grafik; kompakte Person, Navigation erreichbar; keine Animation zum Verständnis | Elfenbein/Papier, charaktervolles Hero-Motiv nicht ausschließlich Dokumente; echte Fotografie |
+| 02 Wiedererkennen | Komponierte Leistungsübersicht, sechs gleichberechtigte Leistungen in variierendem Raster; konkrete Situationen und eindeutige Links | Ein-/zweispaltig nach Platz; Überschriften und Linkziele klar; keine horizontal erzwungene Galerie | Feine Papierfläche, sechs kohärente kleine grafische Zeichen; keine generischen Icon-Boxen |
+| 03 Glaubwürdigkeit | Früh platzierter realer Projektbeleg mit Ausgangslage, Lösung, belegtem Einsatz; echtes freigegebenes UI-Bild wenn verfügbar | Text vor Bild, verständliche Bildbeschreibung; Link nur bei publiziertem Ziel | Ruhige kontrastierende Editorialfläche; Screenshot nur nach Freigabe, sonst illustrative Beispiele ausdrücklich kennzeichnen |
+| 04 Transformation | Kompakte zusammenhängende Mastersequenz aus Dokumenten, transparentem Modell, echter frontaler UI und konkreter Entscheidung; Faden sichtbar bis Ergebnis | Vertikal geordnet, je Szene verständlich; Fadenanschlüsse responsiv; Demo direkt bedienbar, kein Scrollzwang | Warmes Papier → mineralisches Salbei/Grid → matte funktionale Fläche; zwei freigestellte künstlerische Assets, kontrollierte SVG-Geometrie, HTML-UI |
+| 05 Planbarkeit | Preisübersicht mit gemeinsamen Fluchten, modularem Prinzip und klaren Preisen/Dauer/Grenzen; Arbeitsweise verlinken | Preise und Paketnamen schnell scannbar, keine versteckten Kosten oder erzwungenen Karussells | Glatte helle Fläche, typografisch dominierte Module, optional dezentes konstruktives Motiv |
+| 06 Entdecken | Nur tatsächlich verfügbare Tools als hochwertige Arbeitsinstrumente zeigen; keine leeren Teaser | Direkt nutzbar oder klarer Link, Ergebnis ohne Login | Matte Instrumentflächen; echte UI statt generiertem Screenshot |
+| 07 Persönlichkeit | Größeres echtes Porträt, Motivation, bestätigte Kompetenzen, Verantwortung; Disziplinen als zusammenhängende Konvergenz statt Lebenslaufwand | Bild und Text sinnvoll angeordnet, keine übergroßen dekorativen Ausschnitte; FAQ-Auszug nach Bedarf | Warme Leinen-/Papierfläche, authentische Fotografie; optional sparsame Konvergenzgrafik |
+| 08 Einladung | Ruhiger Abschluss in Waldgrün, kostenlose 30-minütige unverbindliche Einladung, alternative Kontaktwege | CTA gut erreichbar, Kontakt und Footer vollständig; keine erzwungene Buchung | Matte dunkle Fläche, hoher Kontrast, keine zusätzliche große Illustration |
+
+## Mastersequenz U07 – Shotlist und Asset-Briefing
+- Shot A / Verstehen: zwei gegenständliche Geschäftsdokumente Bestellung und Auftragsbestätigung A-104, Mengen 20 und 18. Künstlerische Druckgrafik, reduzierte Schraffur, organische Anordnung, kein unlesbarer KI-Text als fachliche Information; exakte Labels als HTML/SVG. Freigestellter Hintergrund, Faden separat kontrollierbar. Besucher erkennt zwei Quellen.
+- Shot B / Konzipieren: dieselben Dokumente bzw. wiedererkennbare Felder, transparente isometrische Konstruktion mit zwei Eingängen, nachvollziehbarer Vergleichsregel und Ergebnisanschluss. 30°-Achsen, keine willkürlichen Gears, konsistentes Licht, sparsamere Schraffur. Faden geometrisch geführt; Anschlusspunkte anhand tatsächlicher Assets definieren.
+- Shot C / Umsetzen: echte frontale HTML-Demo mit zwei editierbaren Mengen, A-104, verständlicher Ergebnisanzeige, Reset. Keine echte PDF-Auslesung behaupten. Dünne Instrumentplatte optional; keine perspektivische Verzerrung der Bedienelemente. Faden endet an Ergebnis (Mengen stimmen überein / Abweichung prüfen / ungültige Eingaben erklären); keine automatische Freigabe. Fehlerstatus semantisch separat.
+- Shot D / Wirkung: menschliche Prüfentscheidung, Zeit für relevante Aufgaben als angestrebter Nutzen, keine gemessene Einsparung behaupten. Feedback als separate Option. Link zur Dokumentenleistung nur wenn publiziert.
+
+Motion: optionale kurze Zustandswechsel und kontrollierter Fadenverlauf, keine permanente Animation, keine Information erst nach Scrollen/Animation. Statisch alle Szenen verständlich; reduced motion direkte Zustandswechsel. Assetformat transparente WebP/PNG nach Qualität, SVG für Faden/Labels/Geometrie, HTML für Demo. Anschlusspunkte in normierten Asset-Koordinaten nach Produktion dokumentieren; nicht vorab erfinden. Rechte, Alttext, Version, Abmessungen, mobile Zuschnitte, Freigabe im Assetregister.
+
+## Produktionsreihenfolge
+1. Hero-Kompositionshypothese und Mastersequenz als zwei getrennte, zusammengehörige Bildaufgaben. Hero muss Breite des Angebots zeigen.
+2. Masterserie A/B separat künstlerisch produzieren und gegen bestehende private Referenzen kuratieren, C technisch konstruieren. Keine generierten vollständigen Webseiten als Produktionsquelle.
+3. Kleine sechs Leistungszeichen erst nach Stilfreigabe ableiten; persönliche Fotos und Proof separat prüfen.
+4. Zwei integrierte renderbare Gesamtkompositionen aus denselben Inhalten, Desktop/Mobil. Varianten unterscheiden sich in Rhythmus, Proportion und Komposition, nicht bloß Farbwerten.
+5. Favoriten kuratieren und menschlich freigeben, danach vollständige Umsetzung und mindestens zwei gezielte Iterationen gemäß PLANS.
+
+## Abnahme
+Erster Bildschirm, Überschriften-only, gezielte Leistung-/Preis-/Kontakt-Suche, direkte Einstiege, verständliche Demo ohne Motion, funktionale gültige/abweichende/ungültige Zustände, Tastatur/Touch, 320 CSS-px, Zoom, tatsächliche Kontraste/Materialien, Layoutstabilität. Künstlerische Prüfung getrennt von technischen Tests: Harmonie, Rhythmus, Blickführung, Materialhierarchie, Linien/Perspektive, Fadenauflösung, persönliche Authentizität, keine Überladung. Kein empirischer Zielgruppentest oder visuelle Neuprüfung aller Originale bisher. Private Referenzen nicht veröffentlichen; Proof, Kunstassets, endgültige Copy und Gesamtkomposition bleiben freigabepflichtig.
