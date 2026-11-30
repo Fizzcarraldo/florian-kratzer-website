@@ -10,6 +10,19 @@ Eine Marke, drei Ausdrucksformen: editorial-humanistisches Verstehen auf warmem 
 
 Illustrationen separat erstellen, nicht ganze Seiten als Bilder generieren. Motivtransformation von realer bzw. klar fiktiver Beobachtung über nachvollziehbares Modell zur tatsächlichen Anwendung. Räumliche Zeichnungen mit konsistenten isometrischen 30-Grad-Achsen, Liniengewichten, Licht, Schatten, Schraffuren und Farbsemantik. Flache Diagramme dürfen bewusst flach sein. Jedes Asset mit Herkunft, Lizenz, Version, Alttext und Freigabestatus registrieren. Die akzeptierte Masterillustration liegt noch nicht als versionierte Datei vor; nicht behaupten, sie zu besitzen. Entwürfe klar kennzeichnen, keine erfundenen Belege. Echte Porträts und Projektbilder nur im zulässigen Rahmen verwenden.
 
+### Illustrative Transformation anhand der Masterreferenz
+
+Die akzeptierte stilistische Masterreferenz Dokumentenautomatisierung (e97a6b4a-407e-4263-bb1c-5f5d64746bb8) liefert die gemeinsame visuelle Grammatik: gegenständliche Dokumente, transparenter Verarbeitungskörper, strukturierte Ergebnisflächen, oxidrotes Verbindungsband. Nicht einfach das Bild in drei Ausschnitte zerlegen oder drei unabhängige Stile erzeugen. Das Motiv und seine Darstellungsform entwickeln sich gemeinsam.
+
+| Ebene | Verstehen | Konzipieren | Umsetzen |
+|---|---|---|---|
+| Darstellung | Künstlerisch-gegenständliche technische Druckgrafik; reale Arbeitswelt, feine sichtbare Schraffuren, materielle Tiefe | Konstruktive technische Illustration; dieselben Gegenstände abstrahiert zu Ebenen, transparenten Körpern und fachlichen Beziehungen | Funktionale digitale Darstellung; echte zweidimensionale Benutzeroberfläche, strukturierte Daten und tatsächlich nutzbare Interaktion |
+| Linien und Raum | Charaktervolle Konturen, feinere Schraffur, organischere Komposition bei konsistenter Isometrie | Präzise Konturen, Konstruktionslinien, reduzierte Schraffur, feste 30°-Achsen | Scharfe UI-Kanten, keine künstliche Schraffur, keine erzwungene Isometrie |
+| Material | Warme Papierfarbtöne und fühlbare Materialität | Technisches Papier, Konstruktionsraster und kontrollierte Transparenz | Fein matte Umgebung, opake Bedienflächen |
+| Akzent | Räumlich dargestelltes oxidrotes Band | Technische Verbindungslinie, sofern fachlich sinnvoll | Gezielte funktionale Markierung relevanter Informationen, mit Text/Symbol zusätzlich zur Farbe |
+
+Das rote Band ist ein bevorzugtes wiederkehrendes Motiv, kein Pflichtornament. Seine Bedeutung muss nachvollziehbar sein; nicht beliebig zwischen Datenfluss und Fehlerstatus wechseln, ohne den Bedeutungswechsel kenntlich zu machen. Gleiche Objektmerkmale, fachliche Beziehungen, Daten und Grundpalette bleiben über die Phasen konsistent. Die Referenz ist stilistischer Anker, keine pauschale geometrische Freigabe. Künstlerische Druckgrafik darf nicht durch generische flache Kästen ersetzt werden. Die dritte Phase darf bewusst flach sein, weil hier die Anwendung selbst zählt. Keine künstliche Handschrift, keine erfundenen Projektbelege. Bei der Auftragsprüfung dieselben Bestell- und Bestätigungsfelder durchgängig verwenden. Einzelne Assets separat erstellen, im Kontext nebeneinander prüfen, Desktop/Mobil und menschliche Freigabe dokumentieren.
+
 ## Quality Gates
 - Bestehende URL-, Formular-, QR-, vCard- und Analytics-Verträge aus ADR 001 erhalten.
 - Token-Kontrasttest: node _docs/entwurf-startseite/check-contrast.mjs.
