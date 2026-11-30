@@ -8,7 +8,9 @@ ist der Stand öffentlich. Es gibt keine Staging-Umgebung, also wird vor dem Pus
 
 | Pfad | Zweck |
 |---|---|
-| `index.html` | Startseite. Gebündelter Export (ca. 4 MB): der eigentliche Inhalt steckt als escapter JSON-String in der Datei und wird im Browser per JavaScript aufgebaut. Nur gezielt und klein ändern, nie von Hand neu formatieren. |
+| `index.html` | Startseite, handgeschriebenes HTML |
+| `impressum.html`, `datenschutz.html` | Rechtsseiten, im Footer verlinkt |
+| `fonts/`, `bilder/` | lokal ausgelieferte Schriften (keine Google-Server) und Bilder |
 | `links/index.html` | Link-Seite (Ziel des QR-Codes), handgeschriebenes HTML |
 | `qr/index.html` | QR-Code zum Vorzeigen im Gespräch |
 | `karte-v1/index.html` | Tracking-Route der gedruckten Visitenkarte: zählt den Scan in umami als `/karte-v1` und leitet auf `/links` weiter (Reichweitenmessung je Kartenversion) |
@@ -31,7 +33,8 @@ Handgriffen zur Kontaktaufnahme. Daraus folgt, in dieser Reihenfolge:
    auf der Startseite.
 3. **Visitenkarte:** „Kontakt speichern" liefert eine gültige vCard.
 4. **Startseite:** lädt fehlerfrei, jeder Text ist lesbar, jeder Abschnitt ist per
-   Direktlink (`/#kontakt` usw.) erreichbar, das Kontaktformular ist vollständig.
+   Direktlink (`/#kontakt` usw.) erreichbar, das Kontaktformular ist vollständig. Impressum und Datenschutz
+   sind erreichbar, Schriften kommen nie von Google-Servern.
 5. **QR-Seite:** der Code ist scanbar, führt auf `/links` und steht ohne Scrollen im Bild.
 6. **Karten-Tracking:** `/karte-v1` leitet auf `/links` weiter und zählt den Aufruf in umami,
    damit sich die Scans der gedruckten Visitenkarte je Version messen lassen.

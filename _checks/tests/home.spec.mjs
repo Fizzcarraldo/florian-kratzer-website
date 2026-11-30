@@ -2,7 +2,7 @@ import { test, expect, ORIGIN, shot, waitForHome, settle, landing, hasHorizontal
 
 // Sprungziele der Startseite (CLAUDE.md, Punkt 4). Jedes muss per Direktlink erreichbar sein,
 // denn genau so kommen Besucher von /links, vom QR-Code oder aus einer Mail.
-const SECTIONS = ['problem', 'nutzen', 'ablauf', 'warum', 'kontakt'];
+const SECTIONS = ['problem', 'nutzen', 'ansatz', 'ablauf', 'praxis', 'warum', 'kontakt'];
 
 test.describe('Startseite', () => {
   test('lädt, passt aufs Gerät und wirft keine Fehler', async ({ page, pageErrors }, testInfo) => {
@@ -70,5 +70,25 @@ test.describe('Startseite', () => {
     // Bewusst kein Absenden: der Testlauf darf keine echte Anfrage erzeugen.
     await form.locator('[name="email"]').fill('test@example.com');
     await expect(form.locator('[name="email"]')).toHaveValue('test@example.com');
+  });
+
+  for (const seite of ['impressum', 'datenschutz']) {
+    test(`${seite} ist erreichbar, verlinkt und lesbar`, async ({ page }, testInfo) => {
+      await page.goto(`${ORIGIN}/`);
+      await page.locator(`footer a[href="${seite}.html"]`).click();
+      await expect(page.locator('h1')).toBeVisible();
+      await expect(page.locator('main')).toContainText('86551 Aichach');
+      await page.evaluate(() => document.fonts.ready);
+      await shot(page, testInfo, seite, { fullPage: true });
+      expect(await hasHorizontalOverflow(page), 'kein seitliches Scrollen').toBe(false);
+      expect(await unreadableText(page), 'schlecht lesbarer Text').toEqual([]);
+    });
+  }
+
+  test('lädt keine Google-Schriften', async ({ page }) => {
+    const fremd = [];
+    page.on('request', (r) => { if (/fonts\.(googleapis|gstatic)\.com/.test(r.url())) fremd.push(r.url()); });
+    for (const p of ['/', '/links/', '/qr/', '/impressum.html', '/datenschutz.html']) await page.goto(`${ORIGIN}${p}`, { waitUntil: 'load' });
+    expect(fremd).toEqual([]);
   });
 });

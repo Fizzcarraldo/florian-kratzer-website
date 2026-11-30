@@ -18,6 +18,7 @@ const TYPES = {
   '.jpg': 'image/jpeg',
   '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
+  '.woff2': 'font/woff2',
 };
 
 // Hosts, die die Seite zum Rendern braucht. Alles andere (Analytics, Formspree) wird
