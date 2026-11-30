@@ -10,6 +10,8 @@ Eine Marke, drei Ausdrucksformen: editorial-humanistisches Verstehen auf warmem 
 
 Illustrationen separat erstellen, nicht ganze Seiten als Bilder generieren. Motivtransformation von realer bzw. klar fiktiver Beobachtung über nachvollziehbares Modell zur tatsächlichen Anwendung. Räumliche Zeichnungen mit konsistenten isometrischen 30-Grad-Achsen, Liniengewichten, Licht, Schatten, Schraffuren und Farbsemantik. Flache Diagramme dürfen bewusst flach sein. Jedes Asset mit Herkunft, Lizenz, Version, Alttext und Freigabestatus registrieren. Die akzeptierte Masterillustration liegt noch nicht als versionierte Datei vor; nicht behaupten, sie zu besitzen. Entwürfe klar kennzeichnen, keine erfundenen Belege. Echte Porträts und Projektbilder nur im zulässigen Rahmen verwenden.
 
+Für die motivische Transformation von Papier über das Ebenenmodell zur bedienbaren Oberfläche gilt die [Ergänzung zur Illustrationsreferenz](_docs/entwurf-startseite/illustrationsprinzip.md).
+
 ## Quality Gates
 - Bestehende URL-, Formular-, QR-, vCard- und Analytics-Verträge aus ADR 001 erhalten.
 - Token-Kontrasttest: node _docs/entwurf-startseite/check-contrast.mjs.

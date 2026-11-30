@@ -47,7 +47,7 @@ test.describe('B4.6 Designreview', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Dokumentenautomatisierung');
     expect(await hasHorizontalOverflow(page)).toBe(false);
     await shot(page, testInfo, 'b46-leistungsseite');
-    await page.getByRole('link', { name: /Auftragsvergleich ausprobieren/ }).click();
+    await page.getByRole('link', { name: /Menge selbst ändern/ }).click();
     await expect(page).toHaveURL(HOME + '#demo');
     expect(external).toEqual([]);
     expect(pageErrors).toEqual([]);

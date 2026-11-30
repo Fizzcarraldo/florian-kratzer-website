@@ -4,7 +4,7 @@ Ausgangspunkt [`26f5b9f`](https://github.com/Fizzcarraldo/florian-kratzer-websit
 
 ## Nachtrag zur Illustration
 
-Der B4.6-Startseitenentwurf zeigt das Motiv Beobachtung. Die Referenz-Leistungsseite führt dieselben Auftragsdokumente und Mengen durch Beobachtung, Regelmodell und Prüfung. Die drei Illustrationsdateien sind unabhängig austauschbar. Die Vergleichsdemo bleibt der tatsächliche funktionale Schritt. Die Masterdatei und die visuelle Einzelfreigabe sind offen. [Assetregister](../assets/REGISTER.md)
+Der B4.6-Startseitenentwurf zeigt das Motiv Beobachtung. Die Referenz-Leistungsseite führt dieselben Auftragsdokumente und Mengen durch Beobachtung, Regelmodell und Prüfung. Die zwei räumlichen Zeichnungen sind unabhängig austauschbar. Die dritte Phase nutzt die tatsächlich bedienbare Vergleichsoberfläche. [Ergänzung zur Illustrationsreferenz](../illustrationsprinzip.md) Die Masterdatei und die visuelle Einzelfreigabe sind offen. [Assetregister](../assets/REGISTER.md)
 
 Die Einstiegsüberschriften und Abstände sind kompakter. Die ausgewogene Papierstufe ist der Standard, und die Materialumschaltung steht am Ende der Vorschau. Lokale Sichtprüfung auf Desktop und Mobil, 21 bestandene B4.6-Playwright-Tests auf sieben Chromium- und WebKit-Profilen, erneuter Reflow- und Zoomtest sowie 42 von 42 Token-Kontrastprüfungen. Die niedrigste gerenderte Kontraststichprobe im aktualisierten Layout lag bei 7,48:1.
 
@@ -57,6 +57,6 @@ Cloudflare Pages meldete für den Implementierungscommit `f2ac48d` einen erfolgr
 
 ## Offene Entscheidungen
 
-- #2: Menschliche Freigabe der beiden Layoutproben, der Materialwirkung und der langfristigen Schriftwahl. Die drei isometrischen Entwürfe sind zur individuellen Sichtung vorhanden. Die frühere Masterillustration steht weiterhin aus.
+- #2: Menschliche Freigabe der beiden Layoutproben, der Materialwirkung und der langfristigen Schriftwahl. Die beiden isometrischen Entwürfe sind zur individuellen Sichtung vorhanden. Die frühere Masterillustration steht weiterhin aus.
 - #3, #4 und #6: Der B4.6-Entwurf verlinkt nur verfügbare Ziele und hat mobile Navigation sowie die bisherigen Anker. Die Übernahme in gemeinsame produktive Header-, Footer- und Seitentemplates und die zentrale Preisdatenquelle stehen zur Folgearbeit an. Die vorhandenen Preise und die Kontaktstrecke sind weiterhin Basis der Vorschau.
 - #5: Dokumentenautomatisierung liegt als anklickbare Referenz-Leistungsseite vor. Die fünf weiteren Leistungsseiten folgen nach Layoutfreigabe. Anonymisierte Projektinformationen und Bildmaterial zur Veröffentlichung gesondert freigeben.

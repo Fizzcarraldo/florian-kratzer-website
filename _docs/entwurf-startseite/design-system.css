@@ -150,3 +150,36 @@ p{overflow-wrap:break-word}
   .document-stages li { padding-block-end: var(--space-12); }
   .document-stages img { max-width: 240px; }
 }
+.model-plate {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 30ch);
+  align-items: center;
+  gap: var(--space-24);
+  margin: 0 0 var(--space-24);
+}
+.model-plate img { display: block; width: 100%; height: auto; }
+.model-plate figcaption { font-size: 16px; color: var(--text-secondary); }
+.document-result { display: grid; align-content: end; }
+.result-preview {
+  margin-block: var(--space-12);
+  border: var(--rule) solid var(--control-border);
+  background: var(--white);
+  font-size: 15px;
+}
+.result-preview > strong {
+  padding: var(--space-4) var(--space-8);
+  background: var(--petrol);
+  color: var(--text-on-action);
+}
+.result-preview dl { margin: 0; padding: var(--space-4) var(--space-8); }
+.result-preview dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  border-block-end: var(--rule) solid var(--line);
+}
+.result-preview dd { margin: 0; }
+.result-difference { color: var(--text-accent); font-weight: var(--weight-semibold); }
+@media (max-width: 500px) {
+  .model-plate { grid-template-columns: 1fr; gap: var(--space-8); }
+}

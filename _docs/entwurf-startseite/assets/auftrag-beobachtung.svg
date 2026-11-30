@@ -1,30 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="340" height="260" viewBox="0 0 340 260">
 <defs>
- <pattern id="lines" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
-  <path d="M0 0v6" stroke="#31564a" stroke-width=".75" stroke-opacity=".45"/>
- </pattern>
- <g id="sheet">
-  <g transform="matrix(.866 .5 -.866 .5 0 0)">
-   <path d="M3 4h86v139H3z" fill="url(#lines)" stroke="#31564a" stroke-width="1.5"/>
-   <path d="M0 0h70l16 16v123H0z" fill="#fcf8eb" stroke="#31564a" stroke-width="1.5"/>
-   <path d="M70 0v16h16M13 27h60m-60 38h60m-60 21h60m-60 27h60" fill="none" stroke="#31564a" stroke-width="1.5"/>
-   <path d="M13 35h35m-35 14h50m-50 25h24m-24 49h23" fill="none" stroke="#31564a" stroke-width="2.3"/>
-   <path d="M17 88h49v22H17z" fill="#813b28" fill-opacity=".07" stroke="#813b28" stroke-width="2"/>
-  </g>
- </g>
+ <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path d="M0 0v4" stroke="#31564a" stroke-width=".55" opacity=".4"/></pattern>
+ <pattern id="register" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><path d="M0 0v4" stroke="#31564a" stroke-width=".4" opacity=".35"/></pattern>
 </defs>
-<path d="m33 156 131-76 143 82-132 76z" fill="#e4e9dc" fill-opacity=".67" stroke="#31564a" stroke-opacity=".35"/>
-<path d="m65 175 132-76m-99 95 132-76m-99 95 132-76m-197 1 142 81m-108-101 142 81m-109-100 142 81" fill="none" stroke="#31564a" stroke-opacity=".23"/>
 
-<g transform="translate(140 69) scale(1)">
- <use href="#sheet"/>
- <text transform="matrix(.866 .5 -.866 .5 0 0)" x="24" y="104" fill="#813b28" font-family="sans-serif" font-size="15" font-weight="700">20</text>
-</g>
-<g transform="translate(231 124) scale(1)">
- <use href="#sheet"/>
- <text transform="matrix(.866 .5 -.866 .5 0 0)" x="24" y="104" fill="#813b28" font-family="sans-serif" font-size="15" font-weight="700">18</text>
-</g>
-<path d="M111 152l26 15v26l23-13" fill="none" stroke="#813b28" stroke-width="1.5" stroke-dasharray="4 4"/>
-<circle cx="137" cy="193" r="3.5" fill="#813b28"/>
-
+<path d="M0 161c48 0 77-28 118-28s76 26 116 26 65 2 106 2" fill="none" stroke="#bc785d" stroke-width="12" opacity=".55"/><path d="M0 161c48 0 77-28 118-28s76 26 116 26 65 2 106 2" fill="none" stroke="#813b28" stroke-width=".65" stroke-dasharray="2 4"/>
+<polygon points="153.55,93.50 287.78,171.00 173.46,237.00 39.23,159.50" fill="url(#hatch)" stroke="#31564a" stroke-width="1"/>
+<polygon points="172.60,121.50 272.19,179.00 272.19,78.00 260.07,57.00 172.60,6.50" fill="#faf3e3" stroke="#31564a" stroke-width="1.25"/><polygon points="260.07,57.00 260.07,71.00 272.19,78.00" fill="url(#hatch)" stroke="#31564a" stroke-width="1"/><polyline points="183.86,33.00 233.22,61.50" fill="none" stroke="#31564a" stroke-width="1.05"/><polyline points="183.86,41.00 214.17,58.50" fill="none" stroke="#31564a" stroke-width="0.6"/><polyline points="183.86,56.00 254.00,96.50" fill="none" stroke="#31564a" stroke-width="0.6"/><polyline points="183.86,66.00 245.34,101.50" fill="none" stroke="#31564a" stroke-width="0.6"/><polyline points="183.86,76.00 251.41,115.00" fill="none" stroke="#31564a" stroke-width="0.6"/><polyline points="183.86,113.00 230.62,140.00" fill="none" stroke="#31564a" stroke-width="0.6"/><polyline points="183.86,120.00 252.27,159.50" fill="none" stroke="#31564a" stroke-width="0.6"/><polygon points="182.99,104.50 261.80,150.00 261.80,129.00 182.99,83.50" fill="#ecd6c1" stroke="#813b28" stroke-width="1"/><text transform="translate(189.05,102.00) matrix(.866 .5 0 1 0 0)" fill="#813b28" font-family="sans-serif" font-size="13" font-weight="700">20</text><polygon points="86.00,141.50 185.59,199.00 185.59,98.00 173.46,77.00 86.00,26.50" fill="#faf3e3" stroke="#31564a" stroke-width="1.25"/><polygon points="173.46,77.00 173.46,91.00 185.59,98.00" fill="url(#hatch)" stroke="#31564a" stroke-width="1"/><polyline points="97.25,53.00 146.62,81.50" fill="none" stroke="#31564a" stroke-width="1.05"/><polyline points="97.25,61.00 127.56,78.50" fill="none" stroke="#31564a" stroke-width="0.6"/><polyline points="97.25,76.00 167.40,116.50" fill="none" stroke="#31564a" stroke-width="0.6"/><polyline points="97.25,86.00 158.74,121.50" fill="none" stroke="#31564a" stroke-width="0.6"/><polyline points="97.25,96.00 164.80,135.00" fill="none" stroke="#31564a" stroke-width="0.6"/><polyline points="97.25,133.00 144.02,160.00" fill="none" stroke="#31564a" stroke-width="0.6"/><polyline points="97.25,140.00 165.67,179.50" fill="none" stroke="#31564a" stroke-width="0.6"/><polygon points="96.39,124.50 175.20,170.00 175.20,149.00 96.39,103.50" fill="#ecd6c1" stroke="#813b28" stroke-width="1"/><text transform="translate(102.45,122.00) matrix(.866 .5 0 1 0 0)" fill="#813b28" font-family="sans-serif" font-size="13" font-weight="700">18</text>
 </svg>
