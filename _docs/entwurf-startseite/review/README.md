@@ -67,6 +67,6 @@ Cloudflare Pages meldete für den Implementierungscommit `f2ac48d` einen erfolgr
 
 Die SVGs dienen als funktionale Platzhalter. Das [Creative-Studio-Briefing](../assets/CREATIVE-STUDIO.md) enthält beide Motive, Master- und Exportmaße, Zweck, Selektoren für alle vier Einbaustellen und Vorgaben für die Weboptimierung. Die Bildrahmen behalten bei einem Austausch ihre Maße. Der zugehörige Playwright-Test wechselt die Platzhalter gegen eine Rasterdatei in einem abweichenden Seitenverhältnis.
 
-Die [Leistungsübersicht](../leistungen.html) verbindet den Einstieg mit der Vorschau Dokumentenautomatisierung. Sie beschreibt alle sechs Leistungsfelder. Das verlinkte Detail ist bereits verfügbar. Die übrigen fünf Details haben eigene Aufgaben im Rahmen von #5.
+Die [Leistungsübersicht](../leistungen.html) verbindet den Einstieg mit der Vorschau Dokumentenautomatisierung. Sie beschreibt alle sechs Leistungsfelder. Die Details Dokumentenautomatisierung und Excel-Automatisierung sind verlinkt. Die vier weiteren Details folgen im Rahmen von #5.
 
 [Leistungsübersicht Desktop](leistungen-1440.png) · [Leistungsübersicht bei 320 CSS-px](leistungen-320.png)
