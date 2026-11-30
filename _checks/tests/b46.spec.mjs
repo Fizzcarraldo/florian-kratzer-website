@@ -8,6 +8,11 @@ const SERVICE = ORIGIN + PREVIEW + 'dokumentenautomatisierung.html';
 const SERVICES = ORIGIN + PREVIEW + 'leistungen.html';
 const EXCEL = ORIGIN + PREVIEW + 'excel-automatisierung.html';
 const INTERFACES = ORIGIN + PREVIEW + 'schnittstellen.html';
+const ADDITIONAL_SERVICES = [
+  ['Prozessdigitalisierung', ORIGIN + PREVIEW + 'prozessdigitalisierung.html'],
+  ['KI-Lösungen', ORIGIN + PREVIEW + 'ki-loesungen.html'],
+  ['Individualsoftware', ORIGIN + PREVIEW + 'individualsoftware.html'],
+];
 
 test.describe('B4.6 Designreview', () => {
   test.skip(LIVE, 'Designstudien sind nur für die lokale Prüfung vorgesehen.');
@@ -50,7 +55,14 @@ test.describe('B4.6 Designreview', () => {
     await expect(page).toHaveURL(SERVICES);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Leistungen');
     await expect(page.locator('.services li')).toHaveCount(6);
-    await expect(page.locator('.services li a')).toHaveCount(3);
+    await expect(page.locator('.services li a')).toHaveCount(6);
+    for (const [title, url] of ADDITIONAL_SERVICES) {
+      await page.getByRole('link', { name: title }).click();
+      await expect(page).toHaveURL(url);
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
+      await page.getByRole('navigation', { name: 'Brotkrumennavigation' }).getByRole('link', { name: 'Leistungen' }).click();
+      await expect(page).toHaveURL(SERVICES);
+    }
     await page.getByRole('link', { name: 'Schnittstellen' }).click();
     await expect(page).toHaveURL(INTERFACES);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Schnittstellen');
@@ -137,7 +149,7 @@ test.describe('B4.6 Designreview', () => {
     await expect(skip).toHaveCSS('outline-style', 'solid');
     await page.keyboard.press('Enter');
     await expect(page.locator('main')).toBeFocused();
-    for (const url of [HOME, SERVICES, EXCEL, SERVICE, INTERFACES]) {
+    for (const url of [HOME, SERVICES, EXCEL, SERVICE, INTERFACES, ...ADDITIONAL_SERVICES.map(([, url]) => url)]) {
       await page.goto(url);
       expect(await hasHorizontalOverflow(page), url).toBe(false);
       const report = await new AxeBuilder({ page })
