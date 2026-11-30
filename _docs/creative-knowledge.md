@@ -27,3 +27,37 @@ Nicht Leerheit mit Ornamenten bekämpfen. Ein Schwerpunkt pro Abschnitt, gemeins
 ChatGPT entwickelt Story, künstlerische Referenzen und visuelle Kritik; Codex rendert, konstruiert, integriert und testet; Betreiber bestätigt kuratierte Art Direction, Kunstassets und finale Seite. Entscheidungen mit Datum, Beobachtung, Begründung, Alternativen, Status und Beleg aktualisieren. Keine neue Gesamt-Art-Direction ohne Freigabe. Private Fotos und Strategie nie ungefragt öffentlich übertragen.
 
 Visuelle Originale noch nicht im Website-Repo verfügbar; keine privaten Referenzen übernehmen. Bestehende B4.6-Vorschau und Review-Dateien als tatsächliche lokale Referenzen prüfen.
+
+## Kuratierte Art Direction – Zustimmung 30.11.2026
+
+Der Betreiber hat die folgende Richtung im Gespräch ausdrücklich positiv bestätigt. Sie ist die Arbeitsgrundlage für das Main Storytelling und die nächste kreative Exploration, keine Freigabe endgültiger Tokens, Kunstassets oder Seitenlayouts.
+
+**Editorial Craft – interdisziplinäre digitale Handwerkskunst.** Vier miteinander verschmolzene Einflüsse: materielle Wärme (natürliche matte Papier-/Leinenoberflächen), intellektuelle Neugier (wissenschaftliche Druckgrafik, Erkenntnis und Erfindergeist), gestalterische Souveränität (zeitgenössische Editorial-Komposition, Proportion und Rhythmus), funktionale Präzision (durchdachte Werkzeuge und nachvollziehbare Bedienung). Persönliche Präsenz verbindet sie. Struktur trifft Lässigkeit: intelligent ohne akademische Distanz, kreativ ohne Verspieltheit, persönlich ohne Selbstinszenierung, präzise ohne Sterilität, künstlerisch ohne Überladung, professionell ohne Unnahbarkeit. Raum für ein überraschendes, intelligentes Detail oder eine clevere Interaktion; keine dekorative Pflicht.
+
+### Kuratierte Farbwelt (Studienwerte)
+| Farbe | Hex | Rolle | Exemplarischer Flächenanteil |
+|---|---|---|---|
+| Elfenbein | #F3EBDE | Grundfläche | 32 % |
+| Sand/Leinen | #DED0BB | Wärme und Tiefe | 20 % |
+| Mineralisches Salbei | #DCE1D4 | Systemische Fläche | 16 % |
+| Olivgrün | #89967E | Unterstützende Akzente | 10 % |
+| Waldgrün | #34483D | Identität, Navigation, Handlungen | 12 % |
+| Tinte | #302D27 | Typografie und Präzision | 7 % |
+| Oxidrot | #A3442E | Erzählerischer Faden, gezielter Eingriff | 3 % |
+
+Flächenanteile sind eine visuelle Studienhypothese, keine verbindliche Quote. Farbrollen und seltene Akzente sind entscheidend. Bestehende geprüfte Kontrasttokens nicht ungeprüft ersetzen; tatsächliche Materialflächen und Zustände testen.
+
+### Kuratierung der bisherigen Erkenntnisse
+B4.6: warme Farbwelt, drei Materialwelten und funktionale Basis erhalten; isolierte Komposition verbessern. Mock 05: persönliche Präsenz beibehalten, Leerräume reduzieren. Mock 06: redaktionelle Ordnung erhalten, übermäßige Linien und Annotationen verwerfen. Mock 07: sinnvolle Komponentenfamilien übernehmen, gleichfarbige Verschachtelung und unharmonische Materialschichtung korrigieren. Mock 08: Gesamtkomposition und roter Faden weiterentwickeln, symbolische Auflösung vervollständigen. Persönlicher Styleguide: Materialgefühl, Farbverwandtschaft und Charakter, nicht dessen hohe Informationsdichte oder private Bilder übertragen. Website-Moodboard: Atmosphäre und künstlerische Richtung, keine übermäßige historische Dekoration. Diese Kuratierung beruht auf bisherigem Gespräch und Feedback, nicht einer erneuten visuellen Prüfung aller hochgeladenen Dateien.
+
+### Main Storytelling: Transformation aus Kundensicht
+1. Bestehende Arbeitswelt – gewachsene Abläufe, Werkzeuge, konkrete Reibung.
+2. Zusammenhänge verstehen – das tatsächliche Problem erkennen.
+3. Möglichkeiten gestalten – Informationen zu einem verständlichen Lösungsmodell verbinden.
+4. Ideen realisieren – tatsächlich nutzbare Software entsteht.
+5. Wirkung entfalten – menschliche Arbeit wird einfacher, übersichtlicher oder effizienter; nur belegbare bzw. als beispielhaft markierte Wirkungen zeigen.
+
+Nicht die Software, sondern die Verbesserung menschlicher Arbeit ist der Höhepunkt. Der oxidrote Faden mündet in diesem Ergebnis; Feedback eröffnet bei Bedarf einen neuen Zyklus. Fünf narrative Momente innerhalb der drei bestehenden Gestaltungsmodi, kein Zwang zu fünf Sektionen oder neuen Materialwelten. Auf der Startseite Kundenproblem und Nutzen vor Selbstdarstellung; persönliche Verantwortung früh erkennbar.
+
+### Nächste Schritte
+Main Storytelling mit tatsächlichen Kundenfragen und bestätigten Angebotsinhalten ausarbeiten; danach visuelles Storyboard je Szene (Inhalt, Bildsymbolik, Material, Komposition, Fadenanschluss, Interaktion, Motion, Ergebnis). Zwei integrierte Art-Direction-Varianten, kuratierte Illustrationserstellung und semantische Motion, Codex-Implementierung, Browserprüfung und gezielte ästhetische Iterationen. Keine neue theoretische Systemrunde. Private Originale liegen in kanon/creative-knowledge/ im privaten Repository; Zugriff und visuelle Prüfung separat nachweisen, keine privaten Bilder ins öffentliche Repo übernehmen.
