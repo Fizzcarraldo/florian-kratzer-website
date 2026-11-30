@@ -27,3 +27,7 @@ Cloudflare-Build kopiert aktuell _docs/entwurf-startseite/ nach dist. Bei Änder
 
 ## Übergabeprotokoll
 Je Arbeitsauftrag: Datum, Issue, Branch/Commit, umgesetzte Änderungen, tatsächlich durchgeführte Prüfungen, Preview, Screenshots, offene Entscheidungen/Blocker, nächster Schritt. In PR oder Issue dokumentieren.
+
+## Reviewstand B4.6 · 30.11.2026
+
+Auf `feature/b46-review` liegt die B4.6-Überarbeitung mit lokaler Papierfotografie, korrigiertem Layout bei 320 CSS-px, zugänglicherer Vergleichsdemo und der Referenz-Leistungsseite Dokumentenautomatisierung. Die lokale Jekyll-Basis erzeugt die bisherigen öffentlichen Dateien. [Prüfprotokoll, Screenshots und offene Punkte](_docs/entwurf-startseite/review/README.md). Nächster Schritt ist die Freigabe der Layoutproben und der Materialwirkung in #2. Anschließend folgen die gemeinsamen produktiven Templates, Navigation und Preisdaten für #3, #4 und #6.

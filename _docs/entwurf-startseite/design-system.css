@@ -46,7 +46,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
    Lighten the photograph as a whole, not with boxes behind individual paragraphs.
    Procedural fallback has independent fibre, drafting and matte textures. */
 body.photo-ready .paper{background-image:linear-gradient(#f1e5d0cc,#f1e5d0cc),var(--scan);background-blend-mode:normal,luminosity}
-body.photo-ready[data-intensity="strong"] .paper{background-image:linear-gradient(#f1e5d0b8,#f1e5d0b8),var(--scan),var(--fibres);background-size:auto,760px auto,190px 190px;background-blend-mode:normal,luminosity,multiply}
+body.photo-ready[data-intensity="strong"] .paper{background-image:linear-gradient(#f1e5d0c4,#f1e5d0c4),var(--scan),var(--fibres);background-size:auto,760px auto,190px 190px;background-blend-mode:normal,luminosity,multiply}
 body.photo-ready .construct{background-image:linear-gradient(to right,#34594e15 1px,transparent 1px),linear-gradient(to bottom,#34594e15 1px,transparent 1px),linear-gradient(#e9e9dce3,#e9e9dce3),var(--scan);background-size:24px 24px,24px 24px,auto,460px auto;background-blend-mode:normal,normal,normal,luminosity}
 body.photo-ready[data-intensity="strong"] .construct{background-image:linear-gradient(to right,#34594e15 1px,transparent 1px),linear-gradient(to bottom,#34594e15 1px,transparent 1px),linear-gradient(#e9e9dcd1,#e9e9dcd1),var(--scan)}
 body.photo-ready .functional{background-image:linear-gradient(#faf7efe0,#faf7efe0),var(--scan)}
@@ -108,7 +108,7 @@ p{overflow-wrap:break-word}
 }
 .services li { grid-template-columns: 42px minmax(0, 1fr) minmax(0, 1fr); }
 .services h3, .section-head h1 { overflow-wrap: anywhere; }
-.section-head h1 { font-size: var(--type-section); line-height: 1.06; }
+.section-head h1 { font-size: var(--type-editorial); line-height: 1.06; }
 @media (max-width: 800px) {
   .services li { grid-template-columns: 30px minmax(0, 1fr); }
 }
@@ -118,3 +118,4 @@ p{overflow-wrap:break-word}
   gap: var(--space-8);
 }
 .document-stages img { width: 100%; }
+.construct .section-head p:not(.label) { color: var(--text-primary); }
