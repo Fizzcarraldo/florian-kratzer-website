@@ -18,7 +18,8 @@ Ausgangspunkt [`26f5b9f`](https://github.com/Fizzcarraldo/florian-kratzer-websit
 | PASS | `npm --prefix _checks run check -- --workers=6` | 154 bestehende Tests in sieben Profilen. Der erste Lauf vor Bereitstellung der Bibliotheken hatte 66 bestandene Chromium-Tests und 88 WebKit-Startfehler. |
 | PASS | `bundle install`, `bundle exec jekyll build --destination _site` | Pages-Gem 232 nach der GitHub-Pages-Versionsliste und Jekyll 3.10.0. Alle zuvor versionierten öffentlichen Dateien stimmen bytegenau mit der Build-Ausgabe überein. Vorschau, Tests und Arbeitsdokumente werden ausgeschlossen. |
 | PASS | `node _docs/entwurf-startseite/check-contrast.mjs` | 42 von 42 Kontrastpaaren bestanden. |
-| OFFEN | `npm --prefix _checks run check:build -- --workers=3` | Abschluss des Laufs gegen den lokal generierten Jekyll-Build und die beiden B4.6-Vorschauquellen folgt in der PR-Beschreibung. |
+| PASS | `npm --prefix _checks run check:build -- --workers=3` | 175 bestanden auf sieben Chromium-/WebKit-Geräteprofilen. 154 Regressionstests gegen `_site`, 21 Prüfungen der B4.6-Quellen für Material, Schriften, Navigation, Auftragsvergleich, Tastatur, Reflow und axe-core. |
+| PASS | Lokale Linkinventur | 19 interne Links im Startseitenentwurf und 12 interne Links auf der Leistungsseite geprüft. Der Kontaktanker der bestehenden Startseite wird von der Regression abgedeckt. |
 | PASS | Lokaler Chromium-Lauf mit visueller Sichtung | Startseite und Leistungsseite auf Desktop und Mobil geprüft. Reflow bei 320 CSS-px, lokale Schriften, lesbare Diagrammstationen, Kontrast und Platz für Eingaben. Der feste Ausgangsvergleich bleibt auch mit deaktiviertem JavaScript lesbar. |
 | PASS | Chromium-Zoom über `chrome.tabs.setZoom(..., 2)` | Beide Vorschauseiten bei echtem 200-%-Browserzoom, 1280 px Fensterbreite, 640 CSS-px nutzbarem Viewport. Dokumentbreite gleich Viewportbreite. |
 | PASS | Gerenderte Flächen mit Chromium bei 1440 CSS-px | Je ein Fließtextabsatz pro Materialstufe. Textfarbe aus CSS, hellster/dunkelster Pixelbereich direkt aus dem gerenderten Absatz-Hintergrund bei ausgeblendeter Textfarbe. Niedrigste Werte je Modus siehe unten. |
@@ -32,6 +33,10 @@ Für WebKit in dieser Cloud-Umgebung wurden die Laufzeitbibliotheken in den loka
 | Prozedural | 10,02:1 | 8,45:1 | 9,84:1 |
 
 Die Stichproben und axe-core decken einen Teil der Barrierefreiheitsprüfung ab. Eine vollständige WCAG-Konformitätsprüfung steht aus.
+
+## Verifizierte Vorschau
+
+Cloudflare Pages meldete für den Implementierungscommit `f2ac48d` einen erfolgreichen Vorschau-Build. Beide HTML-Dateien und die geprüften Abhängigkeiten lieferten HTTP 200 und stimmten bytegenau mit den lokalen Dateien überein. [Startseite](https://bab10f37.florian-kratzer-website.pages.dev/_docs/entwurf-startseite/b4.html) · [Dokumentenautomatisierung](https://bab10f37.florian-kratzer-website.pages.dev/_docs/entwurf-startseite/dokumentenautomatisierung.html)
 
 ## Screenshots
 
