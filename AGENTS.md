@@ -107,3 +107,7 @@ Die am 30.11.2026 bestätigte kuratierte Art Direction und der fünfteilige Kund
 
 ## Nichtlineare Rezeption
 _docs/main-storytelling-startseite.md v0.2 ist maßgeblich für die Startseiten-Dramaturgie. Drei Lesetiefen, Makro-/Seiten-/Mikro-Narrative, früher Beleg (nur freigegeben), kompakte Mastersequenz, sechs Leistungsfelder und direkte Navigation. Keine erzwungene Leserichtung; Veröffentlichungswellen und bestehende Sitemap unverändert. Storyboard und QA müssen Scannen, direkte Einstiege und reduzierte Bewegung berücksichtigen.
+
+
+## Knowledge, Discovery & Interaction
+Vor Content-/Tool-Architektur _docs/knowledge-discovery-interaction.md lesen. Freigegebene öffentliche Wissensmodelle, semantisches HTML, stabile IDs/Quellen/Links und getrennte getestete Tool-Logik jetzt berücksichtigen. Keine private Kanon-Indexierung. Assistent, generative UI und MCP nur später nach Freigabe; kein Launch-Blocker. A+ als akzeptierte Headerbasis, sinntragendes Motiv erst in Gesamtkomposition ableiten; keine generierten Gesamtwebsite-Bilder.
