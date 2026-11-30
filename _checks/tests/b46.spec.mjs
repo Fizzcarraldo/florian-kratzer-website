@@ -1,9 +1,11 @@
 import { AxeBuilder } from '@axe-core/playwright';
+import { PNG } from 'pngjs';
 import { test, expect, ORIGIN, LIVE, serveFromDisk, shot, hasHorizontalOverflow } from '../site.mjs';
 
 const PREVIEW = '/_docs/entwurf-startseite/';
 const HOME = ORIGIN + PREVIEW + 'b4.html';
 const SERVICE = ORIGIN + PREVIEW + 'dokumentenautomatisierung.html';
+const SERVICES = ORIGIN + PREVIEW + 'leistungen.html';
 
 test.describe('B4.6 Designreview', () => {
   test.skip(LIVE, 'Designstudien sind nur für die lokale Prüfung vorgesehen.');
@@ -42,6 +44,12 @@ test.describe('B4.6 Designreview', () => {
       await expect(page).toHaveURL(HOME + hash);
       await expect(page.locator(hash)).toBeInViewport();
     }
+    await page.getByRole('link', { name: 'Leistungen im Überblick' }).click();
+    await expect(page).toHaveURL(SERVICES);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Leistungen');
+    await expect(page.locator('.services li')).toHaveCount(6);
+    await expect(page.locator('.services li a')).toHaveCount(1);
+    expect(await hasHorizontalOverflow(page)).toBe(false);
     await page.getByRole('link', { name: 'Dokumentenautomatisierung' }).click();
     await expect(page).toHaveURL(SERVICE);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Dokumentenautomatisierung');
@@ -76,6 +84,36 @@ test.describe('B4.6 Designreview', () => {
     await expect(date).toHaveAttribute('aria-invalid', 'false');
   });
 
+  test('Illustrationen lassen sich ohne Layoutsprung austauschen', async ({ page }) => {
+    const replacement = ORIGIN + PREVIEW + 'test-illustration.png';
+    const raster = new PNG({ width: 13, height: 20 });
+    raster.data.fill(255);
+    await page.route(replacement, (route) => route.fulfill({
+      contentType: 'image/png',
+      body: PNG.sync.write(raster),
+    }));
+
+    for (const url of [HOME, SERVICE]) {
+      await page.goto(url);
+      const slots = page.locator('.illustration-slot');
+      await expect(slots).toHaveCount(2);
+      for (const slot of await slots.all()) {
+        await slot.scrollIntoViewIfNeeded();
+        const image = slot.locator('img');
+        await expect.poll(() => image.evaluate((element) => element.naturalWidth)).toBe(340);
+        const before = await slot.boundingBox();
+        expect(Math.abs(before.width / before.height - 17 / 13)).toBeLessThan(0.01);
+        await image.evaluate((element, src) => { element.src = src; }, replacement);
+        await expect.poll(() => image.evaluate((element) => element.naturalWidth)).toBe(13);
+        const after = await slot.boundingBox();
+        expect(after.width).toBe(before.width);
+        expect(after.height).toBe(before.height);
+        expect(await image.getAttribute('alt')).toBeTruthy();
+      }
+      expect(await hasHorizontalOverflow(page)).toBe(false);
+    }
+  });
+
   test('Tastatur, Reflow und axe-core', async ({ page }, testInfo) => {
     await page.setViewportSize({ width: 320, height: 640 });
     await page.goto(HOME);
@@ -85,7 +123,7 @@ test.describe('B4.6 Designreview', () => {
     await expect(skip).toHaveCSS('outline-style', 'solid');
     await page.keyboard.press('Enter');
     await expect(page.locator('main')).toBeFocused();
-    for (const url of [HOME, SERVICE]) {
+    for (const url of [HOME, SERVICES, SERVICE]) {
       await page.goto(url);
       expect(await hasHorizontalOverflow(page), url).toBe(false);
       const report = await new AxeBuilder({ page })

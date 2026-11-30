@@ -25,6 +25,8 @@ Das rote Band ist ein bevorzugtes wiederkehrendes Motiv, kein Pflichtornament. S
 
 Das Auftragsbeispiel konkretisiert diese Regeln in der [Ergänzung zur Illustrationsreferenz](_docs/entwurf-startseite/illustrationsprinzip.md).
 
+Künstlerische Illustrationsassets entstehen im separaten Creative-Studio-Arbeitsstrang. Die Website-Entwicklung verwendet bis zur Freigabe austauschbare Platzhalter und setzt funktionale Diagramme, Anwendungen, responsive Integration, Optimierung und technische Abnahme eigenständig fort. [Briefing und Einbau](_docs/entwurf-startseite/assets/CREATIVE-STUDIO.md)
+
 ## Quality Gates
 - Bestehende URL-, Formular-, QR-, vCard- und Analytics-Verträge aus ADR 001 erhalten.
 - Token-Kontrasttest: node _docs/entwurf-startseite/check-contrast.mjs.

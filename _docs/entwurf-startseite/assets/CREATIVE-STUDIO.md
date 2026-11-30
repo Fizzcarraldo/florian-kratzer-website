@@ -1,0 +1,14 @@
+# Illustrationsbriefing für das Creative Studio
+
+Die künstlerischen Illustrationen entstehen im separaten Creative-Studio-Arbeitsstrang. Die SVGs im Repository sind funktionsfähige Platzhalter. Die dritte Phase „Umsetzen“ verwendet die bedienbare Auftragsprüfung und benötigt kein Illustrationsasset.
+
+| Motiv | Abmessungen und Format | Zweck | Integrationsort |
+| --- | --- | --- | --- |
+| **Verstehen – Bestellung und Bestätigung.** Zwei versetzte, fein schraffierte Auftragsdokumente in warmen Papierfarben. Erkennbarer Unterschied zwischen 20 bestellten und 18 bestätigten Stück. Oxidrot führt zum Mengenfeld. | Rahmen 17:13. Master 1700 × 1300 px. Webexporte 425 × 325 und 850 × 650 px. | Die reale Ausgangslage erklären und die beiden Dokumente visuell etablieren. | [Startseite](../b4.html) im Einstieg, [Dokumentenautomatisierung](../dokumentenautomatisierung.html) als erster Schritt. In beiden Dateien `picture[data-artwork="beobachtung"]`. |
+| **Konzipieren – transparentes Ebenenmodell.** Dieselben beiden Dokumente als übereinanderliegende Feldebenen, mit festen orthografischen 30°-Achsen und einer technischen Verbindungslinie zur Mengenprüfung. | Rahmen 17:13. Master 1700 × 1300 px. Webexporte 425 × 325 und 850 × 650 px. | Zeigen, wie Artikel, Menge und Termin im Modell vergleichbar werden. | [Startseite](../b4.html) im Abschnitt Arbeitsweise, [Dokumentenautomatisierung](../dokumentenautomatisierung.html) als zweiter Schritt. In beiden Dateien `picture[data-artwork="modell"]`. |
+
+Die beiden Motive zeigen dasselbe fiktive Beispiel A-104, 20 / 18 Stück, 12.03. Freiraum an den Rändern und ein ruhiger Hintergrund erleichtern die Einbindung auf Papier und Konstruktionsraster. Transparenter Hintergrund bevorzugt, wenn Schatten und Papierkanten erhalten bleiben. Aussage, Mengenwerte, Freigabe und Lieferung je Motiv abstimmen. [Illustrationsprinzip](../illustrationsprinzip.md)
+
+Für die Webintegration je Motiv WebP-Exporte mit 425w und 850w und einen Browser-Fallback liefern. Der breiteste Einbau ist 390 CSS-px. Angestrebt sind höchstens 160 KiB für den WebP-Export bei 850w, sofern Schraffur und Papierdetails im Sichtvergleich erhalten bleiben. Eine freigegebene Variante wird als `source` mit `srcset` und kontextbezogenem `sizes` in den bestehenden Bildrahmen ergänzt. Der Fallback ist das `img` im selben Rahmen. Dessen Alttext wird bei Abweichungen vom Platzhaltermotiv angepasst. Die Rahmen halten ihre Höhe auch bei anderem Seitenverhältnis und verwenden `object-fit: contain`. Der Einstieg lädt gleich, die nachgelagerten Darstellungen laden bei Annäherung an den sichtbaren Bereich.
+
+Vor dem Austausch Herkunft, Rechte und Einzelabnahme im [Assetregister](REGISTER.md) ergänzen. Für die Abnahme Desktop und Mobil prüfen, beide Mengen und die Zuordnung der Phasen kontrollieren und die tatsächlich optimierten Dateien im Browser beurteilen.

@@ -117,7 +117,7 @@ p{overflow-wrap:break-word}
   grid-template-columns: repeat(auto-fit, minmax(min(164px, 100%), 1fr));
   gap: var(--space-8);
 }
-.document-stages img { width: 100%; }
+
 .construct .section-head p:not(.label) { color: var(--text-primary); }
 
 /* Editorial rhythm and isometric document sequence. */
@@ -125,7 +125,7 @@ p{overflow-wrap:break-word}
 .hero h1 { max-width: 16ch; line-height: 1.08; }
 .hero p:not(.label) { font-size: 18px; }
 .hero .plate { width: min(100%, 390px); justify-self: center; }
-.plate img { display: block; width: 100%; height: auto; }
+
 .plate figcaption { text-align: center; font: 15px/1.5 var(--sans); }
 .review { padding-block: var(--space-8); }
 .material-review { border-block: 1px solid var(--line); }
@@ -137,7 +137,7 @@ p{overflow-wrap:break-word}
   gap: var(--space-16);
 }
 .document-stages li { border-top: var(--rule) solid var(--line-strong); }
-.document-stages img { aspect-ratio: 340 / 260; }
+
 .document-stages strong, .document-stages span { display: block; }
 .document-stages span { font-size: 16px; color: var(--text-secondary); }
 @media (max-width: 800px) {
@@ -148,7 +148,7 @@ p{overflow-wrap:break-word}
 @media (max-width: 500px) {
   .document-stages { grid-template-columns: 1fr; }
   .document-stages li { padding-block-end: var(--space-12); }
-  .document-stages img { max-width: 240px; }
+  .document-stages .illustration-slot { max-width: 240px; }
 }
 .model-plate {
   display: grid;
@@ -157,7 +157,7 @@ p{overflow-wrap:break-word}
   gap: var(--space-24);
   margin: 0 0 var(--space-24);
 }
-.model-plate img { display: block; width: 100%; height: auto; }
+
 .model-plate figcaption { font-size: 16px; color: var(--text-secondary); }
 .document-result { display: grid; align-content: end; }
 .result-preview {
@@ -182,4 +182,36 @@ p{overflow-wrap:break-word}
 .result-difference { color: var(--text-accent); font-weight: var(--weight-semibold); }
 @media (max-width: 500px) {
   .model-plate { grid-template-columns: 1fr; gap: var(--space-8); }
+}
+
+/* Reserve the same frame for the placeholder and its approved replacement. */
+.illustration-slot {
+  display: block;
+  width: 100%;
+  aspect-ratio: 17 / 13;
+}
+.illustration-slot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.services-overview { margin-block-end: var(--space-16); }
+.services-directory {
+  padding-block: 0;
+  border-top: 0;
+  margin-block-end: var(--space-24);
+}
+.services-directory li { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.services-directory li h2 {
+  margin: 0;
+  font-size: 23px;
+  font-weight: var(--weight-semibold);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 800px) {
+  .services-directory li { grid-template-columns: 1fr; }
+  .services-directory li p { grid-column: 1; }
 }

@@ -62,3 +62,11 @@ Cloudflare Pages meldete für den Implementierungscommit `f2ac48d` einen erfolgr
 - #2: Menschliche Freigabe der beiden Layoutproben, der Materialwirkung und der langfristigen Schriftwahl. Die beiden isometrischen Entwürfe sind zur individuellen Sichtung vorhanden. Die frühere Masterillustration steht weiterhin aus.
 - #3, #4 und #6: Der B4.6-Entwurf verlinkt nur verfügbare Ziele und hat mobile Navigation sowie die bisherigen Anker. Die Übernahme in gemeinsame produktive Header-, Footer- und Seitentemplates und die zentrale Preisdatenquelle stehen zur Folgearbeit an. Die vorhandenen Preise und die Kontaktstrecke sind weiterhin Basis der Vorschau.
 - #5: Dokumentenautomatisierung liegt als anklickbare Referenz-Leistungsseite vor. Die fünf weiteren Leistungsseiten folgen nach Layoutfreigabe. Anonymisierte Projektinformationen und Bildmaterial zur Veröffentlichung gesondert freigeben.
+
+## Übergabe an das Creative Studio und Leistungsübersicht
+
+Die SVGs dienen als funktionale Platzhalter. Das [Creative-Studio-Briefing](../assets/CREATIVE-STUDIO.md) enthält beide Motive, Master- und Exportmaße, Zweck, Selektoren für alle vier Einbaustellen und Vorgaben für die Weboptimierung. Die Bildrahmen behalten bei einem Austausch ihre Maße. Der zugehörige Playwright-Test wechselt die Platzhalter gegen eine Rasterdatei in einem abweichenden Seitenverhältnis.
+
+Die [Leistungsübersicht](../leistungen.html) verbindet den Einstieg mit der Vorschau Dokumentenautomatisierung. Sie beschreibt alle sechs Leistungsfelder. Das verlinkte Detail ist bereits verfügbar. Die übrigen fünf Details haben eigene Aufgaben im Rahmen von #5.
+
+[Leistungsübersicht Desktop](leistungen-1440.png) · [Leistungsübersicht bei 320 CSS-px](leistungen-320.png)
