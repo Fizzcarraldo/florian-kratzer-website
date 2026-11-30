@@ -119,3 +119,34 @@ p{overflow-wrap:break-word}
 }
 .document-stages img { width: 100%; }
 .construct .section-head p:not(.label) { color: var(--text-primary); }
+
+/* Editorial rhythm and isometric document sequence. */
+.hero { grid-template-columns: minmax(0, 1fr) minmax(0, .82fr); }
+.hero h1 { max-width: 16ch; line-height: 1.08; }
+.hero p:not(.label) { font-size: 18px; }
+.hero .plate { width: min(100%, 390px); justify-self: center; }
+.plate img { display: block; width: 100%; height: auto; }
+.plate figcaption { text-align: center; font: 15px/1.5 var(--sans); }
+.review { padding-block: var(--space-8); }
+.material-review { border-block: 1px solid var(--line); }
+.document-stages {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-16);
+}
+.document-stages li { border-top: var(--rule) solid var(--line-strong); }
+.document-stages img { aspect-ratio: 340 / 260; }
+.document-stages strong, .document-stages span { display: block; }
+.document-stages span { font-size: 16px; color: var(--text-secondary); }
+@media (max-width: 800px) {
+  .hero { grid-template-columns: 1fr; padding-block: var(--space-32); }
+  .hero h1 { font-size: var(--type-display); }
+  .hero .plate { width: min(100%, 320px); }
+}
+@media (max-width: 500px) {
+  .document-stages { grid-template-columns: 1fr; }
+  .document-stages li { padding-block-end: var(--space-12); }
+  .document-stages img { max-width: 240px; }
+}

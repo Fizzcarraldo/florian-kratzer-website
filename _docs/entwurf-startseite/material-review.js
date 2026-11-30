@@ -3,7 +3,7 @@ const status = document.getElementById('texture-status');
 const choices = [...panel.querySelectorAll('button')];
 const scan = new Image();
 const scanUrl = new URL('assets/paper002-960.jpg', document.currentScript.src);
-let mode = 'strong';
+let mode = document.body.dataset.intensity;
 let loaded = false;
 
 function render() {

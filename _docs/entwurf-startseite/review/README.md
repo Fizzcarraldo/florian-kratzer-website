@@ -2,7 +2,16 @@
 
 Ausgangspunkt [`26f5b9f`](https://github.com/Fizzcarraldo/florian-kratzer-website/commit/26f5b9ff01aac156edf8da753fde6c37328ba4b4) auf `feature/issue-2-design-system`. Review-Branch `feature/b46-review`. Schwerpunkt [#2](https://github.com/Fizzcarraldo/florian-kratzer-website/issues/2), mit Layoutproben und Navigation für #3, #4 und #5.
 
-## Bestandsaufnahme
+## Nachtrag zur Illustration
+
+Der B4.6-Startseitenentwurf zeigt das Motiv Beobachtung. Die Referenz-Leistungsseite führt dieselben Auftragsdokumente und Mengen durch Beobachtung, Regelmodell und Prüfung. Die drei Illustrationsdateien sind unabhängig austauschbar. Die Vergleichsdemo bleibt der tatsächliche funktionale Schritt. Die Masterdatei und die visuelle Einzelfreigabe sind offen. [Assetregister](../assets/REGISTER.md)
+
+Die Einstiegsüberschriften und Abstände sind kompakter. Die ausgewogene Papierstufe ist der Standard, und die Materialumschaltung steht am Ende der Vorschau. Lokale Sichtprüfung auf Desktop und Mobil, 21 bestandene B4.6-Playwright-Tests auf sieben Chromium- und WebKit-Profilen, erneuter Reflow- und Zoomtest sowie 42 von 42 Token-Kontrastprüfungen. Die niedrigste gerenderte Kontraststichprobe im aktualisierten Layout lag bei 7,48:1.
+
+- Startseite als PNG: [Desktop](illustration-start-1440.png) · [Mobil](illustration-start-390.png)
+- Illustrationsfolge als PNG: [Desktop](illustration-folge-1440.png) · [Mobil](illustration-folge-390.png)
+
+## Bestandsaufnahme vor dem Illustrationsnachtrag
 
 - B4.6 zeigt auf der Startseite die Abschnitte Verstehen, Konzipieren und Umsetzen. Die Demo vergleicht Artikel, Menge und Termin. Sie verwendet fiktive Werte und bleibt im Browser.
 - Die Baseline nutzte je nach Netzverfügbarkeit die fortlaufend nachgeladene Papierfotografie oder prozedurale Flächen. Die Originalquelle und die Wikimedia-Ableitung sind im [Assetregister](../assets/REGISTER.md) dokumentiert. Die lokale JPEG-Ableitung zeigt echtes fotografisches Papiermaterial. Die lokale prozedurale Vergleichsfläche bleibt auswählbar.
@@ -48,6 +57,6 @@ Cloudflare Pages meldete für den Implementierungscommit `f2ac48d` einen erfolgr
 
 ## Offene Entscheidungen
 
-- #2: Menschliche Freigabe der beiden Layoutproben, der Materialwirkung und der langfristigen Schriftwahl. Die drei fachlichen 2D-Entwürfe sind zur Sichtung vorhanden. Die räumliche Masterillustration und die daraus abzuleitende Serie brauchen die versionierte Masterdatei bzw. eine eigene Freigabe.
+- #2: Menschliche Freigabe der beiden Layoutproben, der Materialwirkung und der langfristigen Schriftwahl. Die drei isometrischen Entwürfe sind zur individuellen Sichtung vorhanden. Die frühere Masterillustration steht weiterhin aus.
 - #3, #4 und #6: Der B4.6-Entwurf verlinkt nur verfügbare Ziele und hat mobile Navigation sowie die bisherigen Anker. Die Übernahme in gemeinsame produktive Header-, Footer- und Seitentemplates und die zentrale Preisdatenquelle stehen zur Folgearbeit an. Die vorhandenen Preise und die Kontaktstrecke sind weiterhin Basis der Vorschau.
 - #5: Dokumentenautomatisierung liegt als anklickbare Referenz-Leistungsseite vor. Die fünf weiteren Leistungsseiten folgen nach Layoutfreigabe. Anonymisierte Projektinformationen und Bildmaterial zur Veröffentlichung gesondert freigeben.
