@@ -48,3 +48,40 @@ Leitmotiv: systematisch in der Konstruktion, künstlerisch in der Komposition, m
 - **Storytelling:** gleiche fachliche Beispiele, Felder, Objekte und Bedeutungen von Beobachtung über Modell zur tatsächlichen Anwendung weiterentwickeln. Keine Pflicht zu drei Abschnitten auf jeder Seite. Emotionale Dramaturgie: Neugier, menschliche Nähe, Klarheit, Aha-Erlebnis, Vertrauen. Typografische Hierarchie auch ohne Bild überzeugend, bewusst gesetzte Zeilenlängen, Gewichte, Laufweiten; keine dekorative Typografie als Selbstzweck.
 - **Interaktion:** Bewegung nur zur Erklärung und Rückmeldung, keine beliebigen Scroll-Effekte; reduced-motion, Tastatur, Fokus, Touch, Reflow und Lesbarkeit. Normal-, Hover-, Fokus-, Disabled-, Lade-, Leer-, Fehler- und Erfolgszustände gestalten. Navigation, Leistungen, Fallstudien, Preise, kostenlose Tools, Demos, FAQ, Erstgespräch und Kontakt abdecken; Ratgeber/Medien, Checkout/Bezahlung und Kundenportal als spätere Erweiterbarkeit berücksichtigen, nicht vorzeitig implementieren.
 - **Gesamtprüfung:** Identität, Ästhetik (Farbe/Form/Material/Typografie), Komposition (Hierarchie/Fluchten/Proportionen/Blickführung/Rhythmus), Dramaturgie (fachlich/emotional), Funktion und Gesamtwirkung auf Seiten-, Abschnitts-, Komponenten- und Detailebene bewerten. Desktop und Mobil tatsächlich ansehen. Prüfen, ob die Komposition weder leer noch überladen ist und alle Komponenten als eine Marke wirken. Technische PASS-Ergebnisse ersetzen keine ästhetische Abnahme. Konkrete Befunde und Screenshots dokumentieren; menschliche Freigabe vor breitem Rollout. Keine bereits laufenden Codex-Änderungen überschreiben.
+
+## Narratives System und Motion-System (30.11.2026)
+
+Vier verzahnte Systeme: Design (Aussehen), Komposition (Zusammenspiel), Narrative (Bedeutung und Geschichte), Motion (Entwicklung durch Bewegung). Eine gemeinsame Markenidentität; Kundennutzen, Klarheit und Vertrauen haben Vorrang. Symbolik muss auch ohne bewusste Entschlüsselung funktionieren.
+
+### Roter Faden und visuelle Grammatik
+Primäres Leitmotiv ist der oxidrote Faden als nachvollziehbarer Zusammenhang vom Kundenproblem bis zum konkreten Ergebnis. Organischer Verlauf in der Beobachtung, zunehmend präzise Geometrie in der Konzeption, Integration in die tatsächliche Anwendung, sichtbarer Abschluss am fachlichen Ergebnis bzw. der ermöglichten Entscheidung. Nicht am Rand der Illustration oder beim Eingang der UI abbrechen. Rückkopplung nach dem Ergebnis als eigener, erkennbarer Schritt für Lernen und Iteration; kein künstlicher Zwang zur Weiterentwicklung. Faden nicht automatisch als Fehlerstatus interpretieren: Abweichung separat semantisch mit Text/Symbol erklären. Kein durchgehender dekorativer Seitenstrich als Selbstzweck.
+Narrative Patterns: Entwirren, Verbinden/Konvergenz, Fokussieren, Dekonstruktion, Rekonstruktion/Konstruktion, Transformation, gezielte Intervention, Auflösung/Wirkung, Rückkopplung. Unterstützende Symbole: Linse (Erkenntnis), transparenter Körper (Nachvollziehbarkeit), Baustein (Modularität), Schleife (Iteration). Wenige Motive pro Geschichte; nicht als beliebige Icon-Sammlung. Bedeutungen, Farben und Objektmerkmale über Medien und Phasen erhalten. Fadenverlauf und Anschlussstellen bevorzugt als kontrollierbare SVG-/Vektorgeometrie; künstlerische freigestellte Assets separat produzieren, räumliche Anschlussstellen, Maßstab, Licht und Blickführung prüfen. Keine Linie über Lesetext oder Bedienelemente legen.
+
+### Seitengeschichten
+Jede wesentliche Seite ist ein eigenständig verständliches Kapitel derselben Markengeschichte (Software, die zur Arbeit passt), auch bei direktem Einstieg über Suche. Eigene Kundenfrage, Ausgangslage, Veränderung, greifbares Ergebnis, sinnvoller nächster Schritt. Keine starre Dreiphasenschablone oder erzwungene Navigation.
+| Seite | Geschichte | Leitoperation |
+|---|---|---|
+| Startseite | Vom betrieblichen Problem zur passenden Lösung | Transformation / roter Faden |
+| Prozessdigitalisierung | Von Umwegen zum klaren Ablauf | Entwirren |
+| Excel/Automatisierung | Von gewachsenen Einzellösungen zum verlässlichen System | Ordnen |
+| Dokumente/PDF | Von Dokumenten zu nutzbaren Informationen | Transformieren |
+| KI | Von Informationsfülle zu relevanter Erkenntnis | Fokussieren |
+| Individualsoftware | Von Anforderungen zum passenden Werkzeug | Konstruieren |
+| Schnittstellen | Von isolierten Systemen zum verbundenen Ganzen | Vernetzen |
+| Arbeitsweise | Von einer Idee zur schrittweisen Realisierung | Rückkoppeln |
+| Preise | Von Unsicherheit zu planbarer Investition | Modularität |
+| Fallstudien | Von realer Ausgangslage zum belegbaren Ergebnis | Wirkung |
+| Über mich | Unterschiedliche Disziplinen kommen zusammen | Konvergenz |
+| Kostenlose Tools | Vom eigenen Problem zur Erkenntnis | Entdecken |
+| Kontakt | Von einer Frage zum ersten gemeinsamen Schritt | Verbinden |
+
+Leistungsübersicht, FAQ, Ratgeber und weitere Inhalte nach ihrer jeweiligen Nutzeraufgabe gestalten; Recht, Checkout und Kundenportal primär funktional, keine aufwendige Symbolik erzwingen. Sinnvolle Querverweise zwischen Leistung, Demo, ROI-Tool, Fallstudie, Preisen und Erstgespräch; keine obligatorische Reihenfolge oder Registrierung vor Tool-Ergebnis.
+
+### Semantische Bewegung
+Animation ist Teil der Designsprache, nicht dekorative Pflicht: Fadenverlauf, Entwirrung, Fokus, geometrische Ordnung, Zusammensetzen von Bausteinen, Datenfluss, Ergebnis und sichtbare Rückmeldung können Transformation erklären. Ruhig, präzise, sparsam; statischer Zustand muss vollständig verständlich sein. Bevorzugt nutzerinitiierte Schritte bei Demos, kurze gezielte Übergänge bei Zustandswechseln; keine Scroll-Hijacks, beliebigen Parallax-Effekte, dauernden Loops oder versteckten Pflichtinhalte. prefers-reduced-motion respektieren; bei reduzierter Bewegung direkte Zustandswechsel und vollständige Inhalte. Tastatur/Touch, Fokus, Screenreader, mobile Reflow, Performance und Layoutstabilität prüfen. Keine Animation als einzige Information über einen Status. Konkrete Dauer/Easing erst im visuellen Review als gemeinsame Motion-Tokens festlegen.
+
+### Erste Mastergeschichte: Dokumentenautomatisierung
+Storyboard vor Asset-Produktion: unterschiedliche Dokumente → relevante Felder erkennen → Felder und Beziehungen modellieren → tatsächliche Auftragsprüfung → konkrete Abweichung und menschliche Prüfentscheidung → Erkenntnisse für weitere Verbesserung. Konsistente synthetische Beispieldaten (A-104, Bestellung 20 Stück, Bestätigung 18 Stück; vorhandene Datumsfelder konsistent halten). Keine erfundene echte Referenz, kein automatisches PDF-Verständnis behaupten, sofern Demo nur Felder vergleicht. Faden sichtbar bis zum Ergebnis führen, Rückkopplung separat nachvollziehbar darstellen. Künstlerische Illustration, präzise Vektorkonstruktion, Materialität, Typografie, UI und Motion gemeinsam komponieren. Vorhandene B4.6-Basis und bisherige Studien nutzen, nicht ungeprüft ersetzen. Fehlende Originalassets als Blocker/Platzhalter kenntlich machen. Erst eine überzeugende Masterreferenz mit statischer und interaktiver Variante zur menschlichen Freigabe vorlegen, anschließend wiederverwendbare Patterns ableiten. Kein Launch-Blocker durch individuell animierte Geschichten für sämtliche Seiten.
+
+### Narrative QA
+Pro Story dokumentieren: Nutzerfrage, fachliche Quelle/Beispieldaten, Szenen, Symbolbedeutung, Fadenanfang/-ende, Ergebnis, Feedback, Anschlusspunkte, Motion-Auslöser und statischer Fallback. Prüfen: konsistente Semantik und Daten, erkennbare Auflösung, sinnvolle interne Links, harmonische Gesamtkomposition ohne Überladung, tatsächliche Funktion, reduzierte Bewegung, Tastatur, Desktop/Mobil und Performance. Reale Befunde und Screenshots dokumentieren; keine Freigabe aus rein technischen Tests ableiten. Persönliche Erfahrungen, Motivation, echte Fotos und Kundenbelege nur nach tatsächlicher Bestätigung ergänzen.
