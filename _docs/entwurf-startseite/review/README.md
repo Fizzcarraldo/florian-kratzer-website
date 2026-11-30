@@ -8,6 +8,8 @@ Der B4.6-Startseitenentwurf zeigt das Motiv Beobachtung. Die Referenz-Leistungss
 
 Die Einstiegsüberschriften und Abstände sind kompakter. Die ausgewogene Papierstufe ist der Standard, und die Materialumschaltung steht am Ende der Vorschau. Lokale Sichtprüfung auf Desktop und Mobil, 21 bestandene B4.6-Playwright-Tests auf sieben Chromium- und WebKit-Profilen, erneuter Reflow- und Zoomtest sowie 42 von 42 Token-Kontrastprüfungen. Die niedrigste gerenderte Kontraststichprobe im aktualisierten Layout lag bei 7,48:1.
 
+Proportionsstudie 0.4 mit schmaleren Blättern im A-Reihen-Verhältnis, sichtbar versetzten Mengenfeldern und feinen Faltkanten und Schlagschatten. Das Ebenenmodell hat zwei Feldebenen und einen flachen Sockel. Die SVG-Koordinaten liegen innerhalb des Ausschnitts. Die PNGs zeigen die aktuelle Fassung.
+
 - Startseite als PNG: [Desktop](illustration-start-1440.png) · [Mobil](illustration-start-390.png)
 - Illustrationsfolge als PNG: [Desktop](illustration-folge-1440.png) · [Mobil](illustration-folge-390.png)
 
