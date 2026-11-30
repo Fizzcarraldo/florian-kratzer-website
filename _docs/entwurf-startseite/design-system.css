@@ -28,3 +28,32 @@ body.photo-ready[data-intensity="strong"] .construct{background-image:linear-gra
 .functional,body.photo-ready .functional{background-color:var(--matte)}body.photo-ready[data-intensity="strong"] .functional{background-image:linear-gradient(#faf7efe0,#faf7efe0),var(--scan)}
 .hero h1{max-width:12ch;line-height:1.04}.hero{align-items:center}.hero p:not(.label){max-width:var(--measure-intro)}.hero .plate{margin-inline:0}.hero-person{display:flex;align-items:center;gap:var(--space-12);margin-top:var(--space-24)}.hero-person img{width:64px;height:64px;object-fit:cover;object-position:top;border-radius:50%;border:1px solid #aa9b80}.hero-person a{display:block;font-weight:600;text-decoration:none}.hero-person a:hover{text-decoration:underline}.hero-person small{display:block;font-size:14px;color:#625b4d}.human-note{border-left:2px solid var(--rust);padding:var(--space-4) 0 var(--space-4) var(--space-16);margin-top:var(--space-24);font:400 clamp(18px,2vw,24px)/1.45 var(--serif);max-width:36ch;color:var(--ink)}.observations{padding-top:var(--space-48)}.observations li:nth-child(2){border-bottom-color:#b5a88e}.proof{background:var(--surface-proof);border-color:var(--line)}.proof-layout h2{font-family:var(--serif);font-weight:400}.appbar{background:var(--petrol)}.person{grid-template-columns: minmax(180px,300px) 1fr;gap:clamp(var(--space-24),6vw,var(--space-96));padding-block:var(--space-64)}.person h2{font-family:var(--serif);font-weight:400}.person img{aspect-ratio:4/5}.person .personal-copy{margin-top:var(--space-16)}.end{background:var(--surface-dark);color:var(--surface-inverse)}.end .action{color:var(--ink);background:var(--surface-inverse)}.price-list li{border-color:#c4beae}
 @media(max-width:800px){.hero h1{max-width:13ch}.person{grid-template-columns:1fr;padding-block:var(--space-48)}.person img{max-width:220px}.hero-person img{width:56px;height:56px}.human-note{padding-left:var(--space-12)}.observations{padding-top:var(--space-32)}}
+
+/* B4.5: semantic contrast and reading guardrails */
+body{color:var(--text-primary)}
+.label,.caption,.plate figcaption,.note,.hero-person small,.observations p,.section-head p:not(.label),.proof-flow p,.price-list .duration,.services li p{color:var(--text-secondary)}
+.price-list strong,.phase-link,.app th{color:var(--text-link)}
+.bad,.step .diff{color:var(--text-accent)}
+.good{color:var(--text-link)}
+.action,.appbar,.material-review button[aria-pressed=true]{color:var(--text-on-action);background:var(--petrol)}
+.end{color:var(--text-inverse)}
+.end .label,.end .caption{color:var(--text-inverse)}
+.end .action{color:var(--text-primary);background:var(--surface-inverse)}
+.app input,.appfoot button,.material-review button{border-color:var(--control-border)}
+.app input{color:var(--text-primary);background:var(--white)}
+a:not(.action):not(.brand){text-underline-offset:.18em}
+.hero-person a,.nav a:not(.action){text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--focus-ring);outline-offset:4px;box-shadow:0 0 0 2px var(--white)}
+.end a:focus-visible,.review a:focus-visible,.appbar a:focus-visible{outline-color:var(--white);box-shadow:none}
+.paper .hero>div,.paper .observations,.paper .mast,.paper .folio{position:relative;isolation:isolate}
+.paper .hero>div::before,.paper .observations::before,.paper .mast::before,.paper .folio::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#f1e5d0ed,#f1e5d0ed);pointer-events:none}
+.paper .hero>div::before{inset:-12px;background:radial-gradient(ellipse at center,#f1e5d0f5 65%,#f1e5d0ed 100%)}
+.construct .section-head,.construct .process-note,.construct .caption{background:linear-gradient(#e9e9dced,#e9e9dced)}
+.functional .section-head{background:linear-gradient(#faf7efed,#faf7efed)}
+.schematic,.app,.app input,.material-review button{background-image:none}
+.app input:focus-visible{outline-offset:2px}
+.appbar .label{color:var(--text-on-action)}
+.human-note{line-height:1.55}
+p{overflow-wrap:break-word}
+@media(max-width:800px){.hero h1{overflow-wrap:break-word}.appbody{min-width:0}}
+@media(forced-colors:active){a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid Highlight}.app input,.action{border:1px solid ButtonText}}
