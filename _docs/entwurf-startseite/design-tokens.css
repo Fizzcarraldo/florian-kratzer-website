@@ -62,4 +62,15 @@
   --weight-medium:500;
   --weight-semibold:600;
   --weight-bold:700;
+  --text-primary:#302d27;
+  --text-secondary:#343e38;
+  --text-accent:#803522;
+  --text-link:#254c40;
+  --text-inverse:#faf3e6;
+  --text-on-action:#ffffff;
+  --control-border:#626f64;
+  --focus-ring:#803522;
+  --paper-text-floor:#dfd3bf;
+  --draft-text-floor:#d4d4c8;
+  --matte-text-floor:#e8e5de;
 }
