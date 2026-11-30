@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Wie Schnittstellen Daten zwischen bestehenden Programmen übertragen und Ausnahmen nachvollziehbar machen.">
+  <title>Schnittstellen · Florian Kratzer · Designreview</title>
+  <link rel="stylesheet" href="../../fonts/fonts.css">
+  <link rel="stylesheet" href="design-tokens.css">
+  <link rel="stylesheet" href="design-system.css">
+</head>
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+  <div class="review">B4.6 / LEISTUNGSSEITE · NICHT PRODUKTIV</div>
+  <div class="paper">
+    <header class="wrap mast">
+      <a class="brand" href="b4.html">Florian Kratzer<small>INDIVIDUELLE SOFTWAREENTWICKLUNG</small></a>
+      <nav class="nav" aria-label="Hauptnavigation">
+        <a href="leistungen.html">Leistungen</a>
+        <a href="b4.html#konzipieren">Arbeitsweise</a>
+        <a href="b4.html#preise">Preise</a>
+        <a href="b4.html#person">Über mich</a>
+        <a class="action" href="b4.html#kontakt">Erstgespräch</a>
+      </nav>
+    </header>
+    <main id="inhalt" tabindex="-1">
+      <div class="wrap phase">
+        <nav aria-label="Brotkrumennavigation"><a href="b4.html">Startseite</a> / <a href="leistungen.html">Leistungen</a> / <span aria-current="page">Schnittstellen</span></nav>
+        <div class="section-head">
+          <div><h1>Schnittstellen</h1></div>
+          <p>Wenn Ihr Team dieselben Daten in mehreren Programmen erfasst, kann eine Schnittstelle die Übergabe übernehmen und Rückmeldungen sichtbar machen.</p>
+        </div>
+        <div class="article-copy">
+          <h2>Eine Übergabe mit klaren Regeln</h2>
+          <p>Wir legen fest, welches System für welche Daten maßgeblich ist, wie Felder zugeordnet werden und wann die Übergabe startet. Eine Rückmeldung zeigt, ob das Zielsystem den Datensatz angenommen hat oder eine Prüfung nötig ist.</p>
+          <h2>Drei fiktive Beispiele</h2>
+          <h3>Bestellungen an die Warenwirtschaft übergeben</h3>
+          <p>Ein Shop übergibt Bestellnummer, Positionen und Mengen. Die Warenwirtschaft meldet ihre Auftragsnummer zurück. Zeilen mit unbekannten Artikeln landen auf einer Prüfliste.</p>
+          <h3>Versandstatus zurückmelden</h3>
+          <p>Ein Versanddienst liefert Status und Sendungsnummer. Die Schnittstelle ordnet sie dem Auftrag zu und berücksichtigt, wenn Rückmeldungen verspätet oder in anderer Reihenfolge eintreffen.</p>
+          <h3>Artikelstammdaten abgleichen</h3>
+          <p>Das führende System liefert ausgewählte Artikelfelder an ein zweites Programm. Fehlende Zuordnungen werden protokolliert. Das Team entscheidet, wie es widersprüchliche Einträge behandelt.</p>
+        </div>
+      </div>
+      <section class="construct">
+        <div class="wrap phase">
+          <div class="article-copy">
+            <h2>Grenzen und Einstieg</h2>
+            <p>Was sich übertragen lässt, hängt von den freigegebenen Schnittstellen, den Zugriffsrechten und der Datenqualität ab. Für den Einstieg genügen die Namen der Systeme, ein bereinigter Beispieldatensatz und eine Beschreibung der gewünschten Rückmeldung.</p>
+            <details><summary>Was passiert, wenn ein System ausfällt?</summary><p>Vorab wird festgelegt, ob eine Übergabe wiederholt werden darf. Eindeutige Kennungen helfen dabei, bei einem erneuten Versuch keine doppelten Aufträge anzulegen.</p></details>
+            <details><summary>Ist eine API erforderlich?</summary><p>Wenn ein System einen verlässlichen Import oder Export bietet, kann eine Dateiübergabe ausreichen. Format, Häufigkeit und Rückmeldungen bestimmen, welcher Weg passt.</p></details>
+            <p>Verwandte Leistungen sind <a href="excel-automatisierung.html">Excel-Automatisierung</a> und <a href="dokumentenautomatisierung.html">Dokumentenautomatisierung</a>.</p>
+            <a class="action" href="b4.html#kontakt">Über Ihre Systeme sprechen</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <footer class="wrap"><span>Florian Kratzer · Designstudie B4.6</span><span><a href="../../impressum.html">Impressum</a> · <a href="../../datenschutz.html">Datenschutz</a></span></footer>
+</body>
+</html>

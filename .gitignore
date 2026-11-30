@@ -3,3 +3,6 @@ _checks/artifacts/
 _checks/test-results/
 .vscode/
 .DS_Store
+_site/
+.jekyll-cache/
+.bundle/

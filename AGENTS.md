@@ -23,6 +23,10 @@ Die akzeptierte stilistische Masterreferenz Dokumentenautomatisierung (e97a6b4a-
 
 Das rote Band ist ein bevorzugtes wiederkehrendes Motiv, kein Pflichtornament. Seine Bedeutung muss nachvollziehbar sein; nicht beliebig zwischen Datenfluss und Fehlerstatus wechseln, ohne den Bedeutungswechsel kenntlich zu machen. Gleiche Objektmerkmale, fachliche Beziehungen, Daten und Grundpalette bleiben über die Phasen konsistent. Die Referenz ist stilistischer Anker, keine pauschale geometrische Freigabe. Künstlerische Druckgrafik darf nicht durch generische flache Kästen ersetzt werden. Die dritte Phase darf bewusst flach sein, weil hier die Anwendung selbst zählt. Keine künstliche Handschrift, keine erfundenen Projektbelege. Bei der Auftragsprüfung dieselben Bestell- und Bestätigungsfelder durchgängig verwenden. Einzelne Assets separat erstellen, im Kontext nebeneinander prüfen, Desktop/Mobil und menschliche Freigabe dokumentieren.
 
+Das Auftragsbeispiel konkretisiert diese Regeln in der [Ergänzung zur Illustrationsreferenz](_docs/entwurf-startseite/illustrationsprinzip.md).
+
+Künstlerische Illustrationsassets entstehen im separaten Creative-Studio-Arbeitsstrang. Die Website-Entwicklung verwendet bis zur Freigabe austauschbare Platzhalter und setzt funktionale Diagramme, Anwendungen, responsive Integration, Optimierung und technische Abnahme eigenständig fort. [Briefing und Einbau](_docs/entwurf-startseite/assets/CREATIVE-STUDIO.md)
+
 ## Quality Gates
 - Bestehende URL-, Formular-, QR-, vCard- und Analytics-Verträge aus ADR 001 erhalten.
 - Token-Kontrasttest: node _docs/entwurf-startseite/check-contrast.mjs.

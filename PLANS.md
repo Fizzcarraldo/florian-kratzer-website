@@ -12,6 +12,8 @@ Stand 30.11.2026. Visuelle Basis B4.6 auf feature/issue-2-design-system, nicht p
 ## Ergänzung zum Illustrationsauftrag (Punkt 3)
 Masterreferenz als zusammenhängende visuelle Transformation weiterentwickeln: gegenständliche Druckgrafik mit feiner Schraffur → transparente isometrische Konstruktion mit reduzierter Schraffur → echte funktionierende UI. Dieselben Dokumente, Felder, Farben und fachlichen Beziehungen wiedererkennbar halten. Oxidrotes Band optional als räumliches Band, technische Linie und funktionale Markierung weiterführen; Semantik prüfen. Nicht drei Ausschnitte derselben Grafik und nicht drei unabhängige Stile. Vollständige Kriterien in AGENTS.md. Bestehende B4.6-Komposition erhalten; einzelne Assets separat zur menschlichen Freigabe vorlegen. Masteroriginal noch im Repository verifizieren bzw. vom Betreiber übernehmen.
 
+Die künstlerischen Assets entstehen im separaten Creative-Studio-Arbeitsstrang. Die SVGs dienen bis zur Freigabe als Platzhalter. Die Website-Entwicklung, funktionale Diagramme und die Auftragsprüfung laufen weiter. [Motivliste und technischer Einbau](_docs/entwurf-startseite/assets/CREATIVE-STUDIO.md)
+
 ## Danach
 Übrige Leistungsseiten, Preise, Arbeitsweise/FAQ, Über mich, Kontakt, SEO, Tracking, Recht, freigegebene Fallstudien, ROI-Rechner, Reifegrad-Selbstcheck und CI entsprechend GitHub-Issues und ihren Abhängigkeiten. Spätere Zahlungs-/Portal-/Video-Themen nicht vorziehen.
 
@@ -30,3 +32,7 @@ Cloudflare-Build kopiert aktuell _docs/entwurf-startseite/ nach dist. Bei Änder
 
 ## Übergabeprotokoll
 Je Arbeitsauftrag: Datum, Issue, Branch/Commit, umgesetzte Änderungen, tatsächlich durchgeführte Prüfungen, Preview, Screenshots, offene Entscheidungen/Blocker, nächster Schritt. In PR oder Issue dokumentieren.
+
+## Reviewstand B4.6 · 30.11.2026
+
+In [Draft-PR #23](https://github.com/Fizzcarraldo/florian-kratzer-website/pull/23) liegt die B4.6-Überarbeitung mit lokaler Papierfotografie, korrigiertem Layout bei 320 CSS-px, zugänglicherer Vergleichsdemo und der Referenz-Leistungsseite Dokumentenautomatisierung. Die lokale Jekyll-Basis erzeugt die bisherigen öffentlichen Dateien. [Prüfprotokoll, Screenshots und offene Punkte](_docs/entwurf-startseite/review/README.md). Nächster Schritt ist die Freigabe der Layoutproben und der Materialwirkung in #2. Anschließend folgen die gemeinsamen produktiven Templates, Navigation und Preisdaten für #3, #4 und #6.
