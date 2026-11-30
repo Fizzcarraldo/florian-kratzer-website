@@ -7,6 +7,7 @@ const HOME = ORIGIN + PREVIEW + 'b4.html';
 const SERVICE = ORIGIN + PREVIEW + 'dokumentenautomatisierung.html';
 const SERVICES = ORIGIN + PREVIEW + 'leistungen.html';
 const EXCEL = ORIGIN + PREVIEW + 'excel-automatisierung.html';
+const INTERFACES = ORIGIN + PREVIEW + 'schnittstellen.html';
 
 test.describe('B4.6 Designreview', () => {
   test.skip(LIVE, 'Designstudien sind nur für die lokale Prüfung vorgesehen.');
@@ -49,7 +50,12 @@ test.describe('B4.6 Designreview', () => {
     await expect(page).toHaveURL(SERVICES);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Leistungen');
     await expect(page.locator('.services li')).toHaveCount(6);
-    await expect(page.locator('.services li a')).toHaveCount(2);
+    await expect(page.locator('.services li a')).toHaveCount(3);
+    await page.getByRole('link', { name: 'Schnittstellen' }).click();
+    await expect(page).toHaveURL(INTERFACES);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Schnittstellen');
+    await page.getByRole('navigation', { name: 'Brotkrumennavigation' }).getByRole('link', { name: 'Leistungen' }).click();
+    await expect(page).toHaveURL(SERVICES);
     await page.getByRole('link', { name: 'Excel-Automatisierung' }).click();
     await expect(page).toHaveURL(EXCEL);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Excel-Automatisierung');
@@ -131,7 +137,7 @@ test.describe('B4.6 Designreview', () => {
     await expect(skip).toHaveCSS('outline-style', 'solid');
     await page.keyboard.press('Enter');
     await expect(page.locator('main')).toBeFocused();
-    for (const url of [HOME, SERVICES, EXCEL, SERVICE]) {
+    for (const url of [HOME, SERVICES, EXCEL, SERVICE, INTERFACES]) {
       await page.goto(url);
       expect(await hasHorizontalOverflow(page), url).toBe(false);
       const report = await new AxeBuilder({ page })
