@@ -102,3 +102,5 @@ Maßgeblich ist der gestufte Arbeitsplan in PLANS.md (Website-Repo). Regeln und 
 
 ## Kontexttransfer
 Vor gestalterischen Arbeiten zusätzlich _docs/creative-knowledge.md lesen. Dort stehen konkrete Designfeedbacks, verworfene Ansätze und Entscheidungsgründe. Visuelle Originale und private Referenzen sind nicht automatisch verfügbar; fehlende Assets ausdrücklich melden. Bis zur Übergabe der kuratierten visuellen Referenzen keine vollständige Neugestaltung starten; Inventur, Storyboard und reversible Vorarbeiten sind möglich. Neue Erkenntnisse und Review-Befunde dort bzw. in der bestehenden Review-Struktur dokumentieren.
+
+Die am 30.11.2026 bestätigte kuratierte Art Direction und der fünfteilige Kunden-Erzählbogen in _docs/creative-knowledge.md konkretisieren die bisherige Gestaltung. Farbwerte dort sind Studienwerte, keine ungeprüfte Token-Freigabe. Story und integriertes Storyboard vor neuer Komposition; Höhepunkt ist menschlicher Arbeitsnutzen, nicht die bloße Software. Private Referenzdateien sind im privaten Strategie-Repo archiviert, tatsächlichen Zugriff separat prüfen.
