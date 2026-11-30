@@ -1,4 +1,4 @@
-# Main Storytelling – Startseite · Entwurf 01
+# Main Storytelling – Startseite · v0.2 (Entwurf 01 mit bestätigter Überarbeitung)
 30.11.2026. Kreativer Entwurf zur Freigabe, keine finale Copy. Grundlage: bestätigte Art Direction v0.7, Positionierung, Leistungen, Prozess, Preise, Sprache und freigegebene Belegbasis. 
 
 ## Erzählidee
@@ -22,3 +22,53 @@ Sechs Leistungsfelder: Prozessdigitalisierung, Excel-/Workflow-Automatisierung, 
 
 ## Nächster Schritt
 Storyboard mit Szenenkomposition, Textgewicht, Illustration, Fadenanschluss, Interaktion, Motion und Mobiladaption. Kuratierte Originalreferenzen nutzen, keine synthetischen Personen als echte Fotos. Texte und Story vor Produktion bestätigen. Noch keine neuen Illustrationen oder Umsetzung freigegeben.
+
+## v0.2 – bestätigte Überarbeitung: Sitemap, Lesetiefen und nichtlineare Rezeption (30.11.2026)
+
+Die nachfolgende Dramaturgie konkretisiert Entwurf 01 und hat bei der Abschnittsreihenfolge Vorrang. Die bestehende Sitemap (30 Routen), Veröffentlichungswellen A–D, 18 Anwendungsfälle, Navigation, Fachkanon und Seitenbriefings bleiben gültig. Keine neue Route oder vorgezogene Tool-Veröffentlichung. Story ist ein Angebot zur Vertiefung, kein obligatorischer linearer Pfad.
+
+### Drei Lesetiefen
+1. Orientierung: Angebot, Zielgruppe, Person und nächster Schritt bereits im Einstieg verständlich.
+2. Scannen: konkrete, aussagekräftige Überschriften, kurze Absätze, hervorgehobene relevante Begriffe, Preise und Links; Überschriften allein ergeben eine verständliche Zusammenfassung. Keine Abhängigkeit von Bildern oder Animation.
+3. Vertiefung: zusammenhängende illustrative Transformation, freiwillig bedienbare Demo, Fallstudien, Arbeitsweise und persönliche Haltung.
+
+F-Muster ist keine Layoutvorschrift; Layer-Cake (Überschriften scannen) und gezieltes Suchen nach einzelnen Informationen unterstützen. Erkenntnisse aus allgemeiner Usability-Forschung sind Designhypothesen, keine Messdaten eigener Besucher. Mobile Komposition eigenständig planen, sinnvolle DOM-/Lesereihenfolge, Tastatur und reduced motion. Keine erzwungenen Scrollsequenzen oder Informationssperren.
+
+### Überarbeitete Startseitendramaturgie
+| Moment | Überschriftenentwurf | Nutzeraufgabe / Inhalt |
+|---|---|---|
+| Orientierung | Software, die zu Ihrer Arbeit passt. | Positionierung, Zielgruppe, echte persönliche Präsenz, Erstgespräch und Leistungen |
+| Wiedererkennen | Wo lässt sich Ihre Arbeit vereinfachen? | konkrete Situationen und sechs Leistungsfelder, gleichberechtigt sichtbar |
+| Glaubwürdigkeit | Individuelle Software im Arbeitsalltag. | früher realer anonymisierter Projektbeleg nur nach Freigabe, sonst klar markiertes illustratives Beispiel ohne Referenzbehauptung |
+| Transformation | Vom Problem zum passenden Werkzeug. | kompakte U07-Mastersequenz Verstehen → Konzipieren → Umsetzen → Wirkung mit tatsächlichem Mengenvergleich, keine PDF-Auslesungsbehauptung |
+| Planbarkeit | Schritt für Schritt investieren. | Preisorientierung, agile Festpreisabschnitte, Zusammenarbeit und Grenzen; direkte Links |
+| Entdecken | Was lässt sich bei Ihnen verbessern? | kostenlose Tools erst wenn tatsächlich verfügbar; kein leerer Teaser |
+| Persönliches Vertrauen | Wer hinter Ihrer Software steht. | bestätigte Angaben, echte Fotografie, Haltung, FAQ-Auszug nach Bedarf |
+| Einladung | Lassen Sie uns über Ihren Arbeitsablauf sprechen. | kostenloses unverbindliches 30-minütiges Erstgespräch, alternative Kontaktwege |
+
+Keine Pflicht zu acht gleichförmigen Blöcken. Frühen Beleg und Leistungsübersicht nicht zugunsten einer langen Dokumentengeschichte verdrängen. Die Startseite ist keine reine Dokumenten-Landingpage. Im Launch A nur veröffentlichte Ziele verlinken; Fallstudien B und Tools C/D gemäß Verfügbarkeit. Demo auf Startseite ist ein begrenztes synthetisches Beispiel, kein Vorziehen einer eigenständigen Tool-Route.
+
+### Narratives Netzwerk
+Makro: gemeinsame Markenbotschaft und vernetzte Kapitel. Seite: eigenständige Nutzerfrage, Ausgangslage, Veränderung, Ergebnis, nächster Schritt. Mikro: einzelne Illustration, Interaktion oder Animation mit verständlicher Bedeutung. Jeder Einstieg über Suche, Empfehlung oder Navigation muss ohne vorherige Startseitenlektüre funktionieren.
+
+| Seite | Eigenständige Geschichte / Leitoperation |
+|---|---|
+| Start | Gewachsene Arbeit → neue Möglichkeiten / transformieren |
+| Leistungen | Herausforderung → passende Lösung / orientieren |
+| Prozessdigitalisierung | Umwege → klarer Ablauf / entwirren |
+| Excel | gewachsene Listen → verlässliche Struktur / ordnen |
+| Dokumente | Dokumente → nutzbare Informationen / transformieren |
+| KI | Informationsfülle → relevante Erkenntnis / fokussieren |
+| Individualsoftware | Anforderungen → Arbeitswerkzeug / konstruieren |
+| Schnittstellen | isolierte Programme → verbundenes System / vernetzen |
+| Arbeitsweise | Idee → erprobte Lösung / iterieren |
+| Preise | Unsicherheit → planbare Investition / modularisieren |
+| Fallstudien | reale Ausgangslage → belegbare Wirkung / nachweisen |
+| Über mich | Disziplinen finden zusammen / konvergieren |
+| Tools | Frage → eigene Erkenntnis / entdecken |
+| Kontakt | Herausforderung → gemeinsames Gespräch / verbinden |
+
+FAQ, Recht und Portal primär funktional. Ratgeber beantwortet konkrete Recherchefragen. Tool- und Fallstudien-Unterseiten gemäß fachlicher Matrix mit eigenem Ergebnis; keine erzwungene visuelle Geschichte. Links nach tatsächlichem Bedarf und Veröffentlichungsstatus: Problem → Leistung → Beispiel/Proof/Tool → Preis oder Gespräch; auch direkte Preis-, Kontakt- und Über-mich-Einstiege. Keine erzwungene Reihenfolge, kein Login vor Tool-Ergebnis.
+
+### Abnahme für Storyboard und Umsetzung
+Überschriften-only-Review, erster Bildschirm Desktop/Mobil, gezielte Suche nach Leistung/Preis/Person/Kontakt, direkter Einstieg auf Leistungsseite, Sprung zu verwandtem Angebot, Demo ohne Animation, Tastatur/Touch und 320 CSS-px prüfen. Prüfen, ob Illustrationen Blickführung unterstützen statt Text zu verdrängen, Faden lokal am Ergebnis endet und nicht als Zwangspfad fungiert. Zielgruppenfeedback später erheben; keine behauptete empirische Validierung. Nächster Schritt: visuelles Storyboard auf Basis v0.2, keine endgültige Copy-/Asset-/Layoutfreigabe.
