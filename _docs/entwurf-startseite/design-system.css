@@ -45,12 +45,19 @@ a:not(.action):not(.brand){text-underline-offset:.18em}
 .hero-person a,.nav a:not(.action){text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:1px}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--focus-ring);outline-offset:4px;box-shadow:0 0 0 2px var(--white)}
 .end a:focus-visible,.review a:focus-visible,.appbar a:focus-visible{outline-color:var(--white);box-shadow:none}
-/* Continuous material surfaces: no local text panels or pseudo-element overlays. */
-body.photo-ready .paper{background-image:linear-gradient(110deg,#f1e5d0dc,#f1e5d0dc),var(--scan);background-blend-mode:normal,luminosity}
-body.photo-ready[data-intensity="strong"] .paper{background-image:linear-gradient(#f1e5d0dc,#f1e5d0dc),var(--scan)}
-body.photo-ready .construct,body.photo-ready[data-intensity="strong"] .construct{background-image:linear-gradient(to right,#34594e19 1px,transparent 1px),linear-gradient(to bottom,#34594e19 1px,transparent 1px),linear-gradient(#e9e9dce8,#e9e9dce8),var(--scan)}
-body.photo-ready .functional,body.photo-ready[data-intensity="strong"] .functional{background-image:linear-gradient(#faf7eff0,#faf7eff0),var(--scan)}
-body[data-intensity="strong"]:not(.photo-ready) .paper{background-image:var(--fibres),radial-gradient(ellipse at 10% 0%,#fff9e960,transparent 70%)}
+/* B4.6: continuous, visibly tactile surfaces; integrated functional panels only.
+   Lighten the photograph as a whole, not with boxes behind individual paragraphs.
+   Procedural fallback has independent fibre, drafting and matte textures. */
+body.photo-ready .paper{background-image:linear-gradient(#f1e5d099,#f1e5d099),var(--scan);background-blend-mode:normal,luminosity}
+body.photo-ready[data-intensity="strong"] .paper{background-image:linear-gradient(#f1e5d057,#f1e5d057),var(--scan),var(--fibres);background-size:auto,760px auto,190px 190px;background-blend-mode:normal,luminosity,multiply}
+body.photo-ready .construct{background-image:linear-gradient(to right,#34594e29 1px,transparent 1px),linear-gradient(to bottom,#34594e29 1px,transparent 1px),linear-gradient(#e9e9dcb3,#e9e9dcb3),var(--scan);background-size:24px 24px,24px 24px,auto,460px auto;background-blend-mode:normal,normal,normal,luminosity}
+body.photo-ready[data-intensity="strong"] .construct{background-image:linear-gradient(to right,#34594e29 1px,transparent 1px),linear-gradient(to bottom,#34594e29 1px,transparent 1px),linear-gradient(#e9e9dc85,#e9e9dc85),var(--scan)}
+body.photo-ready .functional{background-image:linear-gradient(#faf7efe0,#faf7efe0),var(--scan)}
+body.photo-ready[data-intensity="strong"] .functional{background-image:linear-gradient(#faf7efd1,#faf7efd1),var(--scan)}
+body[data-intensity="strong"]:not(.photo-ready) .paper{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.14 .72' numOctaves='4' seed='17' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)' opacity='.26'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='4' seed='27' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)' opacity='.11'/%3E%3C/svg%3E"),radial-gradient(ellipse at 10% 0%,#fff9e960,transparent 70%);background-size:256px 256px,150px 150px,auto;background-blend-mode:multiply,multiply,normal}
+body[data-intensity="strong"]:not(.photo-ready) .construct{background-image:linear-gradient(to right,#34594e29 1px,transparent 1px),linear-gradient(to bottom,#34594e29 1px,transparent 1px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.48' numOctaves='4' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");background-size:24px 24px,24px 24px,220px 220px;background-blend-mode:normal,normal,multiply}
+body[data-intensity="strong"]:not(.photo-ready) .functional{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='4' seed='31' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)' opacity='.095'/%3E%3C/svg%3E");background-size:160px 160px;background-blend-mode:multiply}
+
 
 .schematic,.app,.app input,.material-review button{background-image:none}
 .app input:focus-visible{outline-offset:2px}
@@ -59,3 +66,9 @@ body[data-intensity="strong"]:not(.photo-ready) .paper{background-image:var(--fi
 p{overflow-wrap:break-word}
 @media(max-width:800px){.hero h1{overflow-wrap:break-word}.appbody{min-width:0}}
 @media(forced-colors:active){a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid Highlight}.app input,.action{border:1px solid ButtonText}}
+
+/* Panels are objects within the composition, not readability patches. */
+.schematic{background-color:var(--surface-model);border:1px solid #9a9c88;border-top:3px solid var(--petrol);box-shadow:4px 5px 0 #302d2710;padding:var(--space-32)}
+.schematic .step{border-top:0;border-bottom:1px solid var(--line);padding-bottom:var(--space-16)}
+.app{border-color:var(--control-border);box-shadow:0 12px 28px #302d2710}
+@media(max-width:800px){.schematic{padding:var(--space-16)}}
