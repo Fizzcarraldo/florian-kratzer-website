@@ -111,3 +111,13 @@ _docs/main-storytelling-startseite.md v0.2 ist maßgeblich für die Startseiten-
 
 ## Knowledge, Discovery & Interaction
 Vor Content-/Tool-Architektur _docs/knowledge-discovery-interaction.md lesen. Freigegebene öffentliche Wissensmodelle, semantisches HTML, stabile IDs/Quellen/Links und getrennte getestete Tool-Logik jetzt berücksichtigen. Keine private Kanon-Indexierung. Assistent, generative UI und MCP nur später nach Freigabe; kein Launch-Blocker. A+ als akzeptierte Headerbasis, sinntragendes Motiv erst in Gesamtkomposition ableiten; keine generierten Gesamtwebsite-Bilder.
+
+## Redaktionelle Interaktionsannotation · freigegeben 01.12.2026
+P+ ist die Referenz für oxidroten Freihandrahmen, organischen Hinweispfeil und kurze kursive Serifennotiz. Zweck: tatsächlich bedienbare Elemente entdecken lassen, keine Dekoration.
+- Zwei Ebenen: präzise Software innen, menschlich wirkende Annotation auf der Materialfläche außen. Rahmenbruch nur soweit er keine benachbarten Inhalte verdeckt.
+- Rahmen folgt dem tatsächlichen Button, nicht der Gerätebreite. Optische Luft rundum ca. 7–8 CSS-px, feine leicht unregelmäßige Linie (ca. 1.25–1.5 CSS-px), keine störenden Doppellinien. Responsive Abstände am gerenderten Element überprüfen.
+- Pfeil kurz, organisch und eindeutig auf den Rahmen gerichtet. Text und Pfeil als gemeinsame Komposition; nicht über Kundenakte oder andere Inhalte legen.
+- Linie #A3442E, Text #803522. Source Serif 4 Italic, normaler Schriftschnitt, kurze Notiz in Satzschreibweise, kein künstlicher Handschriftfont. Echten lokal verfügbaren Kursivschnitt verwenden; bis dahin expliziter Georgia-Italic-Fallback. Keine pauschale Rückkehr zu kursiven Hero-Überschriften.
+- Funktionaler CTA bleibt klar und eigenständig, Annotation optional ebenfalls klickbar; Tastaturfokus, Kontrast, Touch-Ziel und reduced motion prüfen. Keine dauernde Animation, keine Verwechslung mit Fehlerzuständen. Maximal ein solcher Schwerpunkt pro Exponat.
+- P+ Gerätekomposition: natürliche Smartphone-Proportionen (9:19 als Basis), asymmetrische Überlagerung mit freigehaltener Kundenaktenfläche, kein automatisches Verschieben beim Gespräch. Inline-first, optionale Vergrößerung, schmale Displays eigenständig komponieren. Geführter lokaler Dialog als solcher kenntlich, keine echte KI-/Sprachaufnahme behaupten.
+- A+ Header und C+ Leistungssektion sind gestalterisch akzeptierte Grundlagen. P+ Komposition und Annotationsrichtung akzeptiert; neue konkrete Typografie-/Abstandsiteration noch visuell zu prüfen. Vorschau ohne interne Freigabehinweise in der Seitenkomposition; fiktive Daten dezent kennzeichnen und Freigaben separat dokumentieren. Keine Produktionsfreigabe. 
