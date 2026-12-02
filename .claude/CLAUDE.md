@@ -70,3 +70,6 @@ Push bestätigt `check:live` dasselbe für die öffentliche Seite.
 
 Nicht automatisch prüfbar und deshalb gelegentlich von Hand: der LinkedIn-Link (LinkedIn
 blockt automatische Abrufe) und der Kontakt-Import am echten Telefon.
+
+## Aktueller Sonderauftrag: Masterstory #25 (02.12.2026)
+Auf Branch feature/masterstory-experience gilt für das Exponat die aktuelle Spezifikation unter _docs/masterstory/README.md (Lesereihenfolge), game-design.md und execution.md. Sie ersetzt frühere M1/M2/U07-Spielmechaniken, nicht die bestehenden Seitenverträge. Cloudflare-Pages-Branch-Previews existieren zusätzlich zur Produktion; sie können öffentlich sein. Kein Push auf main, kein Live-Check als Ersatz für lokale Preview-Tests. Der Auftrag #25 erlaubt autonome reversible Detailänderungen und mehrere Review-/Fix-Runden auf diesem Branch; kein Merge/Produktionsdeployment. Masterstory-Playtester und Masterstory-Reviewer getrennt aufrufen, falls verfügbar; nicht mit site-verifier verwechseln. Baseline M3.1.2 erhalten, neue Gesamtstudie unter _docs/entwurf-startseite/masterstory-experience.html. Ausführbare Tests: cd _checks && npx playwright test --config masterstory/playwright.config.mjs. Vor Ausführung Abhängigkeiten prüfen. Keine Testergebnisse erfinden; menschliche Playtests bleiben separat erforderlich.
