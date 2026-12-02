@@ -30,7 +30,7 @@ async function explore(page){
       const m=E.metrics(s);
       if(!Number.isFinite(m.cost)||m.cost<0||m.minutes<0) failures.push('invalid cost');
       if(m.messages!==s.history.filter(e=>e.from!==e.to).length) failures.push('message mismatch');
-      if(s.done){ if(!s.confirmed||!Object.values(s.facts).every(Boolean)) failures.push('incomplete final '+path); done.push({path,plan:s.plan,min:m.minutes,msg:m.messages,cust:m.customer,cost:m.cost}); continue; }
+      if(s.done){ if(!s.confirmed||!Object.values(s.facts).every(Boolean)) failures.push('incomplete final '+path); done.push({path,plan:s.plan,min:m.minutes,msg:m.messages,cost:Math.round(m.cost*100),cust:s.history.filter(e=>e.from==='anna'&&e.to==='michael'&&e.action!=='send').length}); continue; }
       const actions=E.actions(s);
       if(!actions.length) failures.push('softlock '+path);
       for(const a of actions){
@@ -51,15 +51,48 @@ test('candidate: rule invariants over all reachable paths', async ({page}) => {
   expect(new Set(done.map(d=>d.plan))).toEqual(new Set(['express','partial']));
 });
 
-test('candidate: no single dominant strategy (P0 #25 Runde 1)', async ({page}) => {
+// Strategie = Entscheidungsfolge ohne frei verschiebbare Prüfschritte (stock/tech/send).
+// Kennzahlen: Minuten, Nachrichten, Prozesskosten und Kundenkontakte (direkt aus dem Verlauf gezählt,
+// nicht aus einer Kandidaten-Kennzahl). Eine Strategie ist dominiert, wenn eine andere in allen vier
+// Größen gleich gut oder besser und in einer echt besser ist.
+function nonDominatedStrategies(done){
+  const best={};
+  for(const d of done){const k=d.path.filter(x=>!['stock','tech','send'].includes(x)).join('>');
+    if(!best[k]) best[k]={k,min:d.min,msg:d.msg,cost:d.cost,cust:d.cust};
+    else for(const f of ['min','msg','cost','cust']) best[k][f]=Math.min(best[k][f],d[f]);}
+  const all=Object.values(best);
+  const better=(e,d)=>['min','msg','cost','cust'].every(f=>e[f]<=d[f])&&['min','msg','cost','cust'].some(f=>e[f]<d[f]);
+  return all.filter(d=>!all.some(e=>e!==d&&better(e,d))).map(d=>d.k);
+}
+
+// Intern günstigste Strategie je Lieferplan (Kosten, dann Minuten, dann Nachrichten).
+function internalWinners(done){
+  const w={};
+  for(const d of done){const k=d.path.filter(x=>!['stock','tech','send'].includes(x)).join('>');
+    const c=w[d.plan]; if(!c||d.cost<c.cost||(d.cost===c.cost&&(d.min<c.min||(d.min===c.min&&d.msg<c.msg)))) w[d.plan]={...d,k};}
+  return Object.fromEntries(Object.entries(w).map(([p,d])=>[p,d.k]));
+}
+
+test('candidate: no dominant strategy; clarification depends on delivery decision (P0 #25)', async ({page}) => {
   const {done}=await explore(page);
-  const better=(e,d)=>e.min<=d.min&&e.cust<=d.cust&&e.msg<=d.msg&&(e.min<d.min||e.cust<d.cust||e.msg<d.msg);
-  const pareto=done.filter(d=>!done.some(e=>better(e,d)));
-  // Mindestens zwei nicht dominierte Wege mit unterschiedlichem ersten Erfassungsschritt.
-  expect(new Set(pareto.map(d=>d.path[0])).size).toBeGreaterThan(1);
+  expect(nonDominatedStrategies(done).length).toBeGreaterThan(1);
+  const w=internalWinners(done);
+  // Kein Gewinner beginnt mit der Kundenfrage ohne Vorwissen.
+  expect(Object.values(w).every(k=>!k.startsWith('customer'))).toBeTruthy();
+  // Die beste Klärung (jetzt bestätigen vs. mit dem Angebot bündeln) hängt vom späteren Lieferplan ab.
+  expect(w.partial.includes('assume')).not.toBe(w.express.includes('assume'));
   // Die direkte Kundenfrage ohne Vorwissen löst die Ausführung nicht allein.
   const viaCustomerFirst=done.filter(d=>d.path[0]==='customer');
   expect(viaCustomerFirst.every(d=>d.path.slice(1).some(x=>['erp','recall','doc'].includes(x)))).toBeTruthy();
+});
+
+test('meta: the same analysis detects the known baseline P0', async ({page}) => {
+  // Gegenprobe auf der unveränderten Baseline M3.1.2: dort gewinnt für beide Lieferpläne
+  // die Kundenfrage ohne Vorwissen. Würde dieser Test grün auf beiden Seiten, wäre er wertlos.
+  await page.goto(origin+'/_docs/entwurf-startseite/m3-1-2.html#arbeitsweise');
+  const {done}=await explore(page);
+  const w=internalWinners(done);
+  expect(Object.values(w).every(k=>k.startsWith('customer'))).toBeTruthy();
 });
 
 test('candidate: knowledge changes later consequences', async ({page}) => {
@@ -90,12 +123,14 @@ test('candidate: play two different routes, map and compare', async ({page},test
   await expect(page.locator('#i1-facts')).toContainText('Montagestart');
   await choose(['recall','customer','stock','tech','partial','send']);
   await expect(page.locator('#i1-finish')).toBeVisible();
-  await expect(page.locator('#i1-balance')).toContainText('Rückfragen an Michael');
+  await expect(page.locator('#i1-balance')).toContainText('Kontakte mit Michael');
   await expect(page.locator('#i1-outcome')).toContainText('100 Stück');
   // Kartennummern laufen lückenlos 1..n über die gezeichneten Nachrichten
-  const nums=await page.locator('#i1-map-svg text.i1-n').allTextContents();
-  const msgs=Number(await page.locator('#i1-balance strong').first().textContent());
-  expect(nums.map(Number)).toEqual(Array.from({length:msgs},(_,i)=>i+1));
+  // Kartennummern = Nummern der Routenliste: jede Nachricht und jede eigene Notiz genau einmal, lückenlos
+  const nums=(await page.locator('#i1-map-svg text.i1-n').allTextContents()).map(Number);
+  const notes=(await page.locator('#i1-map-svg text[font-style]').allTextContents()).map(t=>parseInt(t));
+  const steps=await page.locator('#i1-route-list li').count();
+  expect([...nums,...notes].sort((a,b)=>a-b)).toEqual(Array.from({length:steps},(_,i)=>i+1));
   await game.screenshot({path:testInfo.outputPath('route-customer-first.png')});
   await page.locator('#i1-retry').click();
   await choose(['erp','doc','assume','stock','tech','partial']);
@@ -105,6 +140,13 @@ test('candidate: play two different routes, map and compare', async ({page},test
   await expect(page.locator('#i1-map-svg')).toContainText('ERP-Archiv');
   await expect(page.locator('#i1-compare')).toBeVisible();
   await game.screenshot({path:testInfo.outputPath('route-documented.png')});
+  await page.locator('#i1-restore').click();
+  await expect(page.locator('#i1-outcome')).not.toContainText('Mittwoch');
+  await page.locator('#i1-restore').click();
+  await expect(page.locator('#i1-outcome')).toContainText('Mittwoch');
+  await page.locator('#i1-reset').click();
+  await expect(page.locator('#i1-play')).toBeVisible();
+  await expect(page.locator('#i1-restore')).toBeHidden();
   expect(await game.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBeTruthy();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBeTruthy();
   expect(errors).toEqual([]);
