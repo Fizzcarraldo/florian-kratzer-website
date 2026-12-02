@@ -4,7 +4,8 @@ Startbranch: feature/masterstory-experience, Basis 8a3a1310c5b4c3e3564c171ee2695
 ## Lesereihenfolge
 1. [Game Design](game-design.md) — verbindlicher aktueller Stand für das Exponat; supersediert ältere M1/M2/U07-Masterstory-Mechaniken, nicht die Seiten-/Markenstrategie.
 2. [Execution & Evaluation](execution.md) — Ablauf, Autonomie, Qualitätsgates.
-3. [Review log](review-log.md) — belegte Erkenntnisse, offene Befunde, nächste Iteration.
+3. [Persona-Schleife](persona-schleife.md) mit [Personas](personas.md) und [menschlichem Kurztest](menschlicher-test.md): wie Erlebnisqualität iterativ gemessen wird.
+3a. [Review log](review-log.md) — belegte Erkenntnisse, offene Befunde, nächste Iteration.
 4. ../../AGENTS.md, ../../PLANS.md, ../creative-knowledge.md, ../main-storytelling-startseite.md, ../storyboard-startseite.md und ADR 001 für den Rahmen; bei Konflikt gilt für dieses Exponat das neuere Game Design, für Produktions- und Freigabegrenzen stets AGENTS.
 5. ../entwurf-startseite/m3-1-2.html (unveränderte Baseline), ../entwurf-startseite/b4.html, ../entwurf-startseite/ap-gesamtstudie.html als visuelle und kompositorische Referenzen.
 ## Einstieg

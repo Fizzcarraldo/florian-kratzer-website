@@ -8,6 +8,8 @@ Eigenständig die Experience entwickeln, nicht nach jeder reversiblen Detailents
 4. Implementieren: M3.1.2 kopieren nach _docs/entwurf-startseite/masterstory-experience.html; inkrementelle Änderungen, Modell/UI trennen, wiederverwendbare Module. Reversible Branch-Commits. Lokale Tests und Browser-Screenshots nach jeder Runde. Kein Seitenbild statt HTML.
 5. Wieder spielen: unabhängige Rolle mit frischem Kontext, dieselben Testfälle + mindestens ein Gegenbeispiel. Vergleich vorher/nachher anhand sichtbarer Belege. Negative Befunde nicht wegreden; bei Regression korrigieren oder revertieren.
 6. Dokumentieren: review-log.md pro Runde mit Commit, Hypothese, tatsächlichen Befunden, Entscheidungen/Alternativen, Tests/Befehlen, Screenshots/Trace-Pfaden, PASS/FAIL/OFFEN, nächstem Schritt. Nur public-safe Artefakte; keine privaten oder personenbezogenen Daten. Issue #25 aktualisieren, Draft-PR gegen feature/issue-2-design-system (nicht main), wenn verfügbar. Verifizierten Preview-Link nennen; Branch-Deployment kann öffentlich sein.
+## Persona-Schleife
+Ab Runde 5 laufen Playtests als [Persona-Schleife](persona-schleife.md): drei fiktive Entscheider ([personas.md](personas.md)) pro Runde, Engagement-Rubrik E1–E6, Score-Verlauf in scores.jsonl (`node _checks/masterstory/scores.mjs`), Akt-Gate, Plateau-Regel und [menschlicher Kurztest](menschlicher-test.md) an Meilensteinen. Mechanik-Tests bleiben unverändert Pflicht.
 ## Etappen und Budget
 - A: Baseline, Entscheidungsqualität, glaubwürdige Dialoge, roter Faden, tatsächliche persönliche Karte und Aufwandsbilanz. Erstes Qualitätsgate.
 - B: kleines kombinierbares Werkstattmodell, zwei plausible alternative Erfassungswerkzeuge, mindestens ein nachgelagertes Modul, echte Zustandswirkung.
