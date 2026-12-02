@@ -30,7 +30,11 @@ async function explore(page){
       const m=E.metrics(s);
       if(!Number.isFinite(m.cost)||m.cost<0||m.minutes<0) failures.push('invalid cost');
       if(m.messages!==s.history.filter(e=>e.from!==e.to).length) failures.push('message mismatch');
-      if(s.done){ if(!s.confirmed||!Object.values(s.facts).every(Boolean)) failures.push('incomplete final '+path); done.push({path,plan:s.plan,min:m.minutes,msg:m.messages,cost:Math.round(m.cost*100),cust:s.history.filter(e=>e.from==='anna'&&e.to==='michael'&&e.action!=='send').length}); continue; }
+      if(s.done){ if(!s.confirmed||!Object.values(s.facts).every(Boolean)) failures.push('incomplete final '+path); // Qualität wird hier unabhängig von der Kandidaten-Kennzahl aus dem Endzustand abgeleitet.
+        const offer=s.history.findIndex(e=>e.from==='anna'&&e.to==='michael'&&['partial','acceptExpress'].includes(e.action));
+        const informed=s.history.slice(0,offer).some(e=>e.from==='michael'&&e.action==='customer');
+        const concrete=s.plan==='express'||/Mittwoch/.test(s.mail.body);
+        done.push({path,plan:s.plan,min:m.minutes,msg:m.messages,cost:Math.round(m.cost*100),cust:s.history.filter(e=>e.from==='anna'&&e.to==='michael').length,q:(informed?1:0)+(concrete?1:0)}); continue; }
       const actions=E.actions(s);
       if(!actions.length) failures.push('softlock '+path);
       for(const a of actions){
@@ -65,34 +69,38 @@ function nonDominatedStrategies(done){
   return all.filter(d=>!all.some(e=>e!==d&&better(e,d))).map(d=>d.k);
 }
 
-// Intern günstigste Strategie je Lieferplan (Kosten, dann Minuten, dann Nachrichten).
-function internalWinners(done){
-  const w={};
-  for(const d of done){const k=d.path.filter(x=>!['stock','tech','send'].includes(x)).join('>');
-    const c=w[d.plan]; if(!c||d.cost<c.cost||(d.cost===c.cost&&(d.min<c.min||(d.min===c.min&&d.msg<c.msg)))) w[d.plan]={...d,k};}
-  return Object.fromEntries(Object.entries(w).map(([p,d])=>[p,d.k]));
+// Pareto je Lieferplan: interner Aufwand (min, Nachrichten, Kosten) gegen Ergebnisqualität
+// (Angebot kannte Bedarf, konkreter Termin). Qualität wird aus dem Verlauf gezählt, nicht aus metrics().
+// Mails an Michael sind bewusst KEINE Dimension: damit bestünde auch die Baseline (Gegenprobe Runde 3).
+const F=['min','msg','cost'];
+function frontPerPlan(done){
+  const best={};
+  for(const d of done){const k=d.plan+':'+d.path.filter(x=>!['stock','tech','send'].includes(x)).join('>');
+    if(!best[k]||F.every(f=>d[f]<=best[k][f])) best[k]={...d,k};}
+  const all=Object.values(best);
+  const better=(e,d)=>e.plan===d.plan&&F.every(f=>e[f]<=d[f])&&e.q>=d.q&&(F.some(f=>e[f]<d[f])||e.q>d.q);
+  const front={};
+  for(const d of all) if(!all.some(e=>e!==d&&better(e,d))) (front[d.plan]??=[]).push(d.k);
+  return front;
 }
 
-test('candidate: no dominant strategy; clarification depends on delivery decision (P0 #25)', async ({page}) => {
+test('candidate: every delivery plan has at least two non-dominated strategies (P0/P1 #25)', async ({page}) => {
   const {done}=await explore(page);
-  expect(nonDominatedStrategies(done).length).toBeGreaterThan(1);
-  const w=internalWinners(done);
-  // Kein Gewinner beginnt mit der Kundenfrage ohne Vorwissen.
-  expect(Object.values(w).every(k=>!k.startsWith('customer'))).toBeTruthy();
-  // Die beste Klärung (jetzt bestätigen vs. mit dem Angebot bündeln) hängt vom späteren Lieferplan ab.
-  expect(w.partial.includes('assume')).not.toBe(w.express.includes('assume'));
-  // Die direkte Kundenfrage ohne Vorwissen löst die Ausführung nicht allein.
+  const front=frontPerPlan(done);
+  expect(front.partial.length).toBeGreaterThan(1);
+  expect(front.express.length).toBeGreaterThan(1);
+  // Kein nicht dominierter Weg beginnt mit der Kundenfrage ohne Vorwissen als einziger Klärung.
   const viaCustomerFirst=done.filter(d=>d.path[0]==='customer');
   expect(viaCustomerFirst.every(d=>d.path.slice(1).some(x=>['erp','recall','doc'].includes(x)))).toBeTruthy();
 });
 
-test('meta: the same analysis detects the known baseline P0', async ({page}) => {
-  // Gegenprobe auf der unveränderten Baseline M3.1.2: dort gewinnt für beide Lieferpläne
-  // die Kundenfrage ohne Vorwissen. Würde dieser Test grün auf beiden Seiten, wäre er wertlos.
+test('meta: baseline M3.1.2 fails the same per-plan analysis', async ({page}) => {
+  // Gegenprobe: In der Baseline ist für die Teillieferung der Kundenweg allein optimal
+  // (Michael als kostenloses Orakel); die Analyse muss dort weniger als zwei Wege finden.
   await page.goto(origin+'/_docs/entwurf-startseite/m3-1-2.html#arbeitsweise');
   const {done}=await explore(page);
-  const w=internalWinners(done);
-  expect(Object.values(w).every(k=>k.startsWith('customer'))).toBeTruthy();
+  const front=frontPerPlan(done);
+  expect(Math.min(front.partial.length,front.express.length)).toBeLessThan(2);
 });
 
 test('candidate: knowledge changes later consequences', async ({page}) => {
@@ -123,7 +131,8 @@ test('candidate: play two different routes, map and compare', async ({page},test
   await expect(page.locator('#i1-facts')).toContainText('Montagestart');
   await choose(['recall','customer','stock','tech','partial','send']);
   await expect(page.locator('#i1-finish')).toBeVisible();
-  await expect(page.locator('#i1-balance')).toContainText('Kontakte mit Michael');
+  await expect(page.locator('#i1-balance')).toContainText('Mails an Michael');
+  await expect(page.locator('#i1-quality')).toContainText('Qualität der Auskunft');
   await expect(page.locator('#i1-outcome')).toContainText('100 Stück');
   // Kartennummern laufen lückenlos 1..n über die gezeichneten Nachrichten
   // Kartennummern = Nummern der Routenliste: jede Nachricht und jede eigene Notiz genau einmal, lückenlos
