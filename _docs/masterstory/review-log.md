@@ -243,3 +243,17 @@ Neue Arbeitssitzung auf Wunsch des Betreibers, Richtung laut `game-design.md` �
 - Die Stelle „manuell zusammengeführt" hat keine eigene Kante, die Markierung zeigt dort nichts.
 - Pro Durchlauf wechselnde Facetten (Thomas im Urlaub, ERP und Lager widersprechen sich) sind noch nicht gebaut.
 - Die Werkstatt selbst ist Etappe B.
+
+## Runde 5 · Etappe B: Werkstatt als vertikaler Ausschnitt (02.12.2026)
+**Anlass:** Betreiber: Ziel ist das fertige interaktive Modul auf der Website, nicht Messung. Fehlend war der verkaufende Teil (Werkstatt, Erprobung, veränderte Realität).
+**Umgesetzt (Kandidat, Baseline unverändert):**
+- Brücke führt jetzt in die Werkstatt („In die Werkstatt: hier ansetzen →“), gewählte Schmerzstelle markiert die passende Anschlussstelle.
+- Bauplan aus der persönlichen Karte: vier Anschlussstellen (Anfrage-Eingang, Technische Freigabe, Bestand, Zusammenführen) mit „bei Ihnen N Nachrichten“ aus dem eigenen Durchlauf.
+- Werkzeuge mit Wirkung, Grenze und Einführungsaufwand (klein/mittel, keine Preise): Bestellportal vs. Anfrage-Assistent (Alternativen im selben Slot), Freigabe am Artikel, Verfügbarkeitsansicht, Aufgabensteuerung (braucht strukturierten Eingang), Antwortentwurf (braucht Bestandsdaten). Höchstens zwei Werkzeuge („erster Schritt“), Voraussetzungen sichtbar erklärt, abhängige Werkzeuge werden beim Entfernen der Voraussetzung sichtbar herausgenommen.
+- Erprobung: dieselbe Anfrage läuft im neuen Ablauf ab, Werkzeuge erscheinen als bedienbar wirkende Instrumente (Portalformular, markierte Mail, Bestandsbalken, Freigabe-Akte, Entwurf); Anna entscheidet weiterhin Teillieferung vs. Express.
+- Vorher/Nachher: persönliche Karte neben neuer Karte, Tabelle (Nachrichtenwege, Aufwand, Prozesskosten, Mails an Michael, Qualität), „Was bei Menschen bleibt“, vorheriger Umbau bleibt als Vergleich erhalten.
+- Sonderfall „200 Stück in RAL 7035“: Portal versagt sichtbar (Michael zurück bei der Mail), Assistent erkennt Neues und bereitet Thomas' Prüfung vor; in allen Konfigurationen entscheidet Thomas (Musterteil).
+- Abschluss mit Arbeitsweise-Satz und Link zum Erstgespräch (#kontakt).
+**Tests:** `candidate.spec.mjs` +2: Modellinvarianten über alle gültigen Konfigurationen × Testfälle, max. 2 Werkzeuge, Voraussetzungen, ≥2 nicht-dominierte Umbauten (Aufwand, Kosten, Michaels Aufwand, Sonderfall), Browser-Durchlauf Brücke → Bau → Erprobung → Vergleich → Sonderfall → zweiter Umbau → zurück, kein Overflow 320 px. Ergebnis: 36/36 PASS (desktop, mobile-320, mobile-webkit, Baseline-Suite unverändert), Website `npm run check` 154/154 PASS.
+**Eigene Sichtprüfung:** Desktop 1440 und iPhone 14 (WebKit): Bauplan, Instrumente, Vorher/Nachher lesbar; Überlappungen im Bauplan und Position der Entscheidung korrigiert.
+**OFFEN:** Unabhängiger Playtest dieser Runde; Instrumente sind noch nicht selbst bedienbar (Michael-Portal als Formular durch den Besucher); Einbindung in die Startseite; Facetten je Durchlauf in Akt 1; menschlicher Kurztest.

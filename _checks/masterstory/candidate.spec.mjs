@@ -188,3 +188,99 @@ test('candidate: keyboard activates a choice, scroll does not change state', asy
   await b.focus(); await page.keyboard.press('Enter');
   await expect(page.locator('#i1-body')).toContainText('Anthrazit, meine ich');
 });
+
+// ---------- Akt 2 · Werkstatt ----------
+test('werkstatt: model invariants, no all-in winner, prerequisites', async ({page}) => {
+  const r = await page.evaluate(() => {
+    const W=window.i1Werkstatt, S=window.i1Simulation;
+    const opts=Object.fromEntries(W.SLOTS.map(s=>[s.id,s.tools.map(t=>t.id)]));
+    const all=[];for(const a of opts.eingang)for(const b of opts.technik)for(const c of opts.bestand)for(const d of opts.koord)all.push({eingang:a,technik:b,bestand:c,koord:d});
+    const valid=all.filter(W.valid), fails=[];
+    const rows=valid.filter(c=>W.used(c)>0).map(c=>{
+      const out={c:JSON.stringify(c)};
+      for(const [tc,dec] of [['std','partial'],['std','express'],['neu',null]]){
+        const r=W.simulate(c,tc,dec||undefined), m=W.metrics(r);
+        if(!r.done||r.history.at(-1).to!=='michael') fails.push('no answer '+out.c+tc);
+        if(m.messages!==r.history.filter(e=>e.from!==e.to).length) fails.push('msg '+out.c);
+        if(!(m.cost>0)) fails.push('cost '+out.c);
+        if(tc==='neu'&&!r.history.some(e=>e.from==='thomas'&&/Muster/.test(e.body))) fails.push('no human escalation '+out.c);
+        if(tc==='std'&&r.decideAt<1) fails.push('no decision point '+out.c);
+        out[tc+(dec||'')]=m;
+      }
+      return out;
+    });
+    // Nicht-dominiert über Annas Aufwand (Standard), Kosten (Standard), Michaels Aufwand und Aufwand im Sonderfall
+    const f=x=>[x.stdpartial.minutes,Math.round(x.stdpartial.cost*100),x.stdpartial.michael+x.neu.michael,x.neu.minutes];
+    const dom=(a,b)=>f(a).every((v,i)=>v<=f(b)[i])&&f(a).some((v,i)=>v<f(b)[i]);
+    const front=rows.filter(x=>!rows.some(y=>dom(y,x)));
+    const base=W.metrics(W.simulate(W.DEFAULT,'std','partial'));
+    return {fails, validCount:valid.length, maxUsed:Math.max(...valid.map(W.used)), front:front.map(x=>x.c),
+      allBetter:rows.every(x=>x.stdpartial.minutes<=base.minutes),
+      needAuf:W.valid({...W.DEFAULT,koord:'aufgaben'}), needEnt:W.valid({...W.DEFAULT,koord:'entwurf'}),
+      three:W.valid({eingang:'konfig',technik:'freigabe',bestand:'erp',koord:'manual'})};
+  });
+  expect(r.fails).toEqual([]);
+  expect(r.maxUsed).toBe(2);
+  expect(r.three).toBe(false);
+  expect(r.needAuf).toBe(false);
+  expect(r.needEnt).toBe(false);
+  expect(r.front.length).toBeGreaterThanOrEqual(2);
+  expect(r.allBetter).toBe(true);
+});
+
+test('werkstatt: bridge → build → trial → compare → special case → back', async ({page},testInfo) => {
+  const errors=[];page.on('pageerror', e=>errors.push(String(e)));
+  const game=page.locator('#i1-game');
+  async function choose(ids){for(const id of ids){const b=game.locator('button[data-action="'+id+'"]');await expect(b).toBeVisible();await b.click();}}
+  await choose(['erp','doc','assume','partial']);
+  await expect(page.locator('#i1-context')).toContainText('Mittwoch');
+  await choose(['send']);
+  await page.locator('#i1-issues .i1-pain[data-pain="archive"]').click();
+  await page.locator('#i1-to-ws').click();
+  const ws=page.locator('#i1-ws');
+  await expect(ws).toBeVisible();
+  await expect(page.locator('#i1-ws-title')).toBeFocused();
+  await expect(page.locator('.i1-slot.hot')).toHaveAttribute('data-slot','technik');
+  await expect(page.locator('#i1-ws-run')).toBeDisabled();
+  // Voraussetzung: Aufgabensteuerung braucht strukturierten Eingang
+  await expect(page.locator('[data-tool="aufgaben"]')).toBeDisabled();
+  await page.locator('[data-tool="konfig"]').click();
+  await expect(page.locator('[data-tool="aufgaben"]')).toBeEnabled();
+  await page.locator('[data-tool="aufgaben"]').click();
+  await expect(page.locator('#i1-ws-status')).toContainText('2 von 2');
+  await expect(page.locator('[data-tool="erp"]')).toBeDisabled();
+  await expect(page.locator('#i1-ws-plan')).toContainText('Bestellportal');
+  await ws.screenshot({path:testInfo.outputPath('werkstatt-build.png')});
+  // Eingang zurück auf Mail nimmt die abhängige Aufgabensteuerung sichtbar heraus
+  await page.locator('[data-slot="eingang"][data-tool="mail"]').click();
+  await expect(page.locator('#i1-ws-status')).toContainText('herausgenommen');
+  await expect(page.locator('[data-tool="aufgaben"]')).toHaveAttribute('aria-pressed','false');
+  await page.locator('[data-tool="konfig"]').click();
+  await page.locator('[data-tool="erp"]').click();
+  await page.locator('#i1-ws-run').click();
+  await expect(page.locator('#i1-ws-steps')).toContainText('Bestellportal');
+  await page.locator('#i1-ws-decide button[data-d="partial"]').click();
+  await expect(page.locator('#i1-ws-result')).toBeVisible();
+  await expect(page.locator('#i1-ws-table')).toContainText('Nachrichtenwege');
+  expect(await page.locator('#i1-ws-after text.i1-n').count()).toBeGreaterThan(0);
+  expect(await page.locator('#i1-ws-table td.better').count()).toBeGreaterThan(0);
+  await ws.screenshot({path:testInfo.outputPath('werkstatt-result.png')});
+  await page.locator('#i1-ws-sonder').click();
+  await expect(page.locator('#i1-ws-sonder-out')).toContainText('Portal');
+  await expect(page.locator('#i1-ws-sonder-out')).toContainText('Musterteil');
+  await page.locator('#i1-ws-back').click();
+  await expect(page.locator('#i1-ws-trial')).toBeHidden();
+  await expect(page.locator('[data-tool="konfig"]')).toHaveAttribute('aria-pressed','true');
+  // Zweiter Umbau behält den Vergleich zum ersten
+  await page.locator('[data-slot="eingang"][data-tool="assist"]').click();
+  await page.locator('#i1-ws-run').click();
+  await page.locator('#i1-ws-decide button[data-d="express"]').click();
+  await expect(page.locator('#i1-ws-prev')).toContainText('Bestellportal');
+  await page.locator('#i1-ws-sonder').click();
+  await expect(page.locator('#i1-ws-sonder-out')).toContainText('Assistent erkennt');
+  expect(await game.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBeTruthy();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBeTruthy();
+  await page.locator('#i1-retry').click();
+  await expect(ws).toBeHidden();
+  expect(errors).toEqual([]);
+});
