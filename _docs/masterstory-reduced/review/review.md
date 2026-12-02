@@ -1,4 +1,4 @@
-# Reviewbericht M4.4 · Issue #27
+# Reviewbericht M4.5 · Issue #27
 
 Stand 02.12.2026, Branch `feature/masterstory-reduced`. Ausgang M4.2 `5fc67573`. Datei `_docs/entwurf-startseite/m4-drei-slides.html` (nur Abschnitt `#arbeitsweise`; andere Startseitenabschnitte und M3 unverändert). **Menschliche Freigabe ausstehend, keine Produktion.**
 
@@ -16,6 +16,9 @@ Drei Slides, ein Bildraum, acht Momente. M4.3 hat die Szenen neu ausgearbeitet. 
 | 7 | Benutzbare Erfindung | Werkzeugkarte „vorbereitete Anfrage für Anna“ mit Michaels Eingabe (Oberfläche, Menge), Prüfaufträge, Ergebnis |
 | 8 | Rückkehr und Wirkung | Testlauf durch dieselbe Welt, ehrliche Antwort ohne Terminzusage, Engpass bleibt sichtbar; „Und wenn Michael anders angefragt hätte?“ auf gleicher Ausgangslage; Epilog „Eine Woche später“ mit Stimmen; Wirkung für Kunde/Mitarbeitende/Unternehmen ohne erfundene Zahlen; ruhiger Hinweis auf das Erstgespräch |
 
+## M4.5 · Inhalt und Pacing
+Drehbuch v2 (Runde 7 im [Review-Log](review-log.md)): Reise in fünf erzählten Schleifen, ein Klick „Das Team fragen“, Julias Einwand als Titel, zweite Anfrage in Beige als Pflichtbeat, schlanke Wirkung mit „Wer ist bei Ihnen die Anna?“. 13 Pflichtklicks statt 20. Messung per `_checks/m4/drehbuch.mjs`.
+
 ## Prüfverfahren
 Sechs Runden mit getrennten Subagenten (frischer Kontext): Erstbesucher-Playtests ohne Spec-Kenntnis (zuletzt mit Personas Geschäftsführer Metallbau und Leiterin Innendienst), Creative Review (Art Direction + Storytelling), QA. Rollen in `.claude/agents/m4-*.md`. Befund → Änderung → Nachtest je Runde im [Review-Log](review-log.md); Baseline in [baseline.md](baseline.md), Szenenplan in [szenenplan.md](szenenplan.md), Tests im [Testprotokoll](testprotokoll.md). Alle Agentenurteile sind simulierte Prüfungen, **keine menschliche Bewertung**.
 
@@ -26,7 +29,7 @@ Stimmen aus den letzten Playtests (simuliert): „Anthrazit, wie letztes Mal hab
 
 ## Offen für die menschliche Abnahme
 - **Art Direction:** Figuren sind gezeichnete Piktogramme im bestehenden Stil; im Modell schauen sie nur als kleine Köpfe über die Stationen. Braucht die „Werkstatt“ ein echtes Kunstasset (Team vor der Skizze)? Eigene Epilog-Komposition? Bewegungsqualität von Morph, Einrasten und Reisen nur im echten Ablauf beurteilbar.
-- **Dramaturgie:** Klickzahl in Szene 2 (11 Nachrichten plus Zeitraffer); bleiben die Was-wäre-wenn-Varianten im Kernfluss oder werden sie eingeklappt; Gewichtung der Wirkungsbilanz gegenüber dem Epilog.
+- **Dramaturgie:** Soll der Berater in Konzipieren sichtbar werden („Ich setze mich mit Anna, Thomas und Julia davor.“) statt „Anna holt alle an einen Tisch“? Schlusszeile „Gute Software …“ behalten? Zählungen als Wirkung („einmal statt fünfmal“, modelliert, keine Zeitwerte) freigeben.
 - **Tonalität:** Humor („Ich bin die Poststelle“, „zurück bei Anna · n×“), Schlusszeile, Hinweis aufs Erstgespräch.
 - **Technik OFFEN:** echter Browser-Zoom 200 %, Screenreader (Live-Region nur per DOM geprüft), axe-core, iOS-Gerät.
 - **Menschliche Kurztests** (2–3 Personen aus der Zielgruppe) als eigene Freigabe.

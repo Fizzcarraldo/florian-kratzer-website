@@ -107,3 +107,25 @@ Playtest (Persona: Leiterin Innendienst SHK-Großhandel, zuerst iPhone): „exak
 Nicht umgesetzt, an die Art-Direction-Abnahme übergeben: größere Team-Figuren „vor der Skizze“ (Kunstasset), eigene Epilog-Komposition, Gewichtung der Wirkungsbilanz, Klickzahl in Szene 2, ob die Was-wäre-wenn-Varianten im Kernfluss bleiben.
 
 Befehle: `npx playwright test --config m4/playwright.config.mjs` → 41 passed, 3 skipped; `npm --prefix _checks run check` → 154 passed. Screenshots `screenshots/r6-m4.4/` (finaler Stand; r4 im Verlauf `cb2ca1e`).
+
+## Runde 7 · M4.5 Inhalt und Pacing (Drehbuch v2)
+Anlass: Betreiber „in Inhalt und Pacing geht noch was, die Struktur ist gut“. Neues Harness-Werkzeug `_checks/m4/drehbuch.mjs`: spielt den Pflichtpfad durch und protokolliert je Klick neu sichtbaren Text, Wortzahl, Wartezeit ([M4.4](drehbuch-m4.4.md) → [M4.5](drehbuch-m4.5.md)). Ausgangsbefund M4.4: 20 Pflicht- plus 6 optionale Klicks, die drei Ursachen fünfmal fast wortgleich (Erkenntnis, Stimmen, Anforderungen, Eingriff, Vorher/Nachher). Unabhängiges Storytelling-Review (Drehbuch v2), danach Playtest (Personas GF Metallbau Desktop, Leitung Innendienst Mobil) und QA.
+
+| Befund | Quelle | Schwere | Szene | Änderung | Nachtest |
+|---|---|---|---|---|---|
+| Elf Einzelklicks, Mitte hängt durch, toter Beat „Bestandsabfrage“ | Drehbuch, Creative | P1 | 2 | Elf Nachrichten in fünf erzählten Schleifen, je eine Überschrift mit Wendung („Klingt nach genug. Ist es nicht.“, „Michael hat noch keine.“); Zeitraffer entfällt | Test S2 · PASS |
+| Ursachen fünfmal wiederholt statt entwickelt | Drehbuch, Creative | P1 | 3–8 | Kette erlebt → vom Team benannt → zur Anforderung → im Testlauf eingelöst („Einmal auf Annas Tisch statt fünfmal“); Vorher/Nachher-Liste und gelöste-Schleifen-Liste gestrichen | Test S3, S8 · PASS |
+| Liste verrät die Zitate, zweimal „Weiter zuhören“ | Creative | P1 | 4/5 | Ein Klick „Das Team fragen“: drei Stimmen nacheinander, daneben Stimme → Anforderung | Test S4–S6 · PASS |
+| Stärkste Zeile (Julias Einwand) als Fußnote | Creative | P1 | 6 | Julias Frage wird Titel nach dem Einbau, Anna antwortet in der Blase | Test S4–S6 · PASS |
+| Beste Wendung (Beige: erst prüfen) optional versteckt | Creative | P1 | 8 | Zweite Anfrage 60 Beige als Pflichtbeat; Konfigurator nur noch „Selbst durchspielen“ nach dem Epilog; Testlauf schneller | Test S8 · PASS |
+| Freier Modus bleibt nach Nav aktiv, Pflichtpfad kippt | QA | P1 | 8 | `free` endet beim Einstieg in Umsetzen | Regressionstest · PASS |
+| Nav mitten in einer Schleife: Text vor Ereignis, Live-Region verliert Nachrichten | QA | P1 | 2 | Rücksprung auf die letzte vollständige Schleife | Regressionstest · PASS |
+| Teaser der zweiten Anfrage mobil vor Annas Antwort | Playtest | P1 | 8 | Teaser als Notiz unter der Antwort | Sichtprüfung r7 · PASS |
+| „Nachricht 5 von 11“ lässt elf Klicks erwarten | Playtest | P2 | 2 | „bisher n Nachrichten“ | Sichtprüfung · PASS |
+| Beige-Muster im Epilog nie sichtbar; Zähler „zurück bei Anna“ zählt Erstankunft; Vergleich ohne Ansage; Begriffe Werkzeug/Baustein | QA | P2 | 2/8 | Muster im Epilog an Thomas' Platz; „auf Annas Tisch · n×“; Live-Ansage beim Vergleich; einheitlich „Baustein“ | Test/Sichtprüfung · PASS |
+| Spiel-Jargon am Plus, sperrige Wirkung, Schleife nach dem Epilog | Playtest | P2 | 5/8 | „Klicken Sie auf das Plus: Dort setzt die Lösung an.“; „Das ERP bleibt, wie es ist.“; freier Modus führt „Zurück zum Epilog“ | Sichtprüfung · PASS |
+
+Ergebnis: 13 Pflichtklicks statt 20 (+6 optional), Wartezeit 50 s statt 69 s, sichtbarer Text deutlich kürzer. Playtest (simuliert): Phase 1 trägt („150 im Lager. Klingt nach genug. Ist es nicht.“ als stärkster Moment), Beige wirkt „natürlich, entkräftet blindes Automatisieren“, Innendienst würde den Link dem Chef schicken.
+Offen für den Betreiber: Berater sichtbar machen (GF-Persona: „Wofür brauche ich euch dann?“), Schlusszeile „Gute Software …“ (wirkt generisch), mobil Rollen unter den Namen, Michaels Dank mobil unter dem Falz.
+
+Befehle: `npx playwright test --config m4/playwright.config.mjs` → 45 passed, 3 skipped; `npm --prefix _checks run check` → 154 passed. Screenshots `screenshots/r7-m4.5/`.
