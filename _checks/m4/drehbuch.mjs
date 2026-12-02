@@ -27,7 +27,8 @@ const ph = p => () => page.waitForFunction(x => window.m4Story.state().phase ===
 for (let i = 0; i < 40; i++) {
   const s = await st(); if (s.phase === 'epilog') break;
   if (s.slide === 1 && s.phase === 'approach') { await page.waitForTimeout(1500); await click('#m4-slot', 'Baustein einsetzen', () => page.waitForFunction(() => document.getElementById('m4-exhibit').dataset.building === 'false', null, {timeout:20000}).then(() => page.waitForTimeout(2600))); continue; }
-  if (s.slide === 2 && s.phase === 'tool') { await click('#m4-ask-run', 'Testlauf starten', ph('done')); continue; }
+  if (s.slide === 0 && s.phase === 'invite') { await click('#m4-action', 'Anfrage öffnen (Verlauf spielt ab)', () => page.waitForFunction(() => window.m4Story.state().mail === 10 && !window.m4Story.state().playing, null, {timeout:120000})); continue; }
+  if (s.slide === 2 && s.phase === 'tool') { await click('#m4-action', 'Testlauf starten', ph('done')); continue; }
   const lbl = (await page.locator('#m4-action').innerText()).trim();
   const wait = s.slide === 2 && s.phase === 'done' ? ph('nextdone') : (s.slide === 1 && s.phase === 'model' ? () => page.waitForTimeout(1500) : null);
   await click('#m4-action', lbl, wait);

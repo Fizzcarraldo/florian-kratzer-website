@@ -1,4 +1,4 @@
-// M4.5-Suite (#27, Drehbuch v2): Szenen, Zeitlogik, Zustände, Zugänglichkeit. Keine externen Requests, keine Übermittlungen.
+// M4.6-Suite (#27, Mail-Verlauf, ohne Werkzeugkarte): Szenen, Zeitlogik, Zustände, Zugänglichkeit. Keine externen Requests, keine Übermittlungen.
 import { test, expect } from '@playwright/test';
 import { open, idle, origin } from './helpers.mjs';
 const S = page => page.evaluate(() => window.m4Story.state());
@@ -15,8 +15,9 @@ test.afterEach(async () => { expect(errors).toEqual([]); expect(external).toEqua
 
 // Aktionen sind gegen Doppelklick gesperrt (450 ms); Tests klicken wie ein Mensch mit kurzer Pause.
 async function press(page, sel='#m4-action'){ await page.waitForTimeout(480); await page.locator(sel).click(); }
-// Verstehen: fünf erzählte Schleifen statt elf Einzelklicks
-async function playAll(page){ for (let i = 0; i < 5; i++) { await press(page); await idle(page); } }
+// Verstehen: Verlauf starten, dann „Alles sofort zeigen“
+async function playAll(page){ await press(page); await press(page, '#m4-skip'); await page.waitForFunction(() => window.m4Story.state().mail === 10 && !window.m4Story.state().playing, null, {timeout:20000}); await idle(page); }
+const inbox = page => page.locator('#m4-inbox li');
 const built = page => page.waitForFunction(() => { const r=document.getElementById('m4-exhibit'); return r.dataset.building !== 'true' && window.m4Story.state().built; }, null, {timeout:15000});
 const visibleOpacity = (page, sel) => page.$$eval(sel, els => els.map(e => Number(getComputedStyle(e).opacity)));
 
@@ -32,34 +33,44 @@ test('S1 Einladung: ruhig, kein Autoplay, keine Wege, Brief ist Bedienelement', 
   const tip = await page.evaluate(() => { const p = document.querySelector('.m4-start-arrow path'), L = p.getTotalLength(), q = p.getPointAtLength(L), m = p.getScreenCTM(); return {x: q.x*m.a+m.e, y: q.y*m.d+m.f}; });
   const face = await page.locator('#m4-token .mail-face rect').boundingBox();
   expect(Math.hypot(tip.x - (face.x + face.width/2), tip.y - face.y)).toBeLessThan(face.width);
-  await tok.focus(); await page.keyboard.press('Enter'); await idle(page);
-  expect((await S(page)).mail).toBe(2);
-  await expect(page.locator('#m4-thread-list')).toContainText('120 beschichtete Bauteile B-17');
+  await expect(inbox(page)).toHaveCount(1);                                         // Michaels Mail liegt bereit
+  await expect(page.locator('#m4-inbox')).toContainText('120 beschichtete Bauteile B-17');
+  await tok.focus(); await page.keyboard.press('Enter');
+  await page.waitForFunction(() => window.m4Story.state().mail >= 0, null, {timeout:10000});
+  expect((await S(page)).phase).toBe('travel');
 });
 
-test('S2 Reise: fünf Schleifen, Text erst bei Ankunft, nur Nutzeraktion setzt fort, Fachwerte', async ({page}, testInfo) => {
+test('S2 Mail-Verlauf baut sich im Lesetempo auf, Anhalten hält an, Betreff wächst, Fachwerte', async ({page}, testInfo) => {
   const act = page.locator('#m4-action');
   await press(page);
   if (!reduced(testInfo)) {
     await page.waitForTimeout(300);
-    expect((await S(page)).running).toBe(true);
-    expect(await page.locator('#m4-mail-body').textContent()).toBe('');                // Text erst bei Ankunft
-    expect(await act.textContent()).toContain('Ankommen lassen');
+    expect(await S(page)).toMatchObject({running:true, playing:true});
+    await expect(act).toHaveText('Anhalten ‖');
+    await page.waitForFunction(() => window.m4Story.state().mail >= 2, null, {timeout:20000});
+    const t = await S(page); expect(t.mail).toBeLessThan(5);                          // nachvollziehbares Tempo, kein Durchrauschen
+    await press(page);                                                               // anhalten
+    await idle(page); const m = (await S(page)).mail;
+    await page.waitForTimeout(3500);
+    expect(await S(page)).toMatchObject({mail:m, playing:false});
+    await expect(act).toHaveText('Weiter ▸');
+    await expect(inbox(page)).toHaveCount(m + 1);
+  } else {
+    await idle(page); expect((await S(page)).mail).toBe(0);                           // reduced motion: Schritt für Schritt
+    await press(page); await idle(page); expect((await S(page)).mail).toBe(1);
+    await expect(act).toHaveText('Nächste Nachricht →');
   }
-  await idle(page);
-  expect((await S(page)).mail).toBe(2);                                              // erste Schleife: Michael → Anna → Thomas → Anna
-  await expect(page.locator('#m4-mail-body')).toContainText('Aber in welcher Farbe?');
-  await expect(page.locator('#m4-title')).toHaveText('Erst einmal in die Technik.');
-  await expect(act).toHaveText('Bei Michael nachfragen →');
-  await page.waitForTimeout(2500);
-  expect((await S(page)).mail).toBe(2);                                              // keine automatische Fortsetzung
-  for (let i = 1; i < 5; i++) { await press(page); await idle(page); }
-  expect((await S(page)).mail).toBe(10);
-  await expect(page.locator('#m4-text')).toContainText('Michael hat noch keine');
-  const thread = await page.locator('#m4-thread-list').textContent();
+  await press(page, '#m4-skip');
+  await page.waitForFunction(() => window.m4Story.state().mail === 10, null, {timeout:20000});
+  await expect(inbox(page)).toHaveCount(11);
+  await expect(act).toHaveText('Was ist hier passiert? →');
+  await expect(page.locator('#m4-skip')).toBeHidden();
+  await expect(inbox(page).nth(1)).toContainText('WG: Anfrage B-17');
+  await expect(inbox(page).last()).toContainText('RE: WG: RE: WG: RE: RE: Anfrage B-17');
+  const all = await page.locator('#m4-inbox').textContent();
   for (const t of ['Aber in welcher Farbe?', 'Anthrazit, wie letztes Mal.', 'RAL 7016', '150 im Lager, davon 50 reserviert', '100 sind verfügbar', 'restlichen 20'])
-    expect(thread).toContain(t);
-  await expect(page.locator('#m4-thread-list li')).toHaveCount(11);
+    expect(all).toContain(t);
+  await expect(page.locator('#m4-text')).toContainText('Michael hat noch keine');
   await expect(page.locator('#m4-scene')).not.toContainText('ERP → Anna');
 });
 
@@ -111,51 +122,43 @@ test('S4–S6: Team benennt Ursachen, Plus erst nach Herleitung, Einsetzen mit E
   expect((await S(page))).toMatchObject({slide:2, phase:'tool'});
 });
 
-test('S7 Werkzeug: vorbereitete Anfrage, Michaels Eingabe in der Karte, Prüfaufträge offen', async ({page}) => {
+test('S7 Umsetzen: Testlauf ohne Werkzeugkarte', async ({page}) => {
   await page.locator('[data-m4-nav="2"]').click();
-  await expect(page.locator('#m4-tool')).toBeVisible();
-  await expect(page.locator('#m4-ask-q')).toHaveText('Michaels Anfrage');
-  await expect(page.locator('#m4-ask-run')).toHaveText('Testlauf starten →');
-  expect(await page.locator('#m4-ask [data-f="beige"]').isDisabled()).toBe(true);
-  await expect(page.locator('#m4-t-req')).toHaveText('B-17 · 120 Stück · RAL 7016');
-  await expect(page.locator('#m4-t-tech')).toHaveText('Prüfauftrag offen');
-  await expect(page.locator('#m4-t-stock')).toHaveText('Prüfauftrag offen');
+  await expect(page.locator('#m4-action')).toHaveText('Testlauf starten →');
+  await expect(page.locator('#m4-title')).toHaveText('Dieselbe Anfrage. Diesmal mit Farbton.');
+  await expect(page.locator('#m4-tool')).toHaveCount(0);                             // keine Werkzeugkarte mehr
   await expect(page.locator('.m4-footer')).toContainText('keine echte ERP-Anbindung');
 });
 
-const runWhatIf = async (page, f, q) => {
-  await page.locator('#m4-ask [data-f="'+f+'"]').click(); await page.locator('#m4-ask [data-q="'+q+'"]').click();
-  await page.locator('#m4-ask-run').click();
-  await page.waitForFunction(([f,q]) => { const s = window.m4Story.state(); return s.phase === 'nextdone' && s.cur.f === f && s.cur.q === q; }, [f,q], {timeout:30000});
-};
-
-test('S8 Testlauf, zweite Anfrage in Beige als Pflichtbeat, eine Woche später, freies Durchspielen', async ({page}) => {
+test('S8 Testlauf als kurzer Verlauf mit einem RE:, zweite Anfrage in Beige, eine Woche später', async ({page}) => {
   await page.locator('[data-m4-nav="2"]').click();
-  await page.waitForTimeout(480); await page.locator('#m4-ask-run').click();
-  await page.waitForFunction(() => window.m4Story.state().phase === 'done', null, {timeout:30000});
-  const mail = await page.locator('#m4-mail-body').textContent();
-  expect(mail).toContain('100 Stück'); expect(mail).toContain('weiteren 20');
-  expect(mail).toMatch(/Liefertermin stimme ich mit dir ab/);
-  expect(mail).not.toMatch(/\d{1,2}\.\d{1,2}\.|garantiert|zugesagt/);
+  await press(page);
+  await page.waitForFunction(() => window.m4Story.state().phase === 'done', null, {timeout:40000});
+  await expect(inbox(page)).toHaveCount(6);
+  const answer = await inbox(page).last().textContent();
+  expect(answer).toContain('Anna → Michael'); expect(answer).toContain('RE: Anfrage B-17, 120 Stück, RAL 7016');
+  expect(answer).not.toContain('RE: RE:');
+  expect(answer).toContain('100 Stück'); expect(answer).toContain('weiteren 20');
+  expect(answer).toMatch(/Liefertermin stimme ich mit dir ab/);
+  expect(answer).not.toMatch(/\d{1,2}\.\d{1,2}\.|garantiert|zugesagt/);
+  await expect(page.locator('#m4-inbox')).toContainText('100 verfügbar, 20 in Beschaffung');
   await expect(page.locator('#m4-title')).toHaveText('Diesmal weiß Anna, was sie anbieten kann.');
   await expect(page.locator('#m4-text')).toContainText('Einmal auf Annas Tisch statt fünfmal');
-  await expect(page.locator('#m4-t-stock')).toHaveText('Julia: 100 von 120 verfügbar');
-  await expect(page.locator('#m4-t-gap')).toHaveText('20 Stück');
   await expect(page.locator('#m4-gap-tag')).toContainText('20 in Beschaffung');
-  await expect(page.locator('#m4-ask-run')).toBeHidden();                            // im Pflichtpfad kein Konfigurator
+  await expect(page.locator('#m4-note')).toContainText('60 Stück in Beige');
   await expect(page.locator('#m4-action')).toHaveText('Zweite Anfrage durchspielen →');
   await press(page);
-  await page.waitForFunction(() => window.m4Story.state().phase === 'nextdone', null, {timeout:30000});
+  await page.waitForFunction(() => window.m4Story.state().phase === 'nextdone', null, {timeout:40000});
   expect((await S(page)).cur).toEqual({q:60, f:'beige'});
   await expect(page.locator('#m4-kicker')).toHaveText('Zweite Anfrage');
   await expect(page.locator('#m4-title')).toHaveText('Neu heißt: erst prüfen.');
-  await expect(page.locator('#m4-t-tech')).toContainText('Muster nötig');
-  await expect(page.locator('#m4-mail-body')).toContainText('Oberfläche RAL 1001 ist neu');
-  await expect(page.locator('#m4-mail-body')).not.toContainText('verfügbar');
-  await expect(page.locator('#m4-t-stock')).toHaveText('Julia: 60 von 60 verfügbar');
+  await expect(page.locator('#m4-inbox')).toContainText('Neue Oberfläche, erst ein Muster');
+  const a2 = await inbox(page).last().textContent();
+  expect(a2).toContain('Oberfläche RAL 1001 ist neu'); expect(a2).not.toContain('verfügbar');
   await press(page);                                             // Eine Woche später
   await expect(page.locator('#m4-title')).toHaveText('Eine Woche später.');
   await expect(page.locator('#m4-text')).toContainText('in Fertigung');
+  await expect(page.locator('#m4-inbox')).toBeHidden();
   await expect(page.locator('#m4-impact')).toBeVisible();
   await expect(page.locator('#m4-impact')).toContainText('Wer ist bei Ihnen die Anna?');
   await expect(page.locator('#m4-impact')).not.toContainText(/€|Euro|Minuten|Stunden|%/);
@@ -163,34 +166,13 @@ test('S8 Testlauf, zweite Anfrage in Beige als Pflichtbeat, eine Woche später, 
   await expect(page.locator('#m4-title')).toHaveText('So lief dieselbe Anfrage vorher.');
   await page.waitForTimeout(600);
   expect(Number(await page.locator('#m4-module').evaluate(e => getComputedStyle(e).opacity))).toBe(0);
-  await page.locator('#m4-compare').click();
-  // freies Durchspielen auf gleicher Ausgangslage
-  await page.locator('#m4-edit').click();
-  expect((await S(page)).phase).toBe('done');
-  expect(await page.locator('#m4-ask [data-f="beige"]').isDisabled()).toBe(false);
-  await expect(page.locator('#m4-ask-q')).toContainText('anders angefragt');
-  await runWhatIf(page, 'anthrazit', 200);
-  await expect(page.locator('#m4-kicker')).toHaveText('Was wäre, wenn …');
-  await expect(page.locator('#m4-t-gap')).toHaveText('100 Stück');
-  await expect(page.locator('#m4-gap-tag')).toContainText('100 in Beschaffung');
-  await runWhatIf(page, 'anthrazit', 60);
-  await expect(page.locator('#m4-mail-body')).toContainText('für alle 60 Stück');
-  await expect(page.locator('#m4-t-gap')).toHaveText('keine');
-  await runWhatIf(page, 'beige', 200);
-  await expect(page.locator('#m4-title')).toHaveText('Neu und knapp.');
-  await expect(page.locator('#m4-mail-body')).toContainText('für 100 Stück sind Rohteile vorhanden, für weitere 100 klären wir die Beschaffung');
-  // Auswahländerung ohne Durchspielen setzt den Prüfstatus zurück
-  await page.locator('#m4-ask [data-q="60"]').click();
-  await expect(page.locator('#m4-t-tech')).toHaveText('noch nicht geprüft');
-  await press(page);
-  await expect(page.locator('#m4-title')).toHaveText('Eine Woche später.');
 });
 
-test('Einbau lässt sich per Klick abschließen; Einwand erscheint', async ({page}) => {
+test('Einbau lässt sich per Klick abschließen; Einwand erscheint', async ({page}, testInfo) => {
   await page.locator('[data-m4-nav="1"]').click(); await idle(page);
   await press(page);
   await page.waitForTimeout(480); await page.locator('#m4-slot').click(); await page.waitForTimeout(300);
-  await press(page);                                             // Einbau abschließen
+  if (!reduced(testInfo)) await press(page);                     // Einbau abschließen (unter reduced motion sofort fertig)
   expect(await page.$$eval('.m4-mark.resolved', m => m.length)).toBe(3);
   await page.waitForTimeout(2200);
   await expect(page.locator('#m4-voice-q')).toContainText('Immer noch ich');
@@ -204,7 +186,7 @@ test('Integration: Reset und Phasensprung während Bewegung, keine veralteten Zu
   await page.waitForTimeout(3000);
   expect(await S(page)).toMatchObject({slide:0, phase:'invite', mail:-1, running:false});
   await page.locator('[data-m4-nav="2"]').click(); await page.waitForTimeout(1500);
-  await page.locator('#m4-ask-run').click(); await page.waitForTimeout(1500);
+  await page.locator('#m4-action').click(); await page.waitForTimeout(1500);
   await page.locator('[data-m4-nav="1"]').click();
   await page.waitForTimeout(9000);
   expect(await S(page)).toMatchObject({slide:1, running:false});
@@ -235,9 +217,10 @@ test('Layout: kein horizontaler Überlauf, Bühne mobil im Blick, Zoom-Ersatz', 
 test('Schnellvorlauf und Doppelklick: Klick während der Reise lässt ankommen, Doppelklick überspringt keine Szene', async ({page}, testInfo) => {
   test.skip(reduced(testInfo), 'Bewegung nur ohne reduced motion');
   await press(page); await page.waitForTimeout(400);
-  await press(page);
-  expect(await S(page)).toMatchObject({mail:2, running:false});                       // ganze Schleife kommt an
-  await expect(page.locator('#m4-mail-body')).toContainText('Aber in welcher Farbe?');
+  await press(page);                                             // Anhalten während der Reise: Nachricht kommt noch an, dann Stillstand
+  await idle(page);
+  expect(await S(page)).toMatchObject({mail:0, running:false, playing:false});
+  await expect(inbox(page)).toHaveCount(1);
   await page.locator('[data-m4-nav="1"]').click(); await page.waitForTimeout(1700);
   await press(page); await page.waitForTimeout(480);
   await page.locator('#m4-slot').click(); await built(page);
@@ -254,31 +237,22 @@ test('Abgebrochener Morph rastet sauber ein', async ({page}, testInfo) => {
   await press(page); await page.waitForTimeout(300);
   expect(await page.$$eval('#m4-old-lines path', ps => ps.every(p => p.getAttribute('d') === p.dataset.flat))).toBe(true);
   await page.locator('[data-m4-nav="2"]').click(); await page.waitForTimeout(300);
-  await page.locator('#m4-ask-run').click(); await page.waitForTimeout(300);
+  await page.locator('#m4-action').click(); await page.waitForTimeout(300);
   expect(await page.$$eval('#m4-old-lines path', ps => ps.every(p => p.getAttribute('d') === p.dataset.world))).toBe(true);
   expect(await page.locator('#m4-module').getAttribute('transform')).toBe('translate(320 175)');
 });
 
-test('Freier Modus endet beim erneuten Einstieg in Umsetzen; Nav mitten in einer Schleife setzt auf die letzte ganze Schleife', async ({page}, testInfo) => {
-  await page.locator('[data-m4-nav="2"]').click();
-  await page.waitForTimeout(480); await page.locator('#m4-ask-run').click();
-  await page.waitForFunction(() => window.m4Story.state().phase === 'done', null, {timeout:30000});
-  await press(page); await page.waitForFunction(() => window.m4Story.state().phase === 'nextdone', null, {timeout:30000});
-  await press(page); await page.locator('#m4-edit').click();
-  await expect(page.locator('#m4-kicker')).toHaveText('Selbst durchspielen');
+test('Nav mitten im Verlauf hält an, Verlauf und Zustand bleiben stimmig', async ({page}, testInfo) => {
+  test.skip(reduced(testInfo), 'Bewegung nur ohne reduced motion');
+  await press(page); await page.waitForTimeout(4500);
   await page.locator('[data-m4-nav="1"]').click(); await page.waitForTimeout(300);
-  await page.locator('[data-m4-nav="2"]').click(); await page.waitForTimeout(480);
-  await expect(page.locator('#m4-ask')).toHaveAttribute('data-mode', 'first');
-  await page.locator('#m4-ask-run').click();
-  await page.waitForFunction(() => window.m4Story.state().phase === 'done', null, {timeout:30000});
-  await expect(page.locator('#m4-action')).toHaveText('Zweite Anfrage durchspielen →');
-  await expect(page.locator('#m4-note')).toContainText('60 Stück in Beige');
-  if (reduced(testInfo)) return;
-  await page.locator('#m4-reset').click(); await page.waitForTimeout(300);
-  await press(page); await page.waitForTimeout(900);              // erste Schleife unterwegs
   await page.locator('[data-m4-nav="0"]').click(); await page.waitForTimeout(300);
-  expect(await S(page)).toMatchObject({mail:-1, phase:'invite', running:false});
-  await press(page); await idle(page);
-  expect((await S(page)).mail).toBe(2);
-  await expect(page.locator('#m4-live')).toContainText('Michael an Anna');
+  const s1 = await S(page);
+  expect(s1).toMatchObject({playing:false, running:false, slide:0});
+  await expect(inbox(page)).toHaveCount(Math.max(s1.mail, 0) + 1);
+  await page.waitForTimeout(3000);
+  expect((await S(page)).mail).toBe(s1.mail);
+  await press(page);                                             // weiter abspielen
+  await page.waitForFunction(m => window.m4Story.state().mail > m, s1.mail, {timeout:15000});
+  await expect(page.locator('#m4-live')).toContainText(' an ');
 });

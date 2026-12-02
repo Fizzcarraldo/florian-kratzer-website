@@ -129,3 +129,17 @@ Ergebnis: 13 Pflichtklicks statt 20 (+6 optional), Wartezeit 50 s statt 69 s, si
 Offen für den Betreiber: Berater sichtbar machen (GF-Persona: „Wofür brauche ich euch dann?“), Schlusszeile „Gute Software …“ (wirkt generisch), mobil Rollen unter den Namen, Michaels Dank mobil unter dem Falz.
 
 Befehle: `npx playwright test --config m4/playwright.config.mjs` → 45 passed, 3 skipped; `npm --prefix _checks run check` → 154 passed. Screenshots `screenshots/r7-m4.5/`.
+
+## Runde 8 · M4.6 Mail-Verlauf statt Klick-Schleifen, Werkzeugkarte entfernt
+Anlass Betreiber: „Das Interaktionskonzept ist zu schnell. Der Dialog soll sich rechts langsam aufbauen wie ein Mail-Verlauf mit RE: RE: RE:, gut, aber nachvollziehbar.“ Außerdem: „Die Werkzeugkarte kann weg, die Sektion funktioniert ohne.“
+
+| Änderung | Szene | Nachtest |
+|---|---|---|
+| Verstehen: Nach „Anfrage öffnen“ spielt der Verlauf im Lesetempo ab, rund 53 s für 11 Nachrichten. Jede Nachricht erscheint bei Ankunft als Mail im Postfach-Verlauf (neueste offen, ältere als Kopfzeile). Der Betreff wächst über WG:/RE: bis „RE: WG: RE: WG: RE: RE:“, die Präfixe in Faden-Rot. Anhalten/Weiter jederzeit, „Alles sofort zeigen“ für Eilige. Unter reduced motion eine Nachricht pro Klick, ohne Autoplay. | 2 | Test S2 (Tempo, Anhalten, Betreff, Fachwerte), Nav-Test · PASS |
+| Erzähltitel erscheinen als Kommentar nach jeder Schleife („Klingt nach genug. Ist es nicht.“) | 2 | Sichtprüfung r8 · PASS |
+| Umsetzen: Werkzeugkarte, Konfigurator und freier Modus entfernt. Der Testlauf baut einen kurzen Verlauf auf (6 Mails, rund 15 s) und endet mit einem einzigen „RE:“ an Michael, als Kontrast zur Kette vorher. | 7/8 | Test S7, S8 · PASS |
+| Mobil: Verlauf direkt unter der Szene, neueste Mail im Fenster ausgerichtet | 2/8 | Viewport-Screenshots r8 · PASS |
+
+Messung (`drehbuch.mjs`): 9 Pflichtklicks, rund 97 s Abspiel- und Wartezeit (bewusst langsamer). Diese Runde wurde nur selbst geprüft (Tests + Screenshots), ohne unabhängigen Playtest. Damit ist der frühere Grundsatz „nur Nutzeraktion setzt fort“ in Szene 2 auf Betreiberwunsch ersetzt (Autoplay mit Pause, WCAG 2.2.2 durch Anhalten erfüllt).
+
+Befehle: M4-Suite → 44 passed, 4 skipped; `npm --prefix _checks run check` → 154 passed. Screenshots `screenshots/r8-m4.6/`.

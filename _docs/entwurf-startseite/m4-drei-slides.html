@@ -220,13 +220,6 @@ body{background:#f3ebde}.study{max-width:none;margin:0}.wrap{max-width:1200px}.r
 .m4-editorial h3,.m4-impact h3{font-size:clamp(25px,3vw,38px)!important;letter-spacing:-.025em;line-height:1.12!important;margin:6px 0 12px!important}
 .m4-editorial h3:focus{outline:none}
 .m4-editorial p{margin:0 0 10px}
-.m4-mail{background:#faf7ef;border:1px solid #89967e;padding:13px 15px;margin:12px 0;transition:border-color .3s,background .3s}
-.m4-mail.arrived{border-color:#34594e}
-.m4-mail .m4-mail-state{font-size:11px;font-weight:600;letter-spacing:.07em;color:#34594e;text-transform:uppercase;display:block;margin-bottom:6px}
-.m4-mail .m4-mail-from{font-size:13px;color:#514b40;display:block;margin-bottom:6px}
-.m4-mail p{font-size:16px;line-height:1.42;margin:0}
-.m4[data-slide="0"]:not([data-phase="insight"]) #m4-mail{min-height:128px}
-.m4-reply{border-left:3px solid #a3442e}
 .m4-findings{list-style:none;counter-reset:f;padding:0;margin:10px 0 12px}
 .m4-findings li{counter-increment:f;position:relative;padding:8px 0 8px 36px;border-top:1px solid #b6a890;font-size:15px;line-height:1.42}
 .m4-findings li::before{content:counter(f);position:absolute;left:0;top:8px;width:24px;height:24px;border:1.6px solid #a3442e;border-radius:50%;font:600 13px/21px "IBM Plex Mono",monospace;color:#803522;text-align:center;background:#faf7ef}
@@ -237,11 +230,6 @@ body{background:#f3ebde}.study{max-width:none;margin:0}.wrap{max-width:1200px}.r
 .m4-reqs i{font:normal 600 12px "IBM Plex Mono",monospace;color:#803522;border:1.4px solid #a3442e;border-radius:50%;display:inline-block;width:20px;height:20px;line-height:17px;text-align:center;margin-right:6px}
 .m4-reqs b{color:#34594e;font-weight:600}
 .m4-note{font-size:14px;color:#514b40;border-left:2px solid #89967e;padding-left:10px}
-.m4-thread{margin:8px 0;font-size:14px}
-.m4-thread summary{cursor:pointer;color:#34594e;min-height:32px;padding:4px 0}
-.m4-thread ol{margin:6px 0 0;padding-left:22px;max-height:220px;overflow:auto}
-.m4-thread li{margin:0 0 6px;line-height:1.38}
-.m4-thread li b{font-weight:600}
 .m4-step-count{font:12px/1.5 "IBM Plex Mono",monospace;color:#514b40;display:block;margin:8px 0 2px;border-top:1px solid #b5baac;padding-top:9px}
 .m4-step-count:empty{display:none}
 .m4-scene-hint{font-size:14px;color:#514b40;margin:4px 0 10px;max-width:60ch}
@@ -289,7 +277,6 @@ body{background:#f3ebde}.study{max-width:none;margin:0}.wrap{max-width:1200px}.r
  .m4-editorial h3{font-size:27px!important}
  .m4 #m4-action-area .m4-primary,.m4-interface .m4-primary{width:100%}
  .m4-product{grid-template-columns:minmax(0,.7fr) minmax(0,1fr)}
- .m4[data-slide="0"]:not([data-phase="insight"]) #m4-mail{min-height:112px}
  #m4-token .mail-hit{transform:scale(2);transform-box:fill-box;transform-origin:center}
  .m4-visual svg .m4-name{font-size:24px}
  .m4-visual svg .m4-role{display:none}
@@ -321,8 +308,6 @@ body{background:#f3ebde}.study{max-width:none;margin:0}.wrap{max-width:1200px}.r
 #m4-bubble text{font:italic 12.5px "Source Serif 4",Georgia,serif;fill:#302d27}
 .m4[data-phase="done"]:not([data-compare="true"]) #m4-bubble,.m4[data-phase="done"]:not([data-compare="true"]) .m4-dossier{opacity:1}
 .m4[data-phase="done"]:not([data-compare="true"]) #m4-token{opacity:1}
-.m4-reply{border-left:3px solid #34594e}
-.m4-thread summary{min-height:44px;display:flex;align-items:center}
 .m4-primary[aria-disabled="true"]{opacity:.65;cursor:default}
 .m4[data-phase="instrument"] .m4-content{min-height:0}
 .m4-short{display:none}
@@ -348,17 +333,6 @@ body{background:#f3ebde}.study{max-width:none;margin:0}.wrap{max-width:1200px}.r
 .m4[data-flat="true"] .m4-node.speaking .m4-shape{stroke:#34594e;stroke-width:2.6;filter:drop-shadow(0 3px 3px #302d2733)}
 .m4-avatar{pointer-events:none}
 .m4-voice{display:none}
-.m4-tool{background:#faf7ef;border:1px solid #34594e;padding:12px 14px;margin:12px 0;box-shadow:0 6px 14px -12px #302d27}
-.m4-visual .m4-tool{margin:16px 0 0}
-.m4-tool.materialize{animation:m4-materialize .75s cubic-bezier(.2,.8,.2,1) both;transform-origin:0 0}
-.m4-tool-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 6px!important}
-.m4-tool-head span{font:12px "IBM Plex Mono",monospace;color:#34594e}
-.m4-tool-head b{font-size:15px}
-.m4-tool dl{margin:0}
-.m4-tool dl div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #d7cfbf;padding:6px 0;font-size:14px}
-.m4-tool dt{color:#514b40}
-.m4-tool dd{margin:0;text-align:right;font-weight:600}
-.m4-tool dd.changed{animation:m4-flash .9s ease}
 .m4-next{margin:14px 0 6px;padding-top:10px;border-top:1px solid #b6a890}
 .m4-next-q{font:italic 17px "Source Serif 4",Georgia,serif;margin:0 0 8px!important}
 .m4-next-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -387,30 +361,38 @@ body{background:#f3ebde}.study{max-width:none;margin:0}.wrap{max-width:1200px}.r
 #m4-new-lines path[data-edge="n-tc"],#m4-new-lines path[data-edge="n-jc"]{visibility:hidden}
 .m4-peek{opacity:0;transition:opacity .5s .1s}
 .m4[data-flat="true"]:not([data-morph="true"]) .m4-peek{opacity:1}
-.m4-ask{border:0;margin:4px 0 10px;padding:10px 0 12px;border-bottom:1px solid #d7cfbf;min-width:0}
-.m4-ask legend{font:italic 16px "Source Serif 4",Georgia,serif;padding:0;margin-bottom:8px}
 .m4-seg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
 .m4-seg button{min-height:40px;padding:6px 11px;border:1px solid #89967e;background:#fffdf7;color:#302d27;font-size:14px;border-radius:2px}
 .m4-seg button[aria-pressed="true"]{background:#34594e;border-color:#34594e;color:#faf7ef}
 .m4-seg button:disabled{cursor:default}
-.m4-ask[data-mode="first"] .m4-seg button:disabled,.m4-ask[data-mode="locked"] .m4-seg button:disabled{opacity:.75}
-.m4-ask[data-mode="first"] .m4-seg button:not([aria-pressed="true"]){display:none}
-.m4-ask[data-mode="open"]{background:#f6f1e4;margin:4px -14px 10px;padding:10px 14px 12px}
-#m4-ask-run{margin-top:2px}
 .m4-ghost{background:#fffdf7;border:1px solid #34594e;color:#34594e;padding:9px 14px;font-size:14px!important;font-weight:600}
 .m4[data-phase="epilog"] .m4-content{min-height:0}
-@media(max-width:720px){.m4-short{transform:translateY(48px)}.m4-ask[data-mode="open"]{margin:4px -12px 10px;padding:10px 12px 12px}}
+@media(max-width:720px){.m4-short{transform:translateY(48px)}}
 /* Runde 6 */
 .m4-steprow{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;border-top:1px solid #b5baac;margin:8px 0 2px;padding-top:6px}
 .m4-steprow .m4-step-count{border:0;margin:0;padding:0}
 .m4-steprow .m4-ghost{min-height:36px;padding:5px 10px}
 .m4-voice p{white-space:pre-line}
-.m4-ask[data-mode="first"] .m4-seg button{border-color:transparent;background:transparent;color:#302d27;font-weight:600;padding:2px 0;min-height:0}
-.m4-ask[data-mode="first"] .m4-seg{display:inline-flex;margin:0 14px 8px 0}
 .m4-next-step{font-size:16px;margin:4px 0 14px}
 .m4-next-step a{color:#34594e;font-weight:600;text-underline-offset:3px}
 @media(prefers-reduced-motion:reduce){.m4 *,.m4 *::before{transition:none!important;animation:none!important}}
 
+/* M4.6 · Mail-Verlauf baut sich im Tempo des Lesens auf */
+.m4-inbox{position:relative;list-style:none;margin:14px 0 6px;padding:0;max-height:380px;overflow-y:auto;border-top:1px solid #b6a890;scroll-behavior:smooth;overscroll-behavior:contain}
+.m4-inbox li{padding:7px 2px 8px;border-bottom:1px solid #d8cdb8;transition:background .4s}
+.m4-inbox .m4-mh{margin:0;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;font-size:13px;line-height:1.35}
+.m4-inbox .m4-mh b{font-weight:600;white-space:nowrap}
+.m4-inbox .m4-mh span{font:12px/1.35 "IBM Plex Mono",monospace;color:#514b40;min-width:0;overflow-wrap:anywhere}
+.m4-inbox .m4-mh em{font-style:normal;color:var(--m4-thread)}
+.m4-inbox .m4-mb{margin:2px 0 0;font-size:14px;color:#514b40;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m4-inbox li.new{background:#faf7ef;border:1px solid #7f8f78;padding:10px 12px 12px;margin:6px 0 2px;animation:m4-mail-in .55s cubic-bezier(.2,.8,.2,1) both}
+.m4-inbox li.new .m4-mb{white-space:normal;font-size:16px;line-height:1.42;color:var(--m4-ink);margin-top:6px}
+.m4-inbox li.sys .m4-mh b{color:#34594e}
+.m4-inbox li.answer{border-left:3px solid #34594e}
+@keyframes m4-mail-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.m4-ghost{background:none;border:0;color:#34594e;text-decoration:underline;text-underline-offset:3px;font:inherit;font-size:14px;cursor:pointer;padding:6px 0;min-height:32px}
+@media(max-width:720px){.m4-editorial{display:flex;flex-direction:column}.m4-inbox{order:-1;max-height:230px;margin:0 0 12px}.m4-ghost{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.m4-inbox li.new{animation:none}.m4-inbox{scroll-behavior:auto}}
 </style></head><body><aside class="review"><strong>A+ / GESAMTSTUDIE 04 · C+ / P+ · NICHT PRODUKTIV</strong><a href="headerstudien.html?variante=ap">Headerlabor</a><a href="website-netzwerk.html">Website-Netzwerk</a></aside><div class="study ap" id="start"><div class="wrap"><header class="mast"><a class="brand" href="#start">Florian Kratzer<small>INDIVIDUELLE SOFTWAREENTWICKLUNG</small></a><nav class="nav" aria-label="Vorschau-Navigation"><a href="#leistungen">Leistungen</a><a href="#arbeitsweise">Arbeitsweise</a><a href="#preise">Preise</a><a href="#person">Über mich</a><a class="action" href="#kontakt">Erstgespräch</a></nav></header><section class="hero"><div class="copy"><p class="eyebrow">Softwareentwicklung für den Mittelstand</p><h1>Software, die zu Ihrer Arbeit passt.</h1><p class="lead">Ich entwickle individuelle Software für Teams im Mittelstand, wenn die vorhandenen Werkzeuge die Arbeit unnötig kompliziert machen.</p><div class="actions"><a class="action" href="#kontakt">Kostenloses Erstgespräch</a><a class="secondary" href="#leistungen">Leistungen entdecken</a></div><div class="person"><img src="../../bilder/florian.jpg" alt="" width="50" height="50"><div><strong>Florian Kratzer</strong><small>Ihr direkter Ansprechpartner</small></div></div></div><aside class="ap-side"><svg class="ap-mark" viewBox="0 0 280 200" role="img" aria-label="Drei Linien verbinden sich zu einer gemeinsamen Struktur"><defs><pattern id="ap-hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path d="M0 0V4" stroke="#34483d" opacity=".3" stroke-width=".6"/></pattern></defs><g stroke="#34483d" stroke-width="1" stroke-linejoin="round"><path d="M48 117L140 64L232 117L140 170Z" fill="#ded0bb"/><path d="M48 117V127L140 180V170Z" fill="#c2b49d"/><path d="M140 170V180L232 127V117Z" fill="#89967e"/><path d="M72 85L140 46L208 85L140 124Z" fill="#dce1d4" fill-opacity=".92"/><path d="M72 85V97L140 136V124Z" fill="#bdc9b9"/><path d="M140 124V136L208 97V85Z" fill="#89967e"/><path d="M100 54L140 31L180 54L140 77Z" fill="#f3ebde"/><path d="M100 54V89L140 112V77Z" fill="#dce1d4"/><path d="M140 77V112L180 89V54Z" fill="url(#ap-hatch)"/></g><g stroke="#89967e" stroke-width=".7" stroke-dasharray="3 4" fill="none"><path d="M140 12V31M100 54L73 38M180 54L207 38M48 117L20 133M232 117L260 133"/></g><path d="M180 54L140 77V124L94 151L32 151" stroke="#a3442e" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="151" r="3" fill="#a3442e"/></svg><p class="ap-thought">Verstehen, was Ihre Arbeit braucht.<br>Gemeinsam entwickeln, was hilft.</p></aside></section><div class="folio"><span>Verstehen · Konzipieren · Umsetzen</span><span>Individuell entwickeln. Gemeinsam erproben.</span></div></div></div><main><section class="section service-area" id="leistungen"><div class="wrap"><div class="intro"><div><p class="index">01 / Wiedererkennen</p><h2>Wo lässt sich Ihre Arbeit vereinfachen?</h2></div><p>Arbeitsabläufe wachsen mit einem Unternehmen. Neue Aufgaben, zusätzliche Werkzeuge und individuelle Anforderungen verändern die tägliche Arbeit. Nicht alles muss neu werden. Manchmal genügt es, die richtigen Dinge anders miteinander zu verbinden.</p></div><div hidden class="lab" aria-label="Leistungssektion vergleichen"><button data-layout="a" aria-pressed="false">A · Verzeichnis</button><button data-layout="b" aria-pressed="false">B · Leistungswelten</button><button data-layout="c" aria-pressed="false">C · Vernetzte Kompetenz</button><button data-layout="cp" aria-pressed="true">C+ · Wiedererkennen &amp; vertiefen</button></div><div class="service-list" data-layout="b" hidden><article class="service"><div class="service-mark"><svg viewBox="0 0 90 56" aria-hidden="true"><path d="M10 15H35V40H65M35 15V5M65 40L80 25" fill="none" stroke="#34594e" stroke-width="1.25" stroke-linejoin="round"/><circle cx="45" cy="28" r="2.5" fill="#a3442e"/></svg></div><div><span class="index">01 / entwirren</span><h3>Prozessdigitalisierung</h3><p>Arbeitsabläufe und Übergaben vereinfachen.</p><small>Reklamationen, Freigaben, Montageprotokolle</small></div></article><article class="service"><div class="service-mark"><svg viewBox="0 0 90 56" aria-hidden="true"><path d="M12 8H78V48H12ZM12 21H78M12 34H78M34 8V48M56 8V48" fill="none" stroke="#34594e" stroke-width="1.25" stroke-linejoin="round"/><circle cx="45" cy="28" r="2.5" fill="#a3442e"/></svg></div><div><span class="index">02 / ordnen</span><h3>Excel-Automatisierung</h3><p>Wiederkehrende Tabellenarbeit reduzieren.</p><small>Listen zusammenführen, Berichte erstellen</small></div></article><article class="service"><div class="service-mark"><svg viewBox="0 0 90 56" aria-hidden="true"><path d="M15 10H51V47H15ZM39 4H75V41H39M46 15H68M46 23H68M46 31H61" fill="none" stroke="#34594e" stroke-width="1.25" stroke-linejoin="round"/><circle cx="68" cy="31" r="2.5" fill="#a3442e"/></svg></div><div><span class="index">03 / transformieren</span><h3>Dokumentenautomatisierung</h3><p>Informationen aus PDFs und E-Mails nutzbar machen.</p><small>Auftragsbestätigungen, Preislisten</small></div></article><article class="service"><div class="service-mark"><svg viewBox="0 0 90 56" aria-hidden="true"><path d="M10 10L45 28L10 46M80 10L45 28L80 46M45 5V51M35 28A10 10 0 1 0 55 28A10 10 0 1 0 35 28" fill="none" stroke="#34594e" stroke-width="1.25" stroke-linejoin="round"/><circle cx="45" cy="28" r="2.5" fill="#a3442e"/></svg></div><div><span class="index">04 / fokussieren</span><h3>KI-Lösungen</h3><p>KI dort einsetzen, wo sie einen konkreten Nutzen bringt.</p><small>Wissenssuche, Spracheingabe, Klassifizierung</small></div></article><article class="service"><div class="service-mark"><svg viewBox="0 0 90 56" aria-hidden="true"><path d="M12 20L45 3L78 20L45 37ZM12 20V35L45 52L78 35V20M45 37V52" fill="none" stroke="#34594e" stroke-width="1.25" stroke-linejoin="round"/><circle cx="45" cy="28" r="2.5" fill="#a3442e"/></svg></div><div><span class="index">05 / konstruieren</span><h3>Individualsoftware</h3><p>Passende Anwendungen für individuelle Abläufe entwickeln.</p><small>Portale, Erfassungsmasken, Projektübersichten</small></div></article><article class="service"><div class="service-mark"><svg viewBox="0 0 90 56" aria-hidden="true"><path d="M8 10H30V46H8ZM60 10H82V46H60M30 20H60M60 36H30" fill="none" stroke="#34594e" stroke-width="1.25" stroke-linejoin="round"/><circle cx="45" cy="28" r="2.5" fill="#a3442e"/></svg></div><div><span class="index">06 / vernetzen</span><h3>Schnittstellen</h3><p>Bestehende Programme und Datenquellen verbinden.</p><small>ERP/CRM-Abgleich, Dateiimport</small></div></article></div><div class="service-footer" hidden><p>Die Leistungsfelder greifen ineinander. Welche Kombination sinnvoll ist, ergibt sich aus Ihrer konkreten Aufgabe.</p><a class="secondary" href="#kontakt">Über Ihren Ablauf sprechen</a></div><div class="cp-panel" id="cp-panel"><div class="cp-grid"><article class="cp-service"><figure class="cp-art"><svg viewBox="0 0 134 64" aria-hidden="true" focusable="false"><g fill="none" stroke="#34594e" stroke-width=".95" stroke-linejoin="round" stroke-linecap="round"><path d='M9 22C35 2 3 66 40 44S18 12 40 17' fill='none'/><path d='M79 12V28H100V44H122' fill='none'/><circle cx='79' cy='12' r='3' fill='#dce1d4'/><circle cx='100' cy='28' r='3' fill='#dce1d4'/><circle cx='122' cy='44' r='3' fill='#dce1d4'/><path d="M60 32H72M68 28L72 32L68 36" stroke="#a3442e" stroke-width="1.5"/></g></svg><figcaption>Entwirren</figcaption></figure><div class="cp-copy"><h3>Prozessdigitalisierung</h3><p class="cp-question">Arbeit sollte nicht an Übergaben hängen bleiben.</p><p>Abläufe vereinfachen und Zuständigkeiten sichtbar machen.</p><p class="cp-examples">Reklamationen · Montageprotokolle · Freigaben</p><a class="cp-link" href="leistungen-vorschau.html#prozessdigitalisierung" aria-label="Möglichkeiten der Prozessdigitalisierung entdecken" data-future-url="/leistungen/prozessdigitalisierung/">Möglichkeiten entdecken <span aria-hidden="true">↗</span></a></div></article><article class="cp-service"><figure class="cp-art"><svg viewBox="0 0 134 64" aria-hidden="true" focusable="false"><g fill="none" stroke="#34594e" stroke-width=".95" stroke-linejoin="round" stroke-linecap="round"><g transform='translate(7 9) rotate(-8 15 16)'><rect width='30' height='30' fill='#ded0bb'/><path d='M0 10H30M0 20H30M10 0V30M20 0V30'/></g><g transform='translate(20 20) rotate(7 15 16)'><rect width='30' height='30' fill='#faf7ef'/><path d='M0 10H30M0 20H30M10 0V30M20 0V30'/></g><rect x='79' y='9' width='46' height='41' fill='#dce1d4'/><path d='M79 20H125M79 30H125M79 40H125M94 9V50M109 9V50'/><path d='M80 10H124V19H80Z' fill='#89967e'/><path d="M60 32H72M68 28L72 32L68 36" stroke="#a3442e" stroke-width="1.5"/></g></svg><figcaption>Ordnen</figcaption></figure><div class="cp-copy"><h3>Excel-Automatisierung</h3><p class="cp-question">Zeit sollte in Entscheidungen fließen, nicht in Tabellenpflege.</p><p>Daten zusammenführen und wiederkehrende Arbeit automatisieren.</p><p class="cp-examples">Listenabgleich · Angebote · Berichte</p><a class="cp-link" href="leistungen-vorschau.html#excel-automatisierung" aria-label="Möglichkeiten der Excel-Automatisierung entdecken" data-future-url="/leistungen/excel-automatisierung/">Möglichkeiten entdecken <span aria-hidden="true">↗</span></a></div></article><article class="cp-service"><figure class="cp-art"><svg viewBox="0 0 134 64" aria-hidden="true" focusable="false"><g fill="none" stroke="#34594e" stroke-width=".95" stroke-linejoin="round" stroke-linecap="round"><rect x='8' y='8' width='27' height='39' fill='#ded0bb'/><rect x='21' y='13' width='27' height='39' fill='#faf7ef'/><path d='M26 22H42M26 28H42M26 34H39'/><rect x='79' y='12' width='47' height='38' fill='#faf7ef'/><path d='M79 22H126M79 35H126M102 22V50'/><rect x='103' y='36' width='22' height='13' fill='#ded0bb'/><path d='M106 42H122' stroke='#a3442e'/><path d="M60 32H72M68 28L72 32L68 36" stroke="#a3442e" stroke-width="1.5"/></g></svg><figcaption>Transformieren</figcaption></figure><div class="cp-copy"><h3>Dokumentenautomatisierung</h3><p class="cp-question">Informationen sollten nicht in Dokumenten stecken bleiben.</p><p>Inhalte aus PDFs und E-Mails erfassen, vergleichen und weiterverarbeiten.</p><p class="cp-examples">Auftragsbestätigungen · Preislisten · Ausschreibungen</p><a class="cp-link" href="leistungen-vorschau.html#dokumentenautomatisierung" aria-label="Möglichkeiten der Dokumentenautomatisierung entdecken" data-future-url="/leistungen/dokumentenautomatisierung/">Möglichkeiten entdecken <span aria-hidden="true">↗</span></a></div></article><article class="cp-service"><figure class="cp-art"><svg viewBox="0 0 134 64" aria-hidden="true" focusable="false"><g fill="none" stroke="#34594e" stroke-width=".95" stroke-linejoin="round" stroke-linecap="round"><g fill='#ded0bb'><circle cx='10' cy='10' r='3'/><circle cx='26' cy='19' r='3'/><circle cx='40' cy='9' r='3'/><circle cx='16' cy='37' r='3'/><circle cx='34' cy='46' r='3'/><circle cx='43' cy='30' r='3'/></g><path d='M49 10L78 25M49 48L78 35' stroke-dasharray='2 3'/><ellipse cx='85' cy='30' rx='8' ry='23' fill='#dce1d4'/><path d='M93 30H114'/><circle cx='118' cy='30' r='5' fill='#a3442e'/><path d="M60 32H72M68 28L72 32L68 36" stroke="#a3442e" stroke-width="1.5"/></g></svg><figcaption>Fokussieren</figcaption></figure><div class="cp-copy"><h3>KI-Lösungen</h3><p class="cp-question">Technologie sollte Menschen beim Denken unterstützen.</p><p>Mit KI relevante Informationen finden, strukturieren und auswerten – mit nachvollziehbarer Prüfung.</p><p class="cp-examples">Wissensassistenten · Spracheingabe · Klassifizierung</p><a class="cp-link" href="leistungen-vorschau.html#ki-loesungen" aria-label="Möglichkeiten der KI-Lösungen entdecken" data-future-url="/leistungen/ki-loesungen/">Möglichkeiten entdecken <span aria-hidden="true">↗</span></a></div></article><article class="cp-service"><figure class="cp-art"><svg viewBox="0 0 134 64" aria-hidden="true" focusable="false"><g fill="none" stroke="#34594e" stroke-width=".95" stroke-linejoin="round" stroke-linecap="round"><g fill='#ded0bb'><path d='M8 16L25 6L42 16L25 26ZM8 16V23L25 33L42 23V16'/><path d='M21 39L38 29L55 39L38 49ZM21 39V46L38 56L55 46V39'/></g><path d='M79 19L102 6L125 19L102 32ZM79 19V41L102 54L125 41V19M102 32V54' fill='#dce1d4'/><path d='M89 25V41L98 46V30Z' fill='#faf7ef'/><path d="M60 32H72M68 28L72 32L68 36" stroke="#a3442e" stroke-width="1.5"/></g></svg><figcaption>Konstruieren</figcaption></figure><div class="cp-copy"><h3>Individualsoftware</h3><p class="cp-question">Werkzeuge sollten zur Arbeit passen, nicht umgekehrt.</p><p>Anwendungen für individuelle Anforderungen entwickeln.</p><p class="cp-examples">Kundenportale · Projektübersichten · Erfassungsmasken</p><a class="cp-link" href="leistungen-vorschau.html#individualsoftware" aria-label="Möglichkeiten der Individualsoftware entdecken" data-future-url="/leistungen/individualsoftware/">Möglichkeiten entdecken <span aria-hidden="true">↗</span></a></div></article><article class="cp-service"><figure class="cp-art"><svg viewBox="0 0 134 64" aria-hidden="true" focusable="false"><g fill="none" stroke="#34594e" stroke-width=".95" stroke-linejoin="round" stroke-linecap="round"><rect x='5' y='9' width='24' height='34' fill='#ded0bb'/><rect x='38' y='15' width='19' height='34' fill='#faf7ef'/><path d='M10 17H24M10 24H24M43 23H52M43 30H52'/><rect x='80' y='9' width='19' height='38' fill='#dce1d4'/><rect x='109' y='9' width='19' height='38' fill='#dce1d4'/><path d='M99 19H109M109 37H99' stroke='#a3442e'/><path d="M60 32H72M68 28L72 32L68 36" stroke="#a3442e" stroke-width="1.5"/></g></svg><figcaption>Vernetzen</figcaption></figure><div class="cp-copy"><h3>Schnittstellen</h3><p class="cp-question">Informationen sollten nur einmal erfasst werden müssen.</p><p>Bestehende Programme und Datenquellen verbinden und Informationen gezielt übertragen.</p><p class="cp-examples">ERP/CRM-Abgleich · Dateiimport · Statusabgleich</p><a class="cp-link" href="leistungen-vorschau.html#schnittstellen" aria-label="Möglichkeiten der Schnittstellen entdecken" data-future-url="/leistungen/schnittstellen/">Möglichkeiten entdecken <span aria-hidden="true">↗</span></a></div></article></div><div class="cp-bridge"><div><h3>Nicht die Technologie entscheidet über die Lösung, sondern Ihre Aufgabe.</h3><p>Oft greifen mehrere Leistungsfelder ineinander. Wie aus einer alltäglichen Herausforderung eine neue Art der Softwarebedienung entstehen kann, zeigt das folgende Beispiel.</p><a class="cp-link" href="#praxis">Eine Lösung selbst erleben <span aria-hidden="true">↓</span></a><br><a class="cp-link" href="#arbeitsweise">Die Arbeitsweise selbst entdecken <span aria-hidden="true">↓</span></a></div><div class="cp-route"><h3>Noch nicht sicher, wo Sie anfangen sollen?</h3><p>Im kostenlosen Erstgespräch ordnen wir gemeinsam Ihren Arbeitsablauf ein.</p><a class="action" href="#kontakt">Über Ihren Ablauf sprechen</a></div></div></div></div></section>
 <section class="section proof-band pplus" id="praxis"><div class="wrap"><div class="p-head"><div><p class="index">02 / Aus der Praxis</p><h2>Vom Besuchsbericht zur gemeinsamen Kundenakte.</h2></div><div><p class="p-lead">Wie Informationen aus dem Vertrieb zu einer gemeinsamen Arbeitsgrundlage werden können.</p></div></div><div class="p-composition"><div class="p-editorial"><p class="index">Ausgangslage</p><h3>Menschen denken nicht in Formularfeldern.</h3><p>Informationen entstehen im Gespräch, bei der Beobachtung und während der täglichen Arbeit. Um sie digital nutzbar zu machen, müssen Menschen sie häufig nachträglich erfassen und strukturieren.</p><div class="p-why"><p class="index">Die Idee</p><h3>Was wäre, wenn Software einfach zuhört?</h3><p>Ein dialogbasierter Assistent führt durch die Erfassung, fragt gezielt nach und überführt die Antworten in strukturierte Informationen. Wie das funktioniert, zeigt das Beispiel eines Besuchsberichts.</p></div><a class="cp-link" href="praxis-vorschau.html">Projektgeschichte vertiefen ↗</a></div><figure class="p-figure"><div class="p-artifact p-inline"><div class="p-handset-group"><div class="p-phone"><div class="p-phone-top"><span></span></div><div class="p-voice-head"><strong>Gespräch</strong><button type="button" id="p-expand" aria-expanded="false" aria-label="Demo vergrößern">⤢</button></div><div class="p-orb" aria-hidden="true"><svg viewBox="0 0 100 100"><g fill="none" stroke="#edf2df" stroke-width=".7" opacity=".42"><ellipse cx="50" cy="50" rx="33" ry="17" transform="rotate(-36 50 50)"/><ellipse cx="50" cy="50" rx="33" ry="17" transform="rotate(36 50 50)"/><ellipse cx="50" cy="50" rx="22" ry="34"/></g><circle cx="50" cy="50" r="3" fill="#e7edda" opacity=".8"/></svg></div><strong class="p-voice-state" id="p-voice-state">Bereit</strong><div id="p-conversation" hidden><p class="p-feedback" id="p-feedback" role="status" aria-live="polite"></p><span class="p-recordtype">ASSISTENT · <span id="p-step">1 / 4</span></span><p id="p-question" aria-live="polite"></p><form id="p-answer-form"><label class="p-sr-only" for="p-answer">Ihre Antwort</label><input id="p-answer" maxlength="160" required autocomplete="off" aria-describedby="p-input-hint"><small id="p-input-hint" class="p-input-hint"></small><button type="submit" class="p-phone-action">Übernehmen ↗</button></form><button type="button" class="p-example" id="p-example">Beispielantwort</button><button type="button" class="p-end" id="p-end">Pausieren</button></div><div id="p-idle"><div class="p-entry"><button class="p-phone-action" type="button" id="p-open-report">Gespräch starten ↗</button><svg class="p-entry-frame" viewBox="0 0 160 54" preserveAspectRatio="none" aria-hidden="true"><path d="M37 1.6 C73 .8 119 2.2 148 1.8 Q158 1.5 158.3 10 C159 20 157.8 35 158 44 Q158 52 148 52.3 C105 53 56 51.1 12 52.5 Q1.6 52.8 1.8 44 C2.4 30 .9 18 2.1 10 Q3.3 1.4 14 2 L40 1.5" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></div></div></div><div class="p-entry-note" id="p-entry-note"><svg viewBox="0 0 34 31" aria-hidden="true"><path d="M32 27C18 29 7 22 11 4 M4 12Q8 7 12 3L18 11" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg><button type="button" id="p-start">Hier ausprobieren</button></div></div><div class="p-desktop"><div class="p-appbar"><strong>Kundenakte</strong><span>BEISPIELDATEN</span></div><div class="p-screen"><div class="p-screenhead"><div><small>FIKTIVER KUNDE · K-017</small><h3>Musterbetrieb</h3></div><span class="p-tag" id="p-count">0 / 4</span></div><h4 class="p-form-title">Besuchsbericht</h4><div class="p-live-fields"><div class="p-live-field" id="p-field-0"><div class="p-field-label"><span>Besuchsdatum</span><button type="button" class="p-edit" data-p-edit="0" aria-label="Besuchsdatum korrigieren" hidden>Ändern</button></div><div class="p-field-value" id="p-value-0" role="textbox" aria-readonly="true" aria-label="Besuchsdatum">Noch offen</div></div><div class="p-live-field" id="p-field-1"><div class="p-field-label"><span>Gesprächspartner</span><button type="button" class="p-edit" data-p-edit="1" aria-label="Gesprächspartner korrigieren" hidden>Ändern</button></div><div class="p-field-value" id="p-value-1" role="textbox" aria-readonly="true" aria-label="Gesprächspartner">Noch offen</div></div><div class="p-live-field" id="p-field-2"><div class="p-field-label"><span>Gesprächsanlass</span><button type="button" class="p-edit" data-p-edit="2" aria-label="Gesprächsanlass korrigieren" hidden>Ändern</button></div><div class="p-field-value" id="p-value-2" role="textbox" aria-readonly="true" aria-label="Gesprächsanlass">Noch offen</div></div><div class="p-live-field" id="p-field-3"><div class="p-field-label"><span>Nächster Schritt</span><button type="button" class="p-edit" data-p-edit="3" aria-label="Nächster Schritt korrigieren" hidden>Ändern</button></div><div class="p-field-value" id="p-value-3" role="textbox" aria-readonly="true" aria-label="Nächster Schritt">Noch offen</div></div></div><div class="p-insight" id="p-insight" hidden><span class="p-recordtype">Bericht · zur Prüfung</span><strong>Alle vier Angaben erfasst.</strong><p>Prüfen Sie den Bericht. Einzelne Antworten lassen sich über „Ändern“ korrigieren.</p></div><p class="p-status" id="p-status" role="status" aria-live="polite"></p><button class="p-reset" type="button" id="p-reset" hidden>Beispiel zurücksetzen</button></div></div><svg class="p-flow" viewBox="0 0 32 30" aria-hidden="true"><path d="M1 15H29M23 9L29 15L23 21" stroke="#a3442e" stroke-width="1.5" fill="none"/></svg></div><figcaption class="p-demo-caption"><span class="p-demo-label"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M4 3L15 10L10 11L8 16Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M13 3L16 1M16 6H19" stroke="currentColor" stroke-width="1.3"/></svg> Interaktive Live-Demo</span><span class="p-demo-mode">Geführtes Textbeispiel</span></figcaption></figure></div><div class="p-functions"><article><span class="index">01 / Erfassen</span><h3>Natürlich berichten.</h3><p>Informationen so festhalten, wie sie im Arbeitsalltag entstehen.</p></article><article><span class="index">02 / Strukturieren</span><h3>Ordnung entsteht.</h3><p>Aus Antworten werden strukturierte Informationen.</p></article><article><span class="index">03 / Prüfen</span><h3>Gezielt weiterarbeiten.</h3><p>Die Angaben prüfen und als Arbeitsgrundlage nutzen.</p></article></div><div class="p-outcome"><div><p class="index">Angestrebte Wirkung</p><h3>Weniger verteilte Informationen. Mehr Überblick.</h3></div><p>Entscheidend ist nicht die Software allein, sondern wie sie die tägliche Arbeit unterstützt. Im nächsten Abschnitt können Sie selbst nachvollziehen, wie aus einem konkreten Problem ein digitales Werkzeug entsteht.<br><a class="cp-link" href="#arbeitsweise">Vom Problem zum Werkzeug ↓</a></p></div></div></section>
 <section class="section story" id="arbeitsweise"><div class="wrap"><div class="intro"><div><p class="index">03 / Arbeitsweise</p><h2>Vom Problem zum passenden Werkzeug.</h2></div><p>Ich untersuche gemeinsam mit Ihnen, wie Ihre Arbeit funktioniert. Daraus entwickeln wir Lösungen, die vorhandene Möglichkeiten sinnvoll verbinden.</p></div>
@@ -466,20 +448,19 @@ body{background:#f3ebde}.study{max-width:none;margin:0}.wrap{max-width:1200px}.r
 <g id="m4-token" class="m4-letter" transform="translate(75 78)" role="button" tabindex="0" aria-label="Kundenanfrage öffnen"><rect class="mail-hit" x="-36" y="-30" width="72" height="60" rx="4" fill="transparent"/><g class="mail-face"><rect x="-23" y="-15" width="46" height="30" rx="2" fill="#faf7ef" stroke="#803522" stroke-width="1.7"/><path d="M-23 -15L0 2L23 -15" fill="none" stroke="#803522" stroke-width="1.5"/><circle class="notice-dot" cx="23" cy="-15" r="5" fill="#a3442e"/></g></g>
 </svg><p id="m4-ticker" class="m4-ticker" aria-hidden="true"></p><p id="m4-live" class="m4-vh" aria-live="polite" aria-atomic="true"></p><p class="m4-annotation" id="m4-annotation">↳ Michael hat eine Anfrage vorbereitet. Klicken Sie auf seinen Brief.</p></div>
 <div class="m4-editorial"><p class="m4-kicker" id="m4-kicker">Eine kleine Anfrage</p><h3 id="m4-title" tabindex="-1">120 Bauteile. Eine einfache Frage.</h3><p id="m4-text">Michael braucht 120 beschichtete Bauteile B-17. Anna möchte ihm eine verlässliche Auskunft geben.</p>
-<div id="m4-mail" class="m4-mail"><span class="m4-mail-state" id="m4-mail-state">Neue Nachricht</span><span class="m4-mail-from" id="m4-mail-from">Michael → Anna</span><p id="m4-mail-body">Hallo Anna, könnt ihr uns wieder 120 beschichtete Bauteile B-17 liefern?</p></div>
-<div id="m4-reply" class="m4-mail m4-reply" hidden><span class="m4-mail-state">Antwort</span><span class="m4-mail-from">Michael → Anna</span><p id="m4-reply-body"></p></div>
+<ol id="m4-inbox" class="m4-inbox" hidden aria-label="Mail-Verlauf"></ol>
 <div id="m4-voice" class="m4-voice" hidden aria-hidden="true"><span id="m4-voice-who"></span><p id="m4-voice-q"></p></div>
 <ol id="m4-findings" class="m4-findings" hidden><li><b>Der Farbton fehlte.</b></li><li><b>Jede Prüfung läuft einzeln über Anna.</b></li><li><b>Der verfügbare Bestand zeigt sich erst am Ende.</b></li></ol>
 <div id="m4-reqs" class="m4-reqs" hidden><div><span><i>1</i> Thomas</span><b>Farbton und Menge gleich mit der Anfrage erfassen</b></div><div><span><i>2</i> Anna</span><b>Technik und Bestand gleichzeitig anstoßen</b></div><div><span><i>3</i> Julia</span><b>Ergebnisse mit dem verfügbaren Bestand bündeln</b></div></div>
 
 
-<div id="m4-tool" class="m4-tool" hidden><p class="m4-tool-head"><span>Anfragekoordination · vorbereitete Anfrage für Anna</span></p><fieldset class="m4-ask" id="m4-ask"><legend id="m4-ask-q">Michaels Anfrage</legend><div class="m4-seg" role="group" aria-label="Oberfläche"><button type="button" data-f="anthrazit" aria-pressed="true">Anthrazit · RAL 7016</button><button type="button" data-f="beige" aria-pressed="false">Beige · RAL 1001</button></div><div class="m4-seg" role="group" aria-label="Stückzahl"><button type="button" data-q="60" aria-pressed="false">60 Stück</button><button type="button" data-q="120" aria-pressed="true">120 Stück</button><button type="button" data-q="200" aria-pressed="false">200 Stück</button></div><button type="button" class="m4-primary" id="m4-ask-run">Testlauf starten →</button></fieldset><dl><div><dt>Anfrage</dt><dd id="m4-t-req">B-17 · 120 Stück · RAL 7016</dd></div><div><dt>Pflichtangaben</dt><dd id="m4-t-complete">vollständig</dd></div><div><dt>Ausführung · Thomas</dt><dd id="m4-t-tech">Prüfauftrag offen</dd></div><div><dt>Bestand · Julia</dt><dd id="m4-t-stock">Prüfauftrag offen</dd></div><div><dt>Beschaffung</dt><dd id="m4-t-gap">wird ermittelt</dd></div><div><dt>Entscheidung</dt><dd id="m4-t-dec">Anna</dd></div></dl></div>
+
 
 <p id="m4-note" class="m4-note" hidden></p>
-<details id="m4-thread" class="m4-thread" hidden><summary>Bisherige Nachrichten (<span id="m4-thread-n">0</span>)</summary><ol id="m4-thread-list"></ol></details>
-<div class="m4-steprow"><span id="m4-step-count" class="m4-step-count"></span></div><p class="m4-scene-hint" id="m4-scene-hint"></p>
+
+<div class="m4-steprow"><span id="m4-step-count" class="m4-step-count"></span><button type="button" id="m4-skip" class="m4-ghost" hidden>Alles sofort zeigen ↠</button></div><p class="m4-scene-hint" id="m4-scene-hint"></p>
 <div id="m4-action-area"><button type="button" id="m4-action" class="m4-primary">Anfrage öffnen →</button><button type="button" id="m4-undo" class="m4-secondary" hidden>Baustein wieder herausnehmen</button></div></div></div>
-<div id="m4-impact" class="m4-impact" hidden><p class="m4-kicker">Die Wirkung</p><h3 tabindex="-1" id="m4-impact-title">Weniger Hinterherlaufen. Früher Klarheit.</h3><div class="m4-benefits"><div><b>Für Ihre Kunden</b><p>Früh eine verlässliche Auskunft über Ausführung und Menge. Keine Lieferzusage, sondern Klarheit.</p></div><div><b>Für Ihr Team</b><p>Weniger Weiterleiten. Thomas und Julia prüfen, Anna entscheidet.</p></div><div><b>Für Ihren Betrieb</b><p>Weniger vermeidbare Koordination. Das ERP bleibt, wie es ist.</p></div></div><p class="m4-conclusion">Gute Software verändert nicht nur Systeme. Sie verbessert Arbeit.</p><p class="m4-next-step">Wer ist bei Ihnen die Anna? <a href="#kontakt">Im Erstgespräch schauen wir gemeinsam auf einen Ihrer Abläufe →</a></p><div class="m4-compare"><button class="m4-secondary" type="button" id="m4-compare" aria-pressed="false">Ursprüngliche Wege zeigen</button><button class="m4-secondary" type="button" id="m4-edit">Selbst durchspielen: Farbe und Menge ändern</button></div></div>
+<div id="m4-impact" class="m4-impact" hidden><p class="m4-kicker">Die Wirkung</p><h3 tabindex="-1" id="m4-impact-title">Weniger Hinterherlaufen. Früher Klarheit.</h3><div class="m4-benefits"><div><b>Für Ihre Kunden</b><p>Früh eine verlässliche Auskunft über Ausführung und Menge. Keine Lieferzusage, sondern Klarheit.</p></div><div><b>Für Ihr Team</b><p>Weniger Weiterleiten. Thomas und Julia prüfen, Anna entscheidet.</p></div><div><b>Für Ihren Betrieb</b><p>Weniger vermeidbare Koordination. Das ERP bleibt, wie es ist.</p></div></div><p class="m4-conclusion">Gute Software verändert nicht nur Systeme. Sie verbessert Arbeit.</p><p class="m4-next-step">Wer ist bei Ihnen die Anna? <a href="#kontakt">Im Erstgespräch schauen wir gemeinsam auf einen Ihrer Abläufe →</a></p><div class="m4-compare"><button class="m4-secondary" type="button" id="m4-compare" aria-pressed="false">Ursprüngliche Wege zeigen</button></div></div>
 <div class="m4-footer"><span>Fiktives Arbeitsbeispiel · lokale Simulation, keine echte ERP-Anbindung</span><button type="button" class="m4-secondary" id="m4-reset">Neu beginnen</button></div></div>
 <div class="m3-summary"><div><strong>Verstehen.</strong><p>Die gewachsene Arbeitswelt und ihre Zusammenhänge gemeinsam erkunden.</p></div><div><strong>Konzipieren.</strong><p>Bestehende Abläufe neu denken und passende digitale Bausteine kombinieren.</p></div><div><strong>Umsetzen.</strong><p>Die Wirkung im Arbeitsalltag erleben und die Lösung weiterentwickeln.</p></div></div></div></section>
 <section class="pricing wrap" id="preise"><p class="label">Weiterentwickeln / Transparenter Einstieg</p><h2>Schritt für Schritt investieren.</h2><p class="lead">Wir vereinbaren Ziel, Kapazität und Zeitraum für einen Entwicklungsabschnitt. Innerhalb dieses Rahmens können wir Prioritäten anpassen. Nach dem Review entscheiden Sie, ob und wie es weitergeht.</p><ol class="price-list"><li><h3>Kennenlernen</h3><strong>Kostenlos</strong><span class="duration">30 Minuten</span><p>Gemeinsam klären, ob ich Ihnen helfen kann.</p></li><li><h3>Potenzialanalyse</h3><strong>650 €</strong><span class="duration">½–1 Arbeitstag</span><p>Problem, Nutzen und sinnvolle nächste Schritte untersuchen.</p></li><li><h3>Micro-Sprint</h3><strong>2.600 €</strong><span class="duration">ca. 3 Arbeitstage</span><p>Einen kleinen Baustein entwickeln oder ausprobieren.</p></li><li><h3>Compact-Sprint</h3><strong>5.200 €</strong><span class="duration">ca. 1 Arbeitswoche</span><p>Zusammenhängende priorisierte Funktionen bearbeiten.</p></li><li><h3>Full-Sprint</h3><strong>9.750 €</strong><span class="duration">2 volle Arbeitswochen</span><p>Fokussierte Individualentwicklung mit gemeinsamem Review.</p></li></ol><p class="note">Preise netto zzgl. Umsatzsteuer. Festpreis je vereinbartem Entwicklungsabschnitt, kein garantierter Gesamtpreis für eine vollständige Software. Arbeitsdauer ist keine garantierte Kalenderfrist. Hosting, externe Lizenzen und Verbrauch separat.</p><a class="action" href="#kontakt">Kostenlos kennenlernen ↗</a></section><section class="section profile-band" id="person"><div class="wrap"><div class="profile"><section class="person wrap" id="profile-content"><img src="../../bilder/florian.jpg" alt="Florian Kratzer" width="180" height="225"><div><p class="label">Persönlich / Weiterentwickeln</p><h2>Wer hinter Ihrer Software steht.</h2><p>Mich interessiert nicht nur, ob Software technisch funktioniert, sondern auch, wie sie sich in den Alltag der Menschen einfügt. Mein Hintergrund verbindet interaktive Medien, Projekt- und Prozessmanagement und Softwareentwicklung.</p><p class="personal-copy">Wir arbeiten persönlich und in überschaubaren Entwicklungsabschnitten. Sie können früh ausprobieren, was entsteht, und entscheiden nach jedem Abschnitt, wie es weitergeht.</p></div></section></div><div class="faq"><p class="index">Häufige Fragen</p><details><summary>Brauche ich bereits ein fertiges Konzept?</summary><p>Nein. Im Erstgespräch können wir gemeinsam klären, welcher Ablauf verbessert werden soll und welcher Einstieg sinnvoll ist.</p></details><details><summary>Muss ich mich auf mehrere Sprints festlegen?</summary><p>Nein. Nach jedem vereinbarten Entwicklungsabschnitt entscheiden Sie, ob und wie es weitergeht.</p></details><details><summary>Ist der Festpreis der Preis für die gesamte Software?</summary><p>Nein. Der Festpreis gilt für den vereinbarten Entwicklungsabschnitt mit Ziel, Kapazität und Dauer.</p></details></div></div></section>
@@ -524,6 +505,9 @@ const GROUPS=[
  {end:9,t:"150 im Lager.",x:"Klingt nach genug. Ist es nicht.",b:"Zurück zu Anna →"},
  {end:10,t:"100 von 120.",x:"Elf Nachrichten später hat Anna alle Antworten. Michael hat noch keine.",b:"Was ist hier passiert? →"}];
 const groupOf=i=>GROUPS.findIndex(g=>g.end>=i);
+// Betreffzeilen: an jeder Weiterleitung und Antwort wächst der Kopf (WG:/RE:), so wie im echten Postfach
+const BASE="Anfrage B-17, 120 Stück";
+const PRE=["","WG: ","RE: WG: ","RE: ","RE: RE: ","WG: RE: RE: ","RE: WG: RE: RE: ","WG: RE: WG: RE: RE: ",null,null,"RE: WG: RE: WG: RE: RE: "];
 const WORD=["Null","Ein","Zwei","Drei","Vier","Fünf","Sechs","Sieben","Acht","Neun","Zehn","Elf","Zwölf"];
 const annaCount=i=>OLD.slice(0,i+1).filter(s=>s[2]==="anna").length;
 // Konzipieren: Das Team benennt die Ursachen selbst (Marke 1–3)
@@ -543,7 +527,7 @@ function whatIf(r){const neu=r.f!=="anthrazit",knapp=r.q>100;
  if(knapp)return["Der Engpass ist sofort sichtbar.","100 aus dem Lager, "+(r.q-100)+" in Beschaffung. Anna weiß es, bevor sie antwortet, nicht erst nach elf Nachrichten.","Gut zu wissen. Dann planen wir in zwei Lieferungen."];
  return["Alles da, eine Antwort.","Ausführung bekannt, Bestand reicht. Kein Hin und Her: Anna kann sofort antworten.","Perfekt, dann bestellen wir."]}
 const SECOND={q:60,f:"beige"};
-let slide=0,phase="invite",mail=-1,target=-1,built=false,compare=false,gen=0,running=false,geo=false,lockUntil=0,voice=0,cur={...STD},sel={...STD},whatifs=0,free=false;
+let playing=false,inbox="",slide=0,phase="invite",mail=-1,target=-1,built=false,compare=false,gen=0,running=false,geo=false,lockUntil=0,voice=0,cur={...STD},sel={...STD},whatifs=0,free=false;
 const later=ms=>new Promise(r=>setTimeout(r,RM.matches?0:ms));
 const live=t=>{$("m4-live").textContent=t};
 // ---------- Geometrie: Welt ↔ Modell ----------
@@ -615,39 +599,35 @@ const T={
  epilog:["Epilog","Eine Woche später.","100 Bauteile sind in Fertigung, 20 in der Beschaffung. Das Beige-Muster liegt bei Thomas.","↳ Dieselbe Arbeitswelt. Nur ruhiger."]};
 const CHAPTER=[["01 / Verstehen","Gemeinsam verstehen, was passiert"],["02 / Konzipieren","Gemeinsam herausfinden, wo es hakt"],["03 / Umsetzen","Ausprobieren und einführen"]];
 function setText(k){const [a,b,c,d]=T[k];$("m4-kicker").textContent=a;$("m4-title").textContent=b;$("m4-text").textContent=c;$("m4-text").hidden=!c;$("m4-annotation").textContent=d}
-function setMail(state,from,body,arrived){$("m4-mail-state").textContent=state;$("m4-mail-from").textContent=from;$("m4-mail-body").textContent=body;$("m4-mail").classList.toggle("arrived",!!arrived);$("m4-ticker").textContent=body?from+": "+body:from}
+// Postfach: neueste Nachricht offen, ältere als Kopfzeile mit Betreff
+function post(from,to,pre,base,body,cls){const ol=$("m4-inbox");ol.querySelectorAll("li.new").forEach(l=>l.classList.remove("new"));
+ const li=document.createElement("li");li.className="new"+(cls?" "+cls:"");
+ const h=document.createElement("p");h.className="m4-mh";const b=document.createElement("b");b.textContent=from+" → "+to;const sp=document.createElement("span");
+ if(pre){const em=document.createElement("em");em.textContent=pre;sp.appendChild(em)}sp.appendChild(document.createTextNode(base));h.append(b,sp);
+ const m=document.createElement("p");m.className="m4-mb";m.textContent=body;li.append(h,m);ol.appendChild(li);fit()}
+// neueste Mail im Fenster: unten bündig, bei langen Mails oben bündig
+function fit(){const ol=$("m4-inbox"),li=ol.lastElementChild;if(!li||ol.hidden)return;ol.scrollTop=li.offsetHeight>ol.clientHeight?li.offsetTop:li.offsetTop+li.offsetHeight+6-ol.clientHeight}
+function postOld(i){const e=OLD[i],sys=PRE[i]===null;post(NAME[e[1]],NAME[e[2]],sys?"":PRE[i],sys?(e[1]==="erp"?"Ergebnis Bestandsabfrage":"ERP-Abfrage"):BASE,e[5],sys?"sys":"")}
+function oldInbox(upto){$("m4-inbox").innerHTML="";inbox="old";for(let i=0;i<=upto;i++)postOld(i)}
 function gapTag(text){const g=$("m4-gap-tag"),t=g.querySelector("text"),r=g.querySelector("rect");t.textContent=text;let w=118;try{w=t.getBBox().width+18}catch(e){}r.setAttribute("x",String(-w/2));r.setAttribute("width",String(w));g.setAttribute("transform","translate(372 350)")}
 // Werkzeugkarte: zeigt, was die Koordination für Anna vorbereitet
-function tool(r,stage){const {q,f}=r,std=f==="anthrazit",set=(id,v,flash)=>{const el=$(id);if(el.textContent!==v){el.textContent=v;if(flash&&!RM.matches){el.classList.remove("changed");void el.offsetWidth;el.classList.add("changed")}}};
- set("m4-t-req","B-17 · "+q+" Stück · "+RAL(f)+(std?"":" (neu)"),true);set("m4-t-complete","vollständig");
- set("m4-t-tech",stage<1?"noch nicht geprüft":stage<2?"Prüfauftrag offen":std?"Thomas: machbar":"Thomas: Muster nötig, Zusage offen",true);
- set("m4-t-stock",stage<1?"noch nicht geprüft":stage<2?"Prüfauftrag offen":"Julia: "+Math.min(q,100)+" von "+q+" verfügbar",true);
- set("m4-t-gap",stage<1?"–":stage<2?"wird ermittelt":q>100?(q-100)+" Stück":"keine",true);
- set("m4-t-dec",stage<1?"–":stage<3?"Anna, nach beiden Prüfungen":"Anna hat geantwortet",true);
- $("m4-tool").dataset.stage=String(stage)}
-function askUI(){const open=slide===2&&free&&(phase==="done"||phase==="nextdone"),first=slide===2&&phase==="tool",busy=running;
- $("m4-ask").dataset.mode=open?"open":slide===2&&!free?"first":"locked";
- $("m4-ask-q").textContent=open?"Und wenn Michael anders angefragt hätte?":first||isStd(cur)?"Michaels Anfrage":"Michaels zweite Anfrage";
- $("m4-ask").querySelectorAll("[data-f],[data-q]").forEach(b=>{const on=b.dataset.f?b.dataset.f===sel.f:Number(b.dataset.q)===sel.q;b.setAttribute("aria-pressed",String(on));b.disabled=!open||busy});
- const run=$("m4-ask-run");run.hidden=!(first||open);run.textContent=first?"Testlauf starten →":"Durchspielen →";run.disabled=busy}
 function answer(r){const {q,f}=r,ral=RAL(f),std=f==="anthrazit";
  if(!std)return"Hallo Michael, für "+Math.min(q,100)+" Stück sind Rohteile vorhanden"+(q>100?", für weitere "+(q-100)+" klären wir die Beschaffung":"")+". Die Oberfläche "+ral+" ist neu: Thomas prüft sie an einem Muster. Erst danach bestätige ich dir Ausführung, Menge und Termin.";
  if(q>100)return"Hallo Michael, 100 Stück in "+ral+" können wir aus vorhandenen Rohteilen fertigen, Thomas hat die Ausführung geprüft. Für die weiteren "+(q-100)+" klären wir die Beschaffung. Den Liefertermin stimme ich mit dir ab.";
  return"Hallo Michael, für alle "+q+" Stück in "+ral+" sind Rohteile verfügbar, Thomas hat die Ausführung geprüft. Den Liefertermin stimme ich mit dir ab."}
 // ---------- Darstellung ----------
-function placeTool(){const t=$("m4-tool"),host=NARROW.matches?$("m4-mail").parentElement:root.querySelector(".m4-visual");if(NARROW.matches){if(t.parentElement!==host)$("m4-mail").before(t)}else if(t.parentElement!==host)host.appendChild(t)}
-function render(){placeTool();root.dataset.slide=String(slide);root.dataset.phase=phase;root.dataset.built=String(built);root.dataset.compare=String(compare);root.dataset.running=String(running);
+function render(){root.dataset.playing=String(playing);root.dataset.slide=String(slide);root.dataset.phase=phase;root.dataset.built=String(built);root.dataset.compare=String(compare);root.dataset.running=String(running);
  nav.forEach((b,i)=>b.setAttribute("aria-current",i===slide?"step":"false"));
  const ch=$("m4-chapter");if(ch.textContent!==CHAPTER[slide][0]){ch.textContent=CHAPTER[slide][0];$("m4-chapter-sub").textContent=CHAPTER[slide][1];const box=ch.parentElement;box.classList.remove("flash");void box.offsetWidth;box.classList.add("flash")}
  const hide=(id,h)=>{$(id).hidden=h};
- ["m4-findings","m4-reqs","m4-note","m4-thread","m4-reply","m4-tool","m4-impact","m4-undo","m4-mail"].forEach(id=>hide(id,true));
+ ["m4-findings","m4-reqs","m4-note","m4-impact","m4-undo","m4-inbox","m4-skip"].forEach(id=>hide(id,true));
  $("m4-step-count").textContent="";$("m4-scene-hint").textContent="";$("m4-ticker").textContent="";
  const act=$("m4-action");act.hidden=false;act.setAttribute("aria-disabled","false");act.classList.remove("m4-quiet");
  const tok=$("m4-token");tok.setAttribute("tabindex","-1");tok.setAttribute("aria-hidden","true");
  root.dataset.annacount="false";root.dataset.opening="false";root.dataset.beige=String(slide===2&&phase==="epilog");
  root.querySelectorAll(".m4-node").forEach(n=>n.classList.remove("is-recipient"));
  oldLines.forEach(p=>{p.classList.remove("active","gone");p.classList.toggle("used",slide===0?OLD.slice(0,mail+1).some(s=>s[0]===p.dataset.edge):true)});
- newLines.forEach(p=>p.classList.toggle("drawn",built&&!(slide===2&&(phase==="returning"||phase==="next"))));askUI();
+ newLines.forEach(p=>p.classList.toggle("drawn",built&&!(slide===2&&(phase==="returning"||phase==="next"))));
  root.querySelectorAll(".m4-mark").forEach(m=>m.classList.toggle("resolved",built));
  if(!running){const m=$("m4-module");m.setAttribute("transform","translate(320 175)");m.style.opacity=""}
  const slot=$("m4-slot"),slotOn=slide===1&&phase==="approach";slot.setAttribute("tabindex",slotOn?"0":"-1");slot.setAttribute("aria-hidden",String(!slotOn));
@@ -655,59 +635,61 @@ function render(){placeTool();root.dataset.slide=String(slide);root.dataset.phas
   if(phase==="insight"){setText("insight");
    $("m4-text").hidden=false;$("m4-text").textContent=WORD[OLD.length]+" Nachrichten für eine Anfrage, "+WORD[annaCount(OLD.length-1)].toLowerCase()+"mal lag der Vorgang auf Annas Tisch. Niemand hat etwas falsch gemacht. Es liegt am Ablauf:";
    hide("m4-findings",false);hide("m4-note",false);$("m4-note").textContent="Die fehlenden 20 sind kein Fehler. Sie werden nur zu spät sichtbar.";
-   thread(OLD.length-1);act.textContent="Zusammenhänge sichtbar machen →";
+   act.textContent="Zusammenhänge sichtbar machen →";
   }else{
-   const e=mail<0?null:OLD[mail],G=GROUPS[groupOf(running?target:mail)];
-   if(!e)setText("invite");else{$("m4-kicker").textContent="Die Anfrage reist · bisher "+(mail+1)+(mail?" Nachrichten":" Nachricht");$("m4-title").textContent=G.t;$("m4-text").hidden=running;$("m4-text").textContent=G.x;$("m4-annotation").textContent=running?"↳ Die Nachrichten sind unterwegs.":mail<3?"↳ Jede Nachricht steht im Verlauf darunter.":"↳ Der Zähler an Annas Platz: wie oft der Vorgang bei ihr lag."}
-   hide("m4-mail",false);
-   if(running)setMail("Unterwegs",NAME[e[1]]+" → "+NAME[e[2]],"",false);
-   else{const shown=e||OLD[0];setMail(e?(e[1]==="erp"?"Antwort aus dem System":"Nachricht angekommen"):"Neue Nachricht",NAME[shown[1]]+" → "+NAME[shown[2]],shown[5],!!e)}
+   const e=mail<0?null:OLD[mail],last=GROUPS.filter(x=>x.end<=mail).pop(),end=mail===OLD.length-1;
+   if(!e)setText("invite");else{$("m4-kicker").textContent="Mail-Verlauf · "+(mail+1)+(mail?" Nachrichten":" Nachricht");$("m4-title").textContent=last?last.t:OLD[0][3];$("m4-text").hidden=false;$("m4-text").textContent=last?last.x:OLD[0][4];
+    $("m4-annotation").textContent=end?"↳ Der Zähler an Annas Platz: wie oft der Vorgang bei ihr lag.":playing?"↳ Jede Nachricht erscheint im Verlauf, sobald sie ankommt.":"↳ Angehalten. Weiter, wann Sie möchten."}
+   hide("m4-inbox",false);const want=Math.max(mail,0)+1;if(inbox!=="old"||$("m4-inbox").children.length!==want)oldInbox(want-1);fit();
    root.dataset.opening=String(mail<0);root.dataset.annacount=String(mail>=0&&annaCount(mail)>=2);$("m4-anna-n").textContent=mail>=0?annaCount(mail):0;
    if(!running)root.querySelector('[data-person="'+(e?e[2]:"michael")+'"]').classList.add("is-recipient");
    oldLines.forEach(p=>p.classList.toggle("active",!!e&&p.dataset.edge===e[0]));
    if(!running)place(tok,e?POS[e[2]]:POS.michael);
-   tok.setAttribute("tabindex","0");tok.setAttribute("aria-hidden","false");tok.setAttribute("aria-label",mail<0?"Kundenanfrage öffnen":mail===OLD.length-1?"Weiter zur Erkenntnis":"Nächste Nachricht öffnen");
-   act.textContent=running?"Ankommen lassen →":mail<0?"Anfrage öffnen →":G.b;
-   if(mail>=0)thread(mail);
+   tok.setAttribute("tabindex","0");tok.setAttribute("aria-hidden","false");tok.setAttribute("aria-label",mail<0?"Kundenanfrage öffnen":end?"Weiter zur Erkenntnis":playing?"Verlauf anhalten":"Verlauf fortsetzen");
+   act.textContent=mail<0&&!playing?"Anfrage öffnen →":end?"Was ist hier passiert? →":playing?"Anhalten ‖":RM.matches?"Nächste Nachricht →":"Weiter ▸";
+   hide("m4-skip",end||(mail<0&&!playing));
   }
  }else if(slide===1){
   if(phase==="model"){setText("model");act.textContent="Das Team fragen →"}
   else if(phase==="approach"){setText("approach");hide("m4-reqs",false);act.textContent="Baustein einsetzen →"}
   else{const b=root.dataset.building==="true";setText(b?"built":"asked");act.textContent=b?"Einbau abschließen →":"Ausprobieren →";hide("m4-undo",false)}
  }else{
-  if(phase==="tool"){setText("tool");hide("m4-tool",false);tool(STD,1);act.hidden=true}
-  else if(phase==="returning"||phase==="next"){setText("returning");if(phase==="next"){$("m4-kicker").textContent=free?"Was wäre, wenn …":"Zweite Anfrage";$("m4-title").textContent=cur.q+" Stück in "+(cur.f==="anthrazit"?"Anthrazit":"Beige")+".";$("m4-text").textContent=free?"Gleiche Ausgangslage, gleiche Wege, andere Anfrage. Was macht der Baustein daraus?":"Eine Oberfläche, die es so noch nicht gab. Was macht der Baustein daraus?"}hide("m4-tool",false);hide("m4-mail",false);act.textContent="Direkt zur Antwort →"}
+  if(phase==="tool"){setText("tool");act.textContent="Testlauf starten →"}
+  else if(phase==="returning"||phase==="next"){setText("returning");if(phase==="next"){$("m4-kicker").textContent="Zweite Anfrage";$("m4-title").textContent=cur.q+" Stück in "+(cur.f==="anthrazit"?"Anthrazit":"Beige")+".";$("m4-text").textContent="Eine Oberfläche, die es so noch nicht gab. Was macht der Baustein daraus?"}hide("m4-inbox",false);act.textContent="Direkt zur Antwort →"}
   else if(phase==="done"||phase==="nextdone"){
-   if(phase==="done")setText("done");else{const [ti,tx]=whatIf(cur);$("m4-kicker").textContent=free?"Was wäre, wenn …":"Zweite Anfrage";$("m4-title").textContent=ti;$("m4-text").hidden=false;$("m4-text").textContent=tx;$("m4-annotation").textContent="↳ Noch eine Variante in der Karte, oder eine Woche weiter."}
-   hide("m4-tool",false);tool(cur,3);hide("m4-mail",false);setMail("Antwort","Anna → Michael",answer(cur),true);
-   const second=phase==="done"&&!free;act.textContent=second?"Zweite Anfrage durchspielen →":free?"Zurück zum Epilog →":"Eine Woche später →";
+   if(phase==="done")setText("done");else{const [ti,tx]=whatIf(cur);$("m4-kicker").textContent="Zweite Anfrage";$("m4-title").textContent=ti;$("m4-text").hidden=false;$("m4-text").textContent=tx}
+   hide("m4-inbox",false);if(inbox!=="new:"+cur.q+cur.f)newInbox(cur,true);fit();
+   const second=phase==="done";act.textContent=second?"Zweite Anfrage durchspielen →":"Eine Woche später →";
    if(second){hide("m4-note",false);$("m4-note").textContent="Michael schreibt noch einmal: „Könntet ihr auch 60 Stück in Beige liefern, RAL 1001?“"}
-   if(free){$("m4-annotation").textContent="↳ Ändern Sie Farbe und Menge in der Karte und spielen Sie durch.";if(phase==="done"){$("m4-kicker").textContent="Selbst durchspielen";$("m4-title").textContent="Gleiche Ausgangslage, Ihre Anfrage.";$("m4-text").textContent="150 im Lager, 50 reserviert. Wählen Sie Oberfläche und Menge."}}
-   else if(phase==="nextdone")$("m4-annotation").textContent="↳ Michael hat seine Antwort.";
+   if(phase==="nextdone")$("m4-annotation").textContent="↳ Michael hat seine Antwort.";
    if(!running)say("michael",whatIf(cur)[2])}
   else if(phase==="epilog"){setText("epilog");act.hidden=true;hide("m4-impact",false);
    if(compare){$("m4-kicker").textContent="Zum Vergleich";$("m4-title").textContent="So lief dieselbe Anfrage vorher.";$("m4-text").textContent=WORD[OLD.length]+" Nachrichten, "+WORD[annaCount(OLD.length-1)].toLowerCase()+"mal auf Annas Tisch, Farbton erst nach einer Rückfrage über drei Stationen.";$("m4-annotation").textContent="↳ Der ursprüngliche Ablauf.";hush()}
    else if(!running&&!$("m4-says").childElementCount){say("michael","Gut, dann planen wir die Montage.");say("anna","Diesmal musste ich niemandem hinterher.",true);say("thomas","Das Muster prüfe ich gerade.",true)}}
  }
  $("m4-compare").textContent=compare?"Neue Wege zeigen":"Ursprüngliche Wege zeigen";$("m4-compare").setAttribute("aria-pressed",String(compare))}
-function thread(upto){$("m4-thread").hidden=false;$("m4-thread-n").textContent=upto+1;$("m4-thread-list").innerHTML=OLD.slice(0,upto+1).map(s=>"<li><b>"+NAME[s[1]]+" → "+NAME[s[2]]+":</b> "+s[5]+"</li>").join("")}
 function focusTitle(){$("m4-title").focus({preventScroll:true})}
 function keepVisible(){requestAnimationFrame(()=>requestAnimationFrame(()=>{const v=root.querySelector(".m4-visual"),r=v.getBoundingClientRect();if(NARROW.matches?Math.abs(r.top)>24:(r.bottom<140||r.top>innerHeight*.55))window.scrollTo({top:Math.max(0,scrollY+r.top-(NARROW.matches?0:16)),behavior:RM.matches?"auto":"smooth"})}))}
 const guard=()=>{const n=performance.now();if(n<lockUntil)return false;lockUntil=n+450;return true};
 // ---------- Handlungen ----------
-async function nextMail(){if(slide!==0)return;
- if(running){gen++;running=false;mail=target;render();arrive();return}
+// Verstehen: der Verlauf spielt im Lesetempo ab; Anhalten und Fortsetzen jederzeit, reduced motion Schritt für Schritt
+const words=t=>t.split(/\s+/).length;
+async function dwell(ms,g){const until=performance.now()+(RM.matches?0:ms);while(performance.now()<until){await new Promise(r=>setTimeout(r,80));if(g!==gen)return false;if(!playing)return true}return true}
+function nextMail(){if(slide!==0)return;
  if(phase==="insight"){toModel();return}
- if(mail===OLD.length-1){hush();phase="insight";render();focusTitle();live("Was passiert ist: Warum landet alles wieder bei Anna?");return}
- const restore=document.activeElement;hush();target=GROUPS[mail<0?0:groupOf(mail)+1].end;phase="travel";const g=++gen;running=!RM.matches;
- while(mail<target){mail++;const e=OLD[mail];render();if(mail===target||e===OLD[0])keepVisible();
-  const ok=await travel($("m4-token"),pathOf(e[0],oldLines),e[1],e[2],mail===0?2000:1250);if(!ok||g!==gen)return;
-  if(mail<target&&running){setMail(e[1]==="erp"?"Antwort aus dem System":"Nachricht angekommen",NAME[e[1]]+" → "+NAME[e[2]],e[5],true);await later(650);if(g!==gen)return}}
- running=false;render();arrive();
- if(restore&&(restore===$("m4-token")||restore===$("m4-action")))restore.focus({preventScroll:true})}
-// Ankunft einer Schleife: Screenreader hören die ganze Schleife
-function arrive(){const G=GROUPS[groupOf(mail)],from=mail===0?0:GROUPS[groupOf(mail)-1]?.end+1||0,e=OLD[mail];
- live(OLD.slice(from,mail+1).map(x=>NAME[x[1]]+" an "+NAME[x[2]]+": "+x[5]).join(" ")+" "+G.t+" "+G.x)}
+ if(mail===OLD.length-1){gen++;playing=false;hush();phase="insight";render();focusTitle();live("Was passiert ist: Warum landet alles wieder bei Anna?");return}
+ if(playing){playing=false;render();live("Angehalten nach Nachricht "+(mail+1)+".");return}
+ play()}
+async function play(){const g=++gen;playing=!RM.matches;hush();phase="travel";render();keepVisible();
+ do{const i=mail+1,e=OLD[i];target=i;running=!RM.matches;render();
+  const ok=await travel($("m4-token"),pathOf(e[0],oldLines),e[1],e[2],i===0?1900:1400);if(!ok||g!==gen)return;
+  mail=i;running=false;if(i>0)postOld(i);render();
+  const G=GROUPS.find(x=>x.end===i);live(NAME[e[1]]+" an "+NAME[e[2]]+": "+e[5]+(G?" "+G.t+" "+G.x:""));
+  if(i===OLD.length-1)break;
+  if(!await dwell(1500+120*words(e[5])+(G?2200+90*words(G.t+" "+G.x):0),g))return;
+ }while(playing&&g===gen);
+ playing=false;render()}
+function showAll(){gen++;playing=false;running=false;mail=OLD.length-1;target=mail;oldInbox(mail);render();live("Alle elf Nachrichten im Verlauf. "+GROUPS[4].t+" "+GROUPS[4].x)}
 async function toModel(){gen++;running=false;hush();slide=1;phase="model";voice=0;compare=false;render();focusTitle();keepVisible();await morph(true)}
 // Das Team spricht: drei Stimmen nacheinander, daneben wird jede Stimme zur Anforderung
 async function listen(){if(geo!==true||root.dataset.morph==="true"){gen++;settle()}const g=++gen;hush();phase="approach";voice=VOICES.length;render();focusTitle();keepVisible();
@@ -735,56 +717,62 @@ async function objection(g){if(RM.matches){say(...OBJECTION[0]);say(OBJECTION[1]
  say(...OBJECTION[1]);live("Anna: "+OBJECTION[1][1])}
 function finishBuild(){gen++;const g=gen;root.dataset.building="false";settle();render();root.querySelectorAll(".m4-mark").forEach(m=>m.classList.add("resolved"));objection(g)}
 function unbuild(){gen++;built=false;phase="approach";root.dataset.building="false";hush();settle();render();$("m4-slot").focus({preventScroll:true})}
-function materialize(){const t=$("m4-tool");t.classList.remove("materialize");void t.offsetWidth;t.classList.add("materialize")}
-async function toTool(){gen++;hush();live("");root.dataset.building="false";slide=2;phase="tool";built=true;compare=false;running=false;cur={...STD};sel={...STD};render();focusTitle();keepVisible();materialize();await morph(false)}
+// Umsetzen: derselbe Postfach-Blick, aber ein kurzer Verlauf mit einem einzigen RE:
+function newSteps(r){const {q,f}=r,ral=RAL(f),std=f==="anthrazit",base="Anfrage B-17, "+q+" Stück, "+ral;
+ return [["Michael","Anfragekoordination","",base,"Alle Pflichtangaben vorhanden."+(std?"":" Oberfläche neu: Prüfung nötig."),""],
+  ["Anfragekoordination","Thomas und Julia","","Prüfauftrag B-17","Gleichzeitig: Thomas prüft die Ausführung, Julia den Bestand.",""],
+  ["ERP","Julia","","Ergebnis Bestandsabfrage","150 im Lager, 50 reserviert: 100 verfügbar.","sys"],
+  ["Thomas und Julia","Anfragekoordination","RE: ","Prüfauftrag B-17",(std?"Thomas: Ausführung machbar. ":"Thomas: Neue Oberfläche, erst ein Muster. ")+"Julia: "+Math.min(q,100)+" verfügbar"+(q>100?", "+(q-100)+" in Beschaffung.":"."),""],
+  ["Anfragekoordination","Anna","","Entscheidungsgrundlage B-17","Alles beisammen. Anna entscheidet.",""],
+  ["Anna","Michael","RE: ",base,answer(r),"answer"]]}
+function newInbox(r,full){$("m4-inbox").innerHTML="";inbox="new:"+r.q+r.f;if(full)newSteps(r).forEach(x=>post(...x))}
+async function toTool(){gen++;hush();live("");root.dataset.building="false";slide=2;phase="tool";built=true;compare=false;running=false;cur={...STD};sel={...STD};render();focusTitle();keepVisible();await morph(false)}
 // Testlauf: dieselben Wege, Anfrage nach Wahl; Annas Karte füllt sich mit den Prüfergebnissen
-async function runRequest(r,first){gen++;settle();hush();const g=gen,key={...r};cur=key;sel={...key};if(!first)whatifs++;phase=first?"returning":"next";render();focusTitle();keepVisible();tool(key,1);
- const {q,f}=key,ral=RAL(f),std=f==="anthrazit",d=first?800:650,pause=first?420:330,t1=$("m4-token"),t2=$("m4-token2");
+async function runRequest(r,first){gen++;settle();hush();const g=gen,key={...r};cur=key;sel={...key};if(!first)whatifs++;phase=first?"returning":"next";newInbox(key,false);render();focusTitle();keepVisible();
+ const d=first?1100:950,pause=first?1500:1300,t1=$("m4-token"),t2=$("m4-token2");
  const leg=async(edge,from,to,tok,flag)=>{root.dataset[flag]="true";const ok=await travel(tok,pathOf(edge,newLines),from,to,d);root.dataset[flag]="false";return ok&&g===gen};
- const step=(from,body)=>{setMail("Nachricht angekommen",from,body,true);live(from+": "+body)};
+ const steps=newSteps(key);let k=0;const step=()=>{const x=steps[k++];post(...x);live(x[0]+" an "+x[1]+": "+x[4])};
  newLines.forEach(p=>p.classList.remove("drawn"));const show=e=>pathOf(e,newLines).classList.add("drawn");
  running=true;root.dataset.running="true";
- show("n-mc");setMail("Unterwegs","Michael → Anfragekoordination","",false);if(!await leg("n-mc","michael","koord",t1,"running"))return;
- step("Michael → Anfragekoordination","B-17 · "+q+" Stück · "+ral+". Alle Pflichtangaben vorhanden."+(std?"":" Oberfläche neu: Prüfung nötig."));await later(pause);if(g!==gen)return;
- show("n-ct");show("n-cj");setMail("Unterwegs","Anfragekoordination → Thomas und Julia","",false);
+ show("n-mc");if(!await leg("n-mc","michael","koord",t1,"running"))return;
+ step();await later(pause);if(g!==gen)return;
+ show("n-ct");show("n-cj");
  const [a,b]=await Promise.all([leg("n-ct","koord","thomas",t1,"running"),leg("n-cj","koord","julia",t2,"running2")]);if(!a||!b)return;
- step("Anfragekoordination → Thomas und Julia","Gleichzeitig: Thomas prüft die Ausführung, Julia den Bestand.");await later(pause);if(g!==gen)return;
+ step();await later(pause);if(g!==gen)return;
  show("n-je");show("n-ej");if(!await leg("n-je","julia","erp",t2,"running2"))return;if(!await leg("n-ej","erp","julia",t2,"running2"))return;
- step("ERP → Julia","150 im Lager, 50 reserviert: 100 verfügbar.");await later(pause);if(g!==gen)return;
+ step();await later(pause);if(g!==gen)return;
  show("n-tc");show("n-jc");const [c,e]=await Promise.all([leg("n-tc","thomas","koord",t1,"running"),leg("n-jc","julia","koord",t2,"running2")]);if(!c||!e)return;
- tool(key,2);step("Thomas und Julia → Anfragekoordination",(std?"Thomas: Ausführung machbar. ":"Thomas: Neue Oberfläche, erst ein Muster. ")+"Julia: "+Math.min(q,100)+" verfügbar"+(q>100?", "+(q-100)+" in Beschaffung.":"."));await later(pause);if(g!==gen)return;
+ step();await later(pause);if(g!==gen)return;
  show("n-ca");if(!await leg("n-ca","koord","anna",t1,"running"))return;
- step("Anfragekoordination → Anna","Entscheidungsgrundlage vollständig. Anna entscheidet.");await later(pause);if(g!==gen)return;
+ step();await later(pause);if(g!==gen)return;
  show("n-am");if(!await leg("n-am","anna","michael",t1,"running"))return;
  finish(key,first)}
-function finish(key,first){const here=root.contains(document.activeElement)||document.activeElement===document.body;running=false;root.dataset.running="false";root.dataset.running2="false";place($("m4-token"),POS.michael);newLines.forEach(p=>p.classList.add("drawn"));
+function finish(key,first){newInbox(key,true);const here=root.contains(document.activeElement)||document.activeElement===document.body;running=false;root.dataset.running="false";root.dataset.running2="false";place($("m4-token"),POS.michael);newLines.forEach(p=>p.classList.add("drawn"));
  phase=first?"done":"nextdone";gapTag(key.q>100?(key.q-100)+" in Beschaffung":"Bestand reicht");render();if(here){focusTitle();keepVisible()}
  live("Anna an Michael: "+answer(key)+" Michael: "+whatIf(key)[2])}
 function skipRun(){if(phase!=="returning"&&phase!=="next")return;gen++;finish(cur,phase==="returning")}
 function epilog(){gen++;hush();phase="epilog";compare=false;cur={...STD};gapTag("20 in Beschaffung");render();focusTitle();keepVisible();live("Eine Woche später. Michael: Gut, dann planen wir die Montage. Anna: Diesmal musste ich niemandem hinterher. Thomas: Das Muster prüfe ich gerade.")}
-function go(n){gen++;running=false;hush();live("");root.dataset.running2="false";root.dataset.building="false";compare=false;place($("m4-token2"),POS.koord);
- if(n===0){slide=0;if(mail>=0&&!GROUPS.some(x=>x.end===mail)){const done=GROUPS.filter(x=>x.end<mail);mail=done.length?done[done.length-1].end:-1}target=mail;phase=mail<0?"invite":mail>=OLD.length-1?"insight":"travel"}
+function go(n){gen++;running=false;playing=false;hush();live("");root.dataset.running2="false";root.dataset.building="false";compare=false;place($("m4-token2"),POS.koord);
+ if(n===0){slide=0;playing=false;target=mail;phase=mail<0?"invite":mail>=OLD.length-1?"insight":"travel"}
  else if(n===1){slide=1;phase=built?"built":"model";if(!built)voice=0}
- else{slide=2;built=true;phase="tool";free=false;cur={...STD};sel={...STD}}
+ else{slide=2;built=true;phase="tool";cur={...STD};sel={...STD}}
  const m=$("m4-module");m.setAttribute("transform","translate(320 175)");m.style.opacity="";newLines.forEach(p=>{p.style.strokeDasharray="";p.style.strokeDashoffset=""});
- render();focusTitle();if(n===2)materialize();morph(n===1)}
+ render();focusTitle();morph(n===1)}
 const act=$("m4-action");
 act.addEventListener("click",()=>{if(act.getAttribute("aria-disabled")==="true"||!guard())return;
  if(slide===0)nextMail();
  else if(slide===1){if(phase==="model")listen();else if(phase==="approach")build();else if(root.dataset.building==="true")finishBuild();else toTool()}
- else if(phase==="tool")runRequest(STD,true);else if(phase==="returning"||phase==="next")skipRun();else if(phase==="done"&&!free)runRequest(SECOND,false);else if(phase==="done"||phase==="nextdone")epilog()});
-$("m4-ask").querySelectorAll("[data-f],[data-q]").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.f)sel.f=b.dataset.f;else sel.q=Number(b.dataset.q);askUI();tool(sel,0)}));
-$("m4-ask-run").addEventListener("click",()=>{if(phase==="tool")runRequest(STD,true);else if(phase==="done"||phase==="nextdone")runRequest(sel,false)});
+ else if(phase==="tool")runRequest(STD,true);else if(phase==="returning"||phase==="next")skipRun();else if(phase==="done")runRequest(SECOND,false);else if(phase==="nextdone")epilog()});
 $("m4-undo").addEventListener("click",unbuild);
+$("m4-skip").addEventListener("click",()=>{if(slide===0&&guard())showAll()});
 const tok=$("m4-token"),slot=$("m4-slot");
 tok.addEventListener("click",()=>{if(slide===0&&phase!=="insight"&&guard())nextMail()});
 slot.addEventListener("click",()=>{if(slide===1&&phase==="approach"&&guard())build()});
 for(const el of [tok,slot])el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();el.dispatchEvent(new MouseEvent("click"))}});
 nav.forEach((b,i)=>b.addEventListener("click",()=>go(i)));
 $("m4-compare").addEventListener("click",()=>{compare=!compare;render();keepVisible();live($("m4-title").textContent+" "+$("m4-text").textContent)});
-$("m4-edit").addEventListener("click",()=>{gen++;free=true;compare=false;hush();cur={...STD};sel={...STD};phase="done";render();keepVisible();const b=$("m4-ask").querySelector("[data-f]");if(b)b.focus({preventScroll:true})});
-$("m4-reset").addEventListener("click",()=>{gen++;running=false;hush();root.dataset.running2="false";root.dataset.building="false";mail=-1;built=false;compare=false;voice=0;cur={...STD};sel={...STD};whatifs=0;free=false;target=-1;live("");slide=0;phase="invite";settle();setGeometry(false);render();focusTitle();const r=root.getBoundingClientRect();if(r.top<0)root.scrollIntoView({block:"start",behavior:RM.matches?"auto":"smooth"})});
-setGeometry(false);gapTag("20 in Beschaffung");render();NARROW.addEventListener("change",placeTool);
-window.m4Story={state:()=>({slide,phase,mail,built,compare,running,geo,voice,cur:{...cur},sel:{...sel},whatifs}),OLD};
+$("m4-reset").addEventListener("click",()=>{gen++;running=false;hush();root.dataset.running2="false";root.dataset.building="false";mail=-1;built=false;compare=false;voice=0;cur={...STD};sel={...STD};whatifs=0;free=false;target=-1;playing=false;inbox="";live("");slide=0;phase="invite";settle();setGeometry(false);render();focusTitle();const r=root.getBoundingClientRect();if(r.top<0)root.scrollIntoView({block:"start",behavior:RM.matches?"auto":"smooth"})});
+setGeometry(false);gapTag("20 in Beschaffung");render();
+window.m4Story={state:()=>({slide,phase,mail,built,compare,running,playing,geo,voice,cur:{...cur},sel:{...sel},whatifs}),OLD};
 })();
 </script></body></html>
