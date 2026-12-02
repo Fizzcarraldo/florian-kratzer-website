@@ -56,3 +56,19 @@ Creative Review je Szene (vor Korrektur): 1, 2, 3, 5, 7 PASS; 4, 6, 8 Teilweise.
 | Schraffierte Bodenkante bleibt im Morph stehen; Marke 2 ohne Wegbezug | Creative | P2 | 4/5 | Bodenkante blendet synchron aus; Marke 2 auf dem Weg Anna → Thomas | Sichtprüfung · PASS |
 
 Befehle: `cd _checks && npx playwright test --config m4/playwright.config.mjs` → 37 passed, 3 skipped; `npm --prefix _checks run check` → 154 passed. Screenshots: `screenshots/r3-m4.3/` (Zwischenstand r1 aus dem Arbeitsbaum entfernt, im Git-Verlauf `34b9761` erhalten).
+
+## Runde 4 · M4.4 nach Betreiberfeedback: Menschen in Konzipieren und Umsetzen
+Anlass (Betreiber): Teil 1 erzählt viel Story, Konzipieren und Umsetzen noch nicht; UX/Gestaltung ausbaufähig; Zweifel am Mehrwert der Formular-Kacheln („Bauteil B-17 anfragen“ / „Entscheidungsgrundlage“). Präzisierung in storyboard.md (M4.4).
+
+| Änderung | Szene | Begründung |
+|---|---|---|
+| Figuren mit Charakter (Anna mit Headset und Schal, Thomas mit Brille und Arbeitsjacke, Julia mit Klemmbrett, Michael mit Kappe) im bestehenden Stil; Mini-Avatare an den Stationen des Modells | alle | Menschen bleiben wiedererkennbar, auch im Modell |
+| „Anna holt alle an einen Tisch“: Thomas, Anna und Julia benennen die Ursachen selbst (Sprechblasen, mobil Sprecherkarte), Liste füllt sich Stimme für Stimme | 4 | Arbeitsweise sichtbar: gemeinsam verstehen statt verordnen |
+| „Was das Team braucht“: Anforderungen aus den drei Sätzen | 5 | Herleitung bleibt kausal |
+| Einwand nach dem Einrasten (Julia: „Und wer entscheidet dann, was wir zusagen?“ – Anna: „Immer noch ich.“) | 6 | Werkzeug entlastet, ersetzt keine Entscheidung |
+| Formular-Kacheln ersetzt durch eine Werkzeugkarte „Vorbereitete Anfrage“, die sich während des Testlaufs mit Prüfergebnissen füllt (Desktop unter der Szene, mobil im Textfluss) | 7 | Erfindung als Teil der Geschichte statt Dashboard am Rand |
+| Story-Entscheidung „Was fragt Michael als Nächstes?“ (80 in Beige · 200 in Anthrazit · 60 in Anthrazit), je eigener Lauf, Ergebnis, Antwort und Reaktion | 7/8 | Interaktion mit Konsequenz; Grenze des Werkzeugs (neue Oberfläche → Thomas) und früher Engpass werden erlebt |
+| „Eine Woche später“: ruhiges Schlussbild (Michael: „Montage läuft.“, Thomas mit Muster oder Julia: „Die 20 sind bestellt.“), danach Wirkungsbilanz und Vergleich | 8 | Menschlicher Abschluss vor der Bilanz |
+| Kapitelzeile mit Untertitel und ruhigem Übergang | alle | Rhythmus zwischen den Slides |
+
+Selbstprüfung: zwei Bildschleifen (Werkzeugkarte auf dem Desktop unter die Szene, Engpass-Marke je Anfrage; mobil Bühne beim Weiterhören, Sprecherkarte mit mehreren Stimmen). Tests auf M4.4 umgestellt (Stimmen, Einwand, Werkzeugkarte, nächste Anfragen, Epilog). `npx playwright test --config m4/playwright.config.mjs` → 37 passed, 3 skipped; `npm --prefix _checks run check` → 154 passed. Screenshots `screenshots/r4-m4.4/` (r2 aus dem Arbeitsbaum entfernt, im Verlauf `9e5edba`).

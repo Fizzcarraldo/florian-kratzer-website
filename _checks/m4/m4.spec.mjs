@@ -64,23 +64,31 @@ test('S2 Kurzfassung und S3 Erkenntnis: Ursachen an den Schleifen, keine Lösung
   await expect(page.locator('#m4-findings li')).toHaveCount(3);
   await page.waitForTimeout(600);
   expect(Math.min(...await visibleOpacity(page, '#m4-marks'))).toBe(1);
-  await expect(page.locator('#m4-editorial, .m4-editorial')).not.toContainText('Anfragekoordination');
+  expect(await page.locator('.m4-editorial').evaluate(e => e.innerText)).not.toContain('Anfragekoordination');   // nur sichtbarer Text
   expect(await page.locator('#m4-slot').getAttribute('tabindex')).toBe('-1');
 });
 
-test('S4–S6: Abstraktion mit gleichen Pfaden, Plus erst nach Herleitung, Einsetzen und Rückgängig', async ({page}, testInfo) => {
+test('S4–S6: Team benennt Ursachen, Plus erst nach Herleitung, Einsetzen mit Einwand, Rückgängig', async ({page}, testInfo) => {
   await playAll(page);
   const before = await page.$$eval('#m4-old-lines path', ps => ps.map(p => p.dataset.edge));
   await press(page);                                             // Erkenntnis
   await press(page);                                             // Zusammenhänge sichtbar machen
-  await page.waitForFunction(() => document.getElementById('m4-exhibit').dataset.morph === 'false' && document.getElementById('m4-exhibit').dataset.flat === 'true');
+  await idle(page);
   expect(await page.$$eval('#m4-old-lines path', ps => ps.map(p => p.dataset.edge))).toEqual(before);
   expect(await page.$$eval('#m4-old-lines path', ps => ps.every(p => p.getAttribute('d') === p.dataset.flat))).toBe(true);
+  // erste Stimme kommt nach dem Morph von selbst, die anderen auf Wunsch
+  await page.waitForFunction(() => window.m4Story.state().voice === 1);
+  await expect(page.locator('#m4-voices li.on')).toHaveCount(1);
+  await expect(page.locator('#m4-voices li.on')).toContainText('Thomas');
   const slot = page.locator('#m4-slot');
   expect(await slot.getAttribute('tabindex')).toBe('-1');
   expect(Number(await slot.evaluate(e => getComputedStyle(e).opacity))).toBe(0);
-  await page.keyboard.press('Tab'); // Plus darf nicht fokussierbar sein
+  await page.keyboard.press('Tab');
   expect(await page.evaluate(() => document.activeElement.id)).not.toBe('m4-slot');
+  await press(page); await press(page);
+  await expect(page.locator('#m4-voices li.on')).toHaveCount(3);
+  await expect(page.locator('#m4-action')).toHaveText('Anforderungen ableiten →');
+  expect(await slot.getAttribute('tabindex')).toBe('-1');
   await press(page);                                             // Anforderungen ableiten
   await expect(page.locator('#m4-reqs')).toBeVisible();
   expect(await slot.getAttribute('tabindex')).toBe('0');
@@ -88,40 +96,56 @@ test('S4–S6: Abstraktion mit gleichen Pfaden, Plus erst nach Herleitung, Einse
   await built(page);
   expect(await page.$$eval('.m4-mark.resolved', m => m.length)).toBe(3);
   expect(Math.min(...await visibleOpacity(page, '#m4-new-lines path'))).toBe(1);
+  await expect(page.locator('#m4-note')).toContainText('Und wer entscheidet dann');
+  await expect(page.locator('#m4-note')).toContainText('Immer noch ich');
   await page.locator('#m4-undo').click();
   expect((await S(page))).toMatchObject({built:false, phase:'approach'});
   await press(page); await built(page);
   await press(page);                                             // Werkzeug ausprobieren
-  expect((await S(page))).toMatchObject({slide:2, phase:'instrument'});
+  expect((await S(page))).toMatchObject({slide:2, phase:'tool'});
 });
 
-test('S7 Instrument: Werte konsistent, Sonderfarbe braucht Prüfung', async ({page}) => {
+test('S7 Werkzeug: vorbereitete Anfrage aus dem Baustein, Prüfaufträge offen, keine ERP-Anbindung behauptet', async ({page}) => {
   await page.locator('[data-m4-nav="2"]').click();
-  for (const [q, stock, gap] of [[20,'20 von 20','keiner'],[100,'100 von 100','keiner'],[120,'100 von 120','20 Stück'],[200,'100 von 200','100 Stück']]) {
-    await page.locator('#m4-qty').fill(String(q));
-    await expect(page.locator('#m4-stock')).toHaveText(stock);
-    await expect(page.locator('#m4-gap')).toHaveText(gap);
-    await expect(page.locator('#m4-request-value')).toHaveText(q + ' · RAL 7016');
-  }
-  await page.locator('#m4-finish').selectOption('sand');
-  await expect(page.locator('#m4-technical')).toContainText('Thomas prüft');
-  await expect(page.locator('#m4-request-value')).toContainText('RAL 1001');
+  await expect(page.locator('#m4-tool')).toBeVisible();
+  await expect(page.locator('#m4-t-req')).toHaveText('B-17 · 120 Stück · RAL 7016');
+  await expect(page.locator('#m4-t-tech')).toHaveText('Prüfauftrag offen');
+  await expect(page.locator('#m4-t-stock')).toHaveText('Prüfauftrag offen');
+  await expect(page.locator('#m4-t-dec')).toContainText('Anna');
+  await expect(page.locator('.m4-footer')).toContainText('keine echte ERP-Anbindung');
 });
 
-test('S8 Rückkehr: gleiche Welt, menschlicher Abschluss, Engpass bleibt, keine Terminzusage; Änderung setzt zurück', async ({page}) => {
+test('S8 Testlauf, nächste Anfrage als Story-Entscheidung, eine Woche später', async ({page}) => {
   await page.locator('[data-m4-nav="2"]').click();
-  await page.waitForTimeout(1500);
-  await page.locator('#m4-run-new').click();
+  await press(page);                                             // Erster Testlauf
   await page.waitForFunction(() => window.m4Story.state().phase === 'done', null, {timeout:30000});
   const mail = await page.locator('#m4-mail-body').textContent();
-  expect(mail).toContain('100 Stück');
-  expect(mail).toContain('weiteren 20');
+  expect(mail).toContain('100 Stück'); expect(mail).toContain('weiteren 20');
   expect(mail).toMatch(/Liefertermin stimme ich mit dir ab/);
   expect(mail).not.toMatch(/\d{1,2}\.\d{1,2}\.|garantiert|zugesagt/);
   await expect(page.locator('#m4-title')).toHaveText('Diesmal weiß Anna, was sie anbieten kann.');
-  await expect(page.locator('#m4-reply')).toBeVisible();
-  await expect(page.locator('#m4-impact')).toBeVisible();
+  await expect(page.locator('#m4-t-stock')).toHaveText('Julia: 100 von 120 verfügbar');
+  await expect(page.locator('#m4-t-gap')).toHaveText('20 Stück');
   await expect(page.locator('#m4-gap-tag')).toContainText('20 in Beschaffung');
+  // Wendung: neue Oberfläche braucht Thomas' Prüfung, keine Zusage
+  await press(page, '[data-next="beige"]');
+  await page.waitForFunction(() => window.m4Story.state().phase === 'nextdone', null, {timeout:30000});
+  await expect(page.locator('#m4-title')).toHaveText('Neu heißt: erst prüfen.');
+  await expect(page.locator('#m4-t-tech')).toContainText('Muster nötig');
+  await expect(page.locator('#m4-mail-body')).toContainText('Muster');
+  await expect(page.locator('#m4-mail-body')).toContainText('80 Stück in RAL 1001');
+  await press(page, '[data-next="viel"]');
+  await page.waitForFunction(() => window.m4Story.state().phase === 'nextdone' && window.m4Story.state().cur === 'viel', null, {timeout:30000});
+  await expect(page.locator('#m4-t-gap')).toHaveText('100 Stück');
+  await expect(page.locator('#m4-gap-tag')).toContainText('100 in Beschaffung');
+  await press(page, '[data-next="klein"]');
+  await page.waitForFunction(() => window.m4Story.state().phase === 'nextdone' && window.m4Story.state().cur === 'klein', null, {timeout:30000});
+  await expect(page.locator('#m4-mail-body')).toContainText('für alle 60 Stück');
+  await expect(page.locator('#m4-t-gap')).toHaveText('keine');
+  await press(page);                                             // Eine Woche später
+  await expect(page.locator('#m4-title')).toHaveText('Eine Woche später.');
+  await expect(page.locator('#m4-text')).toContainText('Muster in Beige');
+  await expect(page.locator('#m4-impact')).toBeVisible();
   await expect(page.locator('#m4-impact')).not.toContainText(/€|Euro|Minuten|Stunden|%/);
   await page.locator('#m4-compare').click();
   await expect(page.locator('#m4-title')).toHaveText('So lief dieselbe Anfrage vorher.');
@@ -129,9 +153,8 @@ test('S8 Rückkehr: gleiche Welt, menschlicher Abschluss, Engpass bleibt, keine 
   expect(Number(await page.locator('#m4-module').evaluate(e => getComputedStyle(e).opacity))).toBe(0);
   await page.locator('#m4-compare').click();
   await page.locator('#m4-edit').click();
-  await page.locator('#m4-finish').selectOption('sand');
-  expect((await S(page)).phase).toBe('instrument');
-  await expect(page.locator('#m4-technical')).not.toContainText('machbar');
+  expect((await S(page)).phase).toBe('nextdone');
+  await expect(page.locator('#m4-next')).toBeVisible();
 });
 
 test('Integration: Reset und Phasensprung während Bewegung, keine veralteten Zustände', async ({page}, testInfo) => {
@@ -141,7 +164,7 @@ test('Integration: Reset und Phasensprung während Bewegung, keine veralteten Zu
   await page.waitForTimeout(3000);
   expect(await S(page)).toMatchObject({slide:0, phase:'invite', mail:-1, running:false});
   await page.locator('[data-m4-nav="2"]').click(); await page.waitForTimeout(1500);
-  await page.locator('#m4-run-new').click(); await page.waitForTimeout(1500);
+  await press(page); await page.waitForTimeout(1500);
   await page.locator('[data-m4-nav="1"]').click();
   await page.waitForTimeout(9000);
   expect(await S(page)).toMatchObject({slide:1, running:false});
@@ -176,12 +199,12 @@ test('Schnellvorlauf und Doppelklick: Klick während der Reise lässt ankommen, 
   expect(await S(page)).toMatchObject({mail:0, running:false});
   await expect(page.locator('#m4-mail-body')).toContainText('120 beschichtete');
   await page.locator('[data-m4-nav="1"]').click(); await page.waitForTimeout(1700);
-  await press(page); await page.waitForTimeout(480);
+  await press(page); await press(page); await press(page); await page.waitForTimeout(480);
   await page.locator('#m4-slot').click(); await built(page);
   await page.waitForTimeout(480);
   await page.locator('#m4-action').dblclick();
   await page.waitForTimeout(300);
-  expect(await S(page)).toMatchObject({slide:2, phase:'instrument'});
+  expect(await S(page)).toMatchObject({slide:2, phase:'tool'});
 });
 
 test('Abgebrochener Morph rastet sauber ein', async ({page}, testInfo) => {
@@ -191,7 +214,7 @@ test('Abgebrochener Morph rastet sauber ein', async ({page}, testInfo) => {
   await press(page); await page.waitForTimeout(300);
   expect(await page.$$eval('#m4-old-lines path', ps => ps.every(p => p.getAttribute('d') === p.dataset.flat))).toBe(true);
   await page.locator('[data-m4-nav="2"]').click(); await page.waitForTimeout(300);
-  await page.locator('#m4-run-new').click(); await page.waitForTimeout(300);
+  await press(page); await page.waitForTimeout(300);
   expect(await page.$$eval('#m4-old-lines path', ps => ps.every(p => p.getAttribute('d') === p.dataset.world))).toBe(true);
   expect(await page.locator('#m4-module').getAttribute('transform')).toBe('translate(320 175)');
 });
