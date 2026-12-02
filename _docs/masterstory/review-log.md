@@ -6,3 +6,6 @@
 - Nächste Aktion: tatsächliche Baseline spielen und prüfen, getrennte Evaluatorperspektive, höchstens drei konkrete Hypothesen priorisieren.
 ## Rundenformat
 Datum | Branch/Commit | Etappe | Ausgangsbefund + Beleg | Hypothese | Änderung | Testbefehl + PASS/FAIL/OFFEN | Screenshot/Trace | Gegenbeispiel | Restproblem | Nächster Schritt.
+
+## Übergabeprüfung
+Reines M3.1.2-Regelmodell aus dem tatsächlichen HTML extrahiert und in JavaScript ausgeführt: 302 Pfadzustände, 93 abgeschlossene Pfade, beide Lieferpläne, 0 Befunde bei Abschlussqualität, Softlocks, deterministischen Übergängen und monotonem Aufwand/Nachrichtenzählung. PASS für diese modellbezogenen Checks, keine Aussage über Entscheidungsgüte. Neue Playwright-Suite versioniert, Browserlauf hier OFFEN. Erst beim tatsächlichen Claude-Code-Lauf als PASS/FAIL bewerten.
