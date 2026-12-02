@@ -72,3 +72,21 @@ Anlass (Betreiber): Teil 1 erzählt viel Story, Konzipieren und Umsetzen noch ni
 | Kapitelzeile mit Untertitel und ruhigem Übergang | alle | Rhythmus zwischen den Slides |
 
 Selbstprüfung: zwei Bildschleifen (Werkzeugkarte auf dem Desktop unter die Szene, Engpass-Marke je Anfrage; mobil Bühne beim Weiterhören, Sprecherkarte mit mehreren Stimmen). Tests auf M4.4 umgestellt (Stimmen, Einwand, Werkzeugkarte, nächste Anfragen, Epilog). `npx playwright test --config m4/playwright.config.mjs` → 37 passed, 3 skipped; `npm --prefix _checks run check` → 154 passed. Screenshots `screenshots/r4-m4.4/` (r2 aus dem Arbeitsbaum entfernt, im Verlauf `9e5edba`).
+
+## Runde 5 · unabhängige Prüfung von M4.4 (Playtest mit Persona, Creative Review, QA) und Korrektur
+Playtest (Persona: Geschäftsführer Metallbau, 45 MA): erkennt den eigenen Betrieb („Anthrazit, wie letztes Mal habe ich so schon hundertmal gehört“, „Ich bin die Poststelle trifft unseren Innendienst“), glaubt dem Ergebnis wegen der Nüchternheit, würde das Erstgespräch wahrscheinlich buchen. Creative Review: Geschichte trägt bis zum Schluss; größte Hebel in der Gestaltung. QA: PASS mit einem mittleren und vier niedrigen Defekten.
+
+| Befund | Quelle | Schwere | Szene | Änderung | Nachtest |
+|---|---|---|---|---|---|
+| Nächste Anfragen ignorieren, dass die 100 freien Rohteile durch die erste Bestellung belegt wären | Playtest | P1 | 8 | Umgedeutet zu „Und wenn Michael anders angefragt hätte?“ auf derselben Ausgangslage (150/50/100); Epilog bezieht sich nur auf den echten Auftrag | Test S8 (gleiche Ausgangslage je Variante) · PASS |
+| Werkzeugkarte nur Anzeige, Eingabe und Wirkung in zwei Spalten | Creative | P1 | 7 | Michaels Eingabe (Oberfläche, Menge) direkt in der Karte; Kombinationen 60/120/200 × Anthrazit/Beige, Texte je Fall | Test S7/S8 · PASS |
+| Rechte Spalte zu dicht, Michaels Antwort doppelt | Creative | P1 | 8 | Michaels Antwort nur als Sprechblase (mobil Sprecherkarte); Auswahl in die Karte | Sichtprüfung r5 · PASS |
+| Eingriff verpufft bei schnellem Klick; gelöste Wege bleiben gestrichelt stehen; doppelte Pfeile | Playtest, Creative | P1 | 6 | Klick während des Einbaus schließt ihn ab („Einbau abschließen“); alte Wege nach dem Einbau ausgeblendet (CSS-Fehler behoben); Hin- und Rückweg als Doppelpfeil | Test „Einbau lässt sich per Klick abschließen“ · PASS |
+| Werkstatt behauptet, Figuren nur als Punkte | Creative | P1 | 4 | Halbfiguren schauen über ihre Station, Blasen zeigen auf die Köpfe; Liste zeigt die abgeleitete Ursache statt das Zitat zu wiederholen | Sichtprüfung · PASS (Selbstreview) |
+| Endender Lauf holt Fokus und Scrollposition zurück | QA | mittel | 8 | Fokus/Scroll nur, wenn der Fokus noch im Exponat liegt | Code-Prüfung; Probe der QA als Vorlage |
+| Einwand bei reduced motion nie sichtbar; Epilog-Aussagen nicht angesagt; Live-Region veraltet | QA | niedrig | 6/8 | Einwand bei reduced motion gemeinsam; Epilog-Ansage; Live-Region bei Navigation/Reset/Werkzeug geleert | Test (reduced-Projekt) · PASS |
+| Sprecher in Oxidrot plus Ellipse | Creative | P2 | 4/6 | Waldgrüner Rahmen mit Schatten, keine Ellipse | Sichtprüfung · PASS |
+| Epilog: Anna stumm, Liefersatz, Kicker = Headline | Creative | P2 | 8 | Anna spricht („Diesmal musste ich niemandem hinterher.“), „in Fertigung“, Kicker „Epilog“, Wirkung „Weniger Hinterherlaufen. Früher Klarheit.“ | Test S8 · PASS |
+| 11 Klicks zäh | Playtest | P2 | 2 | „Rest im Zeitraffer ↠“ ab Nachricht 2: alle übrigen Nachrichten laufen sichtbar und zügig durch | Test S2/S3 · PASS |
+
+Befehle: `npx playwright test --config m4/playwright.config.mjs` → 41 passed, 3 skipped; `npm --prefix _checks run check` → 154 passed. Screenshots `screenshots/r5-m4.4/` (r3 aus dem Arbeitsbaum entfernt, im Verlauf `c31cf56`).

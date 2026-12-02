@@ -57,9 +57,10 @@ test('S2 Reise: Text erst bei Ankunft, nur Nutzeraktion setzt fort, Fachwerte', 
 });
 
 test('S2 Kurzfassung und S3 Erkenntnis: Ursachen an den Schleifen, keine Lösung vorweg', async ({page}) => {
-  await press(page); await idle(page);
-  await press(page, '#m4-skip');
-  expect((await S(page)).phase).toBe('insight');
+  await press(page); await idle(page); await press(page); await idle(page);
+  await press(page, '#m4-skip');                                 // Rest im Zeitraffer: alle Nachrichten laufen sichtbar durch
+  await page.waitForFunction(() => window.m4Story.state().phase === 'insight', null, {timeout:30000});
+  expect((await S(page)).mail).toBe(10);
   await expect(page.locator('#m4-title')).toHaveText('Warum landet alles wieder bei Anna?');
   await expect(page.locator('#m4-findings li')).toHaveCount(3);
   await page.waitForTimeout(600);
@@ -105,19 +106,27 @@ test('S4–S6: Team benennt Ursachen, Plus erst nach Herleitung, Einsetzen mit E
   expect((await S(page))).toMatchObject({slide:2, phase:'tool'});
 });
 
-test('S7 Werkzeug: vorbereitete Anfrage aus dem Baustein, Prüfaufträge offen, keine ERP-Anbindung behauptet', async ({page}) => {
+test('S7 Werkzeug: vorbereitete Anfrage, Michaels Eingabe in der Karte, Prüfaufträge offen', async ({page}) => {
   await page.locator('[data-m4-nav="2"]').click();
   await expect(page.locator('#m4-tool')).toBeVisible();
+  await expect(page.locator('#m4-ask-q')).toHaveText('Michaels Anfrage');
+  await expect(page.locator('#m4-ask-run')).toHaveText('Erster Testlauf →');
+  expect(await page.locator('#m4-ask [data-f="beige"]').isDisabled()).toBe(true);
   await expect(page.locator('#m4-t-req')).toHaveText('B-17 · 120 Stück · RAL 7016');
   await expect(page.locator('#m4-t-tech')).toHaveText('Prüfauftrag offen');
   await expect(page.locator('#m4-t-stock')).toHaveText('Prüfauftrag offen');
-  await expect(page.locator('#m4-t-dec')).toContainText('Anna');
   await expect(page.locator('.m4-footer')).toContainText('keine echte ERP-Anbindung');
 });
 
-test('S8 Testlauf, nächste Anfrage als Story-Entscheidung, eine Woche später', async ({page}) => {
+const runWhatIf = async (page, f, q) => {
+  await page.locator('#m4-ask [data-f="'+f+'"]').click(); await page.locator('#m4-ask [data-q="'+q+'"]').click();
+  await page.locator('#m4-ask-run').click();
+  await page.waitForFunction(([f,q]) => { const s = window.m4Story.state(); return s.phase === 'nextdone' && s.cur.f === f && s.cur.q === q; }, [f,q], {timeout:30000});
+};
+
+test('S8 Testlauf, Was-wäre-wenn auf gleicher Ausgangslage, eine Woche später', async ({page}) => {
   await page.locator('[data-m4-nav="2"]').click();
-  await press(page);                                             // Erster Testlauf
+  await page.waitForTimeout(480); await page.locator('#m4-ask-run').click();
   await page.waitForFunction(() => window.m4Story.state().phase === 'done', null, {timeout:30000});
   const mail = await page.locator('#m4-mail-body').textContent();
   expect(mail).toContain('100 Stück'); expect(mail).toContain('weiteren 20');
@@ -127,24 +136,24 @@ test('S8 Testlauf, nächste Anfrage als Story-Entscheidung, eine Woche später',
   await expect(page.locator('#m4-t-stock')).toHaveText('Julia: 100 von 120 verfügbar');
   await expect(page.locator('#m4-t-gap')).toHaveText('20 Stück');
   await expect(page.locator('#m4-gap-tag')).toContainText('20 in Beschaffung');
-  // Wendung: neue Oberfläche braucht Thomas' Prüfung, keine Zusage
-  await press(page, '[data-next="beige"]');
-  await page.waitForFunction(() => window.m4Story.state().phase === 'nextdone', null, {timeout:30000});
+  await expect(page.locator('#m4-ask-q')).toContainText('anders angefragt');
+  // gleiche Ausgangslage: 150 im Lager, 50 reserviert, 100 verfügbar
+  await runWhatIf(page, 'beige', 60);
   await expect(page.locator('#m4-title')).toHaveText('Neu heißt: erst prüfen.');
   await expect(page.locator('#m4-t-tech')).toContainText('Muster nötig');
-  await expect(page.locator('#m4-mail-body')).toContainText('Muster');
-  await expect(page.locator('#m4-mail-body')).toContainText('80 Stück in RAL 1001');
-  await press(page, '[data-next="viel"]');
-  await page.waitForFunction(() => window.m4Story.state().phase === 'nextdone' && window.m4Story.state().cur === 'viel', null, {timeout:30000});
+  await expect(page.locator('#m4-mail-body')).toContainText('60 Stück in RAL 1001');
+  await expect(page.locator('#m4-t-stock')).toHaveText('Julia: 60 von 60 verfügbar');
+  await runWhatIf(page, 'anthrazit', 200);
   await expect(page.locator('#m4-t-gap')).toHaveText('100 Stück');
   await expect(page.locator('#m4-gap-tag')).toContainText('100 in Beschaffung');
-  await press(page, '[data-next="klein"]');
-  await page.waitForFunction(() => window.m4Story.state().phase === 'nextdone' && window.m4Story.state().cur === 'klein', null, {timeout:30000});
+  await runWhatIf(page, 'anthrazit', 60);
   await expect(page.locator('#m4-mail-body')).toContainText('für alle 60 Stück');
   await expect(page.locator('#m4-t-gap')).toHaveText('keine');
+  await runWhatIf(page, 'beige', 200);
+  await expect(page.locator('#m4-title')).toHaveText('Neu und knapp.');
   await press(page);                                             // Eine Woche später
   await expect(page.locator('#m4-title')).toHaveText('Eine Woche später.');
-  await expect(page.locator('#m4-text')).toContainText('Muster in Beige');
+  await expect(page.locator('#m4-text')).toContainText('in Fertigung');
   await expect(page.locator('#m4-impact')).toBeVisible();
   await expect(page.locator('#m4-impact')).not.toContainText(/€|Euro|Minuten|Stunden|%/);
   await page.locator('#m4-compare').click();
@@ -153,8 +162,19 @@ test('S8 Testlauf, nächste Anfrage als Story-Entscheidung, eine Woche später',
   expect(Number(await page.locator('#m4-module').evaluate(e => getComputedStyle(e).opacity))).toBe(0);
   await page.locator('#m4-compare').click();
   await page.locator('#m4-edit').click();
-  expect((await S(page)).phase).toBe('nextdone');
-  await expect(page.locator('#m4-next')).toBeVisible();
+  expect((await S(page)).phase).toBe('done');
+  expect(await page.locator('#m4-ask [data-f="beige"]').isDisabled()).toBe(false);
+});
+
+test('Einbau lässt sich per Klick abschließen; Einwand erscheint', async ({page}) => {
+  await page.locator('[data-m4-nav="1"]').click(); await idle(page);
+  await press(page); await press(page); await press(page);
+  await page.waitForTimeout(480); await page.locator('#m4-slot').click(); await page.waitForTimeout(300);
+  await press(page);                                             // Einbau abschließen
+  expect(await page.$$eval('.m4-mark.resolved', m => m.length)).toBe(3);
+  await expect(page.locator('#m4-note')).toContainText('Immer noch ich');
+  await page.waitForTimeout(2200);
+  await expect(page.locator('#m4-action')).toHaveText('Werkzeug ausprobieren →');
 });
 
 test('Integration: Reset und Phasensprung während Bewegung, keine veralteten Zustände', async ({page}, testInfo) => {
@@ -164,7 +184,7 @@ test('Integration: Reset und Phasensprung während Bewegung, keine veralteten Zu
   await page.waitForTimeout(3000);
   expect(await S(page)).toMatchObject({slide:0, phase:'invite', mail:-1, running:false});
   await page.locator('[data-m4-nav="2"]').click(); await page.waitForTimeout(1500);
-  await press(page); await page.waitForTimeout(1500);
+  await page.locator('#m4-ask-run').click(); await page.waitForTimeout(1500);
   await page.locator('[data-m4-nav="1"]').click();
   await page.waitForTimeout(9000);
   expect(await S(page)).toMatchObject({slide:1, running:false});
@@ -214,7 +234,7 @@ test('Abgebrochener Morph rastet sauber ein', async ({page}, testInfo) => {
   await press(page); await page.waitForTimeout(300);
   expect(await page.$$eval('#m4-old-lines path', ps => ps.every(p => p.getAttribute('d') === p.dataset.flat))).toBe(true);
   await page.locator('[data-m4-nav="2"]').click(); await page.waitForTimeout(300);
-  await press(page); await page.waitForTimeout(300);
+  await page.locator('#m4-ask-run').click(); await page.waitForTimeout(300);
   expect(await page.$$eval('#m4-old-lines path', ps => ps.every(p => p.getAttribute('d') === p.dataset.world))).toBe(true);
   expect(await page.locator('#m4-module').getAttribute('transform')).toBe('translate(320 175)');
 });
