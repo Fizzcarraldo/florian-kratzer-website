@@ -217,3 +217,29 @@ Hinweis: Der Lauf begann auf `395cbb3`. Die Wortlaut-Commits in `2af5396` kamen 
    - Sticky-Grün nach Touch.
    - Annahme-Risiko ist nicht modelliert, denn Michael bestätigt immer.
    - Identische Arbeitsplatz-Illustration je Person (Etappe D).
+
+## Runde 4 · nach Betreiber-Präzisierung (Akt-Struktur) · 02.12.2026
+Neue Arbeitssitzung auf Wunsch des Betreibers, Richtung laut `game-design.md` „Akt-Struktur und Engagement".
+
+**Änderungen:**
+- **Tote Klicks entfernt:**
+  - Sobald die Ausführung klar ist, fragt Anna Julia und Thomas parallel an. Das ist ein automatischer Schritt mit sichtbarem Zwischenzustand „Anna fragt parallel …". Beide Antworten kommen in einer Nachricht, Karte und Bilanz zählen weiterhin vier Nachrichtenwege. Kleiner Alltagsmoment: „Bin gerade in der Halle …".
+  - Michaels Termin-Rückfrage löst die Nachfrage bei Julia automatisch aus.
+  - Nach „Michael fragen → ERP" gibt es zusätzlich die Alternative „Thomas fragen, ob er sich erinnert".
+- **Brücke in die Werkstatt:**
+  - „Was unterwegs auffiel" wird zur Auswahl: „Welche Stelle kennen Sie aus Ihrem Betrieb? Tippen Sie sie an." Die gewählte Stelle wird auf der Karte hervorgehoben.
+  - Die Frage „Was wäre, wenn Anna das nicht alles selbst zusammensuchen müsste?" leitet über zur Werkstatt bzw. zum Erstgespräch.
+  - Die Werkstatt ist als „Entwurf: folgt in der nächsten Ausbaustufe" gekennzeichnet. Die Auswahl bleibt lokal, nichts wird gespeichert oder gesendet.
+
+**Tests:** `npx playwright test --config masterstory/playwright.config.mjs` ergibt **30/30 PASS**.
+- Neuer Test: Einzeloptionen sind nur automatische Schritte (`checks`, `date`) oder die abschließende Bestätigung (`send`).
+- Der Routentest prüft die automatische Parallelanfrage, die automatische Terminnachfrage und die Brücke mit aria-pressed und Kartenmarkierung.
+- Der Dominanztest je Plan ist weiter grün. Die Gegenprobe gegen die Baseline schlägt weiter fehl.
+
+**Eigene Sichtprüfung (390 WebKit):** Die Parallelantwort ist gut lesbar. Die Auswahl der Schmerzstelle markiert die Julia-Kante. 0 JS-Fehler.
+
+**OFFEN:**
+- Unabhängiger Playtest dieser Runde.
+- Die Stelle „manuell zusammengeführt" hat keine eigene Kante, die Markierung zeigt dort nichts.
+- Pro Durchlauf wechselnde Facetten (Thomas im Urlaub, ERP und Lager widersprechen sich) sind noch nicht gebaut.
+- Die Werkstatt selbst ist Etappe B.

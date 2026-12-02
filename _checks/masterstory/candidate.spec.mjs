@@ -61,7 +61,7 @@ test('candidate: rule invariants over all reachable paths', async ({page}) => {
 // Größen gleich gut oder besser und in einer echt besser ist.
 function nonDominatedStrategies(done){
   const best={};
-  for(const d of done){const k=d.path.filter(x=>!['stock','tech','send'].includes(x)).join('>');
+  for(const d of done){const k=d.path.filter(x=>!['stock','tech','checks','send'].includes(x)).join('>');
     if(!best[k]) best[k]={k,min:d.min,msg:d.msg,cost:d.cost,cust:d.cust};
     else for(const f of ['min','msg','cost','cust']) best[k][f]=Math.min(best[k][f],d[f]);}
   const all=Object.values(best);
@@ -75,7 +75,7 @@ function nonDominatedStrategies(done){
 const F=['min','msg','cost'];
 function frontPerPlan(done){
   const best={};
-  for(const d of done){const k=d.plan+':'+d.path.filter(x=>!['stock','tech','send'].includes(x)).join('>');
+  for(const d of done){const k=d.plan+':'+d.path.filter(x=>!['stock','tech','checks','send'].includes(x)).join('>');
     if(!best[k]||F.every(f=>d[f]<=best[k][f])) best[k]={...d,k};}
   const all=Object.values(best);
   const better=(e,d)=>e.plan===d.plan&&F.every(f=>e[f]<=d[f])&&e.q>=d.q&&(F.some(f=>e[f]<d[f])||e.q>d.q);
@@ -103,11 +103,20 @@ test('meta: baseline M3.1.2 fails the same per-plan analysis', async ({page}) =>
   expect(Math.min(front.partial.length,front.express.length)).toBeLessThan(2);
 });
 
+test('candidate: no dead clicks – single options are auto steps or the final confirmation', async ({page}) => {
+  const singles=await page.evaluate(() => {
+    const E=window.i1Simulation; const stack=[E.initial()]; const out=new Set();
+    while(stack.length){const s=stack.pop(); if(s.done) continue; const as=E.actions(s); if(as.length===1) out.add(as[0].id); for(const a of as) stack.push(E.transition(s,a));}
+    return [...out].sort();
+  });
+  expect(singles.every(id=>['checks','date','send'].includes(id))).toBeTruthy();
+});
+
 test('candidate: knowledge changes later consequences', async ({page}) => {
   const r=await page.evaluate(() => {
     const E=window.i1Simulation; const run=ids=>ids.reduce((s,id)=>E.transition(s,E.actions(s).find(a=>a.id===id)),E.initial());
-    const informed=run(['erp','doc','customer','stock','tech','partial']);
-    const assumed=run(['erp','doc','assume','stock','tech','partial']);
+    const informed=run(['erp','doc','customer','checks','partial']);
+    const assumed=run(['erp','doc','assume','checks','partial']);
     const vague=run(['customer']);
     return {informed:informed.plan, assumed:assumed.plan, assumedActions:E.actions(assumed).map(a=>a.id),
       vagueColor:vague.facts.color, vagueNeed:vague.needKnown, vagueCustomerAgain:E.actions(vague).some(a=>a.id==='customer')};
@@ -129,7 +138,10 @@ test('candidate: play two different routes, map and compare', async ({page},test
   await choose(['customer']);
   await expect(page.locator('#i1-body')).toContainText('Wie beim letzten Mal');
   await expect(page.locator('#i1-facts')).toContainText('Montagestart');
-  await choose(['recall','customer','stock','tech','partial','send']);
+  await choose(['recall','customer']);
+  // Bestand und Fertigung laufen ohne Pflichtklick parallel
+  await expect(page.locator('#i1-meta')).toContainText('Julia · Thomas');
+  await choose(['partial','send']);
   await expect(page.locator('#i1-finish')).toBeVisible();
   await expect(page.locator('#i1-balance')).toContainText('Mails an Michael');
   await expect(page.locator('#i1-quality')).toContainText('Qualität der Auskunft');
@@ -142,12 +154,19 @@ test('candidate: play two different routes, map and compare', async ({page},test
   expect([...nums,...notes].sort((a,b)=>a-b)).toEqual(Array.from({length:steps},(_,i)=>i+1));
   await game.screenshot({path:testInfo.outputPath('route-customer-first.png')});
   await page.locator('#i1-retry').click();
-  await choose(['erp','doc','assume','stock','tech','partial']);
-  await expect(page.locator('#i1-question')).toContainText('konkreten Termin');
-  await choose(['date','send']);
+  await choose(['erp','doc','assume','partial']);
+  // Michaels Termin-Rückfrage löst die Nachfrage bei Julia automatisch aus
+  await expect(page.locator('#i1-context')).toContainText('Mittwoch');
+  await choose(['send']);
   await expect(page.locator('#i1-outcome')).toContainText('Mittwoch');
   await expect(page.locator('#i1-map-svg')).toContainText('ERP-Archiv');
   await expect(page.locator('#i1-compare')).toBeVisible();
+  // Brücke in die Werkstatt: Schmerzstelle antippen markiert die Kante und öffnet die Frage
+  const pain=page.locator('#i1-issues .i1-pain[data-pain="reserve"]');
+  await pain.click();
+  await expect(pain).toHaveAttribute('aria-pressed','true');
+  await expect(page.locator('#i1-bridge-a')).toContainText('Werkstatt');
+  expect(await page.locator('#i1-map-svg path.i1-hot').count()).toBeGreaterThan(0);
   await game.screenshot({path:testInfo.outputPath('route-documented.png')});
   await page.locator('#i1-restore').click();
   await expect(page.locator('#i1-outcome')).not.toContainText('Mittwoch');
