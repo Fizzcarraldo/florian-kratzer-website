@@ -16,10 +16,10 @@ for (const [name, engine, opts] of targets) {
   await page.waitForTimeout(300); await shot('s1-einladung');
   await act.click(); await page.waitForTimeout(1200); await shot('s2-unterwegs', name==='mobile'); await idle(page); await shot('s2-ankunft-1');
   for (let i = 1; i < 11; i++) { await act.click(); await idle(page); if (i === 2 || i === 4 || i === 9) await shot('s2-nachricht-' + (i + 1)); }
-  await act.click(); await page.waitForTimeout(300); await shot('s3-erkenntnis');
+  await page.waitForTimeout(500); await act.click(); await page.waitForTimeout(600); await shot('s3-erkenntnis');
   await act.click(); await page.waitForTimeout(650); await shot('s4-morph-mitte'); await page.waitForTimeout(1100); await shot('s4-abstraktion');
   await act.click(); await page.waitForTimeout(500); await shot('s5-herleitung');
-  await page.locator('#m4-slot').click(); await page.waitForTimeout(450); await shot('s6-einrasten'); await page.waitForTimeout(1200); await shot('s6-konstruktion');
+  await page.locator('#m4-slot').click(); await page.waitForTimeout(150); await shot('s6-einrasten'); await page.waitForTimeout(1300); await shot('s6-takt-2'); await page.waitForTimeout(2500); await shot('s6-konstruktion');
   await act.click(); await page.waitForTimeout(1700); await shot('s7-instrument');
   await page.locator('#m4-qty').fill('160'); await page.locator('#m4-finish').selectOption('sand'); await page.waitForTimeout(300); await shot('s7-variante');
   await page.locator('#m4-qty').fill('120'); await page.locator('#m4-finish').selectOption('anthrazit');

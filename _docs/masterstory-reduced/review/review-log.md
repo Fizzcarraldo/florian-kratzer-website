@@ -17,3 +17,25 @@ Format: Befund · Schwere · Szene · Änderung · Nachtest. Prüfrollen: `.clau
 | Geisterwege vor Start, Oxidrot auf Eyebrows, Select/Label mobil | P2 | 1/alle | Wege erst nach Lauf sichtbar; Eyebrows Waldgrün; Option gekürzt; mobile Namen größer, Rollen ausgeblendet; Trefferfläche Brief ≥ 44 px | Test „S1“ · PASS |
 
 Nachtest Selbstprüfung: zwei Bildschleifen (r1 → Korrektur Vergleich/Engpassmarke/Ansatzpunkt → r1b). Befehle: `cd _checks && npx playwright test --config m4/playwright.config.mjs` → 31 passed, 1 skipped (Bewegungstest bei reduced motion bewusst übersprungen); `npm --prefix _checks run check` → 154 passed.
+
+## Runde 2 · unabhängige Prüfung von Runde 1 (Playtest, Creative Review, QA) und Korrektur
+Prüfberichte: Creative Review (Abgleich mit Review-Log, „teilweise“ und „nicht zutreffend“ ehrlich benannt), Playtest Erstbesucher ohne Spec-Kenntnis (Chromium/WebKit, iPhone-Viewport), QA (Zustände, A11y, Timer). Alle simuliert, keine menschliche Bewertung.
+
+| Befund | Quelle | Schwere | Szene | Änderung | Nachtest |
+|---|---|---|---|---|---|
+| iPhone: neuer Text nach jedem Tippen unter der haftenden Bühne | Playtest | P0 | 2–8 | Bühne mobil nicht mehr sticky, max. 42 vh; Aktionsleiste unten sticky; nach Aktion Bühne an den oberen Rand | Viewport-Screenshots r2 (Bild, Überschrift, Nachricht und Button gleichzeitig sichtbar); Test „Layout“ · PASS |
+| Abgebrochener Morph bleibt halb verwandelt | QA D1, Playtest | P1 | 4/7 | `geo` getrennt vom Darstellungszustand, Abbruch rastet im Zielzustand ein (`settle`), Morph startet bei jedem Wechsel neu | Test „Abgebrochener Morph rastet sauber ein“ · PASS |
+| Doppelklick überspringt Instrument | QA D2 | P1 | 6/7 | Aktionssperre 450 ms nach jeder Hauptaktion | Test „Doppelklick“ · PASS |
+| aria-live zu laut, zerstückelt | QA D3 | P1 | alle | `aria-live` vom Briefkasten entfernt; eine atomare Ansage pro Ankunft (`#m4-live`) | DOM-Prüfung; echter Screenreader OFFEN |
+| Konstruktion nicht kausal | Creative | P1 | 6 | Drei Takte, an Marken gebunden: neue Wege zeichnen sich, dann lösen sich die zugehörigen alten Schleifen, Marke wird „gelöst“ (grün); Baustein gleitet in die Anschlussstelle; alte Wege im Modell gestrichelt, neue durchgezogen | Screenshots s6-einrasten/s6-takt-2/s6-konstruktion; Test (3 gelöste Marken) · PASS |
+| Morph wirkt wie gedrehtes Blatt, Figuren springen weg | Creative | P1 | 4 | Raute wird entzerrt (Ecken → Kantenmitten, keine Drehung), Figuren sinken ein und blenden aus, Namen wandern mit, Raster blendet mit | Zwischenbild s4-morph-mitte · Sichtprüfung PASS (Selbstreview) |
+| Abschluss nur im Text menschlich | Creative | P1 | 8 | Michael als Figur; Antwortbrief bleibt bei Michael; Michaels Reaktion als Sprechblase im Bild; Annas geordneter Vorgang | s8-abschluss · Sichtprüfung PASS (Selbstreview) |
+| Ursache 3 uneinheitlich, „Lager nicht verfügbar“ missverständlich | Creative, Playtest | P1 | 3/5/8 | Einheitlich: „Ergebnisse kommen einzeln zurück. 150 im Lager heißt nicht 150 verfügbar: 50 sind reserviert.“ | Text in S3/S5/S8 · PASS |
+| Schlusstext passt nicht zu anderer Menge | Playtest | P1 | 8 | Schlusstext aus tatsächlicher Anfrage (Menge, Oberfläche) | Sichtprüfung Variante · PASS |
+| 11 × ~2 s Warten, Rückkehr ~14 s automatisch | Playtest | P1 | 2/8 | Klick während der Reise lässt sofort ankommen; Folgereisen 1,7 s; Rückkehr zügiger und „Direkt zur Antwort →“ | Test „Schnellvorlauf“ · PASS |
+| Engpass-Marke als Spoiler, überdeckt Julia; doppelter Startknopf; Fokusverlust bei gesperrtem Button | Playtest, QA D5/D6 | P2 | 7/8 | Marke erst nach Erprobung, rechts neben Julia, Breite nach Text; Startknopf nur im Instrument; `aria-disabled` statt `disabled` | Tests S7/S8 · PASS |
+| Oxidrot auf Nachher-Labels/Antwortkarte, Engpass als Fehlerrot | Creative | P2 | 8 | Nachher und Antwortkarte Waldgrün, Engpass in Tinte; RAL 1001 als „Beige“ | Sichtprüfung · PASS |
+
+Bewusst nicht umgesetzt (P2, kuratiert): Rhythmusbruch durch abweichendes Raster in einer Szene (Risiko für Bildkontinuität, Entscheidung für menschliche Abnahme offen); ERP-Form bleibt beim Morph sechseckig → rechteckig.
+
+Befehle: `cd _checks && npx playwright test --config m4/playwright.config.mjs` → 37 passed, 3 skipped (Bewegungstests unter reduced motion); `npm --prefix _checks run check` → 154 passed. Screenshots: `screenshots/r2-m4.3/`.
