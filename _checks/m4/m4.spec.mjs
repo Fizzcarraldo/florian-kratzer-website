@@ -42,8 +42,8 @@ test('S2 Reise: Text erst bei Ankunft, nur Nutzeraktion setzt fort, Fachwerte', 
   if (!reduced(testInfo)) {
     await page.waitForTimeout(300);
     expect((await S(page)).running).toBe(true);
-    await expect(page.locator('#m4-mail-body')).toHaveText('');                      // Text erst bei Ankunft
-    await expect(act).toContainText('sofort ankommen');
+    expect(await page.locator('#m4-mail-body').textContent()).toBe('');                // Text erst bei Ankunft
+    expect(await act.textContent()).toContain('Ankommen lassen');
   }
   await idle(page);
   await expect(page.locator('#m4-mail-body')).toContainText('Thomas, können wir');

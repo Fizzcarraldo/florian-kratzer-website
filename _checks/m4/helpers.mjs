@@ -17,4 +17,5 @@ export async function serve(page){
   });
 }
 export async function open(page, path=pagePath){ await serve(page); await page.goto(origin+'/'+path+'#arbeitsweise'); await page.locator('#m4-exhibit').scrollIntoViewIfNeeded(); }
-export const idle = page => page.waitForFunction(() => document.getElementById('m4-exhibit').dataset.running !== 'true', null, {timeout:20000});
+// wartet, bis weder Briefreise noch Morph laufen
+export const idle = page => page.waitForFunction(() => { const r = document.getElementById('m4-exhibit'); return r.dataset.running !== 'true' && r.dataset.morph !== 'true'; }, null, {timeout:20000});

@@ -39,3 +39,20 @@ Prüfberichte: Creative Review (Abgleich mit Review-Log, „teilweise“ und „
 Bewusst nicht umgesetzt (P2, kuratiert): Rhythmusbruch durch abweichendes Raster in einer Szene (Risiko für Bildkontinuität, Entscheidung für menschliche Abnahme offen); ERP-Form bleibt beim Morph sechseckig → rechteckig.
 
 Befehle: `cd _checks && npx playwright test --config m4/playwright.config.mjs` → 37 passed, 3 skipped (Bewegungstests unter reduced motion); `npm --prefix _checks run check` → 154 passed. Screenshots: `screenshots/r2-m4.3/`.
+
+## Runde 3 · Abschlussprüfung (Playtest, Creative Review) und Korrektur
+Creative Review je Szene (vor Korrektur): 1, 2, 3, 5, 7 PASS; 4, 6, 8 Teilweise. Playtest: Geschichte verständlich und glaubwürdig („Niemand hat etwas falsch gemacht“), Herleitung und Modellwechsel als Aha-Moment.
+
+| Befund | Quelle | Schwere | Szene | Änderung | Nachtest |
+|---|---|---|---|---|---|
+| Antwort nennt 120 statt gewählter Menge | Playtest | P0 gemeldet | 8 | Lokal nicht reproduzierbar (80 · RAL 1001 → Antwort und Text korrekt). Absicherung: Anfrage wird beim Start der Erprobung eingefroren, Antwort und Schlusstext lesen nur diesen Stand | Probe 80/Beige · PASS; Test S8 · PASS |
+| Doppelbelichtung nach Morph | Playtest | P1 gemeldet | 4/7 | Ursache: Aufnahme 0,7 s nach Klick, Morph dauert 1,5 s (Zwischenbild, kein hängender Zustand; Endzustand geprüft: Weltgruppen Deckkraft 0). Test-Helfer `idle` wartet jetzt auch auf Morph-Ende | Probe · PASS |
+| Mobil: Bild fehlt in Szene 8, erster Klick holt Bühne nicht | Creative, eigene Probe | P1 | 2/8 | Sichtbarkeitskorrektur nach Layout (zwei Animation Frames) für alle Viewports, auch bei Rückkehr, „Direkt zur Antwort“, Vergleich | Probe iPhone 14: Bühne bei 1 px nach erstem Tippen · PASS |
+| Mobil: feste Knopfleiste verdeckt Text | Playtest | P1 | 1/3–6 | Knopfleiste nicht mehr fixiert; Text und Knopf folgen der Bühne | Viewport-Screenshots r3 · PASS |
+| Kein sichtbarer nächster Schritt nach dem Schluss | Playtest | P1 | 8 | „Zur Wirkung ↓“ führt zur Wirkungsbilanz | Sichtprüfung · PASS |
+| Textspalte erzählt nach dem Eingriff weiter Probleme | Creative | P1 | 6 | Liste „gelöst“ mit grünen Marken, Takt für Takt eingeblendet | Screenshot s6-takt-2 · PASS |
+| Baustein mobil unbeschriftet, Unterzeile läuft über | Creative | P1 | 6 | Mobil „Koordination“, Unterzeile entfernt (Funktion steht in der Textspalte) | Sichtprüfung · PASS |
+| Engpass-Marke über ERP-Label; Blasen-Rest im Vergleich | Creative, Playtest | P2 | 8 | Marke links unter Julia auf freier Bodenfläche; Sprechblase im Vergleich ohne Ausblendverzögerung | Sichtprüfung · PASS |
+| Schraffierte Bodenkante bleibt im Morph stehen; Marke 2 ohne Wegbezug | Creative | P2 | 4/5 | Bodenkante blendet synchron aus; Marke 2 auf dem Weg Anna → Thomas | Sichtprüfung · PASS |
+
+Befehle: `cd _checks && npx playwright test --config m4/playwright.config.mjs` → 37 passed, 3 skipped; `npm --prefix _checks run check` → 154 passed. Screenshots: `screenshots/r3-m4.3/` (Zwischenstand r1 aus dem Arbeitsbaum entfernt, im Git-Verlauf `34b9761` erhalten).
