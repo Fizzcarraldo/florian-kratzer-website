@@ -143,3 +143,14 @@ Anlass Betreiber: „Das Interaktionskonzept ist zu schnell. Der Dialog soll sic
 Messung (`drehbuch.mjs`): 9 Pflichtklicks, rund 97 s Abspiel- und Wartezeit (bewusst langsamer). Diese Runde wurde nur selbst geprüft (Tests + Screenshots), ohne unabhängigen Playtest. Damit ist der frühere Grundsatz „nur Nutzeraktion setzt fort“ in Szene 2 auf Betreiberwunsch ersetzt (Autoplay mit Pause, WCAG 2.2.2 durch Anhalten erfüllt).
 
 Befehle: M4-Suite → 44 passed, 4 skipped; `npm --prefix _checks run check` → 154 passed. Screenshots `screenshots/r8-m4.6/`.
+
+## Runde 9 · M4.7 Weniger Klicks, Mail-Programm-Ästhetik
+Anlass Betreiber: „Ich will nicht immer klicken, die Mail soll in einem guten Tempo durchwandern, und rechts soll es mehr nach Mail aussehen.“
+
+| Änderung | Szene | Nachtest |
+|---|---|---|
+| Rechte Seite als Mail-Programm: Kopfleiste mit Postfachname und Zähler, Liste mit Avatar (Initialen in Personenfarbe), Absender → Empfänger und Betreff (WG:/RE:-Kette in Faden-Rot, ungelesen-Punkt), darunter die geöffnete Mail mit Absender, Empfänger, Betreff, Text und zitierter Vorgängerin („Anna schrieb:“). Annas Antwort zitiert Michaels Anfrage. | 2/8 | Test S2, S8 · Sichtprüfung r9 · PASS |
+| Ohne Klick: Nach „Zusammenhänge sichtbar machen“ spricht das Team von selbst. Nach „Ausprobieren“ startet der Testlauf von selbst. Die zweite Anfrage (Beige) folgt nach 4 s Lesepause. Unter reduced motion bleibt der Klick für die zweite Anfrage. | 4–8 | Tests S4–S8, Einbau, Doppelklick · PASS |
+| Pflichtklicks: Anfrage öffnen, Was ist hier passiert, Zusammenhänge sichtbar machen, Plus, Ausprobieren, Eine Woche später (6, vorher 9) | alle | `drehbuch.mjs` · 6 Klicks |
+
+Nur selbst geprüft (Tests + Screenshots). Befehle: M4-Suite → 44 passed, 4 skipped; Website-Check → 154 passed. Screenshots `screenshots/r9-m4.7/` (r8 entfernt).

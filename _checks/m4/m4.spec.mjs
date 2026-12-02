@@ -17,7 +17,8 @@ test.afterEach(async () => { expect(errors).toEqual([]); expect(external).toEqua
 async function press(page, sel='#m4-action'){ await page.waitForTimeout(480); await page.locator(sel).click(); }
 // Verstehen: Verlauf starten, dann „Alles sofort zeigen“
 async function playAll(page){ await press(page); await press(page, '#m4-skip'); await page.waitForFunction(() => window.m4Story.state().mail === 10 && !window.m4Story.state().playing, null, {timeout:20000}); await idle(page); }
-const inbox = page => page.locator('#m4-inbox li');
+const inbox = page => page.locator('#m4-list li');
+const reading = page => page.locator('#m4-read');
 const built = page => page.waitForFunction(() => { const r=document.getElementById('m4-exhibit'); return r.dataset.building !== 'true' && window.m4Story.state().built; }, null, {timeout:15000});
 const visibleOpacity = (page, sel) => page.$$eval(sel, els => els.map(e => Number(getComputedStyle(e).opacity)));
 
@@ -34,7 +35,7 @@ test('S1 Einladung: ruhig, kein Autoplay, keine Wege, Brief ist Bedienelement', 
   const face = await page.locator('#m4-token .mail-face rect').boundingBox();
   expect(Math.hypot(tip.x - (face.x + face.width/2), tip.y - face.y)).toBeLessThan(face.width);
   await expect(inbox(page)).toHaveCount(1);                                         // Michaels Mail liegt bereit
-  await expect(page.locator('#m4-inbox')).toContainText('120 beschichtete Bauteile B-17');
+  await expect(reading(page)).toContainText('120 beschichtete Bauteile B-17');
   await tok.focus(); await page.keyboard.press('Enter');
   await page.waitForFunction(() => window.m4Story.state().mail >= 0, null, {timeout:10000});
   expect((await S(page)).phase).toBe('travel');
@@ -67,9 +68,9 @@ test('S2 Mail-Verlauf baut sich im Lesetempo auf, Anhalten hält an, Betreff wä
   await expect(page.locator('#m4-skip')).toBeHidden();
   await expect(inbox(page).nth(1)).toContainText('WG: Anfrage B-17');
   await expect(inbox(page).last()).toContainText('RE: WG: RE: WG: RE: RE: Anfrage B-17');
-  const all = await page.locator('#m4-inbox').textContent();
-  for (const t of ['Aber in welcher Farbe?', 'Anthrazit, wie letztes Mal.', 'RAL 7016', '150 im Lager, davon 50 reserviert', '100 sind verfügbar', 'restlichen 20'])
-    expect(all).toContain(t);
+  await expect(reading(page)).toContainText('100 sind verfügbar. Für die restlichen 20');
+  await expect(page.locator('#m4-read-quote')).toContainText('150 im Lager, davon 50 reserviert');   // zitierte Vorgängerin
+  await expect(page.locator('#m4-box-n')).toHaveText('11');
   await expect(page.locator('#m4-text')).toContainText('Michael hat noch keine');
   await expect(page.locator('#m4-scene')).not.toContainText('ERP → Anna');
 });
@@ -94,16 +95,10 @@ test('S4–S6: Team benennt Ursachen, Plus erst nach Herleitung, Einsetzen mit E
   await idle(page);
   expect(await page.$$eval('#m4-old-lines path', ps => ps.map(p => p.dataset.edge))).toEqual(before);
   expect(await page.$$eval('#m4-old-lines path', ps => ps.every(p => p.getAttribute('d') === p.dataset.flat))).toBe(true);
-  // erst auf Wunsch spricht das Team, dann wird jede Stimme zur Anforderung
-  expect((await S(page)).voice).toBe(0);
+  // nach dem Morph spricht das Team von selbst, jede Stimme wird zur Anforderung
   const slot = page.locator('#m4-slot');
-  expect(await slot.getAttribute('tabindex')).toBe('-1');
-  expect(Number(await slot.evaluate(e => getComputedStyle(e).opacity))).toBe(0);
-  await page.keyboard.press('Tab');
-  expect(await page.evaluate(() => document.activeElement.id)).not.toBe('m4-slot');
-  await expect(page.locator('#m4-action')).toHaveText('Das Team fragen →');
-  await press(page);
-  expect(await S(page)).toMatchObject({phase:'approach', voice:3});
+  await page.waitForFunction(() => window.m4Story.state().phase === 'approach', null, {timeout:10000});
+  expect((await S(page)).voice).toBe(3);
   await page.waitForTimeout(1500);
   await expect(page.locator('#m4-voice-q')).toContainText('Poststelle');
   await expect(page.locator('#m4-reqs')).toBeVisible();
@@ -119,41 +114,38 @@ test('S4–S6: Team benennt Ursachen, Plus erst nach Herleitung, Einsetzen mit E
   expect((await S(page))).toMatchObject({built:false, phase:'approach'});
   await press(page); await built(page);
   await press(page);                                             // Ausprobieren
-  expect((await S(page))).toMatchObject({slide:2, phase:'tool'});
+  expect((await S(page)).slide).toBe(2);
 });
 
-test('S7 Umsetzen: Testlauf ohne Werkzeugkarte', async ({page}) => {
+test('S7 Umsetzen: Testlauf ohne Werkzeugkarte, startet von selbst', async ({page}) => {
   await page.locator('[data-m4-nav="2"]').click();
-  await expect(page.locator('#m4-action')).toHaveText('Testlauf starten →');
-  await expect(page.locator('#m4-title')).toHaveText('Dieselbe Anfrage. Diesmal mit Farbton.');
   await expect(page.locator('#m4-tool')).toHaveCount(0);                             // keine Werkzeugkarte mehr
+  await page.waitForFunction(() => ['returning','done'].includes(window.m4Story.state().phase), null, {timeout:10000});
   await expect(page.locator('.m4-footer')).toContainText('keine echte ERP-Anbindung');
 });
 
-test('S8 Testlauf als kurzer Verlauf mit einem RE:, zweite Anfrage in Beige, eine Woche später', async ({page}) => {
+test('S8 Testlauf als kurzer Verlauf mit einem RE:, zweite Anfrage in Beige, eine Woche später', async ({page}, testInfo) => {
   await page.locator('[data-m4-nav="2"]').click();
-  await press(page);
   await page.waitForFunction(() => window.m4Story.state().phase === 'done', null, {timeout:40000});
   await expect(inbox(page)).toHaveCount(6);
-  const answer = await inbox(page).last().textContent();
-  expect(answer).toContain('Anna → Michael'); expect(answer).toContain('RE: Anfrage B-17, 120 Stück, RAL 7016');
+  const answer = await reading(page).textContent();
+  expect(answer).toContain('an Michael'); expect(answer).toContain('RE: Anfrage B-17, 120 Stück, RAL 7016');
   expect(answer).not.toContain('RE: RE:');
   expect(answer).toContain('100 Stück'); expect(answer).toContain('weiteren 20');
   expect(answer).toMatch(/Liefertermin stimme ich mit dir ab/);
   expect(answer).not.toMatch(/\d{1,2}\.\d{1,2}\.|garantiert|zugesagt/);
-  await expect(page.locator('#m4-inbox')).toContainText('100 verfügbar, 20 in Beschaffung');
   await expect(page.locator('#m4-title')).toHaveText('Diesmal weiß Anna, was sie anbieten kann.');
   await expect(page.locator('#m4-text')).toContainText('Einmal auf Annas Tisch statt fünfmal');
   await expect(page.locator('#m4-gap-tag')).toContainText('20 in Beschaffung');
   await expect(page.locator('#m4-note')).toContainText('60 Stück in Beige');
   await expect(page.locator('#m4-action')).toHaveText('Zweite Anfrage durchspielen →');
-  await press(page);
+  if (reduced(testInfo)) await press(page);                     // sonst folgt die zweite Anfrage von selbst
   await page.waitForFunction(() => window.m4Story.state().phase === 'nextdone', null, {timeout:40000});
   expect((await S(page)).cur).toEqual({q:60, f:'beige'});
   await expect(page.locator('#m4-kicker')).toHaveText('Zweite Anfrage');
   await expect(page.locator('#m4-title')).toHaveText('Neu heißt: erst prüfen.');
-  await expect(page.locator('#m4-inbox')).toContainText('Neue Oberfläche, erst ein Muster');
-  const a2 = await inbox(page).last().textContent();
+  await expect(page.locator('#m4-list')).toContainText('RE: Anfrage B-17, 60 Stück, RAL 1001');
+  const a2 = await reading(page).textContent();
   expect(a2).toContain('Oberfläche RAL 1001 ist neu'); expect(a2).not.toContain('verfügbar');
   await press(page);                                             // Eine Woche später
   await expect(page.locator('#m4-title')).toHaveText('Eine Woche später.');
@@ -169,8 +161,8 @@ test('S8 Testlauf als kurzer Verlauf mit einem RE:, zweite Anfrage in Beige, ein
 });
 
 test('Einbau lässt sich per Klick abschließen; Einwand erscheint', async ({page}, testInfo) => {
-  await page.locator('[data-m4-nav="1"]').click(); await idle(page);
-  await press(page);
+  await page.locator('[data-m4-nav="1"]').click();
+  await page.waitForFunction(() => window.m4Story.state().phase === 'approach', null, {timeout:10000});
   await page.waitForTimeout(480); await page.locator('#m4-slot').click(); await page.waitForTimeout(300);
   if (!reduced(testInfo)) await press(page);                     // Einbau abschließen (unter reduced motion sofort fertig)
   expect(await page.$$eval('.m4-mark.resolved', m => m.length)).toBe(3);
@@ -193,17 +185,16 @@ test('Integration: Reset und Phasensprung während Bewegung, keine veralteten Zu
   await expect(page.locator('#m4-title')).not.toHaveText(/Diesmal weiß Anna/);
   // direkter Einstieg in Konzipieren: Modell mit beobachteten Wegen, Plus verborgen
   await page.locator('#m4-reset').click(); await page.locator('[data-m4-nav="1"]').click(); await page.waitForTimeout(1600);
-  expect(await S(page)).toMatchObject({slide:1, phase:'model'});
-  expect(await page.locator('#m4-slot').getAttribute('tabindex')).toBe('-1');
+  expect((await S(page)).slide).toBe(1);
+  expect(['model','approach']).toContain((await S(page)).phase);
 });
 
 test('Layout: kein horizontaler Überlauf, Bühne mobil im Blick, Zoom-Ersatz', async ({page}) => {
   const check = () => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1 && document.getElementById('m4-exhibit').scrollWidth <= document.getElementById('m4-exhibit').clientWidth + 1);
   expect(await check()).toBe(true);
-  await page.locator('#m4-action').click(); await idle(page);
   if (page.viewportSize().width < 500) {
     await page.locator('#m4-action').scrollIntoViewIfNeeded();
-    await page.locator('#m4-action').click(); await page.waitForTimeout(300);
+    await page.locator('#m4-action').click(); await page.waitForTimeout(600);    // Start: Bühne rückt in den Blick
     const r = await page.locator('#m4-scene').boundingBox();
     expect(r.y + r.height).toBeGreaterThan(40); expect(r.y).toBeLessThan(page.viewportSize().height - 40);
     await idle(page);
@@ -221,8 +212,8 @@ test('Schnellvorlauf und Doppelklick: Klick während der Reise lässt ankommen, 
   await idle(page);
   expect(await S(page)).toMatchObject({mail:0, running:false, playing:false});
   await expect(inbox(page)).toHaveCount(1);
-  await page.locator('[data-m4-nav="1"]').click(); await page.waitForTimeout(1700);
-  await press(page); await page.waitForTimeout(480);
+  await page.locator('[data-m4-nav="1"]').click();
+  await page.waitForFunction(() => window.m4Story.state().phase === 'approach', null, {timeout:10000}); await page.waitForTimeout(480);
   await page.locator('#m4-slot').click(); await built(page);
   await page.waitForTimeout(480);
   await page.locator('#m4-action').dblclick();

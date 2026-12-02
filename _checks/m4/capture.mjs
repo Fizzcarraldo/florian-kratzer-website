@@ -22,15 +22,14 @@ for (const [name, engine, opts] of targets) {
   await atMail(6); await page.waitForTimeout(900); await shot('s2-verlauf-7');
   await page.waitForFunction(() => window.m4Story.state().mail === 10 && !window.m4Story.state().playing, null, {timeout:90000}); await page.waitForTimeout(900); await shot('s2-verlauf-11');
   await act(); await page.waitForTimeout(500); await shot('s3-erkenntnis');
-  await act(); await page.waitForTimeout(650); await shot('s4-morph-mitte'); await idle(page); await page.waitForTimeout(500); await shot('s4-team');
-  await act(); await page.waitForTimeout(1800); await shot('s5-stimmen-anforderungen');
+  await act(); await page.waitForTimeout(650); await shot('s4-morph-mitte');
+  await waitPhase(page, 'approach'); await page.waitForTimeout(1800); await shot('s5-stimmen-anforderungen');
   await page.locator('#m4-slot').click(); await page.waitForTimeout(2600); await shot('s6-takt');
   await page.waitForFunction(() => document.getElementById('m4-exhibit').dataset.building === 'false', null, {timeout:15000}); await page.waitForTimeout(600); await shot('s6-einwand-julia');
   await page.waitForTimeout(2200); await shot('s6-einwand-anna');
-  await act(); await idle(page); await page.waitForTimeout(800); await shot('s7-werkzeug');
-  await act(); await page.waitForTimeout(5000); await shot('s8-testlauf-unterwegs');
-  await waitPhase(page, 'done'); await page.waitForTimeout(500); await shot('s8-erste-antwort');
-  await act(); await waitPhase(page, 'nextdone'); await page.waitForTimeout(500); await shot('s8-zweite-anfrage-beige');
+  await act(); await page.waitForTimeout(5500); await shot('s8-testlauf-unterwegs');
+  await waitPhase(page, 'done'); await page.waitForTimeout(600); await shot('s8-erste-antwort');
+  await waitPhase(page, 'nextdone'); await page.waitForTimeout(600); await shot('s8-zweite-anfrage-beige');
   await act(); await page.waitForTimeout(800); await shot('s8-eine-woche-spaeter');
   if (name === 'desktop') { await page.locator('#m4-impact').scrollIntoViewIfNeeded(); } else { await page.locator('#m4-impact').scrollIntoViewIfNeeded(); }
   await page.waitForTimeout(300); await shot('s8-wirkung');
