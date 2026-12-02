@@ -29,3 +29,24 @@ Keine abstrakten Punkte; echte Spielereignisse erzeugen modellierte Arbeitszeit,
 Editorial Craft, warme Papiermaterialität, technische Druckgrafik, präzise Isometrie, Salbei/Petrol, oxidroter Faden (nicht zugleich unmarkiert Fehlerstatus), drei Ausdrucksformen. B4.6 und creative-knowledge.md beachten. Keine generische SaaS-Kartenlandschaft, keine künstliche Handschrift, keine ganzseitigen Bild-Mocks. Funktionale UI echtes HTML, kontrollierte SVG-Geometrie, Bewegung nur semantisch und nutzerinitiiert, reduced motion. Mobile eigenständig komponieren, 320px, Touch-Ziele, Tastatur/Fokus, sichtbare Zustandsrückmeldung, kein horizontales Pflichtscrollen. Keine neue Gesamt-Art-Direction.
 ## Erfolg
 Erstinteraktion ohne Erklärung, mindestens zwei echte plausible Entscheidungen mit spürbar verschiedenen Folgen, klarer roter Faden, verständliche persönliche Karte, mindestens zwei sinnvolle Konstruktionen, sichtbare benutzbare Erfindung, gleicher Testfall vorher/nachher, Sonderfall mit menschlicher Eskalation. Tatsächlicher Spaß/Intuitivität müssen durch menschliche Tests bestätigt werden. Hypothese: passiv 10–15s Orientierung, erster vollständiger Durchlauf möglichst kompakt, gesamte freiwillige Tiefe ca. 2–3min; messen statt als erfüllt behaupten.
+
+## Präzisierung Betreiber 02.12.2026: Akt-Struktur und Engagement
+Ziel des Exponats ist **nicht die perfekte Lösung**. Der Besucher soll **komplexe Situationen aus seinem eigenen Unternehmen wiedererkennen** („Genau so läuft das bei uns auch."). Optimieren ist der nächste Schritt. Akt 1 muss dazu motivieren, weiterzumachen. Die Steuerung „wem schreibe ich?" ist akzeptiert und bleibt.
+
+| Akt 1 · Erleben und Wiedererkennen | Brücke | Akt 2 · Werkstatt / Optimieren |
+|---|---|---|
+| Komplexität spürbar machen, nicht optimieren | eigene Schmerzstelle antippen | an genau dieser Stelle konstruieren |
+
+**Engagement-Prinzipien** (ohne Punkte, Badges oder Zeitdruck):
+1. **Mitfühlen:** Anna ist eine Person, kein Avatar. Kleine Alltagsmomente in den Nachrichten (Thomas „gerade in der Halle", Re: Re: Re:). Michael hat echte Stakes (Montagestart). Nie Mitarbeiter oder Kunden lächerlich machen.
+2. **Rhythmus und Überraschung:**
+   - Keine toten Klicks. Pflichtschritte ohne Alternative laufen automatisch oder werden gebündelt.
+   - Jede Antwort bringt eine kleine Wendung. Wiederholte Durchläufe zeigen eine andere Facette derselben Regelwelt (z. B. Thomas im Urlaub, ERP und Lager widersprechen sich). Weiterspielen aus Neugier, „was diesmal hakt", nicht für einen besseren Wert.
+3. **Cliffhanger in die Werkstatt:**
+   - Am Ende steht die persönliche Karte (das Knäuel um Anna). Die Stellen, an denen es gehakt hat, sind als Ansatzpunkte markiert, mit Text und Symbol, nicht nur über Farbe.
+   - Frage: „Was wäre, wenn Anna das nicht alles selbst zusammensuchen müsste?"
+   - Der Besucher wählt die Stelle, die ihn am meisten stört. Dort beginnt Akt 2. Die Wahl bleibt lokal, wird nicht gespeichert oder übermittelt.
+
+**Folgen für die Bewertung:**
+- Kosten, Qualität der Auskunft und Pareto-Vergleiche bleiben als nachvollziehbare, dezente Bilanz erhalten. Sie sind aber nicht das Ziel von Akt 1.
+- Erfolgskriterien für Akt 1: Wiedererkennen der Muster in eigenen Worten (Playtest), Wunsch nach einem zweiten Durchlauf bzw. nach dem Schritt in die Werkstatt, keine toten Klicks, verständliche Karte.
