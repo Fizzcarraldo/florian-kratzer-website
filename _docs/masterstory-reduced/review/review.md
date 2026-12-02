@@ -1,39 +1,39 @@
-# Reviewbericht M4.3 · Issue #27
+# Reviewbericht M4.4 · Issue #27
 
 Stand 02.12.2026, Branch `feature/masterstory-reduced`. Ausgang M4.2 `5fc67573`. Datei `_docs/entwurf-startseite/m4-drei-slides.html` (nur Abschnitt `#arbeitsweise`; andere Startseitenabschnitte und M3 unverändert). **Menschliche Freigabe ausstehend, keine Produktion.**
 
 ## Was entstanden ist
-Drei Slides, ein Bildraum, acht Momente, drei zentrale Handlungen (Anfrage begleiten · Zusammenhänge sichtbar machen · Werkzeug einsetzen) plus optionale Bedienung des Instruments.
+Drei Slides, ein Bildraum, acht Momente. M4.3 hat die Szenen neu ausgearbeitet. M4.4 setzt das Betreiberfeedback um: „Teil 1 erzählt schon viel Story, in Konzipieren und Umsetzen geht mehr“ und „die Formular-Kacheln bringen wenig Mehrwert“ (Präzisierung in `storyboard.md`).
 
 | # | Moment | Umsetzung |
 |---|---|---|
-| 1 | Einladung | Ruhige Welt ohne Wege, Brief mit zweifachem Puls (statisch bei reduced motion), Pfeil endet am Brief, Brief und Knopf gleichwertig |
-| 2 | Nachrichtenreise | 11 tatsächlich gelaufene Nachrichten auf ihren Pfaden, Text erst bei Ankunft, Überschrift je Nachricht, „zurück bei Anna · n×“, Verlauf nachlesbar, Klick während der Reise lässt ankommen, Kurzfassung |
-| 3 | Erkenntnis | „Warum landet alles wieder bei Anna?“, drei nummerierte Ursachen an den erlebten Schleifen, Engpass als „kein Fehler“ |
-| 4 | Abstraktion | Punktweise Transformation: Boden entzerrt, Tischplatten werden Stationen, Figuren sinken ein, Namen wandern mit, Pfade werden orthogonal; gleiche Objekt- und Kanten-IDs |
-| 5 | Herleitung | Ursache → Anforderung, ERP bleibt Quelle, Menschen entscheiden; erst dann Ansatzpunkt und Plus |
-| 6 | Konstruktion | Baustein gleitet in die Anschlussstelle; drei Takte: neuer Weg → zugehörige Schleife löst sich → Marke wird „gelöst“; Rückgängig |
-| 7 | Benutzbare Erfindung | Michaels Anfrageformular und Annas Entscheidungsgrundlage, echte Werte (Menge/Oberfläche), Sonderfarbe → Prüfung durch Thomas |
-| 8 | Rückkehr und Wirkung | Anfrage reist durch dieselbe Welt (parallel zu Thomas und Julia), Antwort an Michael ohne Terminzusage, Michaels Reaktion im Bild, Engpass bleibt sichtbar, Vorher/Nachher im selben Bild, Wirkung für Kunde/Mitarbeitende/Unternehmen ohne erfundene Zahlen |
+| 1 | Einladung | Ruhige Welt ohne Wege, Brief mit zweifachem Puls (statisch bei reduced motion), Pfeil endet am Brief, Figuren mit Charakter |
+| 2 | Nachrichtenreise | 11 tatsächlich gelaufene Nachrichten auf ihren Pfaden, Text erst bei Ankunft, Überschrift je Nachricht, „zurück bei Anna · n×“, Klick während der Reise lässt ankommen, „Rest im Zeitraffer“ |
+| 3 | Erkenntnis | „Warum landet alles wieder bei Anna?“, drei nummerierte Ursachen an den erlebten Schleifen, „Niemand hat etwas falsch gemacht“ |
+| 4 | Abstraktion / Team | Punktweise Transformation Welt → Skizze; „Anna holt alle an einen Tisch“: Thomas, Anna und Julia benennen die Ursachen selbst |
+| 5 | Herleitung | „Was das Team braucht“: Ursache → Anforderung, ERP bleibt Quelle; erst dann Ansatzpunkt und Plus |
+| 6 | Konstruktion | Baustein gleitet ein, drei Takte lösen je eine Schleife, Einwand „Und wer entscheidet dann?“ – „Immer noch ich.“, Rückgängig |
+| 7 | Benutzbare Erfindung | Werkzeugkarte „vorbereitete Anfrage für Anna“ mit Michaels Eingabe (Oberfläche, Menge), Prüfaufträge, Ergebnis |
+| 8 | Rückkehr und Wirkung | Testlauf durch dieselbe Welt, ehrliche Antwort ohne Terminzusage, Engpass bleibt sichtbar; „Und wenn Michael anders angefragt hätte?“ auf gleicher Ausgangslage; Epilog „Eine Woche später“ mit Stimmen; Wirkung für Kunde/Mitarbeitende/Unternehmen ohne erfundene Zahlen; ruhiger Hinweis auf das Erstgespräch |
 
 ## Prüfverfahren
-Drei Runden mit getrennten Subagenten (frischer Kontext): Playtest Erstbesucher ohne Spec-Kenntnis, Creative Review (Art Direction + Storytelling), QA. Rollen in `.claude/agents/m4-*.md`. Alle Befunde, Änderungen und Nachtests im [Review-Log](review-log.md), Baseline in [baseline.md](baseline.md), Szenenplan in [szenenplan.md](szenenplan.md), Tests im [Testprotokoll](testprotokoll.md). Alle Agentenurteile sind simulierte Prüfungen, **keine menschliche Bewertung**.
+Sechs Runden mit getrennten Subagenten (frischer Kontext): Erstbesucher-Playtests ohne Spec-Kenntnis (zuletzt mit Personas Geschäftsführer Metallbau und Leiterin Innendienst), Creative Review (Art Direction + Storytelling), QA. Rollen in `.claude/agents/m4-*.md`. Befund → Änderung → Nachtest je Runde im [Review-Log](review-log.md); Baseline in [baseline.md](baseline.md), Szenenplan in [szenenplan.md](szenenplan.md), Tests im [Testprotokoll](testprotokoll.md). Alle Agentenurteile sind simulierte Prüfungen, **keine menschliche Bewertung**.
 
-Pro Szene mindestens zwei unabhängige Befund → Änderung → Nachtest-Schleifen (Baseline-Review → Runde 1 → Runde-2-Review → Runde 2 → Runde-3-Review → Runde 3). Letztes Creative-Review-Urteil vor der Runde-3-Korrektur: Szenen 1, 2, 3, 5, 7 PASS; 4, 6, 8 Teilweise. Die Teilbefunde sind in Runde 3 korrigiert und nur durch Selbstprüfung (Screenshots, Tests) nachgetestet, nicht durch eine weitere unabhängige Runde.
+Stimmen aus den letzten Playtests (simuliert): „Anthrazit, wie letztes Mal habe ich so schon hundertmal gehört.“ · „Ich bin die Poststelle trifft unseren Innendienst.“ · „Das ist exakt mein Alltag.“ · Beide würden das Erstgespräch eher buchen bzw. es dem Chef zeigen. Letztes Creative-Review-Urteil vor der Runde-6-Korrektur: 1, 2, 5 PASS; 3, 4, 6, 7, 8 Teilweise. Die Runde-6-Korrekturen sind durch Tests und Selbstprüfung nachgetestet, nicht durch eine weitere unabhängige Runde.
 
 ## Preview
 `https://feature-masterstory-reduced.florian-kratzer-website.pages.dev/_docs/entwurf-startseite/m4-drei-slides#arbeitsweise` (Branch-Alias; Deployment je Commit über den Cloudflare-Check verifiziert, URL im PR). Branch-Previews sind öffentlich erreichbar, `noindex`.
 
 ## Offen für die menschliche Abnahme
-- **Art Direction:** Platzhalterfiguren tragen noch keinen Charakter; ob der Rasterbruch in Slide 2 als bewusster Moduswechsel trägt; Bewegungsqualität von Morph und Einrasten (nur im echten Ablauf beurteilbar); mobile Bühne bei 42 vh mit angeschnittenen Köpfen.
-- **Tonalität:** Humor „zurück bei Anna · n×“, Schlusszeile, Länge der Wirkungsbilanz.
-- **Rhythmus:** Alle Szenen im gleichen Zweispalter; ein bewusster Bruch wurde nicht umgesetzt, um die Bildkontinuität nicht zu gefährden.
-- **Technik OFFEN:** echter Browser-Zoom 200 %, Screenreader, axe-core, iOS-Touch auf Gerät.
-- **Menschliche Kurztests** (3 Personen aus der Zielgruppe) als eigene Freigabe.
+- **Art Direction:** Figuren sind gezeichnete Piktogramme im bestehenden Stil; im Modell schauen sie nur als kleine Köpfe über die Stationen. Braucht die „Werkstatt“ ein echtes Kunstasset (Team vor der Skizze)? Eigene Epilog-Komposition? Bewegungsqualität von Morph, Einrasten und Reisen nur im echten Ablauf beurteilbar.
+- **Dramaturgie:** Klickzahl in Szene 2 (11 Nachrichten plus Zeitraffer); bleiben die Was-wäre-wenn-Varianten im Kernfluss oder werden sie eingeklappt; Gewichtung der Wirkungsbilanz gegenüber dem Epilog.
+- **Tonalität:** Humor („Ich bin die Poststelle“, „zurück bei Anna · n×“), Schlusszeile, Hinweis aufs Erstgespräch.
+- **Technik OFFEN:** echter Browser-Zoom 200 %, Screenreader (Live-Region nur per DOM geprüft), axe-core, iOS-Gerät.
+- **Menschliche Kurztests** (2–3 Personen aus der Zielgruppe) als eigene Freigabe.
 
 ## Fehlende Kunstassets (Briefings, keine KI-Ganzseite)
-1. **Figurenset Michael, Anna, Thomas, Julia:** isometrisch passend zu den Tischen, gleiche Lichtrichtung, matte Editorial-Craft-Palette (Salbei, Sand, Tinte), Haltungen wartend · prüfend · weitergebend · erleichtert; freigestellt als SVG oder PNG mit transparentem Hintergrund.
-2. **Arbeitsplatz-Requisiten:** Thomas' Dokumentation, Julias Lagerliste, Annas Vorgangsliste, ERP-Gehäuse; gleiche Isometrie und Schraffur.
-3. **Baustein „Anfragekoordination“:** handwerkliches Objekt mit sichtbaren Anschlussstellen (Karteikasten-/Papierträger-Anmutung), klar unterscheidbar von der ERP-Box.
+1. **Figurenset Michael, Anna, Thomas, Julia:** isometrisch passend zu den Tischen, gleiche Lichtrichtung, matte Editorial-Craft-Palette; Erkennungsmerkmale wie im Platzhalter (Anna Headset/Schal, Thomas Brille/Arbeitsjacke, Julia Klemmbrett, Michael Kappe); Haltungen wartend · prüfend · weitergebend · erleichtert; zusätzlich Halbfiguren für die Skizzen-Szene.
+2. **Arbeitsplatz-Requisiten:** Thomas' Dokumentation und Muster, Julias Lagerliste, Annas Vorgangsakte, ERP-Gehäuse.
+3. **Baustein „Anfragekoordination“:** handwerkliches Objekt mit sichtbaren Anschlussstellen, klar unterscheidbar von der ERP-Box.
 4. **Bauteil B-17:** Materialstudie pulverbeschichtet RAL 7016 und RAL 1001, matt.
-5. **Papier-/Leinentextur** für die Bühne in Slide 1 und 3, passend zu B4.6.
+5. **Papier-/Leinentextur** für Bühne und Skizze, passend zu B4.6.

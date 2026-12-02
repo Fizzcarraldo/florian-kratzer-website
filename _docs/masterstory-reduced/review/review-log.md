@@ -90,3 +90,20 @@ Playtest (Persona: Geschäftsführer Metallbau, 45 MA): erkennt den eigenen Betr
 | 11 Klicks zäh | Playtest | P2 | 2 | „Rest im Zeitraffer ↠“ ab Nachricht 2: alle übrigen Nachrichten laufen sichtbar und zügig durch | Test S2/S3 · PASS |
 
 Befehle: `npx playwright test --config m4/playwright.config.mjs` → 41 passed, 3 skipped; `npm --prefix _checks run check` → 154 passed. Screenshots `screenshots/r5-m4.4/` (r3 aus dem Arbeitsbaum entfernt, im Verlauf `c31cf56`).
+
+## Runde 6 · Abschlussprüfung M4.4 (Playtest mit Persona, Creative Review) und Korrektur
+Playtest (Persona: Leiterin Innendienst SHK-Großhandel, zuerst iPhone): „exakt mein Alltag“, würde die Desktop-Fassung dem Chef zeigen, nach Behebung des Beige-Widerspruchs. Creative Review: 1, 2, 5 PASS; 3, 4, 6, 7, 8 Teilweise.
+
+| Befund | Quelle | Schwere | Szene | Änderung | Nachtest |
+|---|---|---|---|---|---|
+| Beige-Antwort sagt „120/200 Stück sind verfügbar“ trotz Engpass und offener Musterprüfung | Playtest, Creative | P0 | 8 | Antwort nennt nur vorhandene Rohteile, Beschaffung für den Rest, Zusage erst nach dem Muster | Test S8 (Beige 60 ohne „verfügbar“, Beige 200 mit Beschaffung) · PASS |
+| Auswahl geändert, Karte zeigt alte Ergebnisse | Playtest, Creative | P1 | 7/8 | Auswahländerung setzt Prüfstatus auf „noch nicht geprüft“ | Test S8 · PASS |
+| Koordination → Anna im Modell verdeckt | Creative | P1 | 6 | Marke 2 an die Abzweigung zu Julia/Thomas | Sichtprüfung r6 · PASS |
+| iPhone: Zitate am Teamtisch nicht sichtbar; Zeitraffer unter dem Falz | Playtest | P1 | 2/4 | Sprecherkarte direkt unter dem Einleitungstext; Zeitraffer in der Zählerzeile über dem Hauptknopf | Viewport-Screenshots r6 · PASS |
+| Ende ohne Ziel | Playtest | P1 | 8 | Ruhiger Hinweis „Wie sähe das in Ihrem Betrieb aus? Im Erstgespräch …“ mit Link auf #kontakt (kein Zwang, kein Formular) | Sichtprüfung · PASS |
+| Epilog: „Montage läuft“ widerspricht „in Fertigung“; Blasen kollidieren; mobil Zitate ohne Zuordnung | Creative | P2 | 8 | Michael: „Gut, dann planen wir die Montage.“; Thomas statt Julia; Annas Blase unter ihren Namen; mobil eine Zeile je Sprecher | Sichtprüfung r6 · PASS |
+| Inaktive Auswahl in Szene 7 wirkt wie Buttons, verwaiste Kartenüberschrift | Creative | P2 | 7 | Michaels Anfrage in Szene 7 als Text, Kartenkopf einzeilig | Sichtprüfung · PASS |
+
+Nicht umgesetzt, an die Art-Direction-Abnahme übergeben: größere Team-Figuren „vor der Skizze“ (Kunstasset), eigene Epilog-Komposition, Gewichtung der Wirkungsbilanz, Klickzahl in Szene 2, ob die Was-wäre-wenn-Varianten im Kernfluss bleiben.
+
+Befehle: `npx playwright test --config m4/playwright.config.mjs` → 41 passed, 3 skipped; `npm --prefix _checks run check` → 154 passed. Screenshots `screenshots/r6-m4.4/` (finaler Stand; r4 im Verlauf `cb2ca1e`).

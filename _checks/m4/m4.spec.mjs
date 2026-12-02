@@ -141,7 +141,8 @@ test('S8 Testlauf, Was-wäre-wenn auf gleicher Ausgangslage, eine Woche später'
   await runWhatIf(page, 'beige', 60);
   await expect(page.locator('#m4-title')).toHaveText('Neu heißt: erst prüfen.');
   await expect(page.locator('#m4-t-tech')).toContainText('Muster nötig');
-  await expect(page.locator('#m4-mail-body')).toContainText('60 Stück in RAL 1001');
+  await expect(page.locator('#m4-mail-body')).toContainText('Oberfläche RAL 1001 ist neu');
+  await expect(page.locator('#m4-mail-body')).not.toContainText('verfügbar');
   await expect(page.locator('#m4-t-stock')).toHaveText('Julia: 60 von 60 verfügbar');
   await runWhatIf(page, 'anthrazit', 200);
   await expect(page.locator('#m4-t-gap')).toHaveText('100 Stück');
@@ -151,6 +152,10 @@ test('S8 Testlauf, Was-wäre-wenn auf gleicher Ausgangslage, eine Woche später'
   await expect(page.locator('#m4-t-gap')).toHaveText('keine');
   await runWhatIf(page, 'beige', 200);
   await expect(page.locator('#m4-title')).toHaveText('Neu und knapp.');
+  await expect(page.locator('#m4-mail-body')).toContainText('für 100 Stück sind Rohteile vorhanden, für weitere 100 klären wir die Beschaffung');
+  // Auswahländerung ohne Durchspielen setzt den Prüfstatus zurück
+  await page.locator('#m4-ask [data-q="60"]').click();
+  await expect(page.locator('#m4-t-tech')).toHaveText('noch nicht geprüft');
   await press(page);                                             // Eine Woche später
   await expect(page.locator('#m4-title')).toHaveText('Eine Woche später.');
   await expect(page.locator('#m4-text')).toContainText('in Fertigung');
