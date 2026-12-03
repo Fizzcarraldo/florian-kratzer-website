@@ -192,3 +192,9 @@ Betreiberfeedback: Die Auflösung mit den drei Punkten ist zu schnell; der Besuc
 - Jeder Schritt steht 7,5 s (vorher 2,8 s) mit sichtbarem Fortschrittsbalken; „Weiter →“ geht sofort weiter. Gilt auch bei reduzierter Bewegung (dann ohne Balken), statt direkt zum Endzustand zu springen.
 - Diagramm und Postfach markieren dieselbe Schleife wie bisher.
 Prüfung: M4 48 bestanden, 4 ausgelassen; Website-Check grün. Selbstgeprüft, keine unabhängige Runde.
+
+## Runde 15 · M4.13 Überspringen und ruhiges Diagramm (03.12.2026)
+Betreiberfeedback: Überspringen-Knopf neben der Pause, um den Verlauf nicht jedes Mal ansehen zu müssen. Die drei Schritte der Auflösung passen, aber der Arbeitsbereich mit den Figuren springt hin und her.
+- Neben „‖“ im Postfach ein „»“-Knopf: springt direkt ans Ende des Verlaufs (Karte „Was ist hier passiert?“).
+- Erklärblock der Auflösung reserviert die Höhe des längsten Textes (auch beim Wendepunkt, auf dem Desktop schon während des Verlaufs); das Diagramm bleibt an derselben Stelle. Neuer Test misst die Position.
+Prüfung: M4 51 bestanden; Website-Check 154. Selbstgeprüft.

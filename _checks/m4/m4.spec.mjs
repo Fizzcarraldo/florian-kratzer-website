@@ -86,6 +86,16 @@ test('S2 Mail-Verlauf im Lesetempo, Pause im Mailprogramm, Betreff wächst, letz
   await expect(page.locator('#m4-scene')).not.toContainText('ERP → Anna');
 });
 
+test('S2b Überspringen: Knopf neben der Pause springt direkt zum Ende des Verlaufs', async ({page}, testInfo) => {
+  test.skip(reduced(testInfo), 'bei reduzierter Bewegung steht der Verlauf sofort am Ende');
+  await start(page);
+  await expect(page.locator('#m4-skipall')).toBeVisible();
+  await press(page, '#m4-skipall');
+  await page.waitForFunction(() => window.m4Story.state().mail === 11 && !window.m4Story.state().playing, null, {timeout:5000});
+  await expect(page.locator('#m4-list li')).toHaveCount(12);
+  await expect(page.locator('#m4-stagecard #m4-action')).toBeVisible();
+  await expect(page.locator('#m4-skipall')).toBeHidden();
+});
 test('S1b Scrollposition: Start beim Stehenbleiben, Pause beim Wegscrollen, Fortsetzen beim Zurückkommen', async ({page}, testInfo) => {
   const p = await page.context().newPage(); const errs = []; p.on('pageerror', e => errs.push(String(e)));
   const st = () => p.evaluate(() => window.m4Story.state());
@@ -106,6 +116,8 @@ test('S3 Auflösung: drei Schleifen leuchten nacheinander im Diagramm und im Ver
   expect((await S(page)).phase).toBe('insight');
   expect((await S(page)).loop).toBe(1);
   await expect(page.locator('#m4-action')).toBeHidden();
+  const svgTop = () => page.locator('.m4-visual svg').evaluate(e => Math.round(e.getBoundingClientRect().top + scrollY));
+  const top1 = await svgTop();
   await expect(page.locator('#m4-stage-title')).toHaveText('Was ist hier passiert?');
   await expect(page.locator('#m4-loopcap-k')).toHaveText('1 von 3');
   await expect(page.locator('#m4-loopcap-t')).toHaveText('Farbton fehlte');
@@ -124,9 +136,11 @@ test('S3 Auflösung: drei Schleifen leuchten nacheinander im Diagramm und im Ver
   await expect(page.locator('#m4-list li.hl').first()).toContainText('Anna → Thomas');
   await press(page, '#m4-loopnext');
   await expect(page.locator('#m4-loopcap-t')).toHaveText('Bestand erst am Ende sichtbar');
+  expect(await svgTop()).toBe(top1);                                              // Diagramm springt nicht
   await press(page, '#m4-loopnext');
   await page.waitForFunction(() => window.m4Story.state().loop === 4, null, {timeout:3000});
-  await expect(page.locator('#m4-loopcap')).toBeHidden();
+  await expect(page.locator('#m4-loopcap')).toHaveClass(/off/);
+  expect(await svgTop()).toBe(top1);
   await page.waitForTimeout(600);
   expect(await visibleOpacity(page, '.m4-loop-tag')).toEqual([1, 1, 1]);
   await expect(page.locator('.m4-loop-tag')).toHaveText(['Farbton fehlte', 'Alles läuft einzeln über Anna', 'Bestand erst am Ende sichtbar']);

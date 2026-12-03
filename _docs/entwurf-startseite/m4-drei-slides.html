@@ -418,6 +418,7 @@ body{background:#f3ebde}.study{max-width:none;margin:0}.wrap{max-width:1200px}.r
 .m4[data-slide="0"] .m4-read{flex:0 1 auto;min-height:0;overflow:hidden}
 .m4-bar-r{display:flex;align-items:center;gap:8px}
 .m4 .m4-pause{min-height:26px!important;height:26px;width:32px;padding:0!important}
+.m4 .m4-skipall{font-size:16px;line-height:1}
 .m4-pause{background:none;border:1px solid #89967e;border-radius:4px;color:#34594e;font:600 12px/1 "IBM Plex Mono",monospace;min-width:28px;min-height:24px;padding:0 6px;cursor:pointer}
 .m4-pause:hover,.m4-pause:focus-visible{background:#34594e;color:#faf7ef}
 .m4-verdict{font-weight:600;font-size:clamp(17px,1.6vw,20px);line-height:1.3;margin:0 0 12px!important}
@@ -469,7 +470,9 @@ body{background:#f3ebde}.study{max-width:none;margin:0}.wrap{max-width:1200px}.r
 
 /* M4.12 · Auflösung in drei ruhigen Schritten, Klartext über dem Diagramm */
 .m4-loopcap{border-left:3px solid #a3442e;padding:2px 0 2px 14px;margin:6px 0 4px;max-width:600px;animation:m4-turn-in .45s ease both}
-.m4-loopcap[hidden]{display:none}
+.m4-loopcap{display:none}.m4[data-slide="0"] .m4-loopcap{display:block}
+.m4-loopcap.off{visibility:hidden;animation:none}
+@media(max-width:720px){.m4[data-slide="0"]:not([data-phase="insight"]) .m4-loopcap{display:none}}
 .m4 .m4-loopcap p{margin:0}
 .m4-loopcap-k{font:600 12px "IBM Plex Mono",monospace;color:#803522;letter-spacing:.04em}
 .m4 .m4-loopcap-t{font-weight:700;font-size:clamp(19px,1.9vw,23px);line-height:1.2;color:#2b2722;margin:2px 0 4px}
@@ -486,7 +489,7 @@ body{background:#f3ebde}.study{max-width:none;margin:0}.wrap{max-width:1200px}.r
 <section class="section story" id="arbeitsweise"><div class="wrap"><div class="intro"><div><p class="index">03 / Arbeitsweise</p><h2>Vom Problem zum passenden Werkzeug.</h2></div><p>Ich untersuche gemeinsam mit Ihnen, wie Ihre Arbeit funktioniert. Daraus entwickeln wir Lösungen, die vorhandene Möglichkeiten sinnvoll verbinden.</p></div>
 <div class="m4" id="m4-exhibit" data-slide="0" data-phase="invite" data-flat="false" data-built="false" data-compare="false" data-running="false" data-morph="false">
 <div class="m4-top"><span class="m4-chapterbox"><span id="m4-chapter">01 / Verstehen</span><span id="m4-chapter-sub" class="m4-chapter-sub">Gemeinsam verstehen, was passiert</span></span><nav aria-label="Phasen der Arbeitsweise" class="m4-dots"><button type="button" data-m4-nav="0" aria-current="step"><span></span><b>Verstehen</b></button><button type="button" data-m4-nav="1" aria-current="false"><span></span><b>Konzipieren</b></button><button type="button" data-m4-nav="2" aria-current="false"><span></span><b>Umsetzen</b></button></nav></div>
-<div class="m4-content"><div class="m4-visual"><h3 class="m4-stage-title" id="m4-stage-title" tabindex="-1">Eine einfache Anfrage.</h3><div id="m4-loopcap" class="m4-loopcap" hidden><p class="m4-loopcap-k" id="m4-loopcap-k"></p><p class="m4-loopcap-t" id="m4-loopcap-t"></p><p class="m4-loopcap-x" id="m4-loopcap-x"></p><div class="m4-loopcap-row"><span class="m4-loopcap-bar" aria-hidden="true"><i id="m4-loopcap-i"></i></span><button type="button" id="m4-loopnext" class="m4-secondary">Weiter →</button></div></div>
+<div class="m4-content"><div class="m4-visual"><h3 class="m4-stage-title" id="m4-stage-title" tabindex="-1">Eine einfache Anfrage.</h3><div id="m4-loopcap" class="m4-loopcap off" aria-hidden="true"><p class="m4-loopcap-k" id="m4-loopcap-k"></p><p class="m4-loopcap-t" id="m4-loopcap-t"></p><p class="m4-loopcap-x" id="m4-loopcap-x"></p><div class="m4-loopcap-row"><span class="m4-loopcap-bar" aria-hidden="true"><i id="m4-loopcap-i"></i></span><button type="button" id="m4-loopnext" class="m4-secondary">Weiter →</button></div></div>
 <svg id="m4-scene" viewBox="0 0 640 412" role="group" aria-labelledby="m4-illustration-title"><title id="m4-illustration-title">Arbeitswelt mit Kunde Michael, Vertrieb Anna, Technik Thomas, Materialplanung Julia und ERP</title>
 <defs><pattern id="m4-hatch" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5L5 0" stroke="#514b40" stroke-width=".35"/></pattern><pattern id="m4-gridp" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke="#89967e" opacity=".28" fill="none"/></pattern><marker id="m4-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#a3442e"/></marker><marker id="m4-arrow-s" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3L0 6Z" fill="#a3442e"/></marker><marker id="m4-arrow-g" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#34594e"/></marker>
 <g id="m4-desk" stroke="#34594e" stroke-width="1.25" stroke-linejoin="round"><path d="M-65 21L0 -16L65 21L0 59Z" fill="#faf7ef"/><path d="M-65 21V30L0 68L65 30V21M0 59V68" fill="#ded0bb"/><path d="M-65 30V52M0 68V88M65 30V52" stroke-width="2.5"/><path d="M-45 -8L-11 12V34L-45 14Z" fill="#dce1d4"/><path d="M-40 0L-16 14V25L-40 11Z" fill="#faf7ef"/><path d="M-36 5L-20 14M-36 10L-24 17" stroke-width=".65"/><path d="M-45 14L-11 34L0 28L-34 8" fill="#ded0bb"/><path d="M21 25L40 14L57 24L38 35Z" fill="#faf7ef"/><path d="M27 25L41 17M33 29L46 21" stroke-width=".7"/></g>
@@ -537,7 +540,7 @@ body{background:#f3ebde}.study{max-width:none;margin:0}.wrap{max-width:1200px}.r
 <g id="m4-token" class="m4-letter" transform="translate(75 78)" role="button" tabindex="0" aria-label="Kundenanfrage öffnen"><rect class="mail-hit" x="-36" y="-30" width="72" height="60" rx="4" fill="transparent"/><g class="mail-face"><rect x="-23" y="-15" width="46" height="30" rx="2" fill="#faf7ef" stroke="#803522" stroke-width="1.7"/><path d="M-23 -15L0 2L23 -15" fill="none" stroke="#803522" stroke-width="1.5"/><circle class="notice-dot" cx="23" cy="-15" r="5" fill="#a3442e"/></g></g>
 </svg><p id="m4-ticker" class="m4-ticker" aria-hidden="true"></p><p id="m4-live" class="m4-vh" aria-live="polite" aria-atomic="true"></p><div id="m4-stagecard" class="m4-stagecard" hidden></div><p class="m4-annotation" id="m4-annotation">↳ Michael schickt eine Anfrage an Anna.</p></div>
 <div class="m4-editorial"><p class="m4-kicker" id="m4-kicker">Eine kleine Anfrage</p><h3 id="m4-title" tabindex="-1">120 Bauteile. Eine einfache Frage.</h3><p id="m4-text">Michael braucht 120 beschichtete Bauteile B-17. Anna möchte ihm eine verlässliche Auskunft geben.</p>
-<div id="m4-inbox" class="m4-client" hidden><div class="m4-client-bar"><span id="m4-box-name">Posteingang · Anna</span><span class="m4-bar-r"><button type="button" id="m4-pause" class="m4-pause" aria-label="Verlauf anhalten" hidden>‖</button><span id="m4-box-n">0</span></span></div><ol id="m4-list" class="m4-list" aria-label="Mail-Verlauf"></ol><article id="m4-read" class="m4-read" aria-hidden="true"><div class="m4-read-head"><span class="m4-av" id="m4-read-av"></span><div><p class="m4-read-from" id="m4-read-from"></p><p class="m4-read-to" id="m4-read-to"></p></div></div><p class="m4-read-subj" id="m4-read-subj"></p><p class="m4-read-body" id="m4-read-body"></p><blockquote class="m4-read-quote" id="m4-read-quote" hidden><span id="m4-read-qwho"></span><span id="m4-read-q"></span></blockquote></article></div>
+<div id="m4-inbox" class="m4-client" hidden><div class="m4-client-bar"><span id="m4-box-name">Posteingang · Anna</span><span class="m4-bar-r"><button type="button" id="m4-pause" class="m4-pause" aria-label="Verlauf anhalten" hidden>‖</button><button type="button" id="m4-skipall" class="m4-pause m4-skipall" aria-label="Verlauf überspringen, direkt zum Ende" title="Zum Ende springen" hidden>»</button><span id="m4-box-n">0</span></span></div><ol id="m4-list" class="m4-list" aria-label="Mail-Verlauf"></ol><article id="m4-read" class="m4-read" aria-hidden="true"><div class="m4-read-head"><span class="m4-av" id="m4-read-av"></span><div><p class="m4-read-from" id="m4-read-from"></p><p class="m4-read-to" id="m4-read-to"></p></div></div><p class="m4-read-subj" id="m4-read-subj"></p><p class="m4-read-body" id="m4-read-body"></p><blockquote class="m4-read-quote" id="m4-read-quote" hidden><span id="m4-read-qwho"></span><span id="m4-read-q"></span></blockquote></article></div>
 <div id="m4-voice" class="m4-voice" hidden aria-hidden="true"><span id="m4-voice-who"></span><p id="m4-voice-q"></p></div>
 <div id="m4-reqs" class="m4-reqs" hidden><div><span><i>1</i> Thomas</span><b>Farbton und Menge gleich mit der Anfrage erfassen</b></div><div><span><i>2</i> Anna</span><b>Technik und Bestand gleichzeitig anstoßen</b></div><div><span><i>3</i> Julia</span><b>Ergebnisse mit dem verfügbaren Bestand bündeln</b></div></div>
 
@@ -721,7 +724,7 @@ function render(){root.dataset.playing=String(playing);root.dataset.slide=String
  nav.forEach((b,i)=>b.setAttribute("aria-current",i===slide?"step":"false"));
  const ch=$("m4-chapter");if(ch.textContent!==CHAPTER[slide][0]){ch.textContent=CHAPTER[slide][0];$("m4-chapter-sub").textContent=CHAPTER[slide][1];const box=ch.parentElement;box.classList.remove("flash");void box.offsetWidth;box.classList.add("flash")}
  const hide=(id,h)=>{$(id).hidden=h};
- ["m4-reqs","m4-note","m4-impact","m4-undo","m4-inbox","m4-pause","m4-verdict","m4-question","m4-loopcap"].forEach(id=>hide(id,true));
+ ["m4-reqs","m4-note","m4-impact","m4-undo","m4-inbox","m4-pause","m4-skipall","m4-verdict","m4-question"].forEach(id=>hide(id,true));$("m4-loopcap").classList.add("off");$("m4-loopcap").setAttribute("aria-hidden","true");
  $("m4-step-count").textContent="";$("m4-scene-hint").textContent="";$("m4-ticker").textContent="";
  const act=$("m4-action");act.hidden=false;act.setAttribute("aria-disabled","false");act.classList.remove("m4-quiet");
  const tok=$("m4-token");tok.setAttribute("tabindex","-1");tok.setAttribute("aria-hidden","true");
@@ -742,7 +745,7 @@ function render(){root.dataset.playing=String(playing);root.dataset.slide=String
    rows.forEach((li,i)=>{li.classList.toggle("hl",!!L&&L.mails.includes(i))});
    oldLines.forEach(p=>p.classList.toggle("hl",!!L&&L.edges.includes(p.dataset.edge)));
    root.querySelectorAll(".m4-mark").forEach((m,i)=>m.classList.toggle("on",loop===4||loop===i+1));
-   if(L){const cap=$("m4-loopcap");cap.hidden=false;$("m4-loopcap-k").textContent=loop+" von 3";$("m4-loopcap-t").textContent=L.t;$("m4-loopcap-x").textContent=L.x;
+   if(L){const cap=$("m4-loopcap");cap.classList.remove("off");cap.removeAttribute("aria-hidden");$("m4-loopcap-k").textContent=loop+" von 3";$("m4-loopcap-t").textContent=L.t;$("m4-loopcap-x").textContent=L.x;
     if(cap.dataset.loop!==String(loop)){cap.dataset.loop=String(loop);const b=$("m4-loopcap-i");b.style.animation="none";void b.offsetWidth;b.style.animation="";cap.style.animation="none";void cap.offsetWidth;cap.style.animation=""}}
    const f=$("m4-list").querySelector("li.hl");if(f)$("m4-list").scrollTop=Math.max(0,f.offsetTop-6);
    $("m4-box-n").textContent=OLD.length;
@@ -757,7 +760,7 @@ function render(){root.dataset.playing=String(playing);root.dataset.slide=String
    oldLines.forEach(p=>p.classList.toggle("active",!!e&&p.dataset.edge===e[0]));
    if(!running)place(tok,e?POS[e[2]]:POS.michael);
    tok.setAttribute("tabindex","0");tok.setAttribute("aria-hidden","false");tok.setAttribute("aria-label",mail<0?"Verlauf starten":end?"Weiter zur Auflösung":playing?"Verlauf anhalten":"Verlauf fortsetzen");
-   const pz=$("m4-pause");pz.hidden=end||(mail<0&&!playing);pz.textContent=playing?"‖":"▶";pz.setAttribute("aria-label",playing?"Verlauf anhalten":"Verlauf fortsetzen");
+   const pz=$("m4-pause");pz.hidden=end||(mail<0&&!playing);$("m4-skipall").hidden=pz.hidden;pz.textContent=playing?"‖":"▶";pz.setAttribute("aria-label",playing?"Verlauf anhalten":"Verlauf fortsetzen");
    if(end){hide("m4-verdict",false);$("m4-verdict").textContent=VERDICT_END()}
    act.hidden=!end;act.textContent="Was ist hier passiert? →";placeCard(end);
   }
@@ -892,6 +895,7 @@ act.addEventListener("click",()=>{if(act.getAttribute("aria-disabled")==="true"|
  else if(phase==="tool")runRequest(STD,true);else if(phase==="returning"||phase==="next")skipRun();else if(phase==="done")runRequest(SECOND,false);else if(phase==="nextdone")epilog()});
 $("m4-undo").addEventListener("click",unbuild);
 $("m4-pause").addEventListener("click",()=>{if(guard())togglePause()});
+$("m4-skipall").addEventListener("click",()=>{if(slide===0&&phase==="travel"&&mail<OLD.length-1&&guard()){hush();phase="travel";userPaused=false;autoPaused=false;showAll();keepVisible()}});
 const tok=$("m4-token"),slot=$("m4-slot");
 tok.addEventListener("click",()=>{if(slide===0&&phase!=="insight"&&guard()){if(mail<0&&!playing){userPaused=false;play()}else nextMail()}});
 slot.addEventListener("click",()=>{if(slide===1&&phase==="approach"&&guard())build()});
@@ -914,8 +918,12 @@ addEventListener("scroll",()=>{if(ratio>=.6&&slide===0)armAuto()},{passive:true}
 $("m4-loopnext").addEventListener("click",()=>{if(loopSkip&&guard())loopSkip()});
 $("m4-reset").addEventListener("click",()=>{gen++;running=false;hush();root.dataset.running2="false";root.dataset.building="false";mail=-1;built=false;compare=false;voice=0;cur={...STD};sel={...STD};whatifs=0;free=false;loop=0;autoPaused=false;userPaused=false;target=-1;playing=false;inbox="";live("");slide=0;phase="invite";rmStart();settle();setGeometry(false);render();focusTitle();armAuto();const r=root.getBoundingClientRect();if(r.top<0)root.scrollIntoView({block:"start",behavior:RM.matches?"auto":"smooth"})});
 // Etiketten der Schleifen passen ihre Breite dem Text an
+function sizeCap(){const cap=$("m4-loopcap"),k=$("m4-loopcap-k"),t=$("m4-loopcap-t"),x=$("m4-loopcap-x"),o=[k.textContent,t.textContent,x.textContent],d=cap.style.display;
+ cap.style.minHeight="";cap.style.display="block";let m=0;
+ LOOPS.forEach((L,i)=>{k.textContent=(i+1)+" von 3";t.textContent=L.t;x.textContent=L.x;m=Math.max(m,cap.offsetHeight)});
+ [k.textContent,t.textContent,x.textContent]=o;cap.style.display=d;if(m)cap.style.minHeight=m+"px"}
 function sizeTags(){root.querySelectorAll(".m4-loop-tag").forEach(g=>{const t=g.querySelector("text"),r=g.querySelector("rect");let w=150;try{w=t.getBBox().width+18}catch(e){}r.setAttribute("x",String(-w/2));r.setAttribute("y","-13");r.setAttribute("width",String(w))})}
-rmStart();setGeometry(false);gapTag("20 in Beschaffung");sizeTags();NARROW.addEventListener?.("change",sizeTags);render();
+rmStart();setGeometry(false);gapTag("20 in Beschaffung");sizeTags();NARROW.addEventListener?.("change",sizeTags);render();sizeCap();document.fonts?.ready.then(sizeCap);{let rt=0;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(sizeCap,150)})}
 window.m4Story={state:()=>({slide,phase,mail,built,compare,running,playing,geo,voice,cur:{...cur},sel:{...sel},whatifs,loop}),skip:()=>{if(slide===0&&phase!=="insight")showAll()},OLD};
 })();
 </script></body></html>
