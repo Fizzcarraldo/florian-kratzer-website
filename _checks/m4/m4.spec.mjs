@@ -81,6 +81,8 @@ test('S2 Mail-Verlauf im Lesetempo, Pause im Mailprogramm, Betreff wächst, letz
   await expect(page.locator('#m4-read-quote')).toContainText('könnt ihr uns wieder 120');   // Antwort zitiert Michaels Anfrage
   await expect(page.locator('#m4-box-n')).toHaveText('12');
   await expect(page.locator('#m4-verdict')).toHaveText('Zwölf Mails. Michael hat eine halbe Antwort.');
+  await expect(page.locator('.m4-visual #m4-stagecard #m4-action')).toBeVisible();          // Karte liegt auf der Bühne, nicht unter dem Postfach
+  await expect(page.locator('#m4-stagecard #m4-verdict')).toBeVisible();
   await expect(page.locator('#m4-scene')).not.toContainText('ERP → Anna');
 });
 

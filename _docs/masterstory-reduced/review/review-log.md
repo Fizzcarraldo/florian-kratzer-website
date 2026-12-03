@@ -178,3 +178,10 @@ Betreiberfeedback: Der Übergang „Wie könnte das besser laufen?“ geht unten
 - Mobil steht der Wendepunkt direkt unter dem Diagramm.
 - Fußzeile nur noch „Neu beginnen“.
 Prüfung: M4 48 bestanden, 4 ausgelassen; Website-Check 154. Selbstgeprüft, keine unabhängige Runde.
+
+## Runde 13 · M4.11 Ende des Verlaufs auf der Bühne (03.12.2026)
+Betreiberfeedback: Der Übergang vom Mailverlauf zu den Problemen geht unter, der Button soll aktiver sein und eher über der Animation liegen; die Veränderung des Postfachs in der Auflösung gefällt nicht. Varianten „Selbst entdecken“ (Stellen im Diagramm anklicken) und „ohne Button“ besprochen; Entscheidung: so einfach und intuitiv wie möglich, eine Karte auf der Bühne.
+- Nach der zwölften Mail legt sich eine Karte auf das Diagramm: „Zwölf Mails. Michael hat eine halbe Antwort.“ und „Was ist hier passiert? →“, Diagramm dahinter gedämpft, Button pulsiert zweimal sanft.
+- Auflösung: Postfach bleibt ruhig, kein Ausgrauen, Lesebereich bleibt; die Mails der jeweiligen Schleife bekommen nur einen roten Randstrich.
+- Wendepunkt aus M4.10 unverändert.
+Prüfung: M4 48 bestanden, 4 ausgelassen; Website-Check 154. Selbstgeprüft, keine unabhängige Runde.
