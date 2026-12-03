@@ -1,4 +1,4 @@
-// Screenshot-Durchlauf aller M4.6-Zustände (Mail-Verlauf): node _checks/m4/capture.mjs <ausgabeordner> [seite]
+// Screenshot-Durchlauf aller M4.9-Zustände (Verstehen reduziert): node _checks/m4/capture.mjs <ausgabeordner> [seite]
 // Desktop: Element-Screenshots des Exponats. Mobil: Viewport-Screenshots (was ein Besucher sieht).
 import { chromium, webkit, devices } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
@@ -16,12 +16,13 @@ for (const [name, engine, opts] of targets) {
   const shot = async (label) => { n++; const f=`${out}/${name}-${String(n).padStart(2,'0')}-${label}.png`; name==='mobile' ? await page.screenshot({path:f}) : await ex.screenshot({path:f}); };
   const act = async () => { await page.waitForTimeout(500); await page.locator('#m4-action').click(); };
   await page.waitForTimeout(300); await shot('s1-einladung');
-  await act(); await page.waitForTimeout(1200); await shot('s2-unterwegs');
+  await page.waitForTimeout(500); await page.locator('#m4-token .mail-hit').click(); await page.waitForTimeout(1200); await shot('s2-unterwegs');
   const atMail = n => page.waitForFunction(m => window.m4Story.state().mail >= m, n, {timeout:90000});
   await atMail(2); await page.waitForTimeout(900); await shot('s2-verlauf-3');
   await atMail(6); await page.waitForTimeout(900); await shot('s2-verlauf-7');
   await page.waitForFunction(() => window.m4Story.state().mail === 11 && !window.m4Story.state().playing, null, {timeout:90000}); await page.waitForTimeout(900); await shot('s2-verlauf-11');
-  await act(); await page.waitForTimeout(500); await shot('s3-erkenntnis');
+  await act(); await page.waitForFunction(() => window.m4Story.state().loop === 2, null, {timeout:15000}); await page.waitForTimeout(700); await shot('s3-schleife-2');
+  await page.waitForFunction(() => window.m4Story.state().loop === 4, null, {timeout:15000}); await page.waitForTimeout(700); await shot('s3-aufloesung');
   await act(); await page.waitForTimeout(650); await shot('s4-morph-mitte');
   await waitPhase(page, 'approach'); await page.waitForTimeout(1800); await shot('s5-stimmen-anforderungen');
   await page.locator('#m4-slot').click(); await page.waitForTimeout(2600); await shot('s6-takt');

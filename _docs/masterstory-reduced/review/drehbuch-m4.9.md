@@ -1,9 +1,9 @@
 # Drehbuch-Extrakt M4
 
-Klicks gesamt: **5** · gelesene Wörter (neu sichtbar): **1128** · Wartezeit auf Animation: **77.1 s** · Lesezeit bei 200 W/min: **338 s**
+Klicks gesamt: **5** · gelesene Wörter (neu sichtbar): **1008** · Wartezeit auf Animation: **75.2 s** · Lesezeit bei 200 W/min: **302 s**
 
 ## 0. Start (Einladung)  
-_Slide 1, Phase invite, Nachricht -1 · Klick 0 · Warten 0.0 s · 143 neue Wörter_
+_Slide 1, Phase invite, Nachricht -1 · Klick 0 · Warten 0.0 s · 115 neue Wörter_
 
 - 03 / Arbeitsweise
 - Vom Problem zum passenden Werkzeug.
@@ -13,6 +13,7 @@ _Slide 1, Phase invite, Nachricht -1 · Klick 0 · Warten 0.0 s · 143 neue Wör
 - Verstehen
 - Konzipieren
 - Umsetzen
+- Eine einfache Anfrage.
 - Michael
 - Kunde
 - Anna
@@ -23,10 +24,6 @@ _Slide 1, Phase invite, Nachricht -1 · Klick 0 · Warten 0.0 s · 143 neue Wör
 - Materialplanung
 - ERP
 - Hier beginnt es
-- ↳ Michael schickt eine Anfrage an Anna.
-- Eine kleine Anfrage
-- 120 Bauteile. Eine einfache Frage.
-- Michael braucht 120 beschichtete Bauteile B-17. Anna möchte ihm eine verlässliche Auskunft geben.
 - Posteingang · Anna
 - 1
 - M
@@ -34,7 +31,6 @@ _Slide 1, Phase invite, Nachricht -1 · Klick 0 · Warten 0.0 s · 143 neue Wör
 - Anfrage B-17, 120 Stück
 - an Anna
 - Hallo Anna, könnt ihr uns wieder 120 beschichtete Bauteile B-17 liefern?
-- Anfrage öffnen →
 - Fiktives Arbeitsbeispiel · lokale Simulation, keine echte ERP-Anbindung
 - Neu beginnen
 - Verstehen.
@@ -45,16 +41,12 @@ _Slide 1, Phase invite, Nachricht -1 · Klick 0 · Warten 0.0 s · 143 neue Wör
 - Die Wirkung im Arbeitsalltag erleben und die Lösung weiterentwickeln.
 
 ## 1. Verlauf startet beim Stehenbleiben von selbst  
-_Slide 1, Phase travel, Nachricht 11 · Klick 0 · Warten 64.0 s · 185 neue Wörter_
+_Slide 1, Phase travel, Nachricht 11 · Klick 0 · Warten 54.9 s · 157 neue Wörter_
 
 - auf Annas Tisch ·
 - 5
 - ×
 - Anna an Michael: Hallo Michael, 100 Stück können wir fertigen. Für die restlichen 20 klären wir noch die Beschaffung und melden uns dann. Zwölf Nachrichten. Eine halbe Antwort. Michael erfährt jetzt, dass 20 Stück fehlen. Wann sie kommen, weiß noch niemand.
-- ↳ Der Zähler an Annas Platz: wie oft der Vorgang bei ihr lag.
-- Mail-Verlauf · 12 Nachrichten
-- Zwölf Nachrichten. Eine halbe Antwort.
-- Michael erfährt jetzt, dass 20 Stück fehlen. Wann sie kommen, weiß noch niemand.
 - 12
 - A
 - Anna → Thomas
@@ -91,31 +83,25 @@ _Slide 1, Phase travel, Nachricht 11 · Klick 0 · Warten 64.0 s · 185 neue Wö
 - RE: RE: RE:
 - Hallo Michael, 100 Stück können wir fertigen. Für die restlichen 20 klären wir noch die Beschaffung und melden uns dann.
 - Michael schrieb:
+- Zwölf Mails. Michael hat eine halbe Antwort.
 - Was ist hier passiert? →
 
 ## 2. Was ist hier passiert? →  
-_Slide 1, Phase insight, Nachricht 11 · Klick 1 · Warten 0.6 s · 81 neue Wörter_
+_Slide 1, Phase insight, Nachricht 11 · Klick 1 · Warten 0.5 s · 7 neue Wörter_
 
 - 2
 - 3
-- Was passiert ist: Warum landet alles wieder bei Anna?
-- ↳ Die Nummern zeigen, wo es hakt.
-- Was passiert ist
-- Warum landet alles wieder bei Anna?
-- Zwölf Nachrichten für eine Anfrage, fünfmal lag der Vorgang auf Annas Tisch. Niemand hat etwas falsch gemacht. Es liegt am Ablauf:
-- Der Farbton fehlte.
-- Jede Prüfung läuft einzeln über Anna.
-- Der verfügbare Bestand zeigt sich erst am Ende.
-- Die fehlenden 20 sind kein Fehler. Sie werden nur zu spät sichtbar.
-- Zusammenhänge sichtbar machen →
+- Farbton fehlte
+- 1. Farbton fehlte.
 
-## 3. Zusammenhänge sichtbar machen →  
-_Slide 2, Phase model, Nachricht 11 · Klick 2 · Warten 2.3 s · 48 neue Wörter_
+## 3. Wie könnte das besser laufen? →  
+_Slide 2, Phase model, Nachricht 11 · Klick 2 · Warten 10.1 s · 58 neue Wörter_
 
 - 02 / Konzipieren
 - Gemeinsam herausfinden, wo es hakt
 - Kundenanfrage
 - Technik · Dokumentation
+- Niemand hat etwas falsch gemacht. Der Ablauf erzeugt die Schleifen.
 - ↳ Gestrichelt: die beobachteten Wege, nummeriert nach Ursache.
 - Am Tisch mit dem Team
 - Anna holt alle an einen Tisch.
@@ -147,7 +133,7 @@ _Slide 2, Phase approach, Nachricht 11 · Klick 2 · Warten 0.0 s · 137 neue W�
 - Baustein einsetzen →
 
 ## 5. Baustein einsetzen  
-_Slide 2, Phase built, Nachricht 11 · Klick 3 · Warten 7.7 s · 51 neue Wörter_
+_Slide 2, Phase built, Nachricht 11 · Klick 3 · Warten 7.2 s · 51 neue Wörter_
 
 - „Immer noch ich. Nur ohne
 - Hinterherlaufen.“
@@ -162,7 +148,7 @@ _Slide 2, Phase built, Nachricht 11 · Klick 3 · Warten 7.7 s · 51 neue Wörte
 - Baustein wieder herausnehmen
 
 ## 6. Ausprobieren →  
-_Slide 3, Phase tool, Nachricht 11 · Klick 4 · Warten 2.1 s · 38 neue Wörter_
+_Slide 3, Phase tool, Nachricht 11 · Klick 4 · Warten 2.0 s · 38 neue Wörter_
 
 - 03 / Umsetzen
 - Ausprobieren und einführen

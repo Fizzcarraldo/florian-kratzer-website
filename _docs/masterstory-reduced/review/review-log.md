@@ -161,3 +161,12 @@ Betreiberfeedback: keine neuen Features, das Bestehende besser machen; der Verla
 - Zwölfte Nachricht Anna → Michael („RE: RE: RE:“), zitiert Michaels ursprüngliche Anfrage: 100 Stück fertigbar, 20 in Klärung, keine Terminzusage. Neue letzte Schleife „Zwölf Nachrichten. Eine halbe Antwort.“
 - Zählungen laufen über `WORD[OLD.length]`, Texte auf zwölf angepasst. Ein zuvor gebauter Schätz-Einstieg wurde auf Betreiberwunsch verworfen, nicht committet.
 - Prüfung: M4-Suite 48 passed / 4 skipped (neu: Autostart-Test), Website-Check 154 passed, Screenshots `screenshots/r10-m4.8/`, Drehbuch `drehbuch-m4.8.md` (5 Pflichtklicks). Nur Selbstprüfung, kein unabhängiger Playtest.
+
+## Runde 11 · M4.9 (03.12.2026)
+Betreiberfeedback: Verstehen minimalistischer; links nur das Diagramm mit Überschrift, rechts gleich groß das Mailprogramm; kein Start-Button, Start passend zur Scrollposition; erste Interaktion erst nach dem Verlauf („Was ist hier passiert?“), Auflösung besser gestalten, dann Übergang in Konzipieren; weniger Prosa. Konzept vom Betreiber freigegeben (Überschrift „Eine einfache Anfrage.“, Schleifen leuchten von selbst nacheinander).
+- Layout Slide 1: Diagramm und Mailprogramm 50/50, gleich hoch; Kicker, Titel, Erklärsätze und Hinweiszeilen entfallen. Beim Übergang in Konzipieren gleitet das Raster zurück auf 1,35/1.
+- Start: ab 60 % sichtbarer Bühne und 0,55 s Scrollruhe; Pause, wenn das Exponat die Bildmitte verlässt; Fortsetzen beim Zurückkommen. Pause-Knopf ‖/▶ im Mailprogramm (WCAG 2.2.2). Reduced motion: sofort Endzustand.
+- Ende des Verlaufs: „Zwölf Mails. Michael hat eine halbe Antwort.“ + „Was ist hier passiert?“
+- Auflösung: drei Schleifen leuchten nacheinander (je 2,8 s) mit Etikett im Diagramm, gleichzeitig sind ihre Mails im Verlauf markiert; danach „Niemand hat etwas falsch gemacht. Der Ablauf erzeugt die Schleifen.“ + „Wie könnte das besser laufen?“ → Morph wie bisher.
+- Handy: Diagramm oben, darunter nur die neueste Mail kompakt; Liste erst in der Auflösung.
+- Prüfung: M4-Suite 48 passed / 4 skipped (S1–S3 neu, Scroll-Pause-Test), Website-Check 154 passed, Screenshots `screenshots/r11-m4.9/`, Drehbuch `drehbuch-m4.9.md` (5 Pflichtklicks, Verstehen: 2). Nur Selbstprüfung.
