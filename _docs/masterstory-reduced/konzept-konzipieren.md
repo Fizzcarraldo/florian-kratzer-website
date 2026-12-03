@@ -27,9 +27,9 @@ Die Zeile unter der Kapitelnummer wird zum Rollensatz. Keine neue Figur, kein zu
 | 1 | 1 von 3 | Schleife „Farbton fehlte“ rot, Sprechblase Thomas („Ich frage jedes Mal nach der Farbe …“) | Anforderung erscheint grün: „Farbton und Menge gleich mit der Anfrage erfassen“ | 7,5 s, „Weiter →“ |
 | 2 | 2 von 3 | Schleife „Alles läuft einzeln über Anna“, Sprechblase Anna („Ich bin die Poststelle …“) | zweite Anforderung: „Technik und Bestand gleichzeitig anstoßen“ | 7,5 s, „Weiter →“ |
 | 3 | 3 von 3 | Schleife „Bestand erst am Ende sichtbar“, Sprechblase Julia („150 im Lager klingt gut …“) | dritte Anforderung: „Ergebnisse mit dem verfügbaren Bestand bündeln“ | 7,5 s, „Weiter →“ |
-| 4 | Ansatzpunkt | Plus pulsiert dort, wo alle drei Schleifen sich treffen (bei Anna) | „Drei Anforderungen. Ein Ansatzpunkt.“ + Button „Hier ansetzen →“ (Plus ist ebenfalls klickbar) | **Klick 1** |
+| 4 | Ansatzpunkt | Plus pulsiert kurz dort, wo alle drei Schleifen sich treffen (bei Anna) | „Drei Anforderungen. Ein Ansatzpunkt.“ | läuft von selbst |
 | 5 | Einbau | Baustein rastet ein, die drei Schleifen werden nacheinander zu geraden Wegen, Nummern werden grün | Anforderungen haken sich nacheinander ab | läuft von selbst |
-| 6 | Einwand | Julia: „Und wer entscheidet dann, was wir zusagen?“ Anna: „Immer noch ich. Nur ohne Hinterherlaufen.“ | Wendepunkt wie in Verstehen: klein „Der Baustein sammelt, stößt an und bündelt. Entscheiden tun weiter Menschen.“, groß „Klappt das auch im Alltag?“, Button „Ausprobieren →“ | **Klick 2** |
+| 6 | Einwand | Julia: „Und wer entscheidet dann, was wir zusagen?“ Anna: „Immer noch ich. Nur ohne Hinterherlaufen.“ | Wendepunkt wie in Verstehen: klein „Der Baustein sammelt, stößt an und bündelt. Entscheiden tun weiter Menschen.“, groß „Klappt das auch im Alltag?“, Button „Ausprobieren →“ | **einziger Klick** |
 
 Die Anforderungen rechts bauen sich während 1 bis 3 als Liste auf (statt fertiger Tabelle). Am Ende steht dort, was das Team braucht, abgeleitet aus dem, was es selbst gesagt hat.
 
@@ -39,12 +39,14 @@ Die Anforderungen rechts bauen sich während 1 bis 3 als Liste auf (statt fertig
 - Absatz „Aus jedem Satz wird eine Anforderung …“, Kicker, Randnotizen.
 - „Baustein wieder herausnehmen“ in der Szene; der Vergleich bleibt am Ende über „Ursprüngliche Wege zeigen“.
 
-Konzipieren: 4 Pflichtklicks werden 2. Gesamt voraussichtlich 5 werden 3 bis 4 (Umsetzen unverändert).
+Konzipieren spielt ab wie Verstehen (Pause, „»“ Überspringen, „Weiter →“ in den drei Schritten). Einziger Pflichtklick ist der Übergang „Ausprobieren →“. Konzipieren: 4 Pflichtklicks werden 1.
+
+Entscheidung 04.12.2026: Abspielen wie in Verstehen reicht, keine Klicks innerhalb von Konzipieren.
 
 ## Unverändert
 Business-Werte (120 B-17, RAL 7016, 150/50/100/20), keine Lieferzusage, keine Zeit- oder €-Werte. Umsetzen und Epilog bleiben, bis wir sie gesondert besprechen. Reduced motion: Schritte ohne Bewegung, Weiter jederzeit.
 
-## Offene Entscheidungen
-1. Rollensatz in Ich-Form wie oben, oder „Wir“ (Berater und Kunde)?
-2. „Baustein wieder herausnehmen“ wirklich streichen?
-3. Überschrift für den Wendepunkt in Konzipieren: „Klappt das auch im Alltag?“ oder anders?
+## Offene Entscheidungen (Vorgabe, falls kein Einwand)
+1. Rollensatz in Ich-Form wie oben (Vorgabe), oder „Wir“?
+2. „Baustein wieder herausnehmen“ streichen (Vorgabe).
+3. Wendepunkt-Frage „Klappt das auch im Alltag?“ (Vorgabe).
