@@ -9,6 +9,7 @@ test.beforeEach(async ({page}) => {
   page.on('pageerror', e => errors.push(String(e)));
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
   page.on('request', r => { if (!r.url().startsWith(origin) && !r.url().startsWith('data:')) external.push(r.url()); });
+  await page.addInitScript(() => { window.__m4NoAutostart = true; });   // Tests steuern den Start selbst; Autostart hat einen eigenen Test
   await open(page);
 });
 test.afterEach(async () => { expect(errors).toEqual([]); expect(external).toEqual([]); });
@@ -16,7 +17,7 @@ test.afterEach(async () => { expect(errors).toEqual([]); expect(external).toEqua
 // Aktionen sind gegen Doppelklick gesperrt (450 ms); Tests klicken wie ein Mensch mit kurzer Pause.
 async function press(page, sel='#m4-action'){ await page.waitForTimeout(480); await page.locator(sel).click(); }
 // Verstehen: Verlauf starten, dann „Alles sofort zeigen“
-async function playAll(page){ await press(page); await press(page, '#m4-skip'); await page.waitForFunction(() => window.m4Story.state().mail === 10 && !window.m4Story.state().playing, null, {timeout:20000}); await idle(page); }
+async function playAll(page){ await press(page); await press(page, '#m4-skip'); await page.waitForFunction(() => window.m4Story.state().mail === 11 && !window.m4Story.state().playing, null, {timeout:20000}); await idle(page); }
 const inbox = page => page.locator('#m4-list li');
 const reading = page => page.locator('#m4-read');
 const built = page => page.waitForFunction(() => { const r=document.getElementById('m4-exhibit'); return r.dataset.building !== 'true' && window.m4Story.state().built; }, null, {timeout:15000});
@@ -62,17 +63,28 @@ test('S2 Mail-Verlauf baut sich im Lesetempo auf, Anhalten hält an, Betreff wä
     await expect(act).toHaveText('Nächste Nachricht →');
   }
   await press(page, '#m4-skip');
-  await page.waitForFunction(() => window.m4Story.state().mail === 10, null, {timeout:20000});
-  await expect(inbox(page)).toHaveCount(11);
+  await page.waitForFunction(() => window.m4Story.state().mail === 11, null, {timeout:20000});
+  await expect(inbox(page)).toHaveCount(12);
   await expect(act).toHaveText('Was ist hier passiert? →');
   await expect(page.locator('#m4-skip')).toBeHidden();
   await expect(inbox(page).nth(1)).toContainText('WG: Anfrage B-17');
-  await expect(inbox(page).last()).toContainText('RE: WG: RE: WG: RE: RE: Anfrage B-17');
-  await expect(reading(page)).toContainText('100 sind verfügbar. Für die restlichen 20');
-  await expect(page.locator('#m4-read-quote')).toContainText('150 im Lager, davon 50 reserviert');   // zitierte Vorgängerin
-  await expect(page.locator('#m4-box-n')).toHaveText('11');
-  await expect(page.locator('#m4-text')).toContainText('Michael hat noch keine');
+  await expect(inbox(page).nth(10)).toContainText('RE: WG: RE: WG: RE: RE: Anfrage B-17');
+  await expect(inbox(page).last()).toContainText('Anna → Michael');
+  await expect(inbox(page).last()).toContainText('RE: RE: RE: Anfrage B-17');
+  await expect(reading(page)).toContainText('100 Stück können wir fertigen. Für die restlichen 20');
+  await expect(reading(page)).not.toContainText('liefern wir am');
+  await expect(page.locator('#m4-read-quote')).toContainText('könnt ihr uns wieder 120');   // Antwort zitiert Michaels Anfrage
+  await expect(page.locator('#m4-box-n')).toHaveText('12');
+  await expect(page.locator('#m4-text')).toContainText('Wann sie kommen, weiß noch niemand');
   await expect(page.locator('#m4-scene')).not.toContainText('ERP → Anna');
+});
+
+test('S1b Autostart: wer auf der Bühne stehen bleibt, sieht den Verlauf ohne Klick beginnen', async ({page}, testInfo) => {
+  const p = await page.context().newPage(); const errs = []; p.on('pageerror', e => errs.push(String(e)));
+  await open(p);
+  if (reduced(testInfo)) { await p.waitForTimeout(2500); expect((await p.evaluate(() => window.m4Story.state())).phase).toBe('invite'); }
+  else { await p.waitForFunction(() => window.m4Story.state().phase === 'travel', null, {timeout:6000}); expect((await p.evaluate(() => window.m4Story.state())).playing).toBe(true); }
+  expect(errs).toEqual([]); await p.close();
 });
 
 test('S3 Erkenntnis: Ursachen an den Schleifen, keine Lösung vorweg', async ({page}) => {

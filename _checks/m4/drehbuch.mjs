@@ -27,7 +27,7 @@ const ph = p => () => page.waitForFunction(x => window.m4Story.state().phase ===
 for (let i = 0; i < 40; i++) {
   const s = await st(); if (s.phase === 'epilog') break;
   if (s.slide === 1 && s.phase === 'approach') { await page.waitForTimeout(1500); await click('#m4-slot', 'Baustein einsetzen', () => page.waitForFunction(() => document.getElementById('m4-exhibit').dataset.building === 'false', null, {timeout:20000}).then(() => page.waitForTimeout(2600))); continue; }
-  if (s.slide === 0 && s.phase === 'invite') { await click('#m4-action', 'Anfrage öffnen (Verlauf spielt ab)', () => page.waitForFunction(() => window.m4Story.state().mail === 10 && !window.m4Story.state().playing, null, {timeout:120000})); continue; }
+  if (s.slide === 0 && s.phase === 'invite') { { const t0 = Date.now(); await page.waitForFunction(() => window.m4Story.state().mail === 11 && !window.m4Story.state().playing, null, {timeout:120000}); await settle(); await record('Verlauf startet beim Stehenbleiben von selbst', t0); } continue; }
   if (s.slide === 1 && s.phase === 'model') { await page.waitForFunction(() => window.m4Story.state().phase === 'approach', null, {timeout:20000}); await page.waitForTimeout(1500); await record('Team spricht von selbst', Date.now()); continue; }
   if (s.slide === 2 && ['tool','returning'].includes(s.phase)) { await page.waitForFunction(() => window.m4Story.state().phase === 'done', null, {timeout:60000}); await record('Testlauf läuft von selbst', Date.now()); continue; }
   if (s.slide === 2 && ['done','next'].includes(s.phase)) { await page.waitForFunction(() => window.m4Story.state().phase === 'nextdone', null, {timeout:60000}); await record('Zweite Anfrage läuft von selbst', Date.now()); continue; }

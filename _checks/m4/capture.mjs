@@ -9,7 +9,7 @@ const targets = [['desktop', chromium, {viewport:{width:1440,height:900}}], ['mo
 const st = page => page.evaluate(() => window.m4Story.state());
 const waitPhase = (page, ph) => page.waitForFunction(p => window.m4Story.state().phase === p, ph, {timeout:30000});
 for (const [name, engine, opts] of targets) {
-  const browser = await engine.launch(); const page = await browser.newPage(opts); const errors=[];
+  const browser = await engine.launch(); const page = await browser.newPage(opts); const errors=[]; await page.addInitScript(() => { window.__m4NoAutostart = true; });
   page.on('pageerror', e => errors.push(String(e))); page.on('console', m => { if(m.type()==='error') errors.push(m.text()); });
   await open(page, path || undefined);
   const ex = page.locator('#m4-exhibit'); let n = 0;
@@ -20,7 +20,7 @@ for (const [name, engine, opts] of targets) {
   const atMail = n => page.waitForFunction(m => window.m4Story.state().mail >= m, n, {timeout:90000});
   await atMail(2); await page.waitForTimeout(900); await shot('s2-verlauf-3');
   await atMail(6); await page.waitForTimeout(900); await shot('s2-verlauf-7');
-  await page.waitForFunction(() => window.m4Story.state().mail === 10 && !window.m4Story.state().playing, null, {timeout:90000}); await page.waitForTimeout(900); await shot('s2-verlauf-11');
+  await page.waitForFunction(() => window.m4Story.state().mail === 11 && !window.m4Story.state().playing, null, {timeout:90000}); await page.waitForTimeout(900); await shot('s2-verlauf-11');
   await act(); await page.waitForTimeout(500); await shot('s3-erkenntnis');
   await act(); await page.waitForTimeout(650); await shot('s4-morph-mitte');
   await waitPhase(page, 'approach'); await page.waitForTimeout(1800); await shot('s5-stimmen-anforderungen');

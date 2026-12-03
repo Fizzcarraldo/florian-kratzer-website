@@ -1,9 +1,9 @@
 # Drehbuch-Extrakt M4
 
-Klicks gesamt: **6** · gelesene Wörter (neu sichtbar): **1014** · Wartezeit auf Animation: **66.4 s** · Lesezeit bei 200 W/min: **304 s**
+Klicks gesamt: **5** · gelesene Wörter (neu sichtbar): **1128** · Wartezeit auf Animation: **77.1 s** · Lesezeit bei 200 W/min: **338 s**
 
 ## 0. Start (Einladung)  
-_Slide 1, Phase invite, Nachricht -1 · Klick 0 · Warten 0.0 s · 147 neue Wörter_
+_Slide 1, Phase invite, Nachricht -1 · Klick 0 · Warten 0.0 s · 143 neue Wörter_
 
 - 03 / Arbeitsweise
 - Vom Problem zum passenden Werkzeug.
@@ -23,7 +23,7 @@ _Slide 1, Phase invite, Nachricht -1 · Klick 0 · Warten 0.0 s · 147 neue Wör
 - Materialplanung
 - ERP
 - Hier beginnt es
-- ↳ Michael hat eine Anfrage vorbereitet. Klicken Sie auf seinen Brief.
+- ↳ Michael schickt eine Anfrage an Anna.
 - Eine kleine Anfrage
 - 120 Bauteile. Eine einfache Frage.
 - Michael braucht 120 beschichtete Bauteile B-17. Anna möchte ihm eine verlässliche Auskunft geben.
@@ -44,18 +44,18 @@ _Slide 1, Phase invite, Nachricht -1 · Klick 0 · Warten 0.0 s · 147 neue Wör
 - Umsetzen.
 - Die Wirkung im Arbeitsalltag erleben und die Lösung weiterentwickeln.
 
-## 1. Anfrage öffnen (Verlauf spielt ab)  
-_Slide 1, Phase travel, Nachricht 10 · Klick 1 · Warten 53.3 s · 163 neue Wörter_
+## 1. Verlauf startet beim Stehenbleiben von selbst  
+_Slide 1, Phase travel, Nachricht 11 · Klick 0 · Warten 64.0 s · 185 neue Wörter_
 
 - auf Annas Tisch ·
 - 5
 - ×
-- Julia an Anna: 100 sind verfügbar. Für die restlichen 20 müssen wir die Beschaffung klären. 100 von 120. Elf Nachrichten später hat Anna alle Antworten. Michael hat noch keine.
+- Anna an Michael: Hallo Michael, 100 Stück können wir fertigen. Für die restlichen 20 klären wir noch die Beschaffung und melden uns dann. Zwölf Nachrichten. Eine halbe Antwort. Michael erfährt jetzt, dass 20 Stück fehlen. Wann sie kommen, weiß noch niemand.
 - ↳ Der Zähler an Annas Platz: wie oft der Vorgang bei ihr lag.
-- Mail-Verlauf · 11 Nachrichten
-- 100 von 120.
-- Elf Nachrichten später hat Anna alle Antworten. Michael hat noch keine.
-- 11
+- Mail-Verlauf · 12 Nachrichten
+- Zwölf Nachrichten. Eine halbe Antwort.
+- Michael erfährt jetzt, dass 20 Stück fehlen. Wann sie kommen, weiß noch niemand.
+- 12
 - A
 - Anna → Thomas
 - WG:
@@ -83,15 +83,18 @@ _Slide 1, Phase travel, Nachricht 10 · Klick 1 · Warten 53.3 s · 163 neue Wö
 - J
 - Julia → Anna
 - RE: WG: RE: WG: RE: RE:
-- J
-- RE: WG: RE: WG: RE: RE:
-- 100 sind verfügbar. Für die restlichen 20 müssen wir die Beschaffung klären.
-- ERP schrieb:
-- B-17 Rohteile: 150 im Lager, davon 50 reserviert.
+- A
+- Anna → Michael
+- RE: RE: RE:
+- A
+- an Michael
+- RE: RE: RE:
+- Hallo Michael, 100 Stück können wir fertigen. Für die restlichen 20 klären wir noch die Beschaffung und melden uns dann.
+- Michael schrieb:
 - Was ist hier passiert? →
 
 ## 2. Was ist hier passiert? →  
-_Slide 1, Phase insight, Nachricht 10 · Klick 2 · Warten 0.5 s · 81 neue Wörter_
+_Slide 1, Phase insight, Nachricht 11 · Klick 1 · Warten 0.6 s · 81 neue Wörter_
 
 - 2
 - 3
@@ -99,7 +102,7 @@ _Slide 1, Phase insight, Nachricht 10 · Klick 2 · Warten 0.5 s · 81 neue Wör
 - ↳ Die Nummern zeigen, wo es hakt.
 - Was passiert ist
 - Warum landet alles wieder bei Anna?
-- Elf Nachrichten für eine Anfrage, fünfmal lag der Vorgang auf Annas Tisch. Niemand hat etwas falsch gemacht. Es liegt am Ablauf:
+- Zwölf Nachrichten für eine Anfrage, fünfmal lag der Vorgang auf Annas Tisch. Niemand hat etwas falsch gemacht. Es liegt am Ablauf:
 - Der Farbton fehlte.
 - Jede Prüfung läuft einzeln über Anna.
 - Der verfügbare Bestand zeigt sich erst am Ende.
@@ -107,7 +110,7 @@ _Slide 1, Phase insight, Nachricht 10 · Klick 2 · Warten 0.5 s · 81 neue Wör
 - Zusammenhänge sichtbar machen →
 
 ## 3. Zusammenhänge sichtbar machen →  
-_Slide 2, Phase model, Nachricht 10 · Klick 3 · Warten 2.0 s · 48 neue Wörter_
+_Slide 2, Phase model, Nachricht 11 · Klick 2 · Warten 2.3 s · 48 neue Wörter_
 
 - 02 / Konzipieren
 - Gemeinsam herausfinden, wo es hakt
@@ -120,7 +123,7 @@ _Slide 2, Phase model, Nachricht 10 · Klick 3 · Warten 2.0 s · 48 neue Wörte
 - Das Team fragen →
 
 ## 4. Team spricht von selbst  
-_Slide 2, Phase approach, Nachricht 10 · Klick 3 · Warten 0.0 s · 137 neue Wörter_
+_Slide 2, Phase approach, Nachricht 11 · Klick 2 · Warten 0.0 s · 137 neue Wörter_
 
 - „Ich frage jedes Mal nach der
 - Farbe. Und dann wartet ihr alle
@@ -144,7 +147,7 @@ _Slide 2, Phase approach, Nachricht 10 · Klick 3 · Warten 0.0 s · 137 neue W�
 - Baustein einsetzen →
 
 ## 5. Baustein einsetzen  
-_Slide 2, Phase built, Nachricht 10 · Klick 4 · Warten 7.7 s · 51 neue Wörter_
+_Slide 2, Phase built, Nachricht 11 · Klick 3 · Warten 7.7 s · 51 neue Wörter_
 
 - „Immer noch ich. Nur ohne
 - Hinterherlaufen.“
@@ -159,7 +162,7 @@ _Slide 2, Phase built, Nachricht 10 · Klick 4 · Warten 7.7 s · 51 neue Wörte
 - Baustein wieder herausnehmen
 
 ## 6. Ausprobieren →  
-_Slide 3, Phase tool, Nachricht 10 · Klick 5 · Warten 2.2 s · 38 neue Wörter_
+_Slide 3, Phase tool, Nachricht 11 · Klick 4 · Warten 2.1 s · 38 neue Wörter_
 
 - 03 / Umsetzen
 - Ausprobieren und einführen
@@ -171,7 +174,7 @@ _Slide 3, Phase tool, Nachricht 10 · Klick 5 · Warten 2.2 s · 38 neue Wörter
 - Testlauf starten →
 
 ## 7. Testlauf läuft von selbst  
-_Slide 3, Phase done, Nachricht 10 · Klick 5 · Warten 0.0 s · 128 neue Wörter_
+_Slide 3, Phase done, Nachricht 11 · Klick 4 · Warten 0.0 s · 176 neue Wörter_
 
 - Anna an Michael: Hallo Michael, 100 Stück in RAL 7016 können wir aus vorhandenen Rohteilen fertigen, Thomas hat die Ausführung geprüft. Für die weiteren 20 klären wir die Beschaffung. Den Liefertermin stimme ich mit dir ab. Michael: Danke, das hilft uns.
 - ↳ Michael hat seine Antwort. Gleich kommt seine nächste Mail.
@@ -189,11 +192,15 @@ _Slide 3, Phase done, Nachricht 10 · Klick 5 · Warten 0.0 s · 128 neue Wörte
 - AK
 - Anfragekoordination → Anna
 - Entscheidungsgrundlage B-17
+- Anfrage B-17, 120 Stück, RAL 7016
+- Anfrage B-17, 120 Stück, RAL 7016
+- Hallo Michael, 100 Stück in RAL 7016 können wir aus vorhandenen Rohteilen fertigen, Thomas hat die Ausführung geprüft. Für die weiteren 20 klären wir die Beschaffung. Den Liefertermin stimme ich mit dir ab.
+- Alle Pflichtangaben vorhanden.
 - Michael schreibt noch einmal: „Könntet ihr auch 60 Stück in Beige liefern, RAL 1001?“
 - Zweite Anfrage durchspielen →
 
 ## 8. Zweite Anfrage läuft von selbst  
-_Slide 3, Phase nextdone, Nachricht 10 · Klick 5 · Warten 0.0 s · 85 neue Wörter_
+_Slide 3, Phase nextdone, Nachricht 11 · Klick 4 · Warten 0.0 s · 133 neue Wörter_
 
 - Anna an Michael: Hallo Michael, für 60 Stück sind Rohteile vorhanden. Die Oberfläche RAL 1001 ist neu: Thomas prüft sie an einem Muster. Erst danach bestätige ich dir Ausführung, Menge und Termin. Michael: Fair. Lieber ein Muster als eine Überraschung.
 - ↳ Michael hat seine Antwort.
@@ -201,10 +208,14 @@ _Slide 3, Phase nextdone, Nachricht 10 · Klick 5 · Warten 0.0 s · 85 neue Wö
 - Neu heißt: erst prüfen.
 - Der Baustein erkennt die neue Oberfläche und gibt sie an Thomas. Zugesagt wird erst nach dem Muster. Der Baustein entscheidet nicht, er bereitet vor.
 - Anfrage B-17, 60 Stück, RAL 1001
+- Anfrage B-17, 60 Stück, RAL 1001
+- Anfrage B-17, 60 Stück, RAL 1001
+- Hallo Michael, für 60 Stück sind Rohteile vorhanden. Die Oberfläche RAL 1001 ist neu: Thomas prüft sie an einem Muster. Erst danach bestätige ich dir Ausführung, Menge und Termin.
+- Alle Pflichtangaben vorhanden. Oberfläche neu: Prüfung nötig.
 - Eine Woche später →
 
 ## 9. Eine Woche später →  
-_Slide 3, Phase epilog, Nachricht 10 · Klick 6 · Warten 0.6 s · 136 neue Wörter_
+_Slide 3, Phase epilog, Nachricht 11 · Klick 5 · Warten 0.5 s · 136 neue Wörter_
 
 - 20 in Beschaffung
 - „Gut, dann planen wir die
@@ -231,6 +242,6 @@ _Slide 3, Phase epilog, Nachricht 10 · Klick 6 · Warten 0.6 s · 136 neue Wör
 - Ursprüngliche Wege zeigen
 
 ## 10. Nach unten gescrollt (Wirkung)  
-_Slide 3, Phase epilog, Nachricht 10 · Klick 6 · Warten 0.0 s · 0 neue Wörter_
+_Slide 3, Phase epilog, Nachricht 11 · Klick 5 · Warten 0.0 s · 0 neue Wörter_
 
 - (kein neuer Text)

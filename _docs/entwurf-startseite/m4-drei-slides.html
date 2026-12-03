@@ -460,7 +460,7 @@ body{background:#f3ebde}.study{max-width:none;margin:0}.wrap{max-width:1200px}.r
 <g class="m4-start-arrow" aria-hidden="true"><text class="m4-arrow-label" x="10" y="18">Hier beginnt es</text><path d="M44 24Q47 44 58 59" fill="none" stroke="#a3442e" stroke-width="1.5" marker-end="url(#m4-arrow)"/></g>
 <g id="m4-token2" class="m4-letter" transform="translate(320 175)" aria-hidden="true"><g class="mail-face"><rect x="-17" y="-11" width="34" height="22" rx="2" fill="#faf7ef" stroke="#34594e" stroke-width="1.5"/><path d="M-17 -11L0 1L17 -11" fill="none" stroke="#34594e" stroke-width="1.3"/></g></g>
 <g id="m4-token" class="m4-letter" transform="translate(75 78)" role="button" tabindex="0" aria-label="Kundenanfrage öffnen"><rect class="mail-hit" x="-36" y="-30" width="72" height="60" rx="4" fill="transparent"/><g class="mail-face"><rect x="-23" y="-15" width="46" height="30" rx="2" fill="#faf7ef" stroke="#803522" stroke-width="1.7"/><path d="M-23 -15L0 2L23 -15" fill="none" stroke="#803522" stroke-width="1.5"/><circle class="notice-dot" cx="23" cy="-15" r="5" fill="#a3442e"/></g></g>
-</svg><p id="m4-ticker" class="m4-ticker" aria-hidden="true"></p><p id="m4-live" class="m4-vh" aria-live="polite" aria-atomic="true"></p><p class="m4-annotation" id="m4-annotation">↳ Michael hat eine Anfrage vorbereitet. Klicken Sie auf seinen Brief.</p></div>
+</svg><p id="m4-ticker" class="m4-ticker" aria-hidden="true"></p><p id="m4-live" class="m4-vh" aria-live="polite" aria-atomic="true"></p><p class="m4-annotation" id="m4-annotation">↳ Michael schickt eine Anfrage an Anna.</p></div>
 <div class="m4-editorial"><p class="m4-kicker" id="m4-kicker">Eine kleine Anfrage</p><h3 id="m4-title" tabindex="-1">120 Bauteile. Eine einfache Frage.</h3><p id="m4-text">Michael braucht 120 beschichtete Bauteile B-17. Anna möchte ihm eine verlässliche Auskunft geben.</p>
 <div id="m4-inbox" class="m4-client" hidden><div class="m4-client-bar"><span id="m4-box-name">Posteingang · Anna</span><span id="m4-box-n">0</span></div><ol id="m4-list" class="m4-list" aria-label="Mail-Verlauf"></ol><article id="m4-read" class="m4-read" aria-hidden="true"><div class="m4-read-head"><span class="m4-av" id="m4-read-av"></span><div><p class="m4-read-from" id="m4-read-from"></p><p class="m4-read-to" id="m4-read-to"></p></div></div><p class="m4-read-subj" id="m4-read-subj"></p><p class="m4-read-body" id="m4-read-body"></p><blockquote class="m4-read-quote" id="m4-read-quote" hidden><span id="m4-read-qwho"></span><span id="m4-read-q"></span></blockquote></article></div>
 <div id="m4-voice" class="m4-voice" hidden aria-hidden="true"><span id="m4-voice-who"></span><p id="m4-voice-q"></p></div>
@@ -510,18 +510,20 @@ const OLD=[
  ["aj","anna","julia","Jetzt der Bestand.","Julia plant das Material und schaut im ERP nach.","Julia, sind 120 Rohteile B-17 verfügbar?"],
  ["je","julia","erp","Ein Blick ins ERP.","Julia fragt den Lagerbestand ab.","Bestandsabfrage B-17"],
  ["ej","erp","julia","150 im Lager.","Das ERP zeigt den physischen Bestand und die Reservierungen.","B-17 Rohteile: 150 im Lager, davon 50 reserviert."],
- ["ja","julia","anna","100 von 120.","Anna hat alle Antworten, aber nicht genug Rohteile für alle 120.","100 sind verfügbar. Für die restlichen 20 müssen wir die Beschaffung klären."]];
-// Verstehen: die elf Nachrichten in fünf erzählten Schleifen (je ein Klick)
+ ["ja","julia","anna","100 von 120.","Anna hat alle Antworten, aber nicht genug Rohteile für alle 120.","100 sind verfügbar. Für die restlichen 20 müssen wir die Beschaffung klären."],
+ ["am","anna","michael","Endlich eine Antwort für Michael.","Anna schreibt zurück, was sie weiß.","Hallo Michael, 100 Stück können wir fertigen. Für die restlichen 20 klären wir noch die Beschaffung und melden uns dann."]];
+// Verstehen: die zwölf Nachrichten in sechs erzählten Schleifen; die letzte geht an den Kunden
 const GROUPS=[
  {end:2,t:"Erst einmal in die Technik.",x:"Anna fragt bei Thomas nach. Seine Antwort ist eine Gegenfrage.",b:"Bei Michael nachfragen →"},
  {end:4,t:"„Wie letztes Mal.“",x:"Für Michael ist das klar. Anna sucht heraus: Anthrazit heißt RAL 7016.",b:"Noch einmal zu Thomas →"},
  {end:6,t:"Dieselbe Frage, zum zweiten Mal.",x:"Jetzt mit Farbton. Die Technik ist geklärt. Ob genug Material da ist, weiß noch niemand.",b:"Weiter zu Julia →"},
  {end:9,t:"150 im Lager.",x:"Klingt nach genug. Ist es nicht.",b:"Zurück zu Anna →"},
- {end:10,t:"100 von 120.",x:"Elf Nachrichten später hat Anna alle Antworten. Michael hat noch keine.",b:"Was ist hier passiert? →"}];
+ {end:10,t:"100 von 120.",x:"Anna hat alle Antworten. Aber nur Rohteile für 100 Stück.",b:"Antwort an Michael →"},
+ {end:11,t:"Zwölf Nachrichten. Eine halbe Antwort.",x:"Michael erfährt jetzt, dass 20 Stück fehlen. Wann sie kommen, weiß noch niemand.",b:"Was ist hier passiert? →"}];
 const groupOf=i=>GROUPS.findIndex(g=>g.end>=i);
 // Betreffzeilen: an jeder Weiterleitung und Antwort wächst der Kopf (WG:/RE:), so wie im echten Postfach
 const BASE="Anfrage B-17, 120 Stück";
-const PRE=["","WG: ","RE: WG: ","RE: ","RE: RE: ","WG: RE: RE: ","RE: WG: RE: RE: ","WG: RE: WG: RE: RE: ",null,null,"RE: WG: RE: WG: RE: RE: "];
+const PRE=["","WG: ","RE: WG: ","RE: ","RE: RE: ","WG: RE: RE: ","RE: WG: RE: RE: ","WG: RE: WG: RE: RE: ",null,null,"RE: WG: RE: WG: RE: RE: ","RE: RE: RE: "];
 const WORD=["Null","Ein","Zwei","Drei","Vier","Fünf","Sechs","Sieben","Acht","Neun","Zehn","Elf","Zwölf"];
 const annaCount=i=>OLD.slice(0,i+1).filter(s=>s[2]==="anna").length;
 // Konzipieren: Das Team benennt die Ursachen selbst (Marke 1–3)
@@ -538,7 +540,7 @@ function whatIf(r){const neu=r.f!=="anthrazit",knapp=r.q>100;
  if(isStd(r))return["Wie im ersten Testlauf.","Dieselbe Anfrage, dasselbe Ergebnis: Die Koordination ist verlässlich, nicht zufällig.","Danke, das hilft uns."];
  if(neu&&knapp)return["Neu und knapp.","Die neue Oberfläche geht an Thomas, der Engpass von "+(r.q-100)+" Stück ist sofort sichtbar. Zugesagt wird erst nach dem Muster.","Gut, dann erst das Muster und danach die Planung."];
  if(neu)return["Neu heißt: erst prüfen.","Der Baustein erkennt die neue Oberfläche und gibt sie an Thomas. Zugesagt wird erst nach dem Muster. Der Baustein entscheidet nicht, er bereitet vor.","Fair. Lieber ein Muster als eine Überraschung."];
- if(knapp)return["Der Engpass ist sofort sichtbar.","100 aus dem Lager, "+(r.q-100)+" in Beschaffung. Anna weiß es, bevor sie antwortet, nicht erst nach elf Nachrichten.","Gut zu wissen. Dann planen wir in zwei Lieferungen."];
+ if(knapp)return["Der Engpass ist sofort sichtbar.","100 aus dem Lager, "+(r.q-100)+" in Beschaffung. Anna weiß es, bevor sie antwortet, nicht erst nach zwölf Nachrichten.","Gut zu wissen. Dann planen wir in zwei Lieferungen."];
  return["Alles da, eine Antwort.","Ausführung bekannt, Bestand reicht. Kein Hin und Her: Anna kann sofort antworten.","Perfekt, dann bestellen wir."]}
 const SECOND={q:60,f:"beige"};
 let playing=false,inbox="",slide=0,phase="invite",mail=-1,target=-1,built=false,compare=false,gen=0,running=false,geo=false,lockUntil=0,voice=0,cur={...STD},sel={...STD},whatifs=0,free=false;
@@ -601,7 +603,7 @@ function travel(tok,route,from,to,ms){const g=gen;return new Promise(res=>{if(RM
   place(tok,[x,y]);p<1?requestAnimationFrame(step):res(true)};requestAnimationFrame(step)})}
 // ---------- Texte ----------
 const T={
- invite:["Eine kleine Anfrage","120 Bauteile. Eine einfache Frage.","Michael braucht 120 beschichtete Bauteile B-17. Anna möchte ihm eine verlässliche Auskunft geben.","↳ Michael hat eine Anfrage vorbereitet. Klicken Sie auf seinen Brief."],
+ invite:["Eine kleine Anfrage","120 Bauteile. Eine einfache Frage.","Michael braucht 120 beschichtete Bauteile B-17. Anna möchte ihm eine verlässliche Auskunft geben.","↳ Michael schickt eine Anfrage an Anna."],
  insight:["Was passiert ist","Warum landet alles wieder bei Anna?","","↳ Die Nummern zeigen, wo es hakt."],
  model:["Am Tisch mit dem Team","Anna holt alle an einen Tisch.","Dieselben Wege, als Skizze. Thomas, Anna und Julia sagen selbst, wo es hakt.","↳ Gestrichelt: die beobachteten Wege, nummeriert nach Ursache."],
  approach:["Vom Befund zur Idee","Was das Team braucht.","Aus jedem Satz wird eine Anforderung. Kein neues ERP, sondern ein Baustein genau dort, wo es hakt:","↳ Klicken Sie auf das Plus: Dort setzt die Lösung an."],
@@ -623,13 +625,13 @@ function post(from,to,pre,base,body,cls){const ol=$("m4-list");ol.querySelectorA
  const row=document.createElement("span");row.className="m4-row";const w=document.createElement("span");w.className="m4-who";w.textContent=from+" → "+to;const sj=document.createElement("span");sj.className="m4-subj";subj(sj,pre,base);row.append(w,sj);li.append(av,row);ol.appendChild(li);
  $("m4-box-n").textContent=ol.children.length;
  const rd=$("m4-read");avatar($("m4-read-av"),from);$("m4-read-from").textContent=from;$("m4-read-to").textContent="an "+to;subj($("m4-read-subj"),pre,base);$("m4-read-body").textContent=body;
- const quoted=cls==="answer"&&firstMail?firstMail:lastMail,q=$("m4-read-quote");q.hidden=!quoted||cls==="sys";if(quoted){$("m4-read-qwho").textContent=quoted[0]+" schrieb:";$("m4-read-q").textContent=quoted[1]}
+ const quoted=(cls==="answer"||cls==="reply")&&firstMail?firstMail:lastMail,q=$("m4-read-quote");q.hidden=!quoted||cls==="sys";if(quoted){$("m4-read-qwho").textContent=quoted[0]+" schrieb:";$("m4-read-q").textContent=quoted[1]}
  rd.classList.toggle("answer",cls==="answer");rd.classList.remove("flash");void rd.offsetWidth;rd.classList.add("flash");
  lastMail=[from,body];if(!firstMail)firstMail=lastMail;fit()}
 function clearBox(name){$("m4-list").innerHTML="";lastMail=null;firstMail=null;$("m4-box-name").textContent=name;$("m4-box-n").textContent="0"}
 // neueste Zeile in der Liste sichtbar halten
 function fit(){const ol=$("m4-list"),li=ol.lastElementChild;if(!li||$("m4-inbox").hidden)return;ol.scrollTop=li.offsetTop+li.offsetHeight-ol.clientHeight}
-function postOld(i){const e=OLD[i],sys=PRE[i]===null;post(NAME[e[1]],NAME[e[2]],sys?"":PRE[i],sys?(e[1]==="erp"?"Ergebnis Bestandsabfrage":"ERP-Abfrage"):BASE,e[5],sys?"sys":"")}
+function postOld(i){const e=OLD[i],sys=PRE[i]===null;post(NAME[e[1]],NAME[e[2]],sys?"":PRE[i],sys?(e[1]==="erp"?"Ergebnis Bestandsabfrage":"ERP-Abfrage"):BASE,e[5],sys?"sys":e[2]==="michael"&&i>0?"reply":"")}
 function oldInbox(upto){clearBox("Posteingang · Anna");inbox="old";for(let i=0;i<=upto;i++)postOld(i)}
 function gapTag(text){const g=$("m4-gap-tag"),t=g.querySelector("text"),r=g.querySelector("rect");t.textContent=text;let w=118;try{w=t.getBBox().width+18}catch(e){}r.setAttribute("x",String(-w/2));r.setAttribute("width",String(w));g.setAttribute("transform","translate(372 350)")}
 // Werkzeugkarte: zeigt, was die Koordination für Anna vorbereitet
@@ -711,7 +713,7 @@ async function play(){const g=++gen;playing=!RM.matches;hush();phase="travel";re
   if(!await dwell(1500+120*words(e[5])+(G?2200+90*words(G.t+" "+G.x):0),g))return;
  }while(playing&&g===gen);
  playing=false;render()}
-function showAll(){gen++;playing=false;running=false;mail=OLD.length-1;target=mail;oldInbox(mail);render();live("Alle elf Nachrichten im Verlauf. "+GROUPS[4].t+" "+GROUPS[4].x)}
+function showAll(){gen++;playing=false;running=false;mail=OLD.length-1;target=mail;oldInbox(mail);render();live("Alle "+WORD[OLD.length].toLowerCase()+" Nachrichten im Verlauf. "+GROUPS[GROUPS.length-1].t+" "+GROUPS[GROUPS.length-1].x)}
 async function toModel(){gen++;running=false;hush();slide=1;phase="model";voice=0;compare=false;render();focusTitle();keepVisible();autoAfterMorph(true)}
 // nach dem Morph geht es ohne Klick weiter: das Team spricht bzw. der Testlauf startet
 async function autoAfterMorph(flat){const g=gen;if(!await morph(flat))return;await later(700);if(g!==gen)return;if(slide===1&&phase==="model")listen();else if(slide===2&&phase==="tool")runRequest(STD,true)}
@@ -796,7 +798,12 @@ slot.addEventListener("click",()=>{if(slide===1&&phase==="approach"&&guard())bui
 for(const el of [tok,slot])el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();el.dispatchEvent(new MouseEvent("click"))}});
 nav.forEach((b,i)=>b.addEventListener("click",()=>go(i)));
 $("m4-compare").addEventListener("click",()=>{compare=!compare;render();keepVisible();live($("m4-title").textContent+" "+$("m4-text").textContent)});
-$("m4-reset").addEventListener("click",()=>{gen++;running=false;hush();root.dataset.running2="false";root.dataset.building="false";mail=-1;built=false;compare=false;voice=0;cur={...STD};sel={...STD};whatifs=0;free=false;target=-1;playing=false;inbox="";live("");slide=0;phase="invite";settle();setGeometry(false);render();focusTitle();const r=root.getBoundingClientRect();if(r.top<0)root.scrollIntoView({block:"start",behavior:RM.matches?"auto":"smooth"})});
+// Verstehen startet von selbst, sobald man beim Scrollen auf der Bühne stehen bleibt (nicht bei reduzierter Bewegung)
+let autoT=0;const stage=root.querySelector(".m4-visual");
+const onStage=()=>{const r=stage.getBoundingClientRect();return r.top<innerHeight*.5&&r.bottom>innerHeight*.45};
+function armAuto(){clearTimeout(autoT);if(RM.matches||window.__m4NoAutostart)return;autoT=setTimeout(()=>{if(slide===0&&phase==="invite"&&mail<0&&!playing&&onStage())play()},1600)}
+if("IntersectionObserver" in window)new IntersectionObserver(es=>{if(es[es.length-1].isIntersecting)armAuto();else clearTimeout(autoT)},{threshold:.6}).observe(stage);
+$("m4-reset").addEventListener("click",()=>{gen++;running=false;hush();root.dataset.running2="false";root.dataset.building="false";mail=-1;built=false;compare=false;voice=0;cur={...STD};sel={...STD};whatifs=0;free=false;target=-1;playing=false;inbox="";live("");slide=0;phase="invite";settle();setGeometry(false);render();focusTitle();armAuto();const r=root.getBoundingClientRect();if(r.top<0)root.scrollIntoView({block:"start",behavior:RM.matches?"auto":"smooth"})});
 setGeometry(false);gapTag("20 in Beschaffung");render();
 window.m4Story={state:()=>({slide,phase,mail,built,compare,running,playing,geo,voice,cur:{...cur},sel:{...sel},whatifs}),OLD};
 })();

@@ -154,3 +154,10 @@ Anlass Betreiber: „Ich will nicht immer klicken, die Mail soll in einem guten 
 | Pflichtklicks: Anfrage öffnen, Was ist hier passiert, Zusammenhänge sichtbar machen, Plus, Ausprobieren, Eine Woche später (6, vorher 9) | alle | `drehbuch.mjs` · 6 Klicks |
 
 Nur selbst geprüft (Tests + Screenshots). Befehle: M4-Suite → 44 passed, 4 skipped; Website-Check → 154 passed. Screenshots `screenshots/r9-m4.7/` (r8 entfernt).
+
+## Runde 10 · M4.8 (03.12.2026)
+Betreiberfeedback: keine neuen Features, das Bestehende besser machen; der Verlauf soll beim Stehenbleiben von selbst beginnen; die letzte Nachricht soll an den Kunden gehen.
+- Verstehen startet ohne Klick, sobald die Bühne 1,6 s im Blick ist (IntersectionObserver). Reduced motion: weiter per Klick. „Anfrage öffnen“ bleibt als Weg für Ungeduldige.
+- Zwölfte Nachricht Anna → Michael („RE: RE: RE:“), zitiert Michaels ursprüngliche Anfrage: 100 Stück fertigbar, 20 in Klärung, keine Terminzusage. Neue letzte Schleife „Zwölf Nachrichten. Eine halbe Antwort.“
+- Zählungen laufen über `WORD[OLD.length]`, Texte auf zwölf angepasst. Ein zuvor gebauter Schätz-Einstieg wurde auf Betreiberwunsch verworfen, nicht committet.
+- Prüfung: M4-Suite 48 passed / 4 skipped (neu: Autostart-Test), Website-Check 154 passed, Screenshots `screenshots/r10-m4.8/`, Drehbuch `drehbuch-m4.8.md` (5 Pflichtklicks). Nur Selbstprüfung, kein unabhängiger Playtest.
