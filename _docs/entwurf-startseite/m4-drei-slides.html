@@ -736,7 +736,7 @@ function render(){root.dataset.playing=String(playing);root.dataset.slide=String
  root.querySelectorAll(".m4-mark").forEach(m=>m.classList.toggle("resolved",built));
  if(!running){const m=$("m4-module");m.setAttribute("transform","translate(320 175)");m.style.opacity=""}
  const slot=$("m4-slot"),slotOn=slide===1&&phase==="approach";slot.setAttribute("tabindex",slotOn?"0":"-1");slot.setAttribute("aria-hidden",String(!slotOn));
- placeCard(false);$("m4-stage-title").textContent=slide===0&&phase==="insight"&&loop<4?"Was ist hier passiert?":"Eine einfache Anfrage.";if(!(slide===0&&phase==="insight"&&loop>=1&&loop<=3))$("m4-loopcap").dataset.loop="";
+ placeCard(false);$("m4-stage-title").textContent=slide===0&&phase==="insight"&&loop<4?"Was ist hier passiert?":"Eine einfache Anfrage.";if(!(slide===0&&phase==="insight"&&loop>=1&&loop<=3)){$("m4-loopcap").dataset.loop="";stopFlow()}
  if(slide===0){
   hide("m4-inbox",false);
   if(phase==="insight"){setText("insight");
@@ -746,7 +746,7 @@ function render(){root.dataset.playing=String(playing);root.dataset.slide=String
    oldLines.forEach(p=>p.classList.toggle("hl",!!L&&L.edges.includes(p.dataset.edge)));
    root.querySelectorAll(".m4-mark").forEach((m,i)=>m.classList.toggle("on",loop===4||loop===i+1));
    if(L){const cap=$("m4-loopcap");cap.classList.remove("off");cap.removeAttribute("aria-hidden");$("m4-loopcap-k").textContent=loop+" von 3";$("m4-loopcap-t").textContent=L.t;$("m4-loopcap-x").textContent=L.x;
-    if(cap.dataset.loop!==String(loop)){cap.dataset.loop=String(loop);const b=$("m4-loopcap-i");b.style.animation="none";void b.offsetWidth;b.style.animation="";cap.style.animation="none";void cap.offsetWidth;cap.style.animation=""}}
+    if(cap.dataset.loop!==String(loop)){cap.dataset.loop=String(loop);startFlow(L);const b=$("m4-loopcap-i");b.style.animation="none";void b.offsetWidth;b.style.animation="";cap.style.animation="none";void cap.offsetWidth;cap.style.animation=""}}
    const f=$("m4-list").querySelector("li.hl");if(f)$("m4-list").scrollTop=Math.max(0,f.offsetTop-6);
    $("m4-box-n").textContent=OLD.length;
    if(loop>=4){hide("m4-verdict",false);$("m4-verdict").textContent=VERDICT_INSIGHT;hide("m4-question",false)}
@@ -918,6 +918,25 @@ addEventListener("scroll",()=>{if(ratio>=.6&&slide===0)armAuto()},{passive:true}
 $("m4-loopnext").addEventListener("click",()=>{if(loopSkip&&guard())loopSkip()});
 $("m4-reset").addEventListener("click",()=>{gen++;running=false;hush();root.dataset.running2="false";root.dataset.building="false";mail=-1;built=false;compare=false;voice=0;cur={...STD};sel={...STD};whatifs=0;free=false;loop=0;autoPaused=false;userPaused=false;target=-1;playing=false;inbox="";live("");slide=0;phase="invite";rmStart();settle();setGeometry(false);render();focusTitle();armAuto();const r=root.getBoundingClientRect();if(r.top<0)root.scrollIntoView({block:"start",behavior:RM.matches?"auto":"smooth"})});
 // Etiketten der Schleifen passen ihre Breite dem Text an
+// Schleife sichtbar machen: ein kleiner Brief läuft die Schleife ab und zeichnet beim ersten Mal die Pfeile hinter sich her, dann kreist er weiter
+let flowId=0;
+function stopFlow(){flowId++;const d=document.getElementById("m4-flowdot");if(d)d.style.display="none"}
+function startFlow(L){const id=++flowId,paths=L.edges.map(e=>oldLines.find(p=>p.dataset.edge===e)).filter(Boolean);if(!paths.length)return;
+ paths.forEach((p,i)=>{p.getAnimations?.().forEach(a=>a.cancel());p.style.markerEnd="";if(RM.matches||!p.animate)return;const len=p.getTotalLength();
+  p.style.markerEnd="none";const an=p.animate([{strokeDasharray:len+" "+len,strokeDashoffset:len},{strokeDasharray:len+" "+len,strokeDashoffset:0}],{duration:1100,delay:250+i*1360,easing:"ease-in-out",fill:"backwards"});an.onfinish=an.oncancel=()=>{p.style.markerEnd=""}});
+ if(RM.matches)return;
+ let dot=document.getElementById("m4-flowdot");
+ if(!dot){const svg=paths[0].ownerSVGElement,ns="http://www.w3.org/2000/svg";dot=document.createElementNS(ns,"g");dot.id="m4-flowdot";dot.setAttribute("aria-hidden","true");
+  dot.innerHTML='<rect x="-13" y="-9" width="26" height="18" rx="2" fill="#faf7ef" stroke="#a3442e" stroke-width="1.7"/><path d="M-13 -9L0 2L13 -9" fill="none" stroke="#a3442e" stroke-width="1.5"/>';svg.appendChild(dot)}
+ const SEG=1100,GAP=260,t0=performance.now()+250,cycle=paths.length*(SEG+GAP)+600;
+ dot.style.display="none";
+ const tick=now=>{if(id!==flowId)return;const t=now-t0;
+  if(t<0){requestAnimationFrame(tick);return}
+  const c=t%cycle,i=Math.floor(c/(SEG+GAP)),w=c-i*(SEG+GAP);
+  if(i>=paths.length||w>SEG){dot.style.display="none"}
+  else{const p=paths[i],len=p.getTotalLength(),k=w/SEG,e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,pt=p.getPointAtLength(e*len);dot.style.display="";dot.setAttribute("transform","translate("+pt.x.toFixed(1)+" "+pt.y.toFixed(1)+")")}
+  requestAnimationFrame(tick)};
+ requestAnimationFrame(tick)}
 function sizeCap(){const cap=$("m4-loopcap"),k=$("m4-loopcap-k"),t=$("m4-loopcap-t"),x=$("m4-loopcap-x"),o=[k.textContent,t.textContent,x.textContent],d=cap.style.display;
  cap.style.minHeight="";cap.style.display="block";let m=0;
  LOOPS.forEach((L,i)=>{k.textContent=(i+1)+" von 3";t.textContent=L.t;x.textContent=L.x;m=Math.max(m,cap.offsetHeight)});

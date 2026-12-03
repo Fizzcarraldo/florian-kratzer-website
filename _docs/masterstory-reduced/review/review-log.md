@@ -198,3 +198,9 @@ Betreiberfeedback: Überspringen-Knopf neben der Pause, um den Verlauf nicht jed
 - Neben „‖“ im Postfach ein „»“-Knopf: springt direkt ans Ende des Verlaufs (Karte „Was ist hier passiert?“).
 - Erklärblock der Auflösung reserviert die Höhe des längsten Textes (auch beim Wendepunkt, auf dem Desktop schon während des Verlaufs); das Diagramm bleibt an derselben Stelle. Neuer Test misst die Position.
 Prüfung: M4 51 bestanden; Website-Check 154. Selbstgeprüft.
+
+## Runde 16 · M4.14 Pfeile in der Auflösung (03.12.2026)
+Betreiberfeedback: Beim Durchlaufen der drei Schwächen sollten die Animationen der Pfeile im Bild besser sein.
+- Je Schwäche läuft ein kleiner Brief die Schleife in Nachrichtenreihenfolge ab (z. B. Anna → Thomas → Anna → Julia → Anna) und zeichnet beim ersten Durchlauf die Pfeile hinter sich her; Pfeilspitze erst, wenn die Linie da ist. Danach kreist der Brief weiter, bis die nächste Schwäche kommt.
+- Bei reduzierter Bewegung statisch wie bisher.
+Prüfung: M4 51 bestanden; Website-Check 154. Selbstgeprüft.
