@@ -104,17 +104,29 @@ test('S1b Scrollposition: Start beim Stehenbleiben, Pause beim Wegscrollen, Fort
 test('S3 Auflösung: drei Schleifen leuchten nacheinander im Diagramm und im Verlauf, dann ein Satz und der Übergang', async ({page}, testInfo) => {
   await playAll(page); await press(page);
   expect((await S(page)).phase).toBe('insight');
+  expect((await S(page)).loop).toBe(1);
+  await expect(page.locator('#m4-action')).toBeHidden();
+  await expect(page.locator('#m4-stage-title')).toHaveText('Was ist hier passiert?');
+  await expect(page.locator('#m4-loopcap-k')).toHaveText('1 von 3');
+  await expect(page.locator('#m4-loopcap-t')).toHaveText('Farbton fehlte');
+  await expect(page.locator('#m4-loopcap-x')).toContainText('ohne Farbton');
+  await expect(page.locator('#m4-list li.hl')).toHaveCount(3);
+  await expect(page.locator('#m4-list li.dim')).toHaveCount(0);                 // Postfach bleibt ruhig
   if (!reduced(testInfo)) {
-    expect((await S(page)).loop).toBe(1);
-    await expect(page.locator('#m4-action')).toBeHidden();
-    await expect(page.locator('#m4-list li.hl')).toHaveCount(3);
     await page.waitForTimeout(500);
     expect(await visibleOpacity(page, '.m4-loop-tag[data-loop="1"]')).toEqual([1]);
     expect(await visibleOpacity(page, '.m4-loop-tag[data-loop="2"]')).toEqual([0]);
-    await page.waitForFunction(() => window.m4Story.state().loop === 2, null, {timeout:6000});
-    await expect(page.locator('#m4-list li.hl').first()).toContainText('Anna → Thomas');
-  }
-  await page.waitForFunction(() => window.m4Story.state().loop === 4, null, {timeout:12000});
+    await page.waitForTimeout(3000); expect((await S(page)).loop).toBe(1);          // genug Zeit zum Lesen
+    await page.waitForFunction(() => window.m4Story.state().loop === 2, null, {timeout:7000});   // läuft von selbst weiter
+  } else { await press(page, '#m4-loopnext'); }
+  expect((await S(page)).loop).toBe(2);
+  await expect(page.locator('#m4-loopcap-t')).toHaveText('Alles läuft einzeln über Anna');
+  await expect(page.locator('#m4-list li.hl').first()).toContainText('Anna → Thomas');
+  await press(page, '#m4-loopnext');
+  await expect(page.locator('#m4-loopcap-t')).toHaveText('Bestand erst am Ende sichtbar');
+  await press(page, '#m4-loopnext');
+  await page.waitForFunction(() => window.m4Story.state().loop === 4, null, {timeout:3000});
+  await expect(page.locator('#m4-loopcap')).toBeHidden();
   await page.waitForTimeout(600);
   expect(await visibleOpacity(page, '.m4-loop-tag')).toEqual([1, 1, 1]);
   await expect(page.locator('.m4-loop-tag')).toHaveText(['Farbton fehlte', 'Alles läuft einzeln über Anna', 'Bestand erst am Ende sichtbar']);
@@ -131,6 +143,7 @@ test('S4–S6: Team benennt Ursachen, Plus erst nach Herleitung, Einsetzen mit E
   await playAll(page);
   const before = await page.$$eval('#m4-old-lines path', ps => ps.map(p => p.dataset.edge));
   await press(page);                                             // Was ist hier passiert?
+  for (let k = 0; k < 3; k++) await press(page, '#m4-loopnext');      // drei Schwächen, selbst weitergeklickt
   await press(page);                                             // Wie könnte das besser laufen? (nach der Auflösung)
   await idle(page);
   expect(await page.$$eval('#m4-old-lines path', ps => ps.map(p => p.dataset.edge))).toEqual(before);

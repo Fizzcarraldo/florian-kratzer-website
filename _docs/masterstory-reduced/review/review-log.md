@@ -185,3 +185,10 @@ Betreiberfeedback: Der Übergang vom Mailverlauf zu den Problemen geht unter, de
 - Auflösung: Postfach bleibt ruhig, kein Ausgrauen, Lesebereich bleibt; die Mails der jeweiligen Schleife bekommen nur einen roten Randstrich.
 - Wendepunkt aus M4.10 unverändert.
 Prüfung: M4 48 bestanden, 4 ausgelassen; Website-Check 154. Selbstgeprüft, keine unabhängige Runde.
+
+## Runde 14 · M4.12 Auflösung in drei ruhigen Schritten (03.12.2026)
+Betreiberfeedback: Die Auflösung mit den drei Punkten ist zu schnell; der Besucher muss klar verstehen, was die Schwächen sind.
+- Überschrift über dem Diagramm wird zu „Was ist hier passiert?“. Darunter je Schwäche ein Klartext-Block: „1 von 3“, Titel, ein Satz, was genau passiert ist.
+- Jeder Schritt steht 7,5 s (vorher 2,8 s) mit sichtbarem Fortschrittsbalken; „Weiter →“ geht sofort weiter. Gilt auch bei reduzierter Bewegung (dann ohne Balken), statt direkt zum Endzustand zu springen.
+- Diagramm und Postfach markieren dieselbe Schleife wie bisher.
+Prüfung: M4 48 bestanden, 4 ausgelassen; Website-Check grün. Selbstgeprüft, keine unabhängige Runde.

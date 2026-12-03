@@ -1,4 +1,4 @@
-# Testprotokoll M4.11 · Issue #27 (Stand 02.12.2026)
+# Testprotokoll M4.12 · Issue #27 (Stand 02.12.2026)
 
 | Prüfung | Befehl / Methode | Ergebnis |
 |---|---|---|
