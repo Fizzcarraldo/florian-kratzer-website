@@ -170,3 +170,11 @@ Betreiberfeedback: Verstehen minimalistischer; links nur das Diagramm mit Übers
 - Auflösung: drei Schleifen leuchten nacheinander (je 2,8 s) mit Etikett im Diagramm, gleichzeitig sind ihre Mails im Verlauf markiert; danach „Niemand hat etwas falsch gemacht. Der Ablauf erzeugt die Schleifen.“ + „Wie könnte das besser laufen?“ → Morph wie bisher.
 - Handy: Diagramm oben, darunter nur die neueste Mail kompakt; Liste erst in der Auflösung.
 - Prüfung: M4-Suite 48 passed / 4 skipped (S1–S3 neu, Scroll-Pause-Test), Website-Check 154 passed, Screenshots `screenshots/r11-m4.9/`, Drehbuch `drehbuch-m4.9.md` (5 Pflichtklicks, Verstehen: 2). Nur Selbstprüfung.
+
+## Runde 12 · M4.10 Wendepunkt (03.12.2026)
+Betreiberfeedback: Der Übergang „Wie könnte das besser laufen?“ geht unten unter, Gefahr des Abbruchs. Hinweis „Fiktives Arbeitsbeispiel …“ soll weg.
+- Nach der Auflösung tritt das Postfach zurück. Rechts, vertikal mittig neben dem Diagramm: „Niemand hat etwas falsch gemacht. Der Ablauf erzeugt die Schleifen.“ klein, darunter die Frage groß als Überschrift, darunter der Button „Gemeinsam neu skizzieren →“ (verspricht, was als Nächstes passiert).
+- Gestaffeltes Einblenden, zwei sanfte Hinweis-Pulse am Button; bei reduzierter Bewegung statisch.
+- Mobil steht der Wendepunkt direkt unter dem Diagramm.
+- Fußzeile nur noch „Neu beginnen“.
+Prüfung: M4 48 bestanden, 4 ausgelassen; Website-Check 154. Selbstgeprüft, keine unabhängige Runde.

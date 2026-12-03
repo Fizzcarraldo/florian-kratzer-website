@@ -118,7 +118,8 @@ test('S3 Auflösung: drei Schleifen leuchten nacheinander im Diagramm und im Ver
   await expect(page.locator('.m4-loop-tag')).toHaveText(['Farbton fehlte', 'Alles läuft einzeln über Anna', 'Bestand erst am Ende sichtbar']);
   await expect(page.locator('#m4-list li.hl')).toHaveCount(0);
   await expect(page.locator('#m4-verdict')).toHaveText('Niemand hat etwas falsch gemacht. Der Ablauf erzeugt die Schleifen.');
-  await expect(page.locator('#m4-action')).toHaveText('Wie könnte das besser laufen? →');
+  await expect(page.locator('#m4-action')).toHaveText('Gemeinsam neu skizzieren →');
+  await expect(page.locator('#m4-question')).toHaveText('Wie könnte das besser laufen?');
   const prose = await page.locator('.m4-editorial').evaluate(e => e.innerText.split(/\n/).filter(l => !e.querySelector('#m4-inbox').innerText.includes(l)).join(' '));
   expect(prose.split(/\s+/).filter(Boolean).length).toBeLessThan(25);             // kaum Prosa außerhalb der Mails
   expect(await page.locator('#m4-slot').getAttribute('tabindex')).toBe('-1');
@@ -158,7 +159,7 @@ test('S7 Umsetzen: Testlauf ohne Werkzeugkarte, startet von selbst', async ({pag
   await page.locator('[data-m4-nav="2"]').click();
   await expect(page.locator('#m4-tool')).toHaveCount(0);                             // keine Werkzeugkarte mehr
   await page.waitForFunction(() => ['returning','done'].includes(window.m4Story.state().phase), null, {timeout:10000});
-  await expect(page.locator('.m4-footer')).toContainText('keine echte ERP-Anbindung');
+  await expect(page.locator('.m4-footer')).not.toContainText('Fiktives');
 });
 
 test('S8 Testlauf als kurzer Verlauf mit einem RE:, zweite Anfrage in Beige, eine Woche später', async ({page}, testInfo) => {

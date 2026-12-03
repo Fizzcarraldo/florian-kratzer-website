@@ -22,7 +22,7 @@ for (const [name, engine, opts] of targets) {
   await atMail(6); await page.waitForTimeout(900); await shot('s2-verlauf-7');
   await page.waitForFunction(() => window.m4Story.state().mail === 11 && !window.m4Story.state().playing, null, {timeout:90000}); await page.waitForTimeout(900); await shot('s2-verlauf-11');
   await act(); await page.waitForFunction(() => window.m4Story.state().loop === 2, null, {timeout:15000}); await page.waitForTimeout(700); await shot('s3-schleife-2');
-  await page.waitForFunction(() => window.m4Story.state().loop === 4, null, {timeout:15000}); await page.waitForTimeout(700); await shot('s3-aufloesung');
+  await page.waitForFunction(() => window.m4Story.state().loop === 4, null, {timeout:15000}); await page.waitForTimeout(1600); await shot('s3-aufloesung');
   await act(); await page.waitForTimeout(650); await shot('s4-morph-mitte');
   await waitPhase(page, 'approach'); await page.waitForTimeout(1800); await shot('s5-stimmen-anforderungen');
   await page.locator('#m4-slot').click(); await page.waitForTimeout(2600); await shot('s6-takt');
