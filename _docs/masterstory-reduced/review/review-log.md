@@ -222,3 +222,12 @@ Playtest (versteht Problem, Ursache und Lösung; Tempo je Schritt angenehm; Gege
 - P2 Ansatzpunkt-Plus füllt sich von selbst (ist klickbar, setzt dann sofort ein).
 - P2 Verstehen bis zur ersten Interaktion etwa 56 s reines Zuschauen.
 Prüfung nach Einarbeitung: M4 51 bestanden, 5 ausgelassen; Website-Check 154.
+
+## Runde 18 · M5.2 Prototyp „Arbeit an der Skizze“ (04.12.2026)
+Betreiberfeedback: Konzipieren arbeitet alles nacheinander ab, dann kommt die Anfragekoordination aus dem Nichts; die Phase muss dramaturgisch ausgearbeitet werden. Morph in die Skizze bleibt. Balance zwischen Komplexität und Intuitivität halten.
+Prototyp Takte 1 und 2:
+- Florian als Stift mit Namensmarke (Rolle sichtbar, ohne Figur): Frage „Was müsste passieren, damit Anna nicht mehr hinterherlaufen muss?“.
+- Der Stift kreist jede Schleife von Hand ein; Thomas, Anna, Julia kleben je einen Wunsch-Zettel dazu (Wünsche statt Wiederholung der Probleme).
+- Der Stift verbindet alle drei Kreise mit dem gleichen Punkt an Annas Eingang und zeichnet einen gestrichelten Kasten mit „?“: „Alle drei Wünsche hängen am selben Moment: wenn die Anfrage reinkommt.“ Der Kasten ist klickbar.
+- Rechte Spalte nur noch Sprecher und Satz. Einbau, Einwand und Wendepunkt noch im Stand M5.1 (nächster Bauabschnitt).
+Prüfung: M4 51 bestanden, 5 ausgelassen; Website-Check 154. Selbstgeprüft.

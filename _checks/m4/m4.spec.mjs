@@ -20,6 +20,7 @@ async function press(page, sel='#m4-action'){ await page.waitForTimeout(480); aw
 const start = page => press(page, '#m4-token .mail-hit');
 const pause = page => press(page, '#m4-pause');
 async function playAll(page){ if ((await S(page)).mail < 0) await start(page); await page.evaluate(() => window.m4Story.skip()); await page.waitForFunction(() => window.m4Story.state().mail === 11 && !window.m4Story.state().playing, null, {timeout:20000}); await idle(page); }
+async function throughKonzept(page){ for (let i = 0; i < 14; i++) { if ((await S(page)).kdone) return; await page.waitForTimeout(500); if (await page.locator('#m4-knext').isVisible()) await page.locator('#m4-knext').click(); } await page.waitForFunction(() => window.m4Story.state().kdone, null, {timeout:20000}); }
 const inbox = page => page.locator('#m4-list li');
 const reading = page => page.locator('#m4-read');
 const built = page => page.waitForFunction(() => { const r=document.getElementById('m4-exhibit'); return r.dataset.building !== 'true' && window.m4Story.state().built; }, null, {timeout:15000});
@@ -162,26 +163,23 @@ test('S4–S6: Team benennt Ursachen, Plus erst nach Herleitung, Einsetzen mit E
   await idle(page);
   expect(await page.$$eval('#m4-old-lines path', ps => ps.map(p => p.dataset.edge))).toEqual(before);
   expect(await page.$$eval('#m4-old-lines path', ps => ps.every(p => p.getAttribute('d') === p.dataset.flat))).toBe(true);
-  // Konzipieren spielt ab: drei Schritte (Schleife, Satz aus dem Team, Anforderung), keine Klicks bis zum Übergang
-  await page.waitForFunction(() => window.m4Story.state().kstep === 1, null, {timeout:10000});
+  // Konzipieren: Arbeit an der Skizze. Florian fragt, das Team klebt Wünsche an die Schleifen, der Stift verbindet zum Ansatzpunkt
+  await page.waitForFunction(() => window.m4Story.state().phase === 'approach', null, {timeout:10000});
   await expect(page.locator('#m4-chapter-sub')).toHaveText('Ich skizziere mit dem Team, was sich ändern muss.');
   await expect(page.locator('#m4-title')).toHaveText('Gemeinsam neu skizzieren.');
   await expect(page.locator('#m4-action')).toBeHidden();
-  await expect(page.locator('#m4-voice-q')).toContainText('Farbe');
-  await expect(page.locator('#m4-kstep')).toHaveText('1 von 3');
-  await expect(page.locator('.m4-req:visible')).toHaveCount(1);
-  await expect(page.locator('.m4-req.cur')).toContainText('Farbton und Menge gleich mit der Anfrage erfassen');
-  expect(await page.locator('#m4-slot').getAttribute('tabindex')).toBe('-1');      // Plus erst nach der Herleitung
-  if (!reduced(testInfo)) {
-    await page.waitForTimeout(3000); expect((await S(page)).kstep).toBe(1);
-    await page.waitForFunction(() => window.m4Story.state().kstep === 2, null, {timeout:7000});   // läuft von selbst weiter
-  } else { await press(page, '#m4-knext'); }
-  await expect(page.locator('#m4-voice-q')).toContainText('Poststelle');
-  await expect(page.locator('.m4-req:visible')).toHaveCount(2);
-  await press(page, '#m4-knext');
-  await expect(page.locator('#m4-voice-q')).toContainText('reserviert');
-  await press(page, '#m4-knext');
-  await page.waitForFunction(() => window.m4Story.state().kdone, null, {timeout:20000});   // Ansatzpunkt, Einbau, Einwand laufen von selbst
+  await expect(page.locator('#m4-kline-who')).toHaveText('Florian');
+  await expect(page.locator('#m4-kline-t')).toContainText('hinterherlaufen');
+  expect(await page.locator('#m4-slot').getAttribute('tabindex')).toBe('-1');      // Ansatzpunkt erst nach der Herleitung
+  await page.waitForFunction(() => window.m4Story.state().kstep === 1, null, {timeout:8000});
+  await expect(page.locator('#m4-kline-who')).toHaveText('Thomas');
+  await expect(page.locator('#m4-sketchwork .sk-note')).toHaveCount(1, {timeout:4000});
+  await expect(page.locator('#m4-sketchwork .sk-note').first()).toContainText('Die Farbe gleich mit');
+  await page.waitForFunction(() => window.m4Story.state().kstep === 4, null, {timeout:30000});
+  await expect(page.locator('#m4-sketchwork .sk-note')).toHaveCount(3);
+  await expect(page.locator('#m4-kline-t')).toContainText('am selben Moment');
+  await expect(page.locator('#m4-sketchwork .sk-q')).toHaveCount(1, {timeout:6000});
+  await throughKonzept(page);                                    // Einbau und Einwand laufen von selbst
   expect(await page.$$eval('.m4-mark.resolved', m => m.length)).toBe(3);
   expect(await page.$$eval('.m4-req.done', m => m.length)).toBe(3);
   expect(Math.min(...await visibleOpacity(page, '#m4-new-lines path'))).toBe(1);
@@ -239,8 +237,7 @@ test('S8 Testlauf als kurzer Verlauf mit einem RE:, zweite Anfrage in Beige, ein
 test('Konzipieren direkt: läuft durch, danach führt die Navigation direkt zum Wendepunkt', async ({page}) => {
   await page.locator('[data-m4-nav="1"]').click();
   await page.waitForFunction(() => window.m4Story.state().kstep === 1, null, {timeout:10000});
-  for (let k = 0; k < 3; k++) await press(page, '#m4-knext');
-  await page.waitForFunction(() => window.m4Story.state().kdone, null, {timeout:20000});
+  await throughKonzept(page);
   await page.locator('[data-m4-nav="0"]').click(); await page.waitForTimeout(400);
   await page.locator('[data-m4-nav="1"]').click(); await page.waitForTimeout(400);
   expect(await S(page)).toMatchObject({slide:1, built:true, kdone:true});
@@ -290,8 +287,7 @@ test('Schnellvorlauf und Doppelklick: Klick während der Reise lässt ankommen, 
   await expect(inbox(page)).toHaveCount(1);
   await page.locator('[data-m4-nav="1"]').click();
   await page.waitForFunction(() => window.m4Story.state().kstep === 1, null, {timeout:10000});
-  for (let k = 0; k < 3; k++) await press(page, '#m4-knext');
-  await page.waitForFunction(() => window.m4Story.state().kdone, null, {timeout:20000});
+  await throughKonzept(page);
   await page.waitForTimeout(480);
   await page.locator('#m4-action').dblclick();
   await page.waitForTimeout(300);

@@ -24,11 +24,10 @@ for (const [name, engine, opts] of targets) {
   await act(); await page.waitForTimeout(1500); await shot('s3-schleife-1'); await page.waitForFunction(() => window.m4Story.state().loop === 2, null, {timeout:15000}); await page.waitForTimeout(1500); await shot('s3-schleife-2');
   await page.waitForFunction(() => window.m4Story.state().loop === 4, null, {timeout:25000}); await page.waitForTimeout(1600); await shot('s3-aufloesung');
   await act(); await page.waitForTimeout(650); await shot('s4-morph-mitte');
-  await page.waitForFunction(() => window.m4Story.state().kstep === 1, null, {timeout:15000}); await page.waitForTimeout(1800); await shot('s5-konzept-1');
-  await page.locator('#m4-knext').click(); await page.waitForTimeout(1800); await shot('s5-konzept-2');
-  await page.locator('#m4-knext').click(); await page.waitForTimeout(600); await page.locator('#m4-knext').click();
-  await page.waitForFunction(() => window.m4Story.state().kstep === 4, null, {timeout:5000}); await page.waitForTimeout(900); await shot('s6-ansatzpunkt');
-  await page.waitForFunction(() => document.getElementById('m4-exhibit').dataset.building === 'true', null, {timeout:8000}); await page.waitForTimeout(2000); await shot('s6-einbau');
+  await page.waitForFunction(() => window.m4Story.state().phase === 'approach', null, {timeout:15000}); await page.waitForTimeout(1200); await shot('s5-frage');
+  await page.waitForFunction(() => window.m4Story.state().kstep === 1, null, {timeout:10000}); await page.waitForTimeout(2600); await shot('s5-zettel-1');
+  await page.waitForFunction(() => window.m4Story.state().kstep === 4, null, {timeout:30000}); await page.waitForTimeout(3400); await shot('s5-ansatzpunkt');
+  await page.waitForFunction(() => document.getElementById('m4-exhibit').dataset.building === 'true', null, {timeout:12000}); await page.waitForTimeout(2000); await shot('s6-einbau');
   await page.waitForFunction(() => window.m4Story.state().kdone, null, {timeout:20000}); await page.waitForTimeout(1800); await shot('s6-wendepunkt');
   await act(); await page.waitForTimeout(5500); await shot('s8-testlauf-unterwegs');
   await waitPhase(page, 'done'); await page.waitForTimeout(600); await shot('s8-erste-antwort');
