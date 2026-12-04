@@ -204,3 +204,21 @@ Betreiberfeedback: Beim Durchlaufen der drei Schwächen sollten die Animationen 
 - Je Schwäche läuft ein kleiner Brief die Schleife in Nachrichtenreihenfolge ab (z. B. Anna → Thomas → Anna → Julia → Anna) und zeichnet beim ersten Durchlauf die Pfeile hinter sich her; Pfeilspitze erst, wenn die Linie da ist. Danach kreist der Brief weiter, bis die nächste Schwäche kommt.
 - Bei reduzierter Bewegung statisch wie bisher.
 Prüfung: M4 51 bestanden; Website-Check 154. Selbstgeprüft.
+
+## Runde 17 · M5 Konzipieren spielt ab (04.12.2026)
+Umsetzung Konzept `konzept-konzipieren.md` (Betreiber und ChatGPT einverstanden). Unabhängige Runde mit zwei getrennten Subagenten (frischer Kontext): m4-creative-reviewer, m4-playtester (Desktop 1440 und iPhone 14). Simulierte Prüfungen, keine menschliche Bewertung.
+
+Creative Review (kein P0; fachlich korrekt). Eingearbeitet:
+- P1 Zwei gleich große Überschriften am Wendepunkt: „Gemeinsam neu skizzieren.“ jetzt klein wie „Eine einfache Anfrage.“.
+- P1 Spiegel Schwäche zu Anforderung nicht gerichtet: Anforderung erscheint 1 s nach der Schwäche, mit „→“; mobil bleibt die durchgestrichene Schwäche im Endzustand stehen.
+- P1 Einwand verliert seine Frage: Julias Frage und Annas Antwort bleiben als Paar stehen.
+- P1 Überspringen sieht aus wie Pflichtklick: „Testlauf starten“ und „Direkt zur Antwort“ in Umsetzen als ruhige Sekundärknöpfe.
+Offen (Betreiberentscheid): P2 Skizze kleiner als die Welt; P2 Oxidrot steht in der Skizze für Problemschleife und für neue Wege.
+
+Playtest (versteht Problem, Ursache und Lösung; Tempo je Schritt angenehm; Gegenbeispiel: Abschluss Konzipieren mit „Entscheiden tun weiter Menschen“ funktioniert). Offen (Betreiberentscheid):
+- P1 Anbieter in den Szenen unsichtbar, nur in der Kapitelzeile.
+- P1 Die drei Probleme kommen in Verstehen und Konzipieren direkt hintereinander; mögliche Abbruchstelle zu Beginn von Konzipieren.
+- P1 iPhone: Einrasten des Bausteins kann außerhalb des Bildes liegen.
+- P2 Ansatzpunkt-Plus füllt sich von selbst (ist klickbar, setzt dann sofort ein).
+- P2 Verstehen bis zur ersten Interaktion etwa 56 s reines Zuschauen.
+Prüfung nach Einarbeitung: M4 51 bestanden, 5 ausgelassen; Website-Check 154.
