@@ -231,3 +231,6 @@ Prototyp Takte 1 und 2:
 - Der Stift verbindet alle drei Kreise mit dem gleichen Punkt an Annas Eingang und zeichnet einen gestrichelten Kasten mit „?“: „Alle drei Wünsche hängen am selben Moment: wenn die Anfrage reinkommt.“ Der Kasten ist klickbar.
 - Rechte Spalte nur noch Sprecher und Satz. Einbau, Einwand und Wendepunkt noch im Stand M5.1 (nächster Bauabschnitt).
 Prüfung: M4 51 bestanden, 5 ausgelassen; Website-Check 154. Selbstgeprüft.
+
+## Runde 19 · M5.3 Baustein verkaufen (04.12.2026)
+Betreiberfeedback umgesetzt (siehe `konzept-konzipieren.md`, Abschnitt M5.3). Selbstprüfung per Screenshots Desktop/iPhone; behoben: alle neuen Wege erschienen schon im ersten Takt (render während des Einbaus), „?“ blieb über dem Namen stehen, ERP-Etikett frei schwebend. Tests 51 bestanden / 5 übersprungen, Website-Check 154. Keine unabhängige Prüfrunde. Offen: auf dem iPhone liegt die Liste unter der Skizze, beim Tippen auf „Weiter“ sieht man die Skizze nicht (bekannter P1).

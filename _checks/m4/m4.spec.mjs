@@ -20,7 +20,7 @@ async function press(page, sel='#m4-action'){ await page.waitForTimeout(480); aw
 const start = page => press(page, '#m4-token .mail-hit');
 const pause = page => press(page, '#m4-pause');
 async function playAll(page){ if ((await S(page)).mail < 0) await start(page); await page.evaluate(() => window.m4Story.skip()); await page.waitForFunction(() => window.m4Story.state().mail === 11 && !window.m4Story.state().playing, null, {timeout:20000}); await idle(page); }
-async function throughKonzept(page){ for (let i = 0; i < 14; i++) { if ((await S(page)).kdone) return; await page.waitForTimeout(500); if (await page.locator('#m4-knext').isVisible()) await page.locator('#m4-knext').click(); } await page.waitForFunction(() => window.m4Story.state().kdone, null, {timeout:20000}); }
+async function throughKonzept(page){ for (let i = 0; i < 30; i++) { if ((await S(page)).kdone) return; await page.waitForTimeout(500); if (await page.locator('#m4-knext').isVisible()) await page.locator('#m4-knext').click(); } await page.waitForFunction(() => window.m4Story.state().kdone, null, {timeout:40000}); }
 const inbox = page => page.locator('#m4-list li');
 const reading = page => page.locator('#m4-read');
 const built = page => page.waitForFunction(() => { const r=document.getElementById('m4-exhibit'); return r.dataset.building !== 'true' && window.m4Story.state().built; }, null, {timeout:15000});
@@ -185,6 +185,9 @@ test('S4–S6: Team benennt Ursachen, Plus erst nach Herleitung, Einsetzen mit E
   expect(Math.min(...await visibleOpacity(page, '#m4-new-lines path'))).toBe(1);
   await expect(page.locator('#m4-voice-q')).toContainText('Immer noch ich');
   await expect(page.locator('#m4-question')).toHaveText('Klappt das auch im Alltag?');
+  // M5.3: jeder Wunsch wurde ein Teil (Oberfläche/Schnittstelle), Teile auf der Skizze beschriftet, Zuschnitt benannt
+  await expect(page.locator('#m4-reqs')).toContainText('Anfrageformular für Michael'); await expect(page.locator('#m4-reqs')).toContainText('Schnittstelle');
+  await expect(page.locator('#m4-parts .m4-part.on')).toHaveCount(3); await expect(page.locator('#m4-verdict')).toContainText('Zugeschnitten auf dieses Team');
   await expect(page.locator('#m4-action')).toHaveText('Ausprobieren →');
   await expect(page.locator('#m4-undo')).toHaveCount(0);
   await press(page);                                             // Ausprobieren

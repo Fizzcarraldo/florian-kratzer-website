@@ -50,3 +50,18 @@ Business-Werte (120 B-17, RAL 7016, 150/50/100/20), keine Lieferzusage, keine Ze
 1. Rollensatz in Ich-Form wie oben (Vorgabe), oder „Wir“?
 2. „Baustein wieder herausnehmen“ streichen (Vorgabe).
 3. Wendepunkt-Frage „Klappt das auch im Alltag?“ (Vorgabe).
+
+## M5.3 · Den Baustein verkaufen (04.12.2026)
+Feedback: „Man muss besser erklären, was die Anfragekoordination löst. Der Zuschauer muss verstehen, wie er hier eine sinnvolle und individuelle Lösung bekommt.“ und „Das ist vermutlich eine Mischung aus Interfaces und Schnittstellenanbindungen.“
+
+Ablauf nach dem „?“-Kasten:
+1. Der Stift zieht den Kasten durch, der Baustein erscheint noch ohne Namen.
+2. Drei Takte: Je ein Zettel wandert in den Baustein, rechts wird aus dem Wunsch ein konkretes Teil mit Typ, auf der Skizze entsteht der zugehörige grüne Weg mit Etikett.
+   - Thomas „Die Farbe gleich mit der Anfrage.“ → Anfrageformular für Michael (Oberfläche)
+   - Anna „Nicht jede Frage einzeln weitergeben.“ → Prüfauftrag an Thomas und Julia (Oberfläche)
+   - Julia „Gleich sehen, was wirklich frei ist.“ → Anbindung an das ERP (Schnittstelle)
+3. Erst dann der Name „Anfragekoordination“ und Florian: „Zwei Oberflächen und eine Anbindung an das ERP, das schon da ist. Nichts von der Stange: gebaut aus dem, was dieses Team gesagt hat.“
+4. Probelauf: Ein grüner Brief läuft den neuen Weg (Thomas und Julia gleichzeitig), „zurück bei Anna · 1×, mit allem beisammen“.
+5. Einwand Julia/Anna, Wendepunkt klein „Zugeschnitten auf dieses Team. Bei Ihnen sähe der Baustein anders aus.“, groß „Klappt das auch im Alltag?“.
+
+Neue Wege sind jetzt grün (rot bleibt den alten Schleifen). Takt „Abwägen“ entfällt.
