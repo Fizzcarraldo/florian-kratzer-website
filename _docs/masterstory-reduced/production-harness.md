@@ -31,3 +31,10 @@ Desktop und Mobil inkl. 320 CSS-px, 200 % Zoom, Keyboard und Fokus, Touch-Ziele 
 
 ## Lieferartefakte
 Unter _docs/masterstory-reduced/review/ oder vorhandener geeigneter Reviewstruktur: Baseline, Szenenplan, Review-Log (Befund/Schwere/Änderung/Nachtest), Screenshots/Asset-Verzeichnis, Testprotokoll, verbleibende Inhalte und Kunstbriefings. Bei fehlenden privaten Referenzen keine Kopie ins öffentliche Repo und keine erfundene Sichtung. Menschliche Kurztests bleiben eigene Freigabe. Optionales Exponat darf Phase A nicht blockieren. Keine bezahlten Dienste, keine echten Kundendaten, keine main-Änderung.
+
+## Fortschreibung 04.12.2026 (Betreiberentscheid, M4.8 bis M5)
+Kreative Leitung hat entschieden; wo die Szenenbriefings oben abweichen, gilt dieser Abschnitt.
+- Szene 2: Der Verlauf startet nach Scrollposition und spielt im Lesetempo ab (Pause, Überspringen). Kein Klick pro Nachricht; erster Klick erst am Ende („Was ist hier passiert?“).
+- Szene 3: Drei Schwächen in drei ruhigen Schritten mit Klartext, Weiter jederzeit; danach Wendepunkt „Wie könnte das besser laufen?“.
+- Szenen 5 und 6: Konzipieren spielt ab wie Verstehen. Drei Schritte (Schleife, Satz aus dem Team, Anforderung), danach pulsiert der Ansatzpunkt und der Baustein rastet von selbst ein; Einwand und Antwort; Wendepunkt „Klappt das auch im Alltag?“ mit dem einzigen Klick „Ausprobieren“. Das Plus ist keine Pflichtinteraktion mehr, Ursachen stehen weiterhin vor dem Plus. Kein Rückgängig in der Szene; Vergleich am Ende über „Ursprüngliche Wege zeigen“.
+- Rolle des Anbieters: Kapitelzeile je Phase als Ich-Satz (Verstehen, Konzipieren, Umsetzen).

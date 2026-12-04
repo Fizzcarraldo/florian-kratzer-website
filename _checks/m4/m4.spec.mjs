@@ -162,24 +162,33 @@ test('S4–S6: Team benennt Ursachen, Plus erst nach Herleitung, Einsetzen mit E
   await idle(page);
   expect(await page.$$eval('#m4-old-lines path', ps => ps.map(p => p.dataset.edge))).toEqual(before);
   expect(await page.$$eval('#m4-old-lines path', ps => ps.every(p => p.getAttribute('d') === p.dataset.flat))).toBe(true);
-  // nach dem Morph spricht das Team von selbst, jede Stimme wird zur Anforderung
-  const slot = page.locator('#m4-slot');
-  await page.waitForFunction(() => window.m4Story.state().phase === 'approach', null, {timeout:10000});
-  expect((await S(page)).voice).toBe(3);
-  await page.waitForTimeout(1500);
+  // Konzipieren spielt ab: drei Schritte (Schleife, Satz aus dem Team, Anforderung), keine Klicks bis zum Übergang
+  await page.waitForFunction(() => window.m4Story.state().kstep === 1, null, {timeout:10000});
+  await expect(page.locator('#m4-chapter-sub')).toHaveText('Ich skizziere mit dem Team, was sich ändern muss.');
+  await expect(page.locator('#m4-title')).toHaveText('Gemeinsam neu skizzieren.');
+  await expect(page.locator('#m4-action')).toBeHidden();
+  await expect(page.locator('#m4-voice-q')).toContainText('Farbe');
+  await expect(page.locator('#m4-kstep')).toHaveText('1 von 3');
+  await expect(page.locator('.m4-req:visible')).toHaveCount(1);
+  await expect(page.locator('.m4-req.cur')).toContainText('Farbton und Menge gleich mit der Anfrage erfassen');
+  expect(await page.locator('#m4-slot').getAttribute('tabindex')).toBe('-1');      // Plus erst nach der Herleitung
+  if (!reduced(testInfo)) {
+    await page.waitForTimeout(3000); expect((await S(page)).kstep).toBe(1);
+    await page.waitForFunction(() => window.m4Story.state().kstep === 2, null, {timeout:7000});   // läuft von selbst weiter
+  } else { await press(page, '#m4-knext'); }
   await expect(page.locator('#m4-voice-q')).toContainText('Poststelle');
-  await expect(page.locator('#m4-reqs')).toBeVisible();
-  await expect(page.locator('#m4-reqs')).toContainText('Farbton und Menge gleich mit der Anfrage erfassen');
-  expect(await slot.getAttribute('tabindex')).toBe('0');
-  await page.waitForTimeout(480); await slot.focus(); await page.keyboard.press('Enter');
-  await built(page);
+  await expect(page.locator('.m4-req:visible')).toHaveCount(2);
+  await press(page, '#m4-knext');
+  await expect(page.locator('#m4-voice-q')).toContainText('reserviert');
+  await press(page, '#m4-knext');
+  await page.waitForFunction(() => window.m4Story.state().kdone, null, {timeout:20000});   // Ansatzpunkt, Einbau, Einwand laufen von selbst
   expect(await page.$$eval('.m4-mark.resolved', m => m.length)).toBe(3);
+  expect(await page.$$eval('.m4-req.done', m => m.length)).toBe(3);
   expect(Math.min(...await visibleOpacity(page, '#m4-new-lines path'))).toBe(1);
-  await expect(page.locator('#m4-title')).toContainText('Und wer entscheidet dann');
-  await expect(page.locator('#m4-voice-q')).toContainText('Immer noch ich', {timeout:5000});
-  await page.locator('#m4-undo').click();
-  expect((await S(page))).toMatchObject({built:false, phase:'approach'});
-  await press(page); await built(page);
+  await expect(page.locator('#m4-voice-q')).toContainText('Immer noch ich');
+  await expect(page.locator('#m4-question')).toHaveText('Klappt das auch im Alltag?');
+  await expect(page.locator('#m4-action')).toHaveText('Ausprobieren →');
+  await expect(page.locator('#m4-undo')).toHaveCount(0);
   await press(page);                                             // Ausprobieren
   expect((await S(page)).slide).toBe(2);
 });
@@ -227,14 +236,15 @@ test('S8 Testlauf als kurzer Verlauf mit einem RE:, zweite Anfrage in Beige, ein
   expect(Number(await page.locator('#m4-module').evaluate(e => getComputedStyle(e).opacity))).toBe(0);
 });
 
-test('Einbau lässt sich per Klick abschließen; Einwand erscheint', async ({page}, testInfo) => {
+test('Konzipieren direkt: läuft durch, danach führt die Navigation direkt zum Wendepunkt', async ({page}) => {
   await page.locator('[data-m4-nav="1"]').click();
-  await page.waitForFunction(() => window.m4Story.state().phase === 'approach', null, {timeout:10000});
-  await page.waitForTimeout(480); await page.locator('#m4-slot').click(); await page.waitForTimeout(300);
-  if (!reduced(testInfo)) await press(page);                     // Einbau abschließen (unter reduced motion sofort fertig)
-  expect(await page.$$eval('.m4-mark.resolved', m => m.length)).toBe(3);
-  await page.waitForTimeout(2200);
-  await expect(page.locator('#m4-voice-q')).toContainText('Immer noch ich');
+  await page.waitForFunction(() => window.m4Story.state().kstep === 1, null, {timeout:10000});
+  for (let k = 0; k < 3; k++) await press(page, '#m4-knext');
+  await page.waitForFunction(() => window.m4Story.state().kdone, null, {timeout:20000});
+  await page.locator('[data-m4-nav="0"]').click(); await page.waitForTimeout(400);
+  await page.locator('[data-m4-nav="1"]').click(); await page.waitForTimeout(400);
+  expect(await S(page)).toMatchObject({slide:1, built:true, kdone:true});
+  await expect(page.locator('#m4-question')).toHaveText('Klappt das auch im Alltag?');
   await expect(page.locator('#m4-action')).toHaveText('Ausprobieren →');
 });
 
@@ -279,8 +289,9 @@ test('Schnellvorlauf und Doppelklick: Klick während der Reise lässt ankommen, 
   expect(await S(page)).toMatchObject({mail:0, running:false, playing:false});
   await expect(inbox(page)).toHaveCount(1);
   await page.locator('[data-m4-nav="1"]').click();
-  await page.waitForFunction(() => window.m4Story.state().phase === 'approach', null, {timeout:10000}); await page.waitForTimeout(480);
-  await page.locator('#m4-slot').click(); await built(page);
+  await page.waitForFunction(() => window.m4Story.state().kstep === 1, null, {timeout:10000});
+  for (let k = 0; k < 3; k++) await press(page, '#m4-knext');
+  await page.waitForFunction(() => window.m4Story.state().kdone, null, {timeout:20000});
   await page.waitForTimeout(480);
   await page.locator('#m4-action').dblclick();
   await page.waitForTimeout(300);
@@ -291,7 +302,7 @@ test('Abgebrochener Morph rastet sauber ein', async ({page}, testInfo) => {
   test.skip(reduced(testInfo), 'Bewegung nur ohne reduced motion');
   await page.locator('[data-m4-nav="1"]').click(); await page.waitForTimeout(500);
   await page.locator('[data-m4-nav="1"]').click(); await page.waitForTimeout(400);
-  await press(page); await page.waitForTimeout(300);
+  await page.waitForFunction(() => window.m4Story.state().kstep >= 1, null, {timeout:10000}); await page.waitForTimeout(300);
   expect(await page.$$eval('#m4-old-lines path', ps => ps.every(p => p.getAttribute('d') === p.dataset.flat))).toBe(true);
   await page.locator('[data-m4-nav="2"]').click(); await page.waitForTimeout(300);
   await page.locator('#m4-action').click(); await page.waitForTimeout(300);

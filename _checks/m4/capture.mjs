@@ -24,10 +24,12 @@ for (const [name, engine, opts] of targets) {
   await act(); await page.waitForTimeout(1500); await shot('s3-schleife-1'); await page.waitForFunction(() => window.m4Story.state().loop === 2, null, {timeout:15000}); await page.waitForTimeout(1500); await shot('s3-schleife-2');
   await page.waitForFunction(() => window.m4Story.state().loop === 4, null, {timeout:25000}); await page.waitForTimeout(1600); await shot('s3-aufloesung');
   await act(); await page.waitForTimeout(650); await shot('s4-morph-mitte');
-  await waitPhase(page, 'approach'); await page.waitForTimeout(1800); await shot('s5-stimmen-anforderungen');
-  await page.locator('#m4-slot').click(); await page.waitForTimeout(2600); await shot('s6-takt');
-  await page.waitForFunction(() => document.getElementById('m4-exhibit').dataset.building === 'false', null, {timeout:15000}); await page.waitForTimeout(600); await shot('s6-einwand-julia');
-  await page.waitForTimeout(2200); await shot('s6-einwand-anna');
+  await page.waitForFunction(() => window.m4Story.state().kstep === 1, null, {timeout:15000}); await page.waitForTimeout(1800); await shot('s5-konzept-1');
+  await page.locator('#m4-knext').click(); await page.waitForTimeout(1800); await shot('s5-konzept-2');
+  await page.locator('#m4-knext').click(); await page.waitForTimeout(600); await page.locator('#m4-knext').click();
+  await page.waitForFunction(() => window.m4Story.state().kstep === 4, null, {timeout:5000}); await page.waitForTimeout(900); await shot('s6-ansatzpunkt');
+  await page.waitForFunction(() => document.getElementById('m4-exhibit').dataset.building === 'true', null, {timeout:8000}); await page.waitForTimeout(2000); await shot('s6-einbau');
+  await page.waitForFunction(() => window.m4Story.state().kdone, null, {timeout:20000}); await page.waitForTimeout(1800); await shot('s6-wendepunkt');
   await act(); await page.waitForTimeout(5500); await shot('s8-testlauf-unterwegs');
   await waitPhase(page, 'done'); await page.waitForTimeout(600); await shot('s8-erste-antwort');
   await waitPhase(page, 'nextdone'); await page.waitForTimeout(600); await shot('s8-zweite-anfrage-beige');

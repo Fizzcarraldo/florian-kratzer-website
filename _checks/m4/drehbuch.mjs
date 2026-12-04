@@ -25,10 +25,11 @@ const act = label => click('#m4-action', label);
 const ph = p => () => page.waitForFunction(x => window.m4Story.state().phase === x, p, {timeout:30000});
 // Pflichtpfad: immer die Hauptaktion; Baustein per Plus, Testlauf per Kartenknopf
 for (let i = 0; i < 40; i++) {
-  const s = await st(); if (s.phase === 'epilog') break;
+  const s = await st(); if (process.env.DBG) console.error('it', i, JSON.stringify(s)); if (s.phase === 'epilog') break;
   if (s.slide === 1 && s.phase === 'approach') { await page.waitForTimeout(1500); await click('#m4-slot', 'Baustein einsetzen', () => page.waitForFunction(() => document.getElementById('m4-exhibit').dataset.building === 'false', null, {timeout:20000}).then(() => page.waitForTimeout(2600))); continue; }
   if (s.slide === 0 && s.phase === 'invite') { { const t0 = Date.now(); await page.waitForFunction(() => window.m4Story.state().mail === 11 && !window.m4Story.state().playing, null, {timeout:120000}); await settle(); await record('Verlauf startet beim Stehenbleiben von selbst', t0); } continue; }
   if (s.slide === 0 && s.phase === 'insight' && s.loop < 4) { const t0 = Date.now(); await page.waitForFunction(() => window.m4Story.state().loop === 4, null, {timeout:40000}); await settle(); await record('Drei Schwächen nacheinander, läuft von selbst', t0); continue; }
+  if (s.slide === 1 && !(await page.evaluate(() => window.m4Story.state().kdone))) { const t0 = Date.now(); await page.waitForFunction(() => window.m4Story.state().kdone, null, {timeout:60000}); await settle(); await record('Konzipieren spielt von selbst ab', t0); continue; }
   if (s.slide === 1 && s.phase === 'model') { await page.waitForFunction(() => window.m4Story.state().phase === 'approach', null, {timeout:20000}); await page.waitForTimeout(1500); await record('Team spricht von selbst', Date.now()); continue; }
   if (s.slide === 2 && ['tool','returning'].includes(s.phase)) { await page.waitForFunction(() => window.m4Story.state().phase === 'done', null, {timeout:60000}); await record('Testlauf läuft von selbst', Date.now()); continue; }
   if (s.slide === 2 && ['done','next'].includes(s.phase)) { await page.waitForFunction(() => window.m4Story.state().phase === 'nextdone', null, {timeout:60000}); await record('Zweite Anfrage läuft von selbst', Date.now()); continue; }
