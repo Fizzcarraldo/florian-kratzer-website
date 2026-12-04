@@ -186,7 +186,7 @@ test('S4–S6: Team benennt Ursachen, Plus erst nach Herleitung, Einsetzen mit E
   await expect(page.locator('#m4-voice-q')).toContainText('Immer noch ich');
   await expect(page.locator('#m4-question')).toHaveText('Klappt das auch im Alltag?');
   // M5.3: jeder Wunsch wurde ein Teil (Oberfläche/Schnittstelle), Teile auf der Skizze beschriftet, Zuschnitt benannt
-  await expect(page.locator('#m4-reqs')).toContainText('Anfrageformular für Michael'); await expect(page.locator('#m4-reqs')).toContainText('Schnittstelle');
+  await expect(page.locator('#m4-reqs')).toContainText('Mail-Eingang, der mitdenkt'); await expect(page.locator('#m4-reqs')).toContainText('Schnittstelle');
   await expect(page.locator('#m4-parts .m4-part.on')).toHaveCount(3); await expect(page.locator('#m4-verdict')).toContainText('Zugeschnitten auf dieses Team');
   await expect(page.locator('#m4-action')).toHaveText('Ausprobieren →');
   await expect(page.locator('#m4-undo')).toHaveCount(0);

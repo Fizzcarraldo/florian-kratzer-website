@@ -65,3 +65,5 @@ Ablauf nach dem „?“-Kasten:
 5. Einwand Julia/Anna, Wendepunkt klein „Zugeschnitten auf dieses Team. Bei Ihnen sähe der Baustein anders aus.“, groß „Klappt das auch im Alltag?“.
 
 Neue Wege sind jetzt grün (rot bleibt den alten Schleifen). Takt „Abwägen“ entfällt.
+
+Nachtrag 04.12.2026: Einwand „Unser Kunde will kein Formular ausfüllen“. Entscheidung: Teil 1 ist kein Formular, sondern „Mail-Eingang, der mitdenkt“ (Schnittstelle). Michael schreibt weiter normal, Teil, Menge und Farbton werden ausgelesen, Fehlendes wird sofort nachgefragt. Florian: „Michael schreibt weiter ganz normal. Dazu eine Oberfläche fürs Team und zwei Anbindungen, an das Postfach und an das ERP, die schon da sind. Nichts von der Stange.“ Umsetzen: „Mail ausgelesen: Teil, Menge und Farbton vorhanden.“ Bewusst ohne das Wort „KI“.
