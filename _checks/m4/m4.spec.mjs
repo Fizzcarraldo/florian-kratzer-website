@@ -369,10 +369,13 @@ test('M5.4 Einwand vor jeder Zusage, Regel ergänzt, Wiederholung geht an Thomas
   await press(page);
   await expect(page.locator('#m4-exhibit')).toHaveAttribute('data-cheer', 'true');
   await expect(page.locator('.m4-cheer').first()).toBeVisible();
-  await page.waitForTimeout(2200);                                // Jubel ist einmalig und kurz: danach keine laufende Animation mehr
-  const pose = await page.$$eval('.m4-arm', as => as.map(a => getComputedStyle(a).transform));
-  expect(pose).toHaveLength(8); expect(pose.every(t => t && t !== 'none')).toBe(true);
-  expect(await page.$$eval('.m4-fig', fs => fs.reduce((n, f) => n + f.getAnimations().filter(a => a.playState === 'running').length, 0))).toBe(0);
+  const angles = () => page.$$eval('.m4-arm', as => as.map(a => { const t = getComputedStyle(a).transform; if (!t || t === 'none') return 0; const m = new DOMMatrix(t); return Math.round(Math.atan2(m.b, m.a) * 180 / Math.PI); }));
+  expect(await angles()).toHaveLength(8);
+  if (!reduced(testInfo)) { await page.waitForTimeout(700); expect((await angles()).every(d => Math.abs(d) > 80)).toBe(true); }   // Arme oben
+  await page.waitForTimeout(3000);                                // Jubel ist einmalig und kurz: danach keine laufende Animation mehr
+  if (reduced(testInfo)) expect((await angles()).every(d => Math.abs(d) > 80)).toBe(true);   // statische Pose
+  else expect((await angles()).every(d => Math.abs(d) < 2)).toBe(true);                       // M5.5: Arme wieder in Ruhepose
+  expect(await page.$$eval('.m4-fig,.m4-arm', fs => fs.reduce((n, f) => n + f.getAnimations().filter(a => a.playState === 'running').length, 0))).toBe(0);
   await expect(page.locator('#m4-live')).toContainText('freuen sich');
   await page.locator('#m4-compare').click();                    // Vergleich: kein Jubel über dem alten Ablauf
   await expect(page.locator('#m4-exhibit')).toHaveAttribute('data-cheer', 'false');
@@ -413,4 +416,36 @@ test('M5.4 Direkteinstieg und Reset: keine hängende Regel, keine Skizzenreste',
   expect(await S(page)).toMatchObject({slide:0, rule:false});
   await expect(page.locator('#m4-fixwork')).toBeHidden();
   await expect(page.locator('#m4-exhibit')).toHaveAttribute('data-cheer', 'false');
+});
+
+// M5.5: Die Wirkung gehört zur Bühne (rechte Spalte bzw. mobil im Textfluss), kein Block darunter; Höhe springt nicht; Arm berührt keine Blase
+test('M5.5 Epilog: Wirkung in der Erzählspalte, kein Sprung, Thomas-Arm frei von der Sprechblase', async ({page}, testInfo) => {
+  test.setTimeout(180000);
+  await toSecondRun(page, testInfo);
+  await phaseIs(page, 'feedback'); await press(page);
+  await phaseIs(page, 'fix', 5000); await press(page);
+  await page.waitForFunction(() => ['again','nextdone'].includes(window.m4Story.state().phase), null, {timeout:5000});
+  if (!reduced(testInfo)) await press(page);
+  await phaseIs(page, 'nextdone', 5000);
+  const before = (await page.locator('#m4-exhibit').boundingBox()).height;
+  await press(page);
+  await phaseIs(page, 'epilog', 5000);
+  expect(await page.locator('#m4-impact').evaluate(e => !!e.closest('.m4-editorial') && !!e.closest('.m4-content'))).toBe(true);
+  await expect(page.locator('#m4-impact')).toBeVisible();
+  await expect(page.locator('#m4-impact')).toContainText('Weniger Hinterherlaufen. Früher Klarheit.');
+  await expect(page.locator('#m4-impact')).toContainText('Gute Software verändert nicht nur Systeme. Sie verbessert Arbeit.');
+  await expect(page.locator('#m4-impact a[href="#kontakt"]')).toBeVisible();
+  expect((await page.locator('#m4-exhibit').boundingBox()).height).toBeGreaterThanOrEqual(before - 8);   // keine Schrumpfung, kein Aufklappen darunter
+  if (page.viewportSize().width >= 900) {                        // Desktop: Wirkung steht neben der Bühne, nicht darunter
+    const stage = await page.locator('.m4-visual').boundingBox(), imp = await page.locator('#m4-impact').boundingBox();
+    expect(imp.x).toBeGreaterThan(stage.x + stage.width - 1);
+  }
+  await expect(page.locator('#m4-compare')).toBeVisible(); await expect(page.locator('#m4-reset')).toBeVisible();
+  await expect(page.locator('#m4-title')).toBeFocused();
+  // Thomas' Arm in voller Höhe berührt seine Sprechblase nicht (Desktop-Blasen; mobil gibt es die Sprecherkarte)
+  if (!reduced(testInfo)) await page.waitForTimeout(700);
+  const gap = await page.evaluate(() => { const says = [...document.querySelectorAll('#m4-says .m4-say rect')].map(r => r.getBoundingClientRect()).filter(r => r.width);
+    const arms = [...document.querySelectorAll('.m4-fig[data-fig="thomas"] .m4-arm')].map(a => a.getBoundingClientRect());
+    let g = Infinity; for (const s of says) for (const a of arms) { const dx = Math.max(s.left - a.right, a.left - s.right, 0), dy = Math.max(s.top - a.bottom, a.top - s.bottom, 0); g = Math.min(g, Math.hypot(dx, dy)); } return g; });
+  expect(gap).toBeGreaterThanOrEqual(6);
 });
