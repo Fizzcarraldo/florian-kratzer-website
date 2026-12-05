@@ -252,3 +252,14 @@ Selbstreview (Rollen Storytelling, UX/Playtester, Engineering/QA; kein unabhäng
 Offen (Betreiberentscheid): P2 Thomas' erhobener Arm berührt im Epilog die Sprechblase „Das Muster prüfe ich gerade.“; P2 die Arme bleiben nach dem Jubel oben (wie die statische Pose bei reduced motion); P2 Schleife verlängert Umsetzen um etwa 20 s Zuschauzeit (abkürzbar per „Nachbessern →“, „Erneut testen →“).
 Screenshots `screenshots/r20-m5.4/vorher` und `nachher` (Desktop 1440, iPhone 14, reduced motion), Skript `_checks/m4/capture-umsetzen.mjs`.
 Prüfung nach Selbstreview: M4-Suite 63 bestanden, 5 ausgelassen (davon neu 3 M5.4-Tests je Gerät; M5.4/S3/S8 zusätzlich zweifach wiederholt, 40 bestanden), Konsole fehlerfrei; Website-Check 154 bestanden; Kontrast 42 Kombinationen, 0 Fehler. Ein einmaliger Ausreißer in S3 (Verstehen, mobile-webkit, Übergangsdeckkraft 0,93 statt 1) ließ sich in der Wiederholung nicht reproduzieren.
+
+## Runde 21 · M5.5 Wirkung als Teil der Bühne (05.12.2026)
+Betreiberfeedback: Nach „Eine Woche später →“ ploppte „Weniger Hinterherlaufen …“ als eigene Sektion unter der Bühne auf; die Auflösung soll organisch Teil der Hauptszene sein. Dazu die zwei offenen P2-Punkte aus Runde 20.
+| Befund | Schwere | Änderung | Nachtest |
+|---|---|---|---|
+| Wirkung erscheint nachträglich als Block unter der Szene | P1 | `#m4-impact` lebt in der Erzählspalte, gestaffelt eingeblendet | Test „M5.5 Epilog“: Wirkung liegt in `.m4-editorial`, auf dem Desktop rechts neben der Bühne |
+| Bühne schrumpfte beim Epilog um etwa 130 px (Postfach fällt weg) | P2 | Höhe aus „nextdone“ wird als Mindesthöhe gehalten | Test: keine Schrumpfung (Toleranz 8 px) |
+| Arme blieben nach dem Jubel oben | P2 | Arme heben sich, halten kurz, sinken zurück | Test: nach etwa 3,7 s Winkel 0, keine laufende Animation; reduced motion statisch oben |
+| Thomas' erhobener Arm berührte seine Sprechblase | P2 | flacherer Winkel für den linken Arm | Test: Abstand Arm zu Blase mindestens 6 px |
+Selbstreview anhand der Screenshots `screenshots/r21-m5.5/` (Vergleich mit `r20-m5.4/nachher`, Epilog und Wirkung); kein unabhängiger Playtest.
+Prüfung: M4-Suite 67 bestanden, 5 ausgelassen (ein Lauf mit 66/1: Schwellwert im reduced-motion-Test an den flacheren Thomas-Arm angepasst, danach M5.4-Jubel und M5.5 auf allen vier Geräten grün); Website-Check 154 bestanden; Kontrast 42 Kombinationen, 0 Fehler.

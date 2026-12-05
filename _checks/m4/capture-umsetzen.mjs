@@ -22,7 +22,7 @@ for (const [name, engine, opts] of targets) {
       seen.add(p);
       const settle = {returning:2500, next:3000, feedback:1500, fix:4200, again:3000, done:900, nextdone:900, epilog:550}[p] ?? 600;
       await page.waitForTimeout(settle); await shot(p);
-      if (p === 'epilog') { await page.waitForTimeout(1600); await shot('epilog-nach-jubel'); await page.locator('#m4-impact').scrollIntoViewIfNeeded(); await page.waitForTimeout(300); await shot('wirkung'); break; }
+      if (p === 'epilog') { await page.waitForTimeout(1600); await shot('epilog-nach-jubel'); await page.waitForTimeout(2600); await shot('epilog-komplett'); await page.locator('#m4-impact').scrollIntoViewIfNeeded(); await page.waitForTimeout(300); await shot('wirkung'); break; }
     }
     // reduced motion bzw. Haltepunkte ohne Autoplay: Hauptaktion drücken
     if (['done','nextdone'].includes(p) && (name === 'reduced' || p === 'nextdone')) { await page.waitForTimeout(500); await page.locator('#m4-action').click(); }

@@ -49,3 +49,10 @@ Umsetzen zeigt Testen, Rückmeldung und Nachbessern sichtbar, mit genau einer Fe
 - Eine Woche später: Anna, Thomas, Julia und Michael reißen die Arme hoch und springen zweimal kurz (einmalig, keine Schleife). Reduced motion: statische Pose mit erhobenen Armen, kein Sprung. Im Vergleich („Ursprüngliche Wege zeigen“) kein Jubel.
 - Steuerung: keine neuen Pflichtklicks; die Schleife läuft von selbst weiter (Einwand 8 s, Stift etwa 6 s; bei reduced motion je mindestens 4 s ohne Bewegung). Ruhige Sekundärknöpfe zum Abkürzen: „Nachbessern →“, „Erneut testen →“, „Direkt zur Antwort →“. Live-Region spricht Einwand, Regel und Jubel mit.
 - Zustand: Die Regel gilt nur im laufenden Durchgang. Direkteinstieg in Umsetzen und „Neu beginnen“ setzen sie zurück (Version 1, Skizzenebene leer), damit jeder Durchgang die Schleife wieder zeigt.
+
+## Fortschreibung 05.12.2026 (Betreiberentscheid, M5.5)
+Die Wirkung ist der Schlussakkord derselben Bühne, kein Block, der darunter aufklappt.
+- „Eine Woche später.“ bleibt im gleichen Rahmen wie alle Phasen. „Die Wirkung“ (Überschrift, drei Perspektiven Kunden/Team/Betrieb, Kernsatz, Einladung zum Erstgespräch, „Ursprüngliche Wege zeigen“) steht in der rechten Erzählspalte, mobil im selben Textfluss unter der Bühne. Texte unverändert, nur umgestellt und verdichtet.
+- Gestaffeltes Einblenden während des Jubels (Überschrift, drei Perspektiven nacheinander, dann Kernsatz und Einladung, insgesamt etwa 3,5 s). Reduced motion: alles sofort sichtbar.
+- Die Bühnenhöhe bleibt beim Wechsel in den Epilog stehen (kein Schrumpfen, kein Aufklappen darunter). Fokus auf der Überschrift „Eine Woche später.“ wie bisher.
+- Jubel: Die Arme sinken nach etwa 2,6 s in die Ruhepose zurück (bei reduced motion bleibt die statische Pose). Thomas' linker Arm hebt sich flacher, damit er seine Sprechblase nicht berührt.

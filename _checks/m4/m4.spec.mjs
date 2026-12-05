@@ -396,7 +396,7 @@ test('M5.4 Jubel: Bewegung nur ohne reduced motion, sonst statische Pose mit erh
   const running = await page.$$eval('.m4-fig,.m4-arm', es => es.reduce((n, e) => n + e.getAnimations().length, 0));
   if (reduced(testInfo)) expect(running).toBe(0); else expect(running).toBeGreaterThan(0);
   const up = await page.$$eval('.m4-arm', as => as.map(a => { const m = new DOMMatrix(getComputedStyle(a).transform); return Math.round(Math.atan2(m.b, m.a) * 180 / Math.PI); }));
-  if (reduced(testInfo)) expect(up.every(d => Math.abs(d) > 100)).toBe(true);   // Pose sofort oben
+  if (reduced(testInfo)) expect(up.every(d => Math.abs(d) > 80)).toBe(true);    // Pose sofort oben
 });
 
 test('M5.4 Direkteinstieg und Reset: keine hängende Regel, keine Skizzenreste', async ({page}, testInfo) => {
