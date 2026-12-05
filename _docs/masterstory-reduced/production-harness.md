@@ -38,3 +38,14 @@ Kreative Leitung hat entschieden; wo die Szenenbriefings oben abweichen, gilt di
 - Szene 3: Drei Schwächen in drei ruhigen Schritten mit Klartext, Weiter jederzeit; danach Wendepunkt „Wie könnte das besser laufen?“.
 - Szenen 5 und 6: Konzipieren spielt ab wie Verstehen. Drei Schritte (Schleife, Satz aus dem Team, Anforderung), danach pulsiert der Ansatzpunkt und der Baustein rastet von selbst ein; Einwand und Antwort; Wendepunkt „Klappt das auch im Alltag?“ mit dem einzigen Klick „Ausprobieren“. Das Plus ist keine Pflichtinteraktion mehr, Ursachen stehen weiterhin vor dem Plus. Kein Rückgängig in der Szene; Vergleich am Ende über „Ursprüngliche Wege zeigen“.
 - Rolle des Anbieters: Kapitelzeile je Phase als Ich-Satz (Verstehen, Konzipieren, Umsetzen).
+
+## Fortschreibung 05.12.2026 (Betreiberentscheid, M5.4)
+Umsetzen zeigt Testen, Rückmeldung und Nachbessern sichtbar, mit genau einer Feedbackschleife. Wo Szene 7/8 oben abweichen, gilt dieser Abschnitt.
+- Ich-Satz Umsetzen: „Ich baue den Baustein, teste ihn mit dem Team und bessere nach.“
+- Erster Testlauf (120, Anthrazit) unverändert.
+- Zweiter Testlauf (60, Beige), Version 1: Der Baustein kennt die Regel „neue Oberfläche → Thomas prüft“ noch nicht und gibt den Prüfauftrag nur an Julia/ERP; das Ergebnis geht an Anna, eine Antwort an Michael gibt es nicht. Bevor irgendetwas zugesagt wird, meldet sich Thomas als Rückmeldung aus dem Team (Sprechblase, mobil Sprecherkarte): „Moment, die Oberfläche kenne ich nicht. Da muss ich vorher drauf, sonst sagen wir was zu, das wir nicht können.“ Text rechts: Probelauf, Anna hat noch nichts zugesagt (P0: keine irreführende Zusage).
+- Nachbessern: Florians Stift aus Konzipieren (gleiche Bildsprache: Handkreis, Pfeil, gelber Zettel) kreist den Baustein ein, zieht einen Pfeil zu Thomas und klebt den Zettel „Neue Regel: Neue Oberfläche → Thomas prüft“.
+- Dieselbe Anfrage läuft erneut (Version 2): Prüfauftrag an Thomas und Julia, Thomas „erst ein Muster“, Anna sagt nichts vor dem Muster zu. Danach wie bisher „Neu heißt: erst prüfen.“ und „Eine Woche später“.
+- Eine Woche später: Anna, Thomas, Julia und Michael reißen die Arme hoch und springen zweimal kurz (einmalig, keine Schleife). Reduced motion: statische Pose mit erhobenen Armen, kein Sprung. Im Vergleich („Ursprüngliche Wege zeigen“) kein Jubel.
+- Steuerung: keine neuen Pflichtklicks; die Schleife läuft von selbst weiter (Einwand 8 s, Stift etwa 6 s; bei reduced motion je mindestens 4 s ohne Bewegung). Ruhige Sekundärknöpfe zum Abkürzen: „Nachbessern →“, „Erneut testen →“, „Direkt zur Antwort →“. Live-Region spricht Einwand, Regel und Jubel mit.
+- Zustand: Die Regel gilt nur im laufenden Durchgang. Direkteinstieg in Umsetzen und „Neu beginnen“ setzen sie zurück (Version 1, Skizzenebene leer), damit jeder Durchgang die Schleife wieder zeigt.

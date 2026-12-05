@@ -873,7 +873,7 @@ function render(){root.dataset.playing=String(playing);root.dataset.slide=String
   act.hidden=!kdone;act.textContent="Ausprobieren →";
  }else{
   if(phase==="tool"){setText("tool");act.textContent="Testlauf starten →";act.classList.add("m4-quiet");$("m4-annotation").textContent="↳ Der Testlauf beginnt gleich."}
-  else if(phase==="feedback"||phase==="fix"){setText(phase);hide("m4-inbox",false);if(inbox!=="new:"+cur.q+cur.f+":v1")newInbox(cur,true,true);fit();act.classList.add("m4-quiet");act.textContent=phase==="feedback"?"Nachbessern →":"Erneut testen →"}
+  else if(phase==="feedback"||phase==="fix"){setText(phase);hide("m4-inbox",NARROW.matches);/* mobil: Einwand und Regel direkt unter dem Bild, nicht unter dem Postfach */if(inbox!=="new:"+cur.q+cur.f+":v1")newInbox(cur,true,true);fit();act.classList.add("m4-quiet");act.textContent=phase==="feedback"?"Nachbessern →":"Erneut testen →"}
   else if(phase==="again"){setText("again");hide("m4-inbox",false);act.classList.add("m4-quiet");act.textContent="Direkt zur Antwort →"}
   else if(phase==="returning"||phase==="next"){setText("returning");if(phase==="next"){$("m4-kicker").textContent="Zweiter Testlauf · Version 1";$("m4-title").textContent=cur.q+" Stück in "+(cur.f==="anthrazit"?"Anthrazit":"Beige")+".";$("m4-text").textContent="Eine Oberfläche, die es so noch nicht gab. Was macht der Baustein daraus?"}hide("m4-inbox",false);act.classList.add("m4-quiet");act.textContent="Direkt zur Antwort →"}
   else if(phase==="done"||phase==="nextdone"){

@@ -234,3 +234,20 @@ Prüfung: M4 51 bestanden, 5 ausgelassen; Website-Check 154. Selbstgeprüft.
 
 ## Runde 19 · M5.3 Baustein verkaufen (04.12.2026)
 Betreiberfeedback umgesetzt (siehe `konzept-konzipieren.md`, Abschnitt M5.3). Selbstprüfung per Screenshots Desktop/iPhone; behoben: alle neuen Wege erschienen schon im ersten Takt (render während des Einbaus), „?“ blieb über dem Namen stehen, ERP-Etikett frei schwebend. Tests 51 bestanden / 5 übersprungen, Website-Check 154. Keine unabhängige Prüfrunde. Offen: auf dem iPhone liegt die Liste unter der Skizze, beim Tippen auf „Weiter“ sieht man die Skizze nicht (bekannter P1).
+
+## Runde 20 · M5.4 Testen und Nachbessern (05.12.2026)
+Betreiberentscheid: Umsetzen zeigte ein Werkzeug, das von Anfang an alles kann; Testen, Rückmeldung und Nachbessern waren unsichtbar, Florian verschwand nach Konzipieren. Regie siehe `production-harness.md`, Abschnitt „Fortschreibung 05.12.2026“.
+- Zweiter Testlauf (60, Beige) läuft zuerst als Version 1 (Prüfauftrag nur an Julia), Thomas hakt ein, bevor Anna etwas zusagt; Florians Stift ergänzt am Baustein „Neue Oberfläche → Thomas prüft“; dieselbe Anfrage läuft erneut korrekt. Eine Woche später reißen alle vier die Arme hoch und springen zweimal (reduced motion: statische Pose). Ich-Satz Umsetzen ergänzt um „und bessere nach“.
+- Figuren: Arme als eigene, drehbare Teile ergänzt (nur im Jubel sichtbar, sonst die bisherigen Arme), Stil unverändert.
+
+Selbstreview (Rollen Storytelling, UX/Playtester, Engineering/QA; kein unabhängiger Subagent, keine menschliche Prüfung):
+| Befund | Schwere | Änderung | Nachtest |
+|---|---|---|---|
+| Version 1 darf keine Zusage an Michael erzeugen (Antwortmail, „verfügbar“-Satz an den Kunden) | P0 | v1 endet bei Anna („Bestand reicht. Anna entscheidet.“), keine Mail an Michael; Text „Anna hat Michael noch nichts zugesagt: Es ist ein Probelauf.“ | Test „M5.4 Einwand …“: Liste ohne „Anna → Michael“ im Einwand-Zustand, PASS |
+| Mobil stand Thomas' Einwand (Sprecherkarte) unter dem langen Postfach, außerhalb des Bildes | P1 | Im Einwand und beim Nachbessern ist das Postfach mobil ausgeblendet, Sprecherkarte und Regeltext folgen direkt dem Bild | Screenshot `mobile-05-feedback.png` neu |
+| Briefumschlag bei Anna fehlte im Einwand, Probelauf wirkte abgebrochen statt angehalten | P2 | Umschlag bleibt in Einwand und Nachbessern bei Anna sichtbar | Screenshot |
+| Erste Einwand-Blase in Standardposition hätte Thomas' Kopf verdeckt | P2 | Eigene Position links von Thomas, Spitze zu ihm | Screenshot `desktop-05-feedback.png` |
+| Direkteinstieg/Neu beginnen mit schon ergänzter Regel würde die Schleife überspringen | P1 | `go(2)` und Reset setzen Regel und Skizzenebene zurück (bewusste Definition: jeder Durchgang zeigt Version 1) | Test „M5.4 Direkteinstieg und Reset“, PASS |
+| Bei reduced motion läuft der zweite Lauf ohne Halt durch, „again“ ist nicht beobachtbar | P2 | Tests warten auf „again“ oder „nextdone“ | PASS |
+Offen (Betreiberentscheid): P2 Thomas' erhobener Arm berührt im Epilog die Sprechblase „Das Muster prüfe ich gerade.“; P2 die Arme bleiben nach dem Jubel oben (wie die statische Pose bei reduced motion); P2 Schleife verlängert Umsetzen um etwa 20 s Zuschauzeit (abkürzbar per „Nachbessern →“, „Erneut testen →“).
+Screenshots `screenshots/r20-m5.4/vorher` und `nachher` (Desktop 1440, iPhone 14, reduced motion), Skript `_checks/m4/capture-umsetzen.mjs`.

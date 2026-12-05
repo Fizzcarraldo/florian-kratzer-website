@@ -359,8 +359,8 @@ test('M5.4 Einwand vor jeder Zusage, Regel ergänzt, Wiederholung geht an Thomas
   // dieselbe Anfrage erneut, jetzt an Thomas und Julia, keine Zusage vor dem Muster
   await phaseIs(page, 'again', 20000);
   await phaseIs(page, 'nextdone', 60000);
-  await expect(page.locator('#m4-list')).toContainText('Thomas: Neue Oberfläche, erst ein Muster');
-  await expect(page.locator('#m4-list')).toContainText('Thomas und Julia');
+  await expect(page.locator('#m4-list')).toContainText('Anfragekoordination → Thomas und Julia');
+  await expect(page.locator('#m4-list')).toContainText('Thomas und Julia → Anfragekoordination');
   const a2 = await reading(page).textContent();
   expect(a2).toContain('Thomas prüft sie an einem Muster'); expect(a2).toContain('Erst danach bestätige ich');
   await expect(page.locator('#m4-text')).toContainText('Mit der neuen Regel');
@@ -384,7 +384,8 @@ test('M5.4 Jubel: Bewegung nur ohne reduced motion, sonst statische Pose mit erh
   await phaseIs(page, 'feedback');
   await press(page);                                             // Nachbessern sofort
   await phaseIs(page, 'fix', 5000); await press(page);           // Erneut testen sofort
-  await phaseIs(page, 'again', 5000); await press(page);         // Direkt zur Antwort
+  await page.waitForFunction(() => ['again','nextdone'].includes(window.m4Story.state().phase), null, {timeout:5000});
+  if (!reduced(testInfo)) await press(page);                    // Direkt zur Antwort (bei reduced motion ist der Lauf ohnehin sofort fertig)
   await phaseIs(page, 'nextdone', 5000);
   expect((await S(page)).rule).toBe(true);
   await press(page);
@@ -400,7 +401,7 @@ test('M5.4 Direkteinstieg und Reset: keine hängende Regel, keine Skizzenreste',
   await toSecondRun(page, testInfo);
   await phaseIs(page, 'feedback'); await press(page);
   await phaseIs(page, 'fix', 5000); await press(page);
-  await phaseIs(page, 'again', 5000);
+  await page.waitForFunction(() => ['again','nextdone'].includes(window.m4Story.state().phase), null, {timeout:5000});
   expect((await S(page)).rule).toBe(true);
   await page.locator('[data-m4-nav="2"]').click();               // erneut direkt in Umsetzen: Version 1 von vorn
   expect(await S(page)).toMatchObject({slide:2, phase:'tool', rule:false});
