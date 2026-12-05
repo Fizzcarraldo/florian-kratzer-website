@@ -202,6 +202,7 @@ test('S7 Umsetzen: Testlauf ohne Werkzeugkarte, startet von selbst', async ({pag
 });
 
 test('S8 Testlauf als kurzer Verlauf mit einem RE:, zweite Anfrage in Beige, eine Woche später', async ({page}, testInfo) => {
+  test.setTimeout(180000);
   await page.locator('[data-m4-nav="2"]').click();
   await page.waitForFunction(() => window.m4Story.state().phase === 'done', null, {timeout:40000});
   await expect(inbox(page)).toHaveCount(6);
@@ -217,7 +218,7 @@ test('S8 Testlauf als kurzer Verlauf mit einem RE:, zweite Anfrage in Beige, ein
   await expect(page.locator('#m4-note')).toContainText('60 Stück in Beige');
   await expect(page.locator('#m4-action')).toHaveText('Zweite Anfrage durchspielen →');
   if (reduced(testInfo)) await press(page);                     // sonst folgt die zweite Anfrage von selbst
-  await page.waitForFunction(() => window.m4Story.state().phase === 'nextdone', null, {timeout:40000});
+  await page.waitForFunction(() => window.m4Story.state().phase === 'nextdone', null, {timeout:120000});
   expect((await S(page)).cur).toEqual({q:60, f:'beige'});
   await expect(page.locator('#m4-kicker')).toHaveText('Zweite Anfrage');
   await expect(page.locator('#m4-title')).toHaveText('Neu heißt: erst prüfen.');
@@ -322,4 +323,93 @@ test('Nav mitten im Verlauf hält an, Verlauf und Zustand bleiben stimmig', asyn
   await pause(page);                                             // weiter abspielen (▶)
   await page.waitForFunction(m => window.m4Story.state().mail > m, s1.mail, {timeout:15000});
   await expect(page.locator('#m4-live')).toContainText(' an ');
+});
+
+// M5.4 (Betreiberentscheid 05.12.2026): eine Feedbackschleife im zweiten Testlauf, Nachbessern mit Florians Stift, Jubel eine Woche später
+const phaseIs = (page, p, timeout=60000) => page.waitForFunction(x => window.m4Story.state().phase === x, p, {timeout});
+async function toSecondRun(page, testInfo){
+  await page.locator('[data-m4-nav="2"]').click();
+  await phaseIs(page, 'done', 60000);
+  if (reduced(testInfo)) await press(page);                     // sonst folgt die zweite Anfrage von selbst
+}
+test('M5.4 Einwand vor jeder Zusage, Regel ergänzt, Wiederholung geht an Thomas, Jubel im Epilog', async ({page}, testInfo) => {
+  test.setTimeout(180000);
+  await expect(page.locator('#m4-chapter-sub')).not.toHaveText(/bessere nach/);    // noch Verstehen
+  await toSecondRun(page, testInfo);
+  await expect(page.locator('#m4-chapter-sub')).toHaveText('Ich baue den Baustein, teste ihn mit dem Team und bessere nach.');
+  await phaseIs(page, 'feedback');
+  // Version 1: Prüfauftrag nur an Julia, keine Antwort an Michael, Regel noch nicht da
+  expect(await S(page)).toMatchObject({rule:false, cur:{q:60, f:'beige'}});
+  const list = await page.locator('#m4-list').innerText();
+  expect(list).toContain('Anfragekoordination → Julia'); expect(list).not.toContain('Thomas und Julia');
+  expect(list).not.toContain('Anna → Michael');
+  await expect(page.locator('#m4-voice-who')).toHaveText('Thomas');
+  await expect(page.locator('#m4-voice-q')).toContainText('die Oberfläche kenne ich nicht');
+  await expect(page.locator('#m4-title')).toHaveText('Thomas hakt ein.');
+  await expect(page.locator('#m4-text')).toContainText('noch nichts zugesagt');
+  await expect(page.locator('#m4-live')).toContainText('Thomas:');
+  expect(await page.$$eval('#m4-new-lines path.drawn', ps => ps.map(p => p.dataset.edge))).not.toContain('n-ct');
+  // Nachbessern: Florians Stift ergänzt die Regel am Baustein
+  await phaseIs(page, 'fix', 20000);
+  await expect(page.locator('#m4-title')).toHaveText('Florian ergänzt eine Regel.');
+  await expect(page.locator('#m4-pen2')).toBeVisible();
+  await expect(page.locator('#m4-fixwork .sk-note')).toContainText('Thomas prüft', {timeout:10000});
+  await expect(page.locator('#m4-fixwork .sk-ring')).toHaveCount(1);
+  expect((await S(page)).rule).toBe(true);
+  // dieselbe Anfrage erneut, jetzt an Thomas und Julia, keine Zusage vor dem Muster
+  await phaseIs(page, 'again', 20000);
+  await phaseIs(page, 'nextdone', 60000);
+  await expect(page.locator('#m4-list')).toContainText('Thomas: Neue Oberfläche, erst ein Muster');
+  await expect(page.locator('#m4-list')).toContainText('Thomas und Julia');
+  const a2 = await reading(page).textContent();
+  expect(a2).toContain('Thomas prüft sie an einem Muster'); expect(a2).toContain('Erst danach bestätige ich');
+  await expect(page.locator('#m4-text')).toContainText('Mit der neuen Regel');
+  await expect(page.locator('#m4-fixwork')).toBeHidden();
+  // eine Woche später: alle freuen sich, Arme oben
+  await press(page);
+  await expect(page.locator('#m4-exhibit')).toHaveAttribute('data-cheer', 'true');
+  await expect(page.locator('.m4-cheer').first()).toBeVisible();
+  await page.waitForTimeout(2200);                                // Jubel ist einmalig und kurz: danach keine laufende Animation mehr
+  const pose = await page.$$eval('.m4-arm', as => as.map(a => getComputedStyle(a).transform));
+  expect(pose).toHaveLength(8); expect(pose.every(t => t && t !== 'none')).toBe(true);
+  expect(await page.$$eval('.m4-fig', fs => fs.reduce((n, f) => n + f.getAnimations().filter(a => a.playState === 'running').length, 0))).toBe(0);
+  await expect(page.locator('#m4-live')).toContainText('freuen sich');
+  await page.locator('#m4-compare').click();                    // Vergleich: kein Jubel über dem alten Ablauf
+  await expect(page.locator('#m4-exhibit')).toHaveAttribute('data-cheer', 'false');
+});
+
+test('M5.4 Jubel: Bewegung nur ohne reduced motion, sonst statische Pose mit erhobenen Armen', async ({page}, testInfo) => {
+  test.setTimeout(180000);
+  await toSecondRun(page, testInfo);
+  await phaseIs(page, 'feedback');
+  await press(page);                                             // Nachbessern sofort
+  await phaseIs(page, 'fix', 5000); await press(page);           // Erneut testen sofort
+  await phaseIs(page, 'again', 5000); await press(page);         // Direkt zur Antwort
+  await phaseIs(page, 'nextdone', 5000);
+  expect((await S(page)).rule).toBe(true);
+  await press(page);
+  await phaseIs(page, 'epilog', 5000); await page.waitForTimeout(150);
+  const running = await page.$$eval('.m4-fig,.m4-arm', es => es.reduce((n, e) => n + e.getAnimations().length, 0));
+  if (reduced(testInfo)) expect(running).toBe(0); else expect(running).toBeGreaterThan(0);
+  const up = await page.$$eval('.m4-arm', as => as.map(a => { const m = new DOMMatrix(getComputedStyle(a).transform); return Math.round(Math.atan2(m.b, m.a) * 180 / Math.PI); }));
+  if (reduced(testInfo)) expect(up.every(d => Math.abs(d) > 100)).toBe(true);   // Pose sofort oben
+});
+
+test('M5.4 Direkteinstieg und Reset: keine hängende Regel, keine Skizzenreste', async ({page}, testInfo) => {
+  test.setTimeout(120000);
+  await toSecondRun(page, testInfo);
+  await phaseIs(page, 'feedback'); await press(page);
+  await phaseIs(page, 'fix', 5000); await press(page);
+  await phaseIs(page, 'again', 5000);
+  expect((await S(page)).rule).toBe(true);
+  await page.locator('[data-m4-nav="2"]').click();               // erneut direkt in Umsetzen: Version 1 von vorn
+  expect(await S(page)).toMatchObject({slide:2, phase:'tool', rule:false});
+  await expect(page.locator('#m4-fixwork .sk-note')).toHaveCount(0);
+  await toSecondRun(page, testInfo).catch(() => {});
+  await phaseIs(page, 'feedback', 90000);                       // ohne Regel kommt wieder der Einwand
+  expect((await S(page)).rule).toBe(false);
+  await page.locator('#m4-reset').click(); await page.waitForTimeout(300);
+  expect(await S(page)).toMatchObject({slide:0, rule:false});
+  await expect(page.locator('#m4-fixwork')).toBeHidden();
+  await expect(page.locator('#m4-exhibit')).toHaveAttribute('data-cheer', 'false');
 });
