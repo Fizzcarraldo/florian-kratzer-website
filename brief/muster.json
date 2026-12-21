@@ -1,6 +1,6 @@
 {
  "demo": {
-  "titel": "Das Wunschfoto ist da. Sie wissen vorher, was zu klären ist.",
+  "titel": "Das Wunschfoto ist da. Was ist vorher zu klären?",
   "beispiele": [
    {
     "name": "Wunschfoto",
@@ -352,13 +352,20 @@
     "frage": "Seit wann tragen Sie Ihre Extensions? Ein Foto vom Ansatz hilft uns sehr."
    }
   ],
-  "worum": "Die Software liest, was eine Kundin schreibt, merkt, wo Wunsch und Haar nicht zusammenpassen könnten, und bereitet Ihre Antwort vor. Was machbar ist, entscheiden Sie.",
+  "worum": "Eine Kundin schreibt. Probieren Sie es aus, es dauert eine Minute.",
   "wer": "Das schreibt eine Kundin",
   "nachricht": true,
   "fertig": "Nichts fehlt. Sie können direkt antworten.",
   "antwort": {
    "start": "vielen Dank für Ihre Nachricht.",
    "gruss": "Viele Grüße\nIhr Salon-Team"
-  }
+  },
+  "knopf": "Nachricht prüfen lassen",
+  "weiter": "Fertige Antwort ansehen",
+  "schritte": [
+   "Nachricht",
+   "Prüfung",
+   "Antwort"
+  ]
  }
 }

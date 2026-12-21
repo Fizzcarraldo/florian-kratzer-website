@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Der Test mit Ihrem eigenen Beispiel · Florian Kratzer</title>
-<!-- Ziel des QR-Codes auf Briefen: /brief/#bestellung | #anfrage | #formular. Der Anker wählt nur das Beispiel.
-     Ein Code je Thema, nie je Empfänger. Gezählt wird der Aufruf ohne Anker. -->
+<title>Zum Ausprobieren · Florian Kratzer</title>
+<!-- Ziel des QR-Codes auf Briefen: /brief/?b=<Briefnummer>. Ohne Nummer erscheint das allgemeine Beispiel,
+     #bestellung | #anfrage | #formular wählt dann den Anfang. Gezählt wird der Aufruf ohne Anker. -->
 <script defer src="https://stats.scanventure.de/script.js" data-website-id="b85b6f55-c445-4ee0-b3a5-51a88c743d86" data-domains="florian-kratzer.com,www.florian-kratzer.com" data-exclude-hash="true" data-exclude-search="true"></script>
 <link rel="stylesheet" href="../fonts/fonts.css">
 <style>
@@ -17,25 +17,13 @@
 body{background:var(--paper);color:var(--ink);font:18px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
 .w{max-width:1080px;margin:0 auto;padding:0 var(--g)}
 h1,h2{font-weight:700;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
-h1{font-size:clamp(40px,7.2vw,76px);max-width:16ch;text-wrap:balance}h2{font-size:clamp(33px,4.6vw,52px)}
+h1{font-size:clamp(30px,4.4vw,50px);max-width:24ch}h2{font-size:clamp(33px,4.6vw,52px)}
 header.w{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:18px;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .marke b{display:block;font-size:20px;line-height:1.1}.marke span{font:500 10.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase}
 header img{width:46px;height:46px;object-fit:cover;object-position:top;display:block}
-.eb{font:500 12.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:12px;margin-bottom:14px}.eb::before{content:"";width:24px;border-top:2px solid var(--rust)}
-.w.kopf{padding-top:clamp(28px,6vw,68px);padding-bottom:clamp(26px,4vw,48px)}.lead{font-size:clamp(19px,2vw,22px);line-height:1.45;max-width:34ch;margin-top:16px}
+.eb{font:500 12.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:12px;margin-bottom:8px}.eb::before{content:"";width:24px;border-top:2px solid var(--rust)}
+.w.kopf{padding-top:clamp(20px,3vw,40px);padding-bottom:clamp(18px,2.6vw,34px)}.lead{font-size:clamp(18px,1.9vw,21px);line-height:1.4;max-width:52ch;margin-top:10px}
 .buehne{background:var(--matte);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.w.demo{display:grid;grid-template-columns:1fr;padding-top:28px;padding-bottom:36px}
-.demo h2{font:500 12.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--rust-text);margin-bottom:12px}
-.blatt{background:var(--sand);padding:20px;font:15.5px/1.7 var(--mono);white-space:pre-wrap;box-shadow:0 1px 0 #cdbd9f,0 14px 26px -20px rgba(48,45,39,.55)}
-.blatt mark{white-space:nowrap;background:none;color:inherit;transition:background .35s,box-shadow .35s}.an .blatt mark{background:#f6eee0;box-shadow:0 2px 0 var(--rust)}
-.faden{height:52px;margin-left:28px;position:relative}
-.faden i{position:absolute;left:0;top:0;width:2px;height:0;background:var(--rust);transition:height .45s ease}.an .faden i{height:100%}
-.faden button{position:absolute;left:-28px;width:calc(100% + 28px);top:14px}
-.an .faden button{display:none}.demo:not(.an) .faden{height:84px}
-.ziel{border:1px solid var(--line);background:#fff;opacity:.28;transition:opacity .45s .2s}.an .ziel{opacity:1}
-dl{display:grid;grid-template-columns:minmax(92px,auto) 1fr}dt,dd{padding:11px 16px;border-bottom:1px solid #dcdacd}dt{color:var(--muted);padding-right:4px}dd{font-weight:600}
-.demo:not(.an) dd{visibility:hidden}
-.offen{display:flex;gap:12px;padding:14px 16px;border-left:3px solid var(--rust);background:#faefe8;color:var(--rust-text)}.demo:not(.an) .offen{visibility:hidden}
 .klein{font-size:15px;line-height:1.45;margin-top:12px;color:var(--muted)}
 button,.btn{display:inline-block;text-align:center;text-decoration:none;font:700 18px/1.2 var(--sans);background:var(--forest);color:#fff;border:0;padding:17px 24px;min-height:54px;cursor:pointer;width:100%}
 button:hover,.btn:hover{background:#263a30}button:disabled{opacity:.6;cursor:wait}
@@ -55,37 +43,33 @@ form button{margin-top:18px}.fehler{color:var(--rust-text);font-weight:700;margi
 :focus-visible,.wahl input:focus-visible+span{outline:3px solid var(--rust);outline-offset:3px}#termin>.w>.zwei>div:first-child :focus-visible{outline-color:#fff}
 a{color:var(--forest)}footer.w{padding-top:22px;padding-bottom:34px;font-size:15px}
 [hidden]{display:none!important}.hp{position:absolute;left:-9999px}
-.mit .w.kopf{padding-top:clamp(22px,3vw,34px);padding-bottom:clamp(20px,2.6vw,30px)}.mit h1{font-size:clamp(31px,4.4vw,52px);max-width:26ch}.mit .lead{max-width:60ch;margin-top:10px;font-size:clamp(18px,1.9vw,21px)}.mit .kopf .eb{margin-bottom:8px}
-/* Eigene Demo: Text ändern, Ergebnis rechnet mit */
-.w.live{padding-top:22px;padding-bottom:40px}.live h2{display:flex;align-items:center;gap:11px;font:700 20px/1.2 var(--sans);letter-spacing:-.01em;margin-bottom:12px}
-.live h2 b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--rust);color:#fff;font:700 15px/28px var(--sans);text-align:center;letter-spacing:0}
-.frag{font-size:16px;font-weight:600;color:var(--muted);margin:16px 0 8px}
+/* Ablauf: Leiste oben, darunter ein Bildschirm */
+.live{scroll-margin-top:0;padding-bottom:36px}.leiste{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;position:sticky;top:0;z-index:5;background:var(--matte);margin:0 calc(-1*var(--g));padding:10px var(--g)}
+.leiste button{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 0 4px;background:none;color:var(--ink);font-size:16px;font-weight:600;border-bottom:3px solid var(--line)}.leiste button:disabled{opacity:1;color:var(--muted);font-weight:400;cursor:default}.leiste button:hover{background:none}
+.leiste b{flex:none;width:23px;height:23px;border-radius:50%;background:var(--forest);color:#fff;font-size:13px;line-height:23px;text-align:center}.leiste :disabled b{background:none;box-shadow:inset 0 0 0 1.5px #626f64;color:var(--muted)}.leiste [aria-current]{border-color:var(--rust);font-weight:700}.leiste [aria-current] b{background:var(--rust)}
+.platz{padding-top:16px;max-width:680px}.platz.s2{max-width:none}.platz>*{animation:komm .3s ease both}.platz h2{font-size:clamp(23px,2.6vw,30px);line-height:1.15;letter-spacing:-.02em;margin-bottom:12px;outline:0}.platz h3{font-size:20px;line-height:1.25;letter-spacing:-.01em;margin-bottom:10px}
+.frag{font-size:17px;font-weight:700;margin:20px 0 8px}.haupt{margin-top:16px;background:var(--rust)}.haupt:hover{background:var(--rust-text)}.leise{background:none;color:var(--forest);text-decoration:underline;text-underline-offset:4px;min-height:48px;padding:12px;margin-top:4px;font-size:17px}.leise:hover{background:none;color:var(--ink)}
 .wahlen{display:flex;flex-wrap:wrap;gap:8px}.wahlen button{width:auto;min-height:46px;padding:10px 15px;font-size:16px;font-weight:600;background:#fff;color:var(--ink);border:1px solid #626f64}
-.wahlen button[aria-pressed=true]{background:var(--forest);color:#fff;border-color:var(--forest)}#proben button{border:2px solid var(--rust);color:var(--rust-text)}#proben button[aria-pressed=true]{background:var(--rust-text);border-color:var(--rust-text);color:#fff}
-.tisch{display:grid;grid-template-columns:minmax(0,1fr);gap:26px}.tisch>div>*{min-width:0}.frag:first-child{margin-top:0}.papier{position:relative;background:var(--sand);box-shadow:0 1px 0 #cdbd9f,0 14px 26px -20px rgba(48,45,39,.55)}
-.papier pre,.papier textarea{display:block;width:100%;margin:0;padding:18px;border:0;font:16px/1.7 var(--mono);letter-spacing:0;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal}
-.nachricht .papier{background:var(--sage);border-radius:4px 20px 20px 20px;box-shadow:none}.nachricht .papier pre,.nachricht .papier textarea{font:19px/1.6 var(--sans)}
-.papier pre{min-height:120px;color:transparent}.papier mark{color:transparent;background:#fffaf0;box-shadow:0 2px 0 var(--rust)}
+.wahlen button[aria-pressed=true]{background:var(--forest);color:#fff;border-color:var(--forest)}#proben button{border:2px solid var(--rust);color:var(--rust-text);text-align:left}#proben button[aria-pressed=true]{background:var(--rust-text);border-color:var(--rust-text);color:#fff}
+.papier{position:relative;background:var(--sage);border-radius:4px 20px 20px 20px}.papier pre,.papier textarea{display:block;width:100%;margin:0;padding:16px 18px;border:0;font:18px/1.55 var(--sans);letter-spacing:0;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal}
+.papier.vordruck{background:var(--sand);border-radius:0}.vordruck pre,.vordruck textarea{font:16px/1.7 var(--mono)}.papier pre{color:transparent}.papier mark{color:transparent;background:linear-gradient(#fffaf0,#fffaf0) no-repeat 0 0/100% 100%;box-shadow:0 2px 0 var(--rust);animation:lies .25s ease both;animation-delay:calc(var(--i)*.11s)}
 .papier textarea{position:absolute;inset:0;height:100%;background:none;color:var(--ink);resize:none;overflow:hidden;border-radius:0;-webkit-appearance:none;appearance:none}
-.live dl{grid-template-columns:minmax(104px,auto) 1fr;border:1px solid var(--line);border-bottom:0;background:#fff}.live dd{overflow-wrap:anywhere}.live dt,.live dd{padding:8px 14px}
-.hinw{list-style:none}.hinw li{padding:13px 16px;border-left:4px solid var(--rust);background:#faefe8;color:var(--rust-text);font-weight:600;font-size:19px;line-height:1.35}.hinw li+li{margin-top:6px}
-.hinw li.gut{border-color:var(--forest);background:var(--sage);color:var(--forest)}
-.antw{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:20px 4px 20px 20px;padding:18px}.live .notiz{margin-top:0}
-@media(max-width:819px){.tisch>div{display:contents}#auf{order:1}#wenn{order:2}#antw{order:3}#mehr{order:4}.notiz{order:5}}
-.fund{background:#fff;border:1px solid var(--line);padding:16px;margin-bottom:10px}.fund.erst{border:2px solid var(--forest)}.fk{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.fk b{font-size:19px;line-height:1.25}.fk span{color:var(--muted);font-size:16px;white-space:nowrap}
-.loes{font-weight:600;margin-top:8px;padding:8px 12px;background:var(--sand)}.gl{color:var(--forest);font-weight:600;margin-top:8px}.fund table{width:100%;border-collapse:collapse;margin-top:10px;font-size:17px}.fund th{text-align:left;font-size:15px;color:var(--muted);font-weight:600}.fund th,.fund td{padding:5px 8px 5px 0;border-bottom:1px solid #e4e0d2;vertical-align:top}.fund td:last-child{font-weight:700;color:var(--rust-text)}.fund details{margin-top:6px;border:0;padding:0}.fund details p{white-space:pre-wrap;font:15px/1.6 var(--mono);background:var(--sand);padding:12px}
-@media(max-width:359px){.fund{padding:12px}.fund table{font-size:15px}.fund th{font-size:14px}}
-.handy{border:2px solid var(--ink);border-radius:22px;background:#fff;padding:6px 16px 18px}.foto svg,.foto img,.karte2 svg{display:block;width:100%;height:auto}.foto img{aspect-ratio:8/5;object-fit:cover}.handy .foto{margin-bottom:10px}
-.karte2{position:relative;display:block;width:100%;padding:0;background:none;border:0;min-height:0}button.karte2:hover{background:none}.pin{position:absolute;width:26px;height:26px;margin:-30px 0 0 -13px;background:var(--rust);border:3px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 2px 6px rgba(0,0,0,.4);transition:left .15s,top .15s}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;align-items:start}.breit{display:block;margin-top:18px;font-weight:600}.breit input{width:100%;height:44px;accent-color:var(--rust)}.dat{position:relative;display:inline-block;min-height:46px;padding:10px 15px;font-size:16px;font-weight:600;border:1px dashed #626f64;cursor:pointer}.dat input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.dat:focus-within{outline:3px solid var(--rust);outline-offset:3px}
-.da{animation:komm .35s ease both}#dispo .wahlen button{flex:1;border:2px solid var(--forest)}#fahrer{margin-top:26px}@media(max-width:819px){#kunde{order:0}#dispo{order:1}.tisch>#kunde,.tisch>#dispo{display:block}}@media(min-width:820px){.tisch>#kunde,.tisch>#dispo{display:block}}
-@keyframes lies{from{background-size:0 100%}to{background-size:100% 100%}}@keyframes komm{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.neu .papier mark{background:linear-gradient(#fffaf0,#fffaf0) no-repeat 0 0/100% 100%;animation:lies .3s ease both;animation-delay:calc(var(--i)*.11s)}
-.neu #aus>*{animation:komm .4s ease both;animation-delay:.75s}.neu #aus>#antw{animation-delay:1.15s}.neu #aus>.notiz{animation-delay:1.45s}.kurz .hinw,.kurz .antw{animation:komm .35s ease both}
-@media(min-width:820px){.tisch>div{display:grid;gap:26px}.w.live{padding-top:40px;padding-bottom:56px}.tisch{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}.papier pre,.papier textarea{padding:26px}}
-@media(min-width:820px){.w.demo{grid-template-columns:1fr 150px 1fr;align-items:start;padding-top:52px;padding-bottom:56px}.blatt{padding:28px;font-size:17px}
- .faden,.demo:not(.an) .faden{height:auto;margin:100px 0 0;align-self:start;min-height:2px}.faden i,.an .faden i{height:2px;width:100%;transform:scaleX(0);transform-origin:left;transition:transform .45s ease}.an .faden i{transform:none}
- .faden button{position:static;width:calc(100% - 24px);margin-left:12px;padding:16px 10px}.zwei{grid-template-columns:1fr 1fr;gap:64px;align-items:start}.karte{padding:32px}}
+dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid var(--line)}dt,dd{padding:9px 0;border-bottom:1px solid #dcdacd}dt{color:var(--muted);padding-right:14px}dd{font-weight:600}
+.erkannt{font-size:16px;line-height:1.9;margin-bottom:10px}.erkannt span{color:var(--muted)}.erkannt i{font-style:normal;background:#fff;border:1px solid var(--line);padding:2px 8px}.erkannt i.frisch{background:var(--rust-text);border-color:var(--rust-text);color:#fff}
+.hinw{list-style:none}.hinw li{padding:12px 15px;border-left:4px solid var(--rust);background:#faefe8;color:var(--rust-text);font-weight:600;line-height:1.35}.hinw li+li{margin-top:6px}.hinw li.gut{border-color:var(--forest);background:var(--sage);color:var(--forest)}.hinw s{font-weight:400}
+.hinw b{display:inline-block;background:var(--rust-text);color:#fff;font-size:14px;line-height:1.3;padding:2px 8px;margin-right:8px}.hinw .gut b{background:var(--forest)}.frisch{animation:komm .35s ease both}
+.antw{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:20px 4px 20px 20px;padding:18px}.schluss{border-top:2px solid var(--rust);margin-top:28px;padding-top:18px}.schluss button:not(.leise){margin-top:14px;background:var(--rust)}
+.tisch{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}.fund{background:#fff;border:1px solid var(--line);padding:14px 16px;margin:0 0 10px}.fund.erst{border:2px solid var(--forest)}.fk{display:flex;justify-content:space-between;gap:12px;align-items:baseline}summary.fk{padding:4px 0;min-height:36px}.fk b{line-height:1.25}.fk span{color:var(--muted);font-size:16px;white-space:nowrap;font-weight:400}
+.loes{font-weight:600;margin-top:8px;padding:8px 12px;background:var(--sand)}.gl{color:var(--forest);font-weight:600;margin-top:8px}.fund table{width:100%;border-collapse:collapse;margin-top:8px;font-size:16px}.fund th{text-align:left;font-size:15px;color:var(--muted);font-weight:600}.fund th,.fund td{padding:4px 8px 4px 0;border-bottom:1px solid #e4e0d2;vertical-align:top}.fund td:last-child{font-weight:700;color:var(--rust-text)}
+.orig{margin-top:4px;border:0;padding:0}.orig p{white-space:pre-wrap;font:15px/1.6 var(--mono);background:var(--sand);padding:12px}
+.handy{border:2px solid var(--ink);border-radius:22px;background:#fff;padding:16px 16px 14px;max-width:440px}.handy .eb::before{display:none}.foto svg,.foto img,.karte2 svg{display:block;width:100%;height:auto}.foto img{aspect-ratio:8/5;object-fit:cover}.handy .foto{margin-bottom:10px}.handy>.foto svg,.handy>.foto img{height:150px;aspect-ratio:auto}
+.karte2{position:relative;display:block;width:100%;padding:0;background:none;border:0;min-height:0}button.karte2:hover{background:none}.pin{position:absolute;width:26px;height:26px;margin:-30px 0 0 -13px;background:var(--rust);border:3px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 2px 6px rgba(0,0,0,.4)}.sagt{font-weight:600;margin-top:10px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0;align-items:start;max-width:560px}.zweier{display:grid;gap:8px;max-width:560px}.zweier button{margin-top:0}.platz .zweit{margin-top:0;background:#fff!important}
+.breit{display:block;margin-top:18px;font-weight:600}.breit input{display:block;width:100%;height:44px;accent-color:var(--rust)}.dat{position:relative;display:inline-block;min-height:46px;padding:10px 15px;font-size:16px;font-weight:600;border:1px dashed #626f64;cursor:pointer}.dat input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.dat:focus-within{outline:3px solid var(--rust);outline-offset:3px}
+@media(max-width:359px){.fund{padding:12px}.fund table{font-size:15px}.leiste button{font-size:14px;gap:5px}}
+@keyframes lies{from{background-size:0 100%}to{background-size:100% 100%}}@keyframes komm{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(min-width:820px){.w.live{padding-bottom:56px}.leiste{max-width:calc(680px + 2*var(--g))}.s2 .tisch{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}.s2 .haupt{max-width:460px}.schluss button{width:auto}.zweier{grid-template-columns:1fr 1fr}}
+@media(min-width:820px){.zwei{grid-template-columns:1fr 1fr;gap:64px;align-items:start}.karte{padding:32px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -93,34 +77,9 @@ a{color:var(--forest)}footer.w{padding-top:22px;padding-bottom:34px;font-size:15
 <header class="w"><div class="marke"><b>Florian Kratzer</b><span>Individuelle Softwareentwicklung</span></div><img src="../bilder/florian.jpg" alt="Florian Kratzer" width="46" height="46"></header>
 <main>
   <section class="w kopf"><p class="eb">Zu meinem Brief</p><h1 id="titel"></h1><p class="lead" id="lead">Probieren Sie es aus. Ein Tippen genügt.</p></section>
-  <section class="buehne"><div class="w demo" id="demo">
-    <div><h2>Kommt bei Ihnen an</h2><div class="blatt" id="roh"></div></div>
-    <div class="faden"><i></i><button id="los" type="button" aria-controls="fertig">Vorbereiten</button></div>
-    <div><h2>Liegt für Ihr Team bereit</h2>
-      <div class="ziel" id="fertig" tabindex="-1" aria-live="polite"><dl id="felder"></dl><p class="offen"><span><b>Bitte prüfen:</b> <span id="offen"></span></span></p></div>
-      <p class="klein">Beispiel mit erfundenen Daten. Es zeigt die Idee, kein fertiges Produkt.</p></div>
-  </div><div class="w live" id="live" hidden>
-    <div class="tisch">
-      <div>
-        <div id="nach"><h2 id="ein"><b>1</b><span id="wer">Das schickt Ihr Kunde</span></h2>
-        <div class="papier"><pre id="spur" aria-hidden="true"></pre><textarea id="text" aria-labelledby="ein" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="3000"></textarea></div></div>
-        <div id="wenn" hidden><p class="frag">Und wenn …</p><div class="wahlen" id="proben" role="group" aria-label="Nachricht ändern"></div></div>
-        <div id="mehr"><p class="frag">Andere Beispiele</p><div class="wahlen" id="wahlen" role="group" aria-label="Beispiel wählen"></div></div>
-      </div>
-      <div id="aus">
-        <div id="auf"><h2><b>2</b><span>Das fällt der Software auf</span></h2><ul class="hinw" id="hinw" aria-live="polite"></ul></div>
-        <div id="antw"><h2><b>3</b><span>Ihre Antwort liegt bereit</span></h2><p class="antw" id="antwtext"></p><p class="klein">Sie lesen drüber und schicken sie ab. Nichts geht von allein raus.</p></div>
-        <details class="notiz" open><summary>Für Ihre Unterlagen notiert</summary><dl id="live-felder"></dl></details>
-      </div>
-    </div>
-    <p class="klein">Sie können die Nachricht auch selbst umschreiben. Alles bleibt in Ihrem Browser. Die Daten sind erfunden und die Regeln einfach. Wie zuverlässig das in Ihrem Alltag wäre, zeigt die Demo noch nicht.</p>
-  </div></section>
-  <section class="w weg" id="weg"><h2>So geht es weiter</h2><ol>
-    <li><b>Ihr eigenes Beispiel</b><i>einmalig kostenlos</i><p>Ich spiele ein Beispiel aus Ihrer Firma von Hand durch. Nach zwei Werktagen sehen Sie auf einer Seite, wie das Ergebnis für Sie aussähe. Eine fertige Software ist das noch nicht.</p></li>
-    <li><b>Potenzialanalyse</b><i>950 € netto</i><p>An mehreren echten Fällen prüfe ich, ob die Idee in Ihrem Alltag trägt, was sie bringt und was als Nächstes sinnvoll ist. Das Ergebnis gehört Ihnen, auch wenn Sie danach nicht weitermachen.</p></li>
-    <li><b>Umsetzung, wenn Sie wollen</b><i>ab 2.600 € netto</i><p>Erst dann baue ich die Software. Für jeden Abschnitt vereinbaren wir vorher Umfang und Festpreis.</p></li></ol></section>
+  <section class="buehne"><div class="w live" id="live"><p class="klein" style="padding-top:16px">Das Beispiel lädt …</p><noscript><p>Für das Beispiel braucht die Seite JavaScript. Sie können mir auch direkt schreiben.</p></noscript></div></section>
   <section id="termin"><div class="w zwei">
-    <div><p class="eb">Kostenlos, ohne Termin</p><h2>Jetzt mit einem Beispiel aus Ihrem Betrieb.</h2><p id="anruf">Schicken Sie mir eine Bestellung oder Anfrage. Bitte Namen und Preise vorher schwärzen. Nach zwei Werktagen sehen Sie, was die Software daraus macht.</p></div>
+    <div><p class="eb">Kostenlos, ohne Termin</p><h2>Schicken Sie mir ein eigenes Beispiel.</h2><p id="anruf">Schicken Sie mir eine Bestellung oder Anfrage. Bitte Namen und Preise vorher schwärzen. Nach zwei Werktagen sehen Sie, was die Software daraus macht.</p></div>
     <div class="karte">
       <a class="btn" id="schicken" href="mailto:webmaster@florian-kratzer.com?subject=Mein%20Beispiel%20zum%20Test">Beispiel schicken</a>
       <p class="klein">Öffnet Ihr E-Mail-Programm. Foto, Scan oder PDF genügt.</p>
@@ -143,77 +102,32 @@ a{color:var(--forest)}footer.w{padding-top:22px;padding-bottom:34px;font-size:15
       </details>
     </div>
   </div></section>
+  <section class="w weg" id="weg"><h2>Und danach? Nur, wenn Sie wollen.</h2><ol>
+    <li><b>Ein eigenes Beispiel</b><i>einmalig kostenlos</i><p>Ich spiele ein Beispiel aus Ihrer Firma von Hand durch. Nach zwei Werktagen sehen Sie auf einer Seite, wie das Ergebnis für Sie aussähe. Eine fertige Software ist das noch nicht.</p></li>
+    <li><b>Potenzialanalyse</b><i>950 € netto</i><p>An mehreren echten Fällen prüfe ich, ob die Idee in Ihrem Alltag trägt, was sie bringt und was als Nächstes sinnvoll ist. Das Ergebnis gehört Ihnen, auch wenn Sie danach nicht weitermachen.</p></li>
+    <li><b>Umsetzung, wenn Sie wollen</b><i>ab 2.600 € netto</i><p>Erst dann baue ich die Software. Für jeden Abschnitt vereinbaren wir vorher Umfang und Festpreis.</p></li></ol></section>
 </main>
 <footer class="w"><a href="../">Mehr über meine Arbeit</a> · <a href="mailto:webmaster@florian-kratzer.com?subject=Ihr%20Brief">E-Mail schreiben</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></footer>
-<script src="demo.js"></script><script src="arten.js"></script>
+<script src="demo.js"></script><script src="ablauf.js"></script>
 <script>
 (function () {
-  var F = {
-    bestellung: ['Einmal bestellt. Einmal eingegeben.', 'Guten Morgen,\nwir brauchen wieder *20* von den *Winkeln 40er verzinkt* und *2 Kartons* *Schrauben M8*.\nLieferung bitte *KW 5*.\nGruß, *Beispiel Metallbau*',
-      [['Kunde', 'Beispiel Metallbau'], ['Pos. 1', 'Winkel 40, verzinkt · 20 Stück'], ['Pos. 2', 'Schrauben M8 · 2 Kartons'], ['Lieferung', 'KW 5']], 'Schrauben M8: Die Länge fehlt. Rückfrage ist schon formuliert.'],
-    anfrage: ['Von der Anfrage zum Angebot.', 'Guten Tag,\nkönnen Sie uns *50 Platten 600×400* anbieten, *6 mm* stark, mit *zwei Bohrungen*?\nWir bräuchten sie *Ende März*.\n*Beispiel Leichtbau*',
-      [['Kunde', 'Beispiel Leichtbau'], ['Teil', 'Platte 600 × 400 × 6 mm'], ['Menge', '50 Stück'], ['Bearbeitung', '2 Bohrungen'], ['Termin', 'Ende März']], 'Material und Bohrdurchmesser fehlen. Rückfrage ist schon formuliert.'],
-    formular: ['Ihr Formular, einmal ausgefüllt.', 'BESTELLSCHEIN\nFirma: *Beispiel Bau*\nArtikel: *1047*  Menge: *12*\nArtikel: *2210*  Menge: ____\nAbholung: *Freitag*',
-      [['Kunde', 'Beispiel Bau'], ['Pos. 1', 'Artikel 1047 · 12 Stück'], ['Pos. 2', 'Artikel 2210'], ['Abholung', 'Freitag']], 'Pos. 2: Die Menge fehlt. Rückfrage ist schon formuliert.']
-  };
-  var $ = function (id) { return document.getElementById(id); }, key = 'bestellung', eigen = false;
-  function zeig() {
-    key = F[location.hash.slice(1)] ? location.hash.slice(1) : 'bestellung';
-    var x = eigen ? F.eigen : F[key]; $('titel').textContent = x[0]; $('roh').textContent = ''; x[1].split('*').forEach(function (t, i) { var e = document.createElement(i % 2 ? 'mark' : 'span'); e.textContent = t; $('roh').appendChild(e); }); $('offen').textContent = x[3];
-    $('felder').textContent = ''; $('demo').classList.remove('an');
-    x[2].forEach(function (z) { ['dt', 'dd'].forEach(function (t, i) { var e = document.createElement(t); e.textContent = z[i]; $('felder').appendChild(e); }); });
-  }
+  var $ = function (id) { return document.getElementById(id); }, thema = ['bestellung', 'anfrage', 'formular'].indexOf(location.hash.slice(1));
   // Briefnummer aus dem Code, im Brief und in der Datenschutzerklärung genannt. Nichts wird im Browser gespeichert.
   var nr = (/^[a-z0-9]{6}$/.exec(new URLSearchParams(location.search).get('b') || '') || [''])[0];
-  function zaehl(n) { try { if (window.umami) nr ? umami.track(function (p) { return Object.assign({}, p, { url: '/brief/' + nr + '/' + n }); }) : umami.track('brief-' + n, { beispiel: key }); } catch (e) {} }
-  // Eigenes Beispiel zum Brief. Kommt es nicht, bleibt das allgemeine stehen.
-  function live(k) {
-    var gezaehlt = false, L = $('live'), el = function (t, x, c) { var e = document.createElement(t); e.textContent = x; if (c) e.className = c; return e; };
-    if (k.art) { $('titel').textContent = k.titel; $('lead').textContent = k.worum; $('demo').style.display = 'none'; document.body.classList.add('mit'); L.hidden = false; if (k.anruf) { $('anruf').textContent = k.anruf; } return Arten[k.art](k, L, zaehl); }
-    function spiel(c) { L.classList.remove('neu', 'kurz'); void L.offsetWidth; L.classList.add(c); }
-    function rechne() {
-      var t = $('text').value, e = Demo.lies(k, t), pos = 0, n = 0, spur = $('spur');
-      spur.textContent = '';
-      e.stellen.sort(function (a, b) { return a[0] - b[0]; }).forEach(function (s) { if (s[0] < pos) return; var m = el('mark', t.slice(s[0], s[1])); m.style.setProperty('--i', n++); spur.append(t.slice(pos, s[0]), m); pos = s[1]; });
-      spur.append(t.slice(pos) + '\n');
-      $('live-felder').textContent = ''; e.felder.forEach(function (f) { $('live-felder').append(el('dt', f.name), el('dd', f.wert)); });
-      var h = $('hinw'), leer = !e.felder.length, neu = leer ? ['Hier erkenne ich noch nichts. Tippen Sie auf ein Beispiel.'] : e.hinweise.length ? e.hinweise : [k.fertig || 'Alles da. Ihr Team kann übernehmen.'], anders = h.dataset.x !== neu.join('|');
-      if (anders) { h.dataset.x = neu.join('|'); h.textContent = ''; neu.forEach(function (x) { h.appendChild(el('li', x, leer || e.hinweise.length ? '' : 'gut')); }); }
-      $('antwtext').textContent = Demo.brief(e.fragen, k, e.felder); $('antw').hidden = leer || !e.fragen.length;
-      return anders;
-    }
-    function druck(id, i) { [].forEach.call($(id).children, function (b, j) { b.setAttribute('aria-pressed', i === j); }); }
-    function waehle(i) {
-      var b = k.beispiele[i], P = $('proben'); $('text').value = b.text; druck('wahlen', i); P.textContent = '';
-      (b.proben || []).forEach(function (p, j) { var x = el('button', p.name); x.type = 'button'; x.setAttribute('aria-pressed', false); x.onclick = function () {
-        var an = x.getAttribute('aria-pressed') !== 'true'; $('text').value = an ? b.text.replace(p.suche, function () { return p.ersatz; }) : b.text; druck('proben', an ? j : -1); rechne(); spiel('kurz'); einmal(); }; P.appendChild(x); });
-      $('wenn').hidden = !P.children.length; rechne(); spiel('neu');
-    }
-    function einmal() { if (!gezaehlt) { gezaehlt = true; zaehl('beispiel'); } }
-    k.beispiele.forEach(function (b, i) { var x = el('button', b.name); x.type = 'button'; x.onclick = function () { waehle(i); einmal(); $('ein').scrollIntoView({ block: 'nearest' }); }; $('wahlen').appendChild(x); });
-    $('text').oninput = function () { druck('proben', -1); if (rechne()) spiel('kurz'); einmal(); };
-    if (k.wer) $('wer').textContent = k.wer; if (k.nachricht) L.classList.add('nachricht');
-    $('titel').textContent = k.titel; $('lead').textContent = k.worum || 'Die Software liest, was Ihr Kunde schickt, merkt, was fehlt, und schreibt die Rückfrage. Ihr Team prüft und schickt ab.';
-    $('demo').style.display = 'none'; document.body.classList.add('mit'); L.hidden = false; waehle(0);
-  }
-  if (nr) fetch(/^(muster|drucke|sonden|mulden|gummis)$/.test(nr) ? '/brief/' + nr + '.json' : 'https://stats.scanventure.de/beispiele/' + nr + '.json', { credentials: 'omit' })
-    .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-    .then(function (d) {
-      if ($('demo').classList.contains('an')) return;
-      if (d.demo) return live(d.demo);
-      F.eigen = [d.titel, d.eingang.map(function (z) { return z[0] ? z[0] + ': *' + z[1] + '*' : z[1]; }).join('\n'), d.felder, d.pruefen];
-      eigen = true; zeig();
-    }).catch(function () {});
+  function zaehl(n) { try { if (window.umami) nr ? umami.track(function (p) { return Object.assign({}, p, { url: '/brief/' + nr + '/' + n }); }) : umami.track('brief-' + n); } catch (e) {} }
+  function hol(u) { return fetch(u, { credentials: 'omit' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { if (!d.demo) throw 0; return d.demo; }); }
+  function los(k, i) { $('titel').textContent = k.titel; $('lead').textContent = k.worum || 'Ein Kunde schreibt. Das Programm zeigt, was fehlt, und entwirft die Rückfrage.'; if (k.anruf) $('anruf').textContent = k.anruf; Ablauf.start(k, $('live'), zaehl, i); }
+  var eigen = !nr ? Promise.reject() : hol(/^(muster|drucke|sonden|mulden|gummis|loehne)$/.test(nr) ? '/brief/' + nr + '.json' : 'https://stats.scanventure.de/beispiele/' + nr + '.json');
+  // Kommt das eigene Beispiel nicht, erscheint das allgemeine.
+  eigen.then(function (k) { los(k, 0); }).catch(function () { return hol('/brief/allgemein.json').then(function (k) { los(k, Math.max(0, thema)); }); }).catch(function () { $('live').textContent = 'Das Beispiel lädt gerade nicht. Bitte laden Sie die Seite neu.'; });
   if (nr) addEventListener('load', function () { zaehl('offen'); });
-  zeig(); addEventListener('hashchange', zeig);
-  $('los').onclick = function () { $('demo').classList.add('an'); $('fertig').focus({ preventScroll: true }); zaehl('beispiel'); };
-  if (nr) $('schicken').href += '%20(' + nr + ')';
+  $('schicken').href = 'mailto:webmaster@florian-kratzer.com?subject=' + encodeURIComponent('Mein Beispiel zum Test' + (nr ? ' (' + nr + ')' : '')) + '&body=' + encodeURIComponent('Guten Tag,\n\nanbei ein Beispiel von uns. (Bitte Foto, Scan oder PDF anhängen und Namen vorher schwärzen.)\n\nViele Grüße\n');
   if (window.IntersectionObserver) new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { o.disconnect(); zaehl('preis'); } }, { threshold: .5 }).observe($('weg'));
   $('schicken').addEventListener('click', function () { zaehl('schicken'); });
   $('buchen').addEventListener('click', function () { zaehl('kalender'); });
   $('f').onsubmit = function (e) {
     e.preventDefault(); var b = $('f').querySelector('button'), d = new FormData($('f'));
-    d.append('_subject', 'Bitte melden, über Brief (' + key + (nr ? ', ' + nr : '') + ')'); b.disabled = true; $('fehler').hidden = true;
+    d.append('_subject', 'Bitte melden, über Brief' + (nr ? ' (' + nr + ')' : '')); b.disabled = true; $('fehler').hidden = true;
     fetch('https://formspree.io/f/xqeraqej', { method: 'POST', body: d, headers: { Accept: 'application/json' } })
       .then(function (r) { if (!r.ok) throw 0; $('f').hidden = true; $('danke').hidden = false; $('danke').focus(); zaehl('formular'); })
       .catch(function () { b.disabled = false; $('fehler').hidden = false; });
