@@ -212,35 +212,39 @@
   var EINHEIT = { mm: ['l', 1], cm: ['l', 10], m: ['l', 1000], g: ['g', 1], kg: ['g', 1000], t: ['g', 1e6] };
   function woche(j, m, t) { var d = new Date(Date.UTC(j, m - 1, t)), n; d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7)); n = d.getUTCFullYear(); return [n, Math.ceil(((d - Date.UTC(n, 0, 1)) / 864e5 + 1) / 7)]; }
   function deute(s) {
-    s = String(s).trim().toLowerCase().replace(/\s+/g, ' '); var m;
+    s = String(s).trim().toLowerCase().replace(/\s+/g, ' ').replace(/ ?g ?\/ ?(m²|m2|qm)/g, ' g').replace(/^din (?=[a-z]\d)/, ''); var m;
     if ((m = /^(\d{1,2})\.(\d{1,2})\.(\d{4}|\d{2})$/.exec(s))) { var j = m[3].length === 2 ? 2000 + +m[3] : +m[3]; return { art: 'zeit', tag: j * 1e4 + m[2] * 100 + +m[1], kw: woche(j, +m[2], +m[1]) }; }
     if ((m = /^kw ?(\d{1,2})(?:[ /]+(\d{4}|\d{2}))?$/.exec(s))) return { art: 'zeit', kw: [m[2] ? (m[2].length === 2 ? 2000 + +m[2] : +m[2]) : 0, +m[1]] };
     if ((m = /^(-?\d{1,3}(?:\.\d{3})+(?:,\d+)?|-?\d+(?:,\d+)?) ?([a-zäöü€%]*)\.?$/.exec(s))) {
       var z = parseFloat(m[1].replace(/\./g, '').replace(',', '.')), e = EINHEIT[m[2]], w = { stk: 'stück', st: 'stück', eur: '€', euro: '€' }[m[2]] || m[2];
       return e ? { art: e[0], zahl: Math.round(z * e[1] * 1e6) / 1e6 } : { art: 'zahl', zahl: z, wort: w };
     }
+    if ((m = /^((?:\d{1,3}(?:\.\d{3})+|\d+)(?:,\d+)?(?: ?(?:mm|cm|m)? ?[x×*] ?(?:\d{1,3}(?:\.\d{3})+|\d+)(?:,\d+)?)+) ?(mm|cm|m)?$/.exec(s))) return { art: 'mass', roh: !m[2], mass: m[1].match(/(?:\d{1,3}(?:\.\d{3})+|\d+)(?:,\d+)?/g).map(function (x) { return Math.round(parseFloat(x.replace(/\./g, '').replace(',', '.')) * (m[2] ? EINHEIT[m[2]][1] : 1) * 1e6) / 1e6; }).join('x') };
     return { art: 'text', text: s.replace(/[\s.\-/]+/g, '') };
   }
   /* 'gleich', 'passt' (andere Schreibweise), 'anders' oder 'fehlt' */
-  function stimmt(a, b) {
+  function stimmt(a, b, gleiche) {
     if (!String(b).trim()) return 'fehlt';
+    var wort = function (s) { return String(s).trim().toLowerCase(); };
+    if (wort(a) !== wort(b) && einerlei({ gleiche: gleiche }, wort(a), wort(b))) return 'passt';
     var x = deute(a), y = deute(b), ok;
     if (x.art !== y.art) ok = false;
     else if (x.art === 'zeit') ok = x.tag && y.tag ? x.tag === y.tag : x.kw[1] === y.kw[1] && (!x.kw[0] || !y.kw[0] || x.kw[0] === y.kw[0]);
     else if (x.art === 'text') ok = x.text === y.text;
+    else if (x.art === 'mass') ok = x.mass === y.mass || (x.roh || y.roh) && x.mass.split('x').length === y.mass.split('x').length && [10, .1].some(function (f) { return x.mass.split('x').every(function (z, i) { return Math.abs(z * f - y.mass.split('x')[i]) < 1e-6; }); });
     else ok = x.zahl === y.zahl && (x.art !== 'zahl' || !x.wort || !y.wort || x.wort === y.wort);
     return !ok ? 'anders' : String(a).trim().toLowerCase() === String(b).trim().toLowerCase() ? 'gleich' : 'passt';
   }
-  function nebeneinander(links, rechts) {
+  function nebeneinander(links, rechts, gleiche) {
     var r = {}; rechts.forEach(function (z) { r[z[0]] = z[1]; });
-    return links.map(function (z) { var b = r[z[0]] === undefined ? '' : r[z[0]]; return { name: z[0], links: z[1], rechts: b, ist: stimmt(z[1], b) }; });
+    return links.map(function (z) { var b = r[z[0]] === undefined ? '' : r[z[0]]; return { name: z[0], links: z[1], rechts: b, ist: stimmt(z[1], b, gleiche) }; });
   }
   function abgleich(k, L, zaehl) {
     var A = k.abgleich, nr = 0, rechts, probe = [], eigen = false;
     function waehle(i) { nr = i; probe = []; eigen = false; rechts = A.faelle[i].rechts.map(function (z) { return z.slice(); }); }
     function mit(f) { return f.rechts.map(function (z) { var w = z[1]; (f.proben || []).forEach(function (p, j) { if (probe[j] && p.feld === z[0]) w = p.wert; }); return [z[0], w]; }); }
     function satz(t, z) { return t.replace(/\{(name|links|rechts)\}/g, function (_, n) { return z[n]; }); }
-    function rechne(R) { return nebeneinander(A.faelle[nr].links, R); }
+    function rechne(R) { return nebeneinander(A.faelle[nr].links, R, k.gleiche); }
     function offen(Z) { return Z.filter(function (z) { return z.ist === 'anders' || z.ist === 'fehlt'; }); }
     waehle(0);
     function eins(P, r) {
