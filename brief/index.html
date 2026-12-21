@@ -157,7 +157,7 @@ a{color:var(--forest)}footer.w{padding-top:22px;padding-bottom:34px;font-size:15
     $('text').oninput = function () { rechne(); einmal(); };
     waehle(0); $('titel').textContent = k.titel; $('lead').textContent = k.einstieg || 'Tippen Sie auf ein Beispiel oder ändern Sie den Text.'; $('demo').style.display = 'none'; document.body.classList.add('mit'); $('live').hidden = false;
   }
-  if (nr) fetch('https://stats.scanventure.de/beispiele/' + nr + '.json', { credentials: 'omit' })
+  if (nr) fetch(nr === 'muster' ? '/brief/muster.json' : 'https://stats.scanventure.de/beispiele/' + nr + '.json', { credentials: 'omit' })
     .then(function (r) { if (!r.ok) throw 0; return r.json(); })
     .then(function (d) {
       if ($('demo').classList.contains('an')) return;
