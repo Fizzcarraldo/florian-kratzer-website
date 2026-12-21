@@ -1,0 +1,213 @@
+{
+ "demo": {
+  "titel": "Von der Nachricht zur Beratung",
+  "einstieg": "Tippen Sie auf ein Beispiel oder ändern Sie den Text.",
+  "beispiele": [
+   {
+    "name": "Hochzeit",
+    "text": "Hallo, ich heirate am 14. Mai und hätte\ngern langes Haar. Meine Haare sind jetzt\nschulterlang, fein und dunkelbraun.\nWas kostet eine Haarverlängerung?\nLiebe Grüße, Lena"
+   },
+   {
+    "name": "Schnitt am Samstag",
+    "text": "Hi, habt ihr am Samstag um 15 Uhr was frei?\nWaschen, Schneiden, Föhnen,\nmeine Haare sind lang.\nDanke! Mia"
+   },
+   {
+    "name": "Mehr Volumen",
+    "text": "Guten Tag, ich habe sehr feine Haare\nund wünsche mir mehr Volumen.\nIch trage schon Extensions, die sind\nvon einem anderen Salon.\nFarbe: blond. Viele Grüße, Julia"
+   }
+  ],
+  "felder": [
+   {
+    "name": "Wunsch",
+    "muster": "(Haarverlängerung|Haarverdichtung|Verlängerung|Verdichtung|mehr Volumen|Schneiden,? (?:und )?Föhnen|Schneiden|Brautfrisur|Hochstecken|Strähnen|Farbe färben|Dauerwelle)",
+    "frage": "Was wünschen Sie sich genau?"
+   },
+   {
+    "name": "Name",
+    "muster": "(?:Grüße,?|Gruß,?|Danke!?|LG,?)[ \\t]+([A-ZÄÖÜ][a-zäöüß]+)"
+   },
+   {
+    "name": "Anlass",
+    "muster": "(heirate|Hochzeit|Geburtstag|Abiball|Taufe)"
+   },
+   {
+    "name": "Termin",
+    "muster": "((?:Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag)|\\d{1,2}\\.[ \\t]?(?:\\d{1,2}\\.|Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember))"
+   },
+   {
+    "name": "Uhrzeit",
+    "muster": "(\\d{1,2})(?::(\\d\\d))? Uhr",
+    "form": "$1 Uhr $2"
+   },
+   {
+    "name": "Haare jetzt",
+    "muster": "(schulterlang|kinnlang|kurz|(?:sehr )?lang)(?![a-zäöüß])"
+   },
+   {
+    "name": "Haarstruktur",
+    "muster": "((?:sehr )?(?:fein|dick|lockig|glatt|wellig)(?:e|es)?)(?![a-zäöüß])"
+   },
+   {
+    "name": "Farbe",
+    "muster": "((?:dunkel|hell|mittel)?(?:braun|blond|schwarz|rot)(?:e|es)?)(?![a-zäöüß])"
+   },
+   {
+    "name": "Wunschlänge",
+    "muster": "(bis (?:zur|zum|zu den|über die) (?:Brust|Taille|Rücken|Schultern|Hüfte|Ellbogen)|\\d{2} ?cm)"
+   },
+   {
+    "name": "Schon drin",
+    "muster": "(Extensions)"
+   }
+  ],
+  "regeln": [
+   {
+    "wenn": [
+     [
+      "Wunsch",
+      "enthält",
+      "läng"
+     ],
+     [
+      "Wunschlänge",
+      "fehlt"
+     ]
+    ],
+    "sage": "Wunschlänge fehlt.",
+    "frage": "Bis wohin sollen die Haare reichen, zum Beispiel bis zur Brust oder bis zur Taille?"
+   },
+   {
+    "wenn": [
+     [
+      "Wunsch",
+      "enthält",
+      "läng"
+     ],
+     [
+      "Haarstruktur",
+      "fehlt"
+     ]
+    ],
+    "sage": "Haarstruktur fehlt.",
+    "frage": "Ist Ihr Haar eher fein oder eher dick?"
+   },
+   {
+    "wenn": [
+     [
+      "Anlass",
+      "enthält",
+      "heirate"
+     ]
+    ],
+    "sage": "Brautfrisur gleich mit anbieten? Bei Ihnen ab 79 €.",
+    "frage": "Dürfen wir Ihre Brautfrisur gleich mit einplanen?"
+   },
+   {
+    "wenn": [
+     [
+      "Anlass",
+      "enthält",
+      "Hochzeit"
+     ]
+    ],
+    "sage": "Brautfrisur gleich mit anbieten? Bei Ihnen ab 79 €.",
+    "frage": "Dürfen wir Ihre Brautfrisur gleich mit einplanen?"
+   },
+   {
+    "wenn": [
+     [
+      "Termin",
+      "enthält",
+      "Samstag"
+     ],
+     [
+      "Uhrzeit",
+      ">",
+      13
+     ]
+    ],
+    "sage": "Samstags schließen Sie um 14 Uhr.",
+    "frage": "Samstags sind wir bis 14 Uhr da. Passt es Ihnen auch am Vormittag?"
+   },
+   {
+    "wenn": [
+     [
+      "Termin",
+      "enthält",
+      "Sonntag"
+     ]
+    ],
+    "sage": "Sonntags ist geschlossen.",
+    "frage": "Sonntags haben wir geschlossen. Welcher andere Tag passt Ihnen?"
+   },
+   {
+    "wenn": [
+     [
+      "Wunsch",
+      "enthält",
+      "Föhnen"
+     ],
+     [
+      "Haare jetzt",
+      "enthält",
+      "lang"
+     ]
+    ],
+    "sage": "Lange Haare: 58 € beim Top Stylist, 64 € beim Master Stylist.",
+    "frage": "Möchten Sie zum Top Stylist (58 €) oder zum Master Stylist (64 €)?"
+   },
+   {
+    "wenn": [
+     [
+      "Wunsch",
+      "enthält",
+      "Föhnen"
+     ],
+     [
+      "Haare jetzt",
+      "enthält",
+      "kurz"
+     ]
+    ],
+    "sage": "Kurze Haare: 52 € beim Top Stylist, 56 € beim Master Stylist.",
+    "frage": "Möchten Sie zum Top Stylist (52 €) oder zum Master Stylist (56 €)?"
+   },
+   {
+    "wenn": [
+     [
+      "Wunsch",
+      "enthält",
+      "Föhnen"
+     ],
+     [
+      "Haare jetzt",
+      "fehlt"
+     ]
+    ],
+    "sage": "Haarlänge fehlt, davon hängt der Preis ab.",
+    "frage": "Sind Ihre Haare kurz oder lang?"
+   },
+   {
+    "wenn": [
+     [
+      "Schon drin",
+      "da"
+     ]
+    ],
+    "sage": "Trägt schon Extensions. Vor der Beratung klären, seit wann.",
+    "frage": "Seit wann tragen Sie die Extensions? Ein Foto vom Ansatz hilft uns sehr."
+   },
+   {
+    "wenn": [
+     [
+      "Wunsch",
+      "enthält",
+      "Volumen"
+     ]
+    ],
+    "sage": "Klingt nach Haarverdichtung, Preis nach Beratung.",
+    "frage": "Wann haben Sie Zeit für eine persönliche Beratung?"
+   }
+  ]
+ }
+}
