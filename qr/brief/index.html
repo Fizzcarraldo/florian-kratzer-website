@@ -39,6 +39,8 @@ dl{display:grid;grid-template-columns:minmax(92px,auto) 1fr}dt,dd{padding:11px 1
 .klein{font-size:15px;line-height:1.45;margin-top:12px;color:var(--muted)}
 button,.btn{display:inline-block;text-align:center;text-decoration:none;font:700 18px/1.2 var(--sans);background:var(--forest);color:#fff;border:0;padding:17px 24px;min-height:54px;cursor:pointer;width:100%}
 button:hover,.btn:hover{background:#263a30}button:disabled{opacity:.6;cursor:wait}
+.weg{padding-top:44px;padding-bottom:48px}.weg h2{font-size:clamp(29px,3.6vw,42px)}.weg ol{list-style:none;counter-reset:n;display:grid;gap:26px;margin-top:24px}.weg li{counter-increment:n;border-top:2px solid var(--rust);padding-top:14px}.weg b{display:block;font-size:21px;line-height:1.25}.weg b::before{content:counter(n) ". "}.weg i{display:inline-block;font:500 14px/1.4 var(--mono);color:var(--rust-text);margin:6px 0}.weg p{max-width:44ch}
+@media(min-width:820px){.weg ol{grid-template-columns:repeat(3,1fr);gap:40px}}
 #termin{background:var(--forest);color:var(--inv);padding:clamp(40px,6vw,80px) 0}
 #termin .eb{color:var(--sage)}#termin .eb::before{border-color:#d98a72}
 .zwei{display:grid;gap:30px}.zwei p:not(.eb){margin-top:14px;max-width:38ch;font-size:19px}
@@ -60,7 +62,7 @@ a{color:var(--forest)}footer.w{padding-top:22px;padding-bottom:34px;font-size:15
 .frag{font-size:16px;font-weight:600;color:var(--muted);margin:16px 0 8px}
 .wahlen{display:flex;flex-wrap:wrap;gap:8px}.wahlen button{width:auto;min-height:46px;padding:10px 15px;font-size:16px;font-weight:600;background:#fff;color:var(--ink);border:1px solid #626f64}
 .wahlen button[aria-pressed=true]{background:var(--forest);color:#fff;border-color:var(--forest)}#proben button{border:2px solid var(--rust);color:var(--rust-text)}#proben button[aria-pressed=true]{background:var(--rust-text);border-color:var(--rust-text);color:#fff}
-.tisch{display:grid;gap:26px}.frag:first-child{margin-top:0}.papier{position:relative;background:var(--sand);box-shadow:0 1px 0 #cdbd9f,0 14px 26px -20px rgba(48,45,39,.55)}
+.tisch{display:grid;grid-template-columns:minmax(0,1fr);gap:26px}.tisch>div>*{min-width:0}.frag:first-child{margin-top:0}.papier{position:relative;background:var(--sand);box-shadow:0 1px 0 #cdbd9f,0 14px 26px -20px rgba(48,45,39,.55)}
 .papier pre,.papier textarea{display:block;width:100%;margin:0;padding:18px;border:0;font:16px/1.7 var(--mono);letter-spacing:0;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal}
 .nachricht .papier{background:var(--sage);border-radius:4px 20px 20px 20px;box-shadow:none}.nachricht .papier pre,.nachricht .papier textarea{font:19px/1.6 var(--sans)}
 .papier pre{min-height:120px;color:transparent}.papier mark{color:transparent;background:#fffaf0;box-shadow:0 2px 0 var(--rust)}
@@ -70,10 +72,17 @@ a{color:var(--forest)}footer.w{padding-top:22px;padding-bottom:34px;font-size:15
 .hinw li.gut{border-color:var(--forest);background:var(--sage);color:var(--forest)}
 .antw{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:20px 4px 20px 20px;padding:18px}.live .notiz{margin-top:0}
 @media(max-width:819px){.tisch>div{display:contents}#auf{order:1}#wenn{order:2}#antw{order:3}#mehr{order:4}.notiz{order:5}}
+.fund{background:#fff;border:1px solid var(--line);padding:16px;margin-bottom:10px}.fund.erst{border:2px solid var(--forest)}.fk{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.fk b{font-size:19px;line-height:1.25}.fk span{color:var(--muted);font-size:16px;white-space:nowrap}
+.gl{color:var(--forest);font-weight:600;margin-top:8px}.fund table{width:100%;border-collapse:collapse;margin-top:10px;font-size:17px}.fund th{text-align:left;font-size:15px;color:var(--muted);font-weight:600}.fund th,.fund td{padding:5px 8px 5px 0;border-bottom:1px solid #e4e0d2;vertical-align:top}.fund td:last-child{font-weight:700;color:var(--rust-text)}.fund details{margin-top:6px;border:0;padding:0}.fund details p{white-space:pre-wrap;font:15px/1.6 var(--mono);background:var(--sand);padding:12px}
+@media(max-width:359px){.fund{padding:12px}.fund table{font-size:15px}.fund th{font-size:14px}}
+.handy{border:2px solid var(--ink);border-radius:22px;background:#fff;padding:6px 16px 18px}.foto svg,.foto img,.karte2 svg{display:block;width:100%;height:auto}.foto img{aspect-ratio:8/5;object-fit:cover}.handy .foto{margin-bottom:10px}
+.karte2{position:relative;display:block;width:100%;padding:0;background:none;border:0;min-height:0}button.karte2:hover{background:none}.pin{position:absolute;width:26px;height:26px;margin:-30px 0 0 -13px;background:var(--rust);border:3px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 2px 6px rgba(0,0,0,.4);transition:left .15s,top .15s}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;align-items:start}.breit{display:block;margin-top:18px;font-weight:600}.breit input{width:100%;height:44px;accent-color:var(--rust)}.dat{position:relative;display:inline-block;min-height:46px;padding:10px 15px;font-size:16px;font-weight:600;border:1px dashed #626f64;cursor:pointer}.dat input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.dat:focus-within{outline:3px solid var(--rust);outline-offset:3px}
+.da{animation:komm .35s ease both}#dispo .wahlen button{flex:1;border:2px solid var(--forest)}#fahrer{margin-top:26px}@media(max-width:819px){#kunde{order:0}#dispo{order:1}.tisch>#kunde,.tisch>#dispo{display:block}}@media(min-width:820px){.tisch>#kunde,.tisch>#dispo{display:block}}
 @keyframes lies{from{background-size:0 100%}to{background-size:100% 100%}}@keyframes komm{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .neu .papier mark{background:linear-gradient(#fffaf0,#fffaf0) no-repeat 0 0/100% 100%;animation:lies .3s ease both;animation-delay:calc(var(--i)*.11s)}
 .neu #aus>*{animation:komm .4s ease both;animation-delay:.75s}.neu #aus>#antw{animation-delay:1.15s}.neu #aus>.notiz{animation-delay:1.45s}.kurz .hinw,.kurz .antw{animation:komm .35s ease both}
-@media(min-width:820px){.tisch>div{display:grid;gap:26px}.w.live{padding-top:40px;padding-bottom:56px}.tisch{grid-template-columns:1fr 1fr;gap:56px;align-items:start}.papier pre,.papier textarea{padding:26px}}
+@media(min-width:820px){.tisch>div{display:grid;gap:26px}.w.live{padding-top:40px;padding-bottom:56px}.tisch{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}.papier pre,.papier textarea{padding:26px}}
 @media(min-width:820px){.w.demo{grid-template-columns:1fr 150px 1fr;align-items:start;padding-top:52px;padding-bottom:56px}.blatt{padding:28px;font-size:17px}
  .faden,.demo:not(.an) .faden{height:auto;margin:100px 0 0;align-self:start;min-height:2px}.faden i,.an .faden i{height:2px;width:100%;transform:scaleX(0);transform-origin:left;transition:transform .45s ease}.an .faden i{transform:none}
  .faden button{position:static;width:calc(100% - 24px);margin-left:12px;padding:16px 10px}.zwei{grid-template-columns:1fr 1fr;gap:64px;align-items:start}.karte{padding:32px}}
@@ -104,10 +113,14 @@ a{color:var(--forest)}footer.w{padding-top:22px;padding-bottom:34px;font-size:15
         <details class="notiz" open><summary>Für Ihre Unterlagen notiert</summary><dl id="live-felder"></dl></details>
       </div>
     </div>
-    <p class="klein">Sie können die Nachricht auch selbst umschreiben. Alles bleibt in Ihrem Browser. Die Daten sind erfunden, die Regeln einfach gehalten: Das zeigt die Idee, kein fertiges Produkt.</p>
+    <p class="klein">Sie können die Nachricht auch selbst umschreiben. Alles bleibt in Ihrem Browser. Die Daten sind erfunden und die Regeln einfach. Wie zuverlässig das in Ihrem Alltag wäre, zeigt die Demo noch nicht.</p>
   </div></section>
+  <section class="w weg" id="weg"><h2>So geht es weiter</h2><ol>
+    <li><b>Ihr eigenes Beispiel</b><i>einmalig kostenlos</i><p>Ich spiele ein Beispiel aus Ihrer Firma von Hand durch. Nach zwei Werktagen sehen Sie auf einer Seite, wie das Ergebnis für Sie aussähe. Eine fertige Software ist das noch nicht.</p></li>
+    <li><b>Potenzialanalyse</b><i>950 € netto</i><p>An mehreren echten Fällen prüfe ich, ob die Idee in Ihrem Alltag trägt, was sie bringt und was als Nächstes sinnvoll ist. Das Ergebnis gehört Ihnen, auch wenn Sie danach nicht weitermachen.</p></li>
+    <li><b>Umsetzung, wenn Sie wollen</b><i>ab 2.600 € netto</i><p>Erst dann baue ich die Software. Für jeden Abschnitt vereinbaren wir vorher Umfang und Festpreis.</p></li></ol></section>
   <section id="termin"><div class="w zwei">
-    <div><p class="eb">Kostenlos, ohne Termin</p><h2>Jetzt mit einem Beispiel aus Ihrem Betrieb.</h2><p>Schicken Sie mir eine Bestellung oder Anfrage. Bitte Namen und Preise vorher schwärzen. Nach zwei Werktagen sehen Sie, was die Software daraus macht.</p></div>
+    <div><p class="eb">Kostenlos, ohne Termin</p><h2>Jetzt mit einem Beispiel aus Ihrem Betrieb.</h2><p id="anruf">Schicken Sie mir eine Bestellung oder Anfrage. Bitte Namen und Preise vorher schwärzen. Nach zwei Werktagen sehen Sie, was die Software daraus macht.</p></div>
     <div class="karte">
       <a class="btn" id="schicken" href="mailto:webmaster@florian-kratzer.com?subject=Mein%20Beispiel%20zum%20Test">Beispiel schicken</a>
       <p class="klein">Öffnet Ihr E-Mail-Programm. Foto, Scan oder PDF genügt.</p>
@@ -132,7 +145,7 @@ a{color:var(--forest)}footer.w{padding-top:22px;padding-bottom:34px;font-size:15
   </div></section>
 </main>
 <footer class="w"><a href="../../">Mehr über meine Arbeit</a> · <a href="mailto:webmaster@florian-kratzer.com?subject=Ihr%20Brief">E-Mail schreiben</a> · <a href="../../impressum.html">Impressum</a> · <a href="../../datenschutz.html">Datenschutz</a></footer>
-<script src="demo.js"></script>
+<script src="demo.js"></script><script src="arten.js"></script>
 <script>
 (function () {
   var F = {
@@ -156,6 +169,7 @@ a{color:var(--forest)}footer.w{padding-top:22px;padding-bottom:34px;font-size:15
   // Eigenes Beispiel zum Brief. Kommt es nicht, bleibt das allgemeine stehen.
   function live(k) {
     var gezaehlt = false, L = $('live'), el = function (t, x, c) { var e = document.createElement(t); e.textContent = x; if (c) e.className = c; return e; };
+    if (k.art) { $('titel').textContent = k.titel; $('lead').textContent = k.worum; $('demo').style.display = 'none'; document.body.classList.add('mit'); L.hidden = false; if (k.anruf) { $('anruf').textContent = k.anruf; } return Arten[k.art](k, L, zaehl); }
     function spiel(c) { L.classList.remove('neu', 'kurz'); void L.offsetWidth; L.classList.add(c); }
     function rechne() {
       var t = $('text').value, e = Demo.lies(k, t), pos = 0, n = 0, spur = $('spur');
@@ -182,7 +196,7 @@ a{color:var(--forest)}footer.w{padding-top:22px;padding-bottom:34px;font-size:15
     $('titel').textContent = k.titel; $('lead').textContent = k.worum || 'Die Software liest, was Ihr Kunde schickt, merkt, was fehlt, und schreibt die Rückfrage. Ihr Team prüft und schickt ab.';
     $('demo').style.display = 'none'; document.body.classList.add('mit'); L.hidden = false; waehle(0);
   }
-  if (nr) fetch(nr === 'muster' ? '/qr/brief/muster.json' : 'https://stats.scanventure.de/beispiele/' + nr + '.json', { credentials: 'omit' })
+  if (nr) fetch(/^(muster|drucke|sonden|mulden)$/.test(nr) ? '/qr/brief/' + nr + '.json' : 'https://stats.scanventure.de/beispiele/' + nr + '.json', { credentials: 'omit' })
     .then(function (r) { if (!r.ok) throw 0; return r.json(); })
     .then(function (d) {
       if ($('demo').classList.contains('an')) return;
@@ -194,6 +208,7 @@ a{color:var(--forest)}footer.w{padding-top:22px;padding-bottom:34px;font-size:15
   zeig(); addEventListener('hashchange', zeig);
   $('los').onclick = function () { $('demo').classList.add('an'); $('fertig').focus({ preventScroll: true }); zaehl('beispiel'); };
   if (nr) $('schicken').href += '%20(' + nr + ')';
+  if (window.IntersectionObserver) new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { o.disconnect(); zaehl('preis'); } }, { threshold: .5 }).observe($('weg'));
   $('schicken').addEventListener('click', function () { zaehl('schicken'); });
   $('buchen').addEventListener('click', function () { zaehl('kalender'); });
   $('f').onsubmit = function (e) {

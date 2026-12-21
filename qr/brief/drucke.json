@@ -1,0 +1,187 @@
+{
+ "demo": {
+  "art": "suche",
+  "titel": "Neue Anfrage. Das passende alte Angebot finden Sie sofort.",
+  "worum": "Das Programm sucht in Ihren früheren Angeboten das ähnlichste und zeigt, was diesmal anders ist. Den Preis macht weiterhin Ihre Kalkulation.",
+  "wer": "Diese Anfrage kommt herein",
+  "gefunden": "So etwas haben Sie schon angeboten",
+  "mensch": "Das Programm schlägt keinen Preis vor und verschickt nichts. Rechnen Sie immer mit aktuellen Papierpreisen.",
+  "fuss": "Sie können die Anfrage auch selbst umschreiben. Alles bleibt in Ihrem Browser. Kunden und Angebote sind erfunden, die Regeln einfach. Wie zuverlässig das in Ihrem Alltag wäre, zeigt die Demo noch nicht.",
+  "anruf": "Schicken Sie mir eine Anfrage und bis zu drei alte Angebote. Kundennamen und Preise bitte schwärzen. Nach zwei Werktagen sehen Sie das Ergebnis.",
+  "merkmale": [
+   {
+    "name": "Produkt",
+    "muster": "(Katalog|Buch|Broschüre|Bildband|Plakat)",
+    "gewicht": 5,
+    "frage": "",
+    "form": "",
+    "alle": false,
+    "pflicht": true
+   },
+   {
+    "name": "Format",
+    "muster": "(A[3-6]|\\d{2,3} ?[x×] ?\\d{2,3} ?cm)",
+    "gewicht": 1.5,
+    "frage": "",
+    "form": "",
+    "alle": false,
+    "pflicht": true
+   },
+   {
+    "name": "Umfang",
+    "muster": "(\\d+ Seiten)",
+    "gewicht": 2,
+    "frage": "",
+    "form": "",
+    "alle": false,
+    "zahl": true,
+    "pflicht": true
+   },
+   {
+    "name": "Auflage",
+    "muster": "(\\d[\\d.]* (?:Stück|Exemplare))",
+    "gewicht": 2,
+    "frage": "",
+    "form": "",
+    "alle": false,
+    "zahl": true,
+    "pflicht": true
+   },
+   {
+    "name": "Papier",
+    "muster": "(\\d{2,3} ?g(?: Bilderdruck(?: matt| glänzend)?| Offset| Naturpapier)?)",
+    "gewicht": 1.5,
+    "frage": "",
+    "form": "",
+    "alle": false,
+    "pflicht": true
+   },
+   {
+    "name": "Bindung",
+    "muster": "(Klebebindung|Fadenheftung|Rückstichheftung|Hardcover)",
+    "gewicht": 3,
+    "frage": "",
+    "form": "",
+    "alle": false,
+    "pflicht": true
+   }
+  ],
+  "beispiele": [
+   {
+    "name": "Katalog",
+    "text": "Guten Tag, wir brauchen unseren neuen Katalog: A4, 240 Seiten, Klebebindung, 3.000 Stück. Bitte bis Ende März. Was würde das kosten?\nBeispiel Werkzeuge GmbH",
+    "proben": [
+     {
+      "name": "es nur 1.000 Stück sind?",
+      "suche": "3.000",
+      "ersatz": "1.000"
+     },
+     {
+      "name": "er Fadenheftung will?",
+      "suche": "Klebebindung",
+      "ersatz": "Fadenheftung"
+     },
+     {
+      "name": "das Papier dabeisteht?",
+      "suche": "Klebebindung,",
+      "ersatz": "115 g Bilderdruck matt, Klebebindung,"
+     }
+    ]
+   },
+   {
+    "name": "Vereinschronik",
+    "text": "Hallo, unser Verein wird 100. Wir möchten ein Buch machen, Hardcover, ungefähr 160 Seiten, 500 Exemplare. Fotos sind viele dabei.\nMusikverein Beispielstadt",
+    "proben": [
+     {
+      "name": "das Format schon feststeht?",
+      "suche": "Hardcover,",
+      "ersatz": "Hardcover, A4,"
+     },
+     {
+      "name": "es 1.500 Exemplare werden?",
+      "suche": "500",
+      "ersatz": "1.500"
+     }
+    ]
+   },
+   {
+    "name": "Broschüre",
+    "text": "Servus, eine Broschüre bitte wieder: A5, 32 Seiten, Rückstichheftung, 135 g Bilderdruck matt, 5.000 Stück.\nTourismusverband Beispieltal",
+    "proben": [
+     {
+      "name": "sie 48 Seiten hat?",
+      "suche": "32 Seiten",
+      "ersatz": "48 Seiten"
+     }
+    ]
+   }
+  ],
+  "frueher": [
+   {
+    "name": "Katalog für einen Großhändler",
+    "datum": "Februar 2026",
+    "werte": {
+     "Produkt": "Katalog",
+     "Format": "A4",
+     "Umfang": "224 Seiten",
+     "Auflage": "2.500 Stück",
+     "Papier": "115 g Bilderdruck matt",
+     "Bindung": "Klebebindung"
+    },
+    "notiz": "Angebot, Februar 2026\nKatalog A4, 224 Seiten\n2.500 Stück, Klebebindung\nInnen 115 g Bilderdruck matt\nBemerkung: Bundzugabe mit dem\nKunden vorab besprochen."
+   },
+   {
+    "name": "Ersatzteilkatalog",
+    "datum": "Juni 2025",
+    "werte": {
+     "Produkt": "Katalog",
+     "Format": "A4",
+     "Umfang": "312 Seiten",
+     "Auflage": "1.200 Stück",
+     "Papier": "90 g Offset",
+     "Bindung": "Fadenheftung"
+    },
+    "notiz": "Angebot, Juni 2025\nErsatzteilkatalog A4, 312 Seiten\n1.200 Stück, Fadenheftung\nInnen 90 g Offset"
+   },
+   {
+    "name": "Festschrift einer Gemeinde",
+    "datum": "September 2025",
+    "werte": {
+     "Produkt": "Buch",
+     "Format": "A4",
+     "Umfang": "176 Seiten",
+     "Auflage": "600 Exemplare",
+     "Papier": "150 g Bilderdruck matt",
+     "Bindung": "Hardcover"
+    },
+    "notiz": "Angebot, September 2025\nBuch A4, 176 Seiten\n600 Exemplare, Hardcover\nInnen 150 g Bilderdruck matt\nBemerkung: Alte Fotos vorab prüfen."
+   },
+   {
+    "name": "Bildband",
+    "datum": "November 2024",
+    "werte": {
+     "Produkt": "Bildband",
+     "Format": "24 × 30 cm",
+     "Umfang": "200 Seiten",
+     "Auflage": "1.500 Exemplare",
+     "Papier": "170 g Bilderdruck matt",
+     "Bindung": "Hardcover"
+    },
+    "notiz": "Angebot, November 2024\nBildband 24 × 30 cm, 200 Seiten\n1.500 Exemplare, Hardcover"
+   },
+   {
+    "name": "Wanderbroschüre",
+    "datum": "April 2026",
+    "werte": {
+     "Produkt": "Broschüre",
+     "Format": "A5",
+     "Umfang": "32 Seiten",
+     "Auflage": "4.000 Stück",
+     "Papier": "135 g Bilderdruck matt",
+     "Bindung": "Rückstichheftung"
+    },
+    "notiz": "Angebot, April 2026\nBroschüre A5, 32 Seiten\n4.000 Stück, Rückstichheftung\n135 g Bilderdruck matt"
+   }
+  ]
+ }
+}

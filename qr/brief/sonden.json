@@ -1,0 +1,189 @@
+{
+ "demo": {
+  "art": "suche",
+  "titel": "Haben wir so etwas schon einmal gebaut?",
+  "worum": "Ihr Vertrieb fügt die Kundenanfrage ein und sieht ähnliche Sondergeräte von früher, samt den Unterschieden. Ob sich die Lösung übernehmen lässt, beurteilt Ihre Technik.",
+  "wer": "Diese Anfrage kommt herein",
+  "gefunden": "So etwas Ähnliches gab es schon",
+  "mensch": "Das Programm bewertet nicht, ob ein Gerät geeignet ist. Das entscheidet Ihre Technik.",
+  "fuss": "Sie können die Anfrage auch selbst umschreiben. Alles bleibt in Ihrem Browser. Kunden, Geräte und Werte sind erfunden, die Regeln einfach. Wie zuverlässig das in Ihrem Alltag wäre, zeigt die Demo noch nicht.",
+  "anruf": "Schicken Sie mir eine anonymisierte Anfrage und bis zu drei frühere Geräte, ohne vertrauliche Angaben. Nach zwei Werktagen sehen Sie das Ergebnis.",
+  "merkmale": [
+   {
+    "name": "Bauform",
+    "muster": "(Tauchsonde|Einschraubsonde|Druckmessumformer)",
+    "gewicht": 4,
+    "frage": "",
+    "form": "",
+    "alle": false,
+    "pflicht": true
+   },
+   {
+    "name": "Medium",
+    "muster": "(Trinkwasser|Abwasser|Salzwasser|Grundwasser|Natronlauge|Dieselöl|Diesel)",
+    "gewicht": 4,
+    "frage": "",
+    "form": "",
+    "alle": false,
+    "pflicht": true
+   },
+   {
+    "name": "Messbereich",
+    "muster": "(\\d+(?:,\\d+)? ?m(?: Wassersäule)?)(?![a-zäöüß\\d])(?! Kabel)",
+    "gewicht": 1.5,
+    "frage": "",
+    "form": "",
+    "alle": false,
+    "zahl": true,
+    "pflicht": true
+   },
+   {
+    "name": "Kabel",
+    "muster": "(TPE-U|PUR|FEP)",
+    "gewicht": 2.5,
+    "frage": "",
+    "form": "",
+    "alle": false,
+    "pflicht": true
+   },
+   {
+    "name": "Trennbar",
+    "muster": "(trennbar|Sonde und Kabel lassen sich trennen)",
+    "gewicht": 2,
+    "frage": "",
+    "form": "",
+    "alle": false
+   },
+   {
+    "name": "Temperatur",
+    "muster": "(\\d+ ?°C)",
+    "gewicht": 2,
+    "frage": "",
+    "form": "",
+    "alle": false,
+    "zahl": true,
+    "pflicht": true
+   },
+   {
+    "name": "Dichtung",
+    "muster": "(FKM|EPDM)",
+    "gewicht": 1,
+    "frage": "",
+    "form": "",
+    "alle": false
+   }
+  ],
+  "beispiele": [
+   {
+    "name": "Kläranlage",
+    "text": "Guten Tag, wir suchen eine Tauchsonde für Abwasser, Messbereich 6 m, das Medium hat bis 45 °C. Das Kabel soll trennbar sein, damit wir die Sonde allein tauschen können.\nBeispiel Kläranlagen",
+    "proben": [
+     {
+      "name": "das Kabel feststeht?",
+      "suche": "Das Kabel soll trennbar sein",
+      "ersatz": "Das Kabel soll aus PUR und trennbar sein"
+     },
+     {
+      "name": "es Trinkwasser ist?",
+      "suche": "Abwasser",
+      "ersatz": "Trinkwasser"
+     }
+    ]
+   },
+   {
+    "name": "Laugenbecken",
+    "text": "Hallo, für ein Becken mit Natronlauge brauchen wir eine Tauchsonde, Messbereich 3 m, FEP-Kabel. Dichtung EPDM.\nBeispiel Chemie",
+    "proben": [
+     {
+      "name": "die Temperatur dabeisteht?",
+      "suche": "Messbereich 3 m",
+      "ersatz": "Messbereich 3 m, bis 60 °C"
+     }
+    ]
+   },
+   {
+    "name": "Brunnen",
+    "text": "Grüß Gott, wir überwachen Grundwasser in einem Brunnen, 80 m tief. Gesucht: Tauchsonde mit PUR-Kabel, bis 20 °C.\nBeispiel Wasserbau",
+    "proben": [
+     {
+      "name": "er nur 25 m tief ist?",
+      "suche": "80 m",
+      "ersatz": "25 m"
+     }
+    ]
+   }
+  ],
+  "frueher": [
+   {
+    "name": "Tauchsonde für ein Klärwerk",
+    "datum": "März 2025",
+    "werte": {
+     "Bauform": "Tauchsonde",
+     "Medium": "Abwasser",
+     "Messbereich": "10 m",
+     "Kabel": "PUR",
+     "Trennbar": "trennbar",
+     "Temperatur": "30 °C",
+     "Dichtung": "FKM"
+    },
+    "notiz": "Spezifikation, März 2025\nTauchsonde für Abwasser\nMessbereich 10 m, Kabel PUR\nSonde und Kabel trennbar\nMedientemperatur bis 30 °C"
+   },
+   {
+    "name": "Tauchsonde für ein Pumpwerk",
+    "datum": "August 2024",
+    "werte": {
+     "Bauform": "Tauchsonde",
+     "Medium": "Abwasser",
+     "Messbereich": "6 m",
+     "Kabel": "TPE-U",
+     "Temperatur": "45 °C",
+     "Dichtung": "EPDM",
+     "Trennbar": "fest verbunden"
+    },
+    "notiz": "Spezifikation, August 2024\nTauchsonde für Abwasser\nMessbereich 6 m, Kabel TPE-U\nMedientemperatur bis 45 °C\nKabel fest verbunden"
+   },
+   {
+    "name": "Tauchsonde für einen Hochbehälter",
+    "datum": "Mai 2025",
+    "werte": {
+     "Bauform": "Tauchsonde",
+     "Medium": "Trinkwasser",
+     "Messbereich": "5 m",
+     "Kabel": "TPE-U",
+     "Trennbar": "trennbar",
+     "Temperatur": "25 °C",
+     "Dichtung": "EPDM"
+    },
+    "notiz": "Spezifikation, Mai 2025\nTauchsonde für Trinkwasser\nMessbereich 5 m, Kabel TPE-U\nSonde und Kabel trennbar"
+   },
+   {
+    "name": "Tauchsonde für ein Laugenbecken",
+    "datum": "Oktober 2023",
+    "werte": {
+     "Bauform": "Tauchsonde",
+     "Medium": "Natronlauge",
+     "Messbereich": "4 m",
+     "Kabel": "FEP",
+     "Temperatur": "40 °C",
+     "Dichtung": "EPDM",
+     "Trennbar": "fest verbunden"
+    },
+    "notiz": "Spezifikation, Oktober 2023\nTauchsonde für Natronlauge\nMessbereich 4 m, Kabel FEP\nMedientemperatur bis 40 °C"
+   },
+   {
+    "name": "Tauchsonde für Messstellen",
+    "datum": "Januar 2026",
+    "werte": {
+     "Bauform": "Tauchsonde",
+     "Medium": "Grundwasser",
+     "Messbereich": "60 m",
+     "Kabel": "PUR",
+     "Temperatur": "15 °C",
+     "Dichtung": "FKM",
+     "Trennbar": "fest verbunden"
+    },
+    "notiz": "Spezifikation, Januar 2026\nTauchsonde für Grundwasser\nMessbereich 60 m, Kabel PUR\nBemerkung: mit Kabelschutz"
+   }
+  ]
+ }
+}
