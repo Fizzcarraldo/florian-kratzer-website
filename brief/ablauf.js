@@ -60,7 +60,7 @@
         (eins ? gleich : anders).push({ name: m.name, damals: w, jetzt: n, nah: !eins && nah >= .85, achtung: m.warnung && !eins && (!m.zahl || mass(n) > mass(w) * 1.15) ? m.warnung.replace('{damals}', w) : '' });
       });
       return { a: a, gleich: gleich, anders: anders, wert: moeglich && enge * 2 >= verglichen ? punkte / moeglich : 0 };
-    }).filter(function (t) { return t.gleich.length && t.wert >= .5; }).sort(function (x, y) { return y.wert - x.wert; }).slice(0, 2);
+    }).filter(function (t) { return t.gleich.length && t.wert >= .5; }).sort(function (x, y) { return y.wert - x.wert; }).slice(0, 3);
   }
 
   /* Zeilen der Mail, in denen das Programm nichts erkannt hat. Anrede, Gruß und Namen am Ende zählen nicht. */
@@ -68,7 +68,7 @@
     var pos = 0, aus = [], ende = false;
     t.split('\n').forEach(function (z) {
       var a = pos, b = pos + z.length; pos = b + 1;
-      if (/^\s*(viele|freundliche|beste|liebe|schöne|mit)\s+(freundlichen\s+)?gr(ü|ue)(ß|ss)/i.test(z)) ende = true;
+      if (/^\s*(viele|freundliche|beste|liebe|schöne|mit)\s+(freundlichen\s+)?gr(ü|ue)(ß|ss)|^\s*(gru(ß|ss)|grüße|lg|mfg)(?![a-zäöü])/i.test(z)) ende = true;
       if (ende || !z.trim() || /^\s*(guten|hallo|sehr geehrte|moin|servus|grüß|liebe[rs]?\s)/i.test(z)) return;
       (teile ? z.split(/([,;]\s+)/) : [z]).forEach(function (x) {
           var c = a; a += x.length; var y = x.trim().replace(/[.,:;]+$/, '');
