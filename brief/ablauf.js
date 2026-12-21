@@ -61,6 +61,19 @@
     }).filter(function (t) { return t.gleich.length && t.wert >= .5; }).sort(function (x, y) { return y.wert - x.wert; }).slice(0, 2);
   }
 
+  /* Technische Zeichnung als Bild über dem Schriftfeld. Schraffur und Mittellinien wie auf echten Blättern. */
+  var TEIL = {
+    platte: '<path d="M40 34h180v74H40z"/><path d="M56 48h44v46H56zM110 48h44v46h-44zM164 48h40v46h-40z" class="d"/><path d="M40 128h180v12H40z"/><path d="M56 128v7h44v-7M110 128v7h44v-7M164 128v7h40v-7" class="d"/><g class="m"><path d="M40 22h180M40 18v12M220 18v12"/><path d="M240 34v74M234 34h12M234 108h12"/></g>',
+    block: '<path d="M60 40h120v76H60z"/><path d="M86 58h68v40H86z" class="d"/><circle cx="72" cy="52" r="4"/><circle cx="168" cy="52" r="4"/><circle cx="72" cy="104" r="4"/><circle cx="168" cy="104" r="4"/><path d="M206 40h40v76h-40z"/><path d="M206 58h22v40h-22" class="v"/><g class="m"><path d="M60 26h120M60 22v12M180 22v12"/><path d="M52 78h136M120 34v90" class="c"/></g>',
+    winkel: '<path d="M60 30h14v78h100v14H60z"/><path d="M196 44h50v78h-50z"/><circle cx="212" cy="64" r="4"/><circle cx="230" cy="64" r="4"/><path d="M196 108h50" class="v"/><g class="m"><path d="M48 30v92M42 30h12M42 122h12"/><path d="M60 136h114M60 130v12M174 130v12"/></g>',
+    drehteil: '<path d="M44 58h40v-14h70v14h46v40h-46v14H84V98H44z"/><path d="M84 44v68M154 44v68"/><circle cx="240" cy="78" r="26"/><circle cx="240" cy="78" r="12"/><g class="m"><path d="M34 78h176M206 78h68M240 44v68" class="c"/><path d="M44 130h156M44 124v12M200 124v12"/></g>'
+  };
+  function zeichnung(art) {
+    var d = el('div', '', 'zeichnung');
+    if (TEIL[art]) d.innerHTML = '<svg viewBox="0 0 280 150" role="img" aria-label="Schematische technische Zeichnung">' + TEIL[art] + '</svg>';
+    d.append(el('span', 'Zeichnung als PDF, schematisch')); return d;
+  }
+
   /* Ein Zettel, in den man tippen kann. Gelesene Stellen werden nacheinander angestrichen. */
   function zettel(vordruck, name) {
     var blatt = el('div', '', 'papier' + (vordruck ? ' vordruck' : '')), spur = el('pre'), ta = el('textarea');
@@ -80,11 +93,12 @@
     function mit(b) { return b.proben.reduce(function (t, p, j) { return probe[j] ? t.replace(p.suche, function () { return p.ersatz; }) : t; }, b.text); }
 
     function eins(P, r) {
-      var W = el('div', '', 'wahlen'), los, h = el('h2', k.wer || 'Das schickt Ihr Kunde'), Z = zettel(k.vordruck, 'Text der Anfrage, änderbar'), ta = Z.ta, blatt = Z.blatt;
+      var W = el('div', '', 'wahlen'), los, h = el('h2', k.wer || 'Das schickt Ihr Kunde'), Z = zettel(k.vordruck, 'Text der Anfrage, änderbar'), ta = Z.ta, blatt = el('div'), bild = el('div'); blatt.append(bild, Z.blatt);
+      function male2() { var b = k.beispiele[nr].bild; bild.textContent = ''; Z.blatt.classList.toggle('feld', !!b); if (b) bild.append(zeichnung(b)); }
       function male(an) { return Z.male(text, an ? lies().stellen : []); }
-      ta.value = text; male(false); ta.oninput = function () { text = ta.value; probe = []; male(false); los.disabled = !text.trim(); los.textContent = text.trim() ? los.sagt : 'Bitte erst etwas eingeben'; };
+      ta.value = text; male(false); male2(); ta.oninput = function () { text = ta.value; probe = []; male(false); los.disabled = !text.trim(); los.textContent = text.trim() ? los.sagt : 'Bitte erst etwas eingeben'; };
       los = knopf(k.knopf || 'Jetzt prüfen lassen', function () { var n = male(true); los.disabled = true; setTimeout(function () { r.geh(2); }, ruhig ? 0 : Math.min(1500, 500 + n * 130)); }, 'haupt'); los.sagt = los.textContent; los.id = 'los'; los.disabled = !text.trim();
-      W.id = 'wahlen'; k.beispiele.forEach(function (b, i) { W.append(knopf(b.name, function () { waehle(i); ta.value = text; male(false); los.disabled = false; los.textContent = los.sagt; druck(W, i); if (blatt.getBoundingClientRect().top < 56) r.oben(); })); }); druck(W, nr);
+      W.id = 'wahlen'; k.beispiele.forEach(function (b, i) { W.append(knopf(b.name, function () { waehle(i); ta.value = text; male(false); male2(); los.disabled = false; los.textContent = los.sagt; druck(W, i); if (blatt.getBoundingClientRect().top < 56) r.oben(); })); }); druck(W, nr);
       P.append(h, blatt, los, el('p', 'Oder ein anderes Beispiel:', 'frag'), W, el('p', 'Sie können den Text auch antippen und ändern. Die Demo versteht einfache Formulierungen. Alles bleibt in Ihrem Browser.', 'klein'));
     }
 
