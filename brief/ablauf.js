@@ -55,7 +55,7 @@
         if (!n || !w) { anders.push({ name: m.name, damals: w || 'nicht notiert', jetzt: n || 'nicht genannt', achtung: '' }); return; }
         var nah = m.zahl ? Math.max(0, 1 - Math.abs(Math.log(zahl(n) / zahl(w)))) : 0, eins = m.zahl ? zahl(n) === zahl(w) : einerlei(k, n, w);
         moeglich += m.gewicht; punkte += m.gewicht * (eins ? 1 : nah); verglichen++; if (eins || nah >= .8) enge++;
-        (eins ? gleich : anders).push({ name: m.name, damals: w, jetzt: n, achtung: m.warnung && !eins && (!m.zahl || zahl(n) > zahl(w) * 1.15) ? m.warnung.replace('{damals}', w) : '' });
+        (eins ? gleich : anders).push({ name: m.name, damals: w, jetzt: n, nah: !eins && nah >= .85, achtung: m.warnung && !eins && (!m.zahl || zahl(n) > zahl(w) * 1.15) ? m.warnung.replace('{damals}', w) : '' });
       });
       return { a: a, gleich: gleich, anders: anders, wert: moeglich && enge * 2 >= verglichen ? punkte / moeglich : 0 };
     }).filter(function (t) { return t.gleich.length && t.wert >= .5; }).sort(function (x, y) { return y.wert - x.wert; }).slice(0, 2);
@@ -129,9 +129,10 @@
         F.forEach(function (x, i) {
           var c = el(i ? 'details' : 'article', '', 'fund' + (i ? '' : ' erst')), kopf = el(i ? 'summary' : 'div', '', 'fk'), auf = el('details', '', 'orig');
           kopf.append(el('b', (i ? 'Auch ähnlich: ' : '') + x.a.name), el('span', x.a.datum)); if (!i && alt && alt[0] && alt[0].a !== x.a) { c.className += ' frisch'; } c.append(kopf);
-          if (x.a.loesung) { var lo = el('p', x.a.loesung, 'loes'); if (x.a.notiz) lo.append(el('span', x.a.notiz)); c.append(lo); }
+          if (x.a.nummer) c.append(el('p', x.a.nummer, 'num')); if (x.a.loesung) { var lo = el('p', x.a.loesung, 'loes'); if (x.a.notiz) lo.append(el('span', x.a.notiz)); c.append(lo); }
           c.append(el('p', '✓ Gleich: ' + x.gleich.map(function (g) { return fest(g.jetzt); }).join(', '), 'gl'));
-          if (x.anders.length) { var tb = el('table'), z = el('tr'); z.append(el('th', 'Anders'), el('th', 'damals'), el('th', 'jetzt')); tb.append(z); x.anders.forEach(function (g) { var y = el('tr'); y.append(el('td', g.name), el('td', g.damals), el('td', g.jetzt)); tb.append(y); }); c.append(tb); }
+          var nahe = x.anders.filter(function (g) { return g.nah; }), rest = x.anders.filter(function (g) { return !g.nah; });
+          [['Ähnlich', nahe], ['Anders', rest]].forEach(function (T) { if (!T[1].length) return; var tb = el('table', '', T[0] === 'Ähnlich' ? 'nah' : ''), z = el('tr'); z.append(el('th', T[0]), el('th', 'damals'), el('th', 'jetzt')); tb.append(z); T[1].forEach(function (g) { var y = el('tr'); y.append(el('td', g.name), el('td', g.damals), el('td', g.jetzt)); tb.append(y); }); c.append(tb); });
           x.anders.forEach(function (g) { if (g.achtung) c.append(el('p', g.achtung, 'acht')); });
           if (!i && !x.a.loesung) { auf.append(el('summary', 'Alten Vorgang öffnen'), el('p', x.a.notiz)); c.append(auf); } re.append(c);
         });
