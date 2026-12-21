@@ -1,69 +1,63 @@
 {
  "demo": {
   "art": "suche",
-  "titel": "Neue Anfrage. Das passende alte Angebot finden Sie sofort.",
-  "worum": "Das Programm sucht in Ihren früheren Angeboten das ähnlichste und zeigt, was diesmal anders ist. Den Preis macht weiterhin Ihre Kalkulation.",
+  "titel": "Neue Anfrage. Das passende alte Angebot ist schon da.",
+  "worum": "So könnte es in Ihrer Kalkulation laufen. Probieren Sie es aus, es dauert eine Minute.",
   "wer": "Diese Anfrage kommt herein",
   "gefunden": "So etwas haben Sie schon angeboten",
   "mensch": "Das Programm schlägt keinen Preis vor und verschickt nichts. Rechnen Sie immer mit aktuellen Papierpreisen.",
-  "fuss": "Sie können die Anfrage auch selbst umschreiben. Alles bleibt in Ihrem Browser. Kunden und Angebote sind erfunden, die Regeln einfach. Wie zuverlässig das in Ihrem Alltag wäre, zeigt die Demo noch nicht.",
+  "fuss": "Kunden und Angebote sind erfunden, die Regeln einfach. Wie zuverlässig das in Ihrem Alltag wäre, zeigt die Demo noch nicht.",
   "anruf": "Schicken Sie mir eine Anfrage und bis zu drei alte Angebote. Kundennamen und Preise bitte schwärzen. Nach zwei Werktagen sehen Sie das Ergebnis.",
   "merkmale": [
    {
     "name": "Produkt",
     "muster": "(Katalog|Buch|Broschüre|Bildband|Plakat)",
     "gewicht": 5,
-    "frage": "",
+    "frage": "Was genau sollen wir für Sie drucken?",
     "form": "",
-    "alle": false,
-    "pflicht": true
+    "alle": false
    },
    {
     "name": "Format",
     "muster": "(A[3-6]|\\d{2,3} ?[x×] ?\\d{2,3} ?cm)",
     "gewicht": 1.5,
-    "frage": "",
+    "frage": "Welches Format soll es haben, zum Beispiel A4?",
     "form": "",
-    "alle": false,
-    "pflicht": true
+    "alle": false
    },
    {
     "name": "Umfang",
     "muster": "(\\d+ Seiten)",
     "gewicht": 2,
-    "frage": "",
+    "frage": "Wie viele Seiten werden es ungefähr?",
     "form": "",
     "alle": false,
-    "zahl": true,
-    "pflicht": true
+    "zahl": true
    },
    {
     "name": "Auflage",
     "muster": "(\\d[\\d.]* (?:Stück|Exemplare))",
     "gewicht": 2,
-    "frage": "",
+    "frage": "Wie viele Stück brauchen Sie?",
     "form": "",
     "alle": false,
-    "zahl": true,
-    "pflicht": true
+    "zahl": true
    },
    {
     "name": "Papier",
     "muster": "(\\d{2,3} ?g(?: Bilderdruck(?: matt| glänzend)?| Offset| Naturpapier)?)",
     "gewicht": 1.5,
-    "frage": "",
+    "frage": "Haben Sie schon ein Papier im Sinn, oder dürfen wir Ihnen eines vorschlagen?",
     "form": "",
-    "alle": false,
-    "pflicht": true
+    "alle": false
    },
    {
     "name": "Bindung",
     "muster": "(Klebebindung|Fadenheftung|Rückstichheftung|Hardcover)",
     "gewicht": 3,
-    "frage": "",
+    "frage": "Welche Bindung wünschen Sie sich?",
     "form": "",
-    "alle": false,
-    "pflicht": true
+    "alle": false
    }
   ],
   "beispiele": [
@@ -182,6 +176,12 @@
     },
     "notiz": "Angebot, April 2026\nBroschüre A5, 32 Seiten\n4.000 Stück, Rückstichheftung\n135 g Bilderdruck matt"
    }
-  ]
+  ],
+  "knopf": "Altes Angebot suchen",
+  "fertig": "Alles da. Ihre Kalkulation kann loslegen.",
+  "antwort": {
+   "start": "vielen Dank für Ihre Anfrage.",
+   "gruss": "Viele Grüße\nIhre Kalkulation"
+  }
  }
 }

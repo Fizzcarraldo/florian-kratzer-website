@@ -1,0 +1,182 @@
+{
+ "demo": {
+  "titel": "„Am Montag fängt jemand an.“ Was fehlt noch für den Lohn?",
+  "worum": "Ein Mandant schreibt formlos. Probieren Sie es aus, es dauert eine Minute.",
+  "wer": "Das schreibt Ihr Mandant",
+  "knopf": "Nachricht prüfen lassen",
+  "schritte": [
+   "Nachricht",
+   "Prüfung",
+   "Antwort"
+  ],
+  "mensch": "Das Programm meldet niemanden an und verschickt nichts. Das macht Ihre Lohnbuchhaltung.",
+  "fertig": "Alles da. Ihre Lohnbuchhaltung kann übernehmen.",
+  "fuss": "Personen, Firmen und Nummern sind erfunden. Die Regeln sind vereinfacht, die Minijob-Grenze von 633 Euro gilt ab Januar 2027. Wie zuverlässig das in Ihrem Alltag wäre, zeigt die Demo noch nicht.",
+  "anruf": "Echte Mandantendaten brauche ich nicht. Schicken Sie mir eine erfundene Nachricht, wie sie bei Ihnen ankommen könnte. Nach zwei Werktagen sehen Sie das Ergebnis.",
+  "antwort": {
+   "start": "vielen Dank für die Nachricht.",
+   "gruss": "Viele Grüße\nIhre Lohnbuchhaltung"
+  },
+  "felder": [
+   {
+    "name": "Mitarbeiter",
+    "muster": "(?:Frau|Herrn?) ([a-zäöüß]+ [a-zäöüß]+)",
+    "form": "",
+    "alle": false,
+    "frage": ""
+   },
+   {
+    "name": "Beginn",
+    "muster": "(heute|Montag|Dienstag|Mittwoch|Donnerstag|Freitag|\\d{1,2}\\. (?:Januar|Februar|März|April|Mai|Juni))",
+    "form": "",
+    "alle": false,
+    "frage": "Wann ist der erste Arbeitstag?"
+   },
+   {
+    "name": "Art",
+    "muster": "(Minijob|Vollzeit|Teilzeit)",
+    "form": "",
+    "alle": false,
+    "frage": ""
+   },
+   {
+    "name": "Verdienst",
+    "muster": "(\\d[\\d.]*) (?:Euro|€)",
+    "form": "$1 Euro",
+    "alle": false,
+    "frage": "Wie hoch ist der Bruttolohn im Monat?"
+   },
+   {
+    "name": "Arbeitszeit",
+    "muster": "(\\d+ Stunden)",
+    "form": "",
+    "alle": false,
+    "frage": "Wie viele Stunden pro Woche sind vereinbart?"
+   },
+   {
+    "name": "Krankenkasse",
+    "muster": "(AOK|TK|Barmer|DAK|IKK|BKK)(?![a-zäöüß])",
+    "form": "",
+    "alle": false,
+    "frage": "Bei welcher Krankenkasse ist die Person versichert?"
+   },
+   {
+    "name": "Versicherungsnummer",
+    "muster": "(\\d{2} \\d{6} [A-Z] \\d{3})",
+    "form": "",
+    "alle": false,
+    "frage": "Wie lautet die Versicherungsnummer? Falls sie noch nicht vorliegt, schicken Sie uns bitte Geburtstag, Geburtsort und Anschrift."
+   },
+   {
+    "name": "Steuer-ID",
+    "muster": "Steuer-ID:? (\\d{2} \\d{3} \\d{3} \\d{3})",
+    "form": "",
+    "alle": false,
+    "frage": "Wie lautet die Steuer-ID?"
+   },
+   {
+    "name": "Betrieb",
+    "muster": "(Hochbau|Tiefbau|Restaurant|Handel)",
+    "form": "",
+    "alle": false,
+    "frage": ""
+   }
+  ],
+  "regeln": [
+   {
+    "wenn": [
+     [
+      "Beginn",
+      "enthält",
+      "heute"
+     ]
+    ],
+    "sage": "Eilt: Der erste Arbeitstag ist heute. Am besten gleich anrufen.",
+    "frage": "Bitte schicken Sie uns die Angaben noch heute."
+   },
+   {
+    "wenn": [
+     [
+      "Betrieb",
+      "enthält",
+      "bau"
+     ]
+    ],
+    "sage": "Baubetrieb: Die Sofortmeldung muss spätestens bei Arbeitsbeginn raus.",
+    "frage": ""
+   },
+   {
+    "wenn": [
+     [
+      "Betrieb",
+      "enthält",
+      "Restaurant"
+     ]
+    ],
+    "sage": "Gastronomie: Die Sofortmeldung muss spätestens bei Arbeitsbeginn raus.",
+    "frage": ""
+   },
+   {
+    "wenn": [
+     [
+      "Art",
+      "enthält",
+      "Minijob"
+     ],
+     [
+      "Verdienst",
+      ">",
+      "633"
+     ]
+    ],
+    "sage": "Der Verdienst liegt über der Minijob-Grenze von 633 Euro im Monat.",
+    "frage": "Soll es ein Minijob bleiben? Dann darf der Verdienst ab Januar 2027 im Schnitt höchstens 633 Euro im Monat betragen."
+   }
+  ],
+  "beispiele": [
+   {
+    "name": "Baustelle",
+    "text": "Servus, am Montag fängt Herr Jonas Muster bei uns an. 3.400 Euro brutto, 40 Stunden, er ist bei der AOK. Steuer-ID reicht er nach.\nBeispiel Hochbau GmbH",
+    "proben": [
+     {
+      "name": "er schon heute anfängt?",
+      "suche": "am Montag fängt",
+      "ersatz": "heute fängt"
+     },
+     {
+      "name": "die Versicherungsnummer dabeisteht?",
+      "suche": "bei der AOK.",
+      "ersatz": "bei der AOK, Versicherungsnummer 12 150899 M 623."
+     }
+    ]
+   },
+   {
+    "name": "Minijob",
+    "text": "Hallo, ab 1. Februar hilft Frau Lena Muster als Minijob im Service. 650 Euro im Monat, 9 Stunden die Woche. Sie ist bei der TK, Versicherungsnummer 12 150899 M 623, Steuer-ID 12 345 678 901.\nBeispiel Restaurant",
+    "proben": [
+     {
+      "name": "es 600 Euro sind?",
+      "suche": "650 Euro",
+      "ersatz": "600 Euro"
+     },
+     {
+      "name": "die Steuer-ID fehlt?",
+      "suche": ", Steuer-ID 12 345 678 901",
+      "ersatz": ""
+     }
+    ]
+   },
+   {
+    "name": "Laden",
+    "text": "Guten Tag, zum 1. März kommt Herr Paul Beispiel zu uns in den Laden, 3.100 Euro brutto. Barmer, Versicherungsnummer 12 150899 M 123, Steuer-ID 12 345 678 901.\nBeispiel Handel",
+    "proben": [
+     {
+      "name": "die Stunden dabeistehen?",
+      "suche": "3.100 Euro brutto.",
+      "ersatz": "3.100 Euro brutto, 38 Stunden."
+     }
+    ]
+   }
+  ]
+ }
+}

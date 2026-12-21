@@ -2,49 +2,45 @@
  "demo": {
   "art": "suche",
   "titel": "Haben wir so etwas schon einmal gebaut?",
-  "worum": "Ihr Vertrieb fügt die Kundenanfrage ein und sieht ähnliche Sondergeräte von früher, samt den Unterschieden. Ob sich die Lösung übernehmen lässt, beurteilt Ihre Technik.",
+  "worum": "So könnte Ihr Vertrieb eine Anfrage prüfen. Probieren Sie es aus, es dauert eine Minute.",
   "wer": "Diese Anfrage kommt herein",
   "gefunden": "So etwas Ähnliches gab es schon",
   "mensch": "Das Programm bewertet nicht, ob ein Gerät geeignet ist. Das entscheidet Ihre Technik.",
-  "fuss": "Sie können die Anfrage auch selbst umschreiben. Alles bleibt in Ihrem Browser. Kunden, Geräte und Werte sind erfunden, die Regeln einfach. Wie zuverlässig das in Ihrem Alltag wäre, zeigt die Demo noch nicht.",
+  "fuss": "Kunden, Geräte und Werte sind erfunden, die Regeln einfach. Wie zuverlässig das in Ihrem Alltag wäre, zeigt die Demo noch nicht.",
   "anruf": "Schicken Sie mir eine anonymisierte Anfrage und bis zu drei frühere Geräte, ohne vertrauliche Angaben. Nach zwei Werktagen sehen Sie das Ergebnis.",
   "merkmale": [
    {
     "name": "Bauform",
     "muster": "(Tauchsonde|Einschraubsonde|Druckmessumformer)",
     "gewicht": 4,
-    "frage": "",
+    "frage": "Welche Bauform brauchen Sie?",
     "form": "",
-    "alle": false,
-    "pflicht": true
+    "alle": false
    },
    {
     "name": "Medium",
     "muster": "(Trinkwasser|Abwasser|Salzwasser|Grundwasser|Natronlauge|Dieselöl|Diesel)",
     "gewicht": 4,
-    "frage": "",
+    "frage": "In welchem Medium wird gemessen?",
     "form": "",
-    "alle": false,
-    "pflicht": true
+    "alle": false
    },
    {
     "name": "Messbereich",
     "muster": "(\\d+(?:,\\d+)? ?m(?: Wassersäule)?)(?![a-zäöüß\\d])(?! Kabel)",
     "gewicht": 1.5,
-    "frage": "",
+    "frage": "Welchen Messbereich brauchen Sie?",
     "form": "",
     "alle": false,
-    "zahl": true,
-    "pflicht": true
+    "zahl": true
    },
    {
     "name": "Kabel",
     "muster": "(TPE-U|PUR|FEP)",
     "gewicht": 2.5,
-    "frage": "",
+    "frage": "Welcher Kabelwerkstoff ist vorgesehen, oder sollen wir einen vorschlagen?",
     "form": "",
-    "alle": false,
-    "pflicht": true
+    "alle": false
    },
    {
     "name": "Trennbar",
@@ -58,11 +54,10 @@
     "name": "Temperatur",
     "muster": "(\\d+ ?°C)",
     "gewicht": 2,
-    "frage": "",
+    "frage": "Wie warm wird das Medium höchstens?",
     "form": "",
     "alle": false,
-    "zahl": true,
-    "pflicht": true
+    "zahl": true
    },
    {
     "name": "Dichtung",
@@ -184,6 +179,12 @@
     },
     "notiz": "Spezifikation, Januar 2026\nTauchsonde für Grundwasser\nMessbereich 60 m, Kabel PUR\nBemerkung: mit Kabelschutz"
    }
-  ]
+  ],
+  "knopf": "Ähnliche Geräte suchen",
+  "fertig": "Alles da. Ihre Technik kann übernehmen.",
+  "antwort": {
+   "start": "vielen Dank für Ihre Anfrage.",
+   "gruss": "Viele Grüße\nIhr Vertrieb"
+  }
  }
 }

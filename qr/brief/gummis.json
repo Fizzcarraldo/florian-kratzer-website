@@ -1,13 +1,13 @@
 {
  "demo": {
   "art": "suche",
-  "titel": "Was fehlt in der Anfrage? Und hatten wir so ein Teil schon?",
-  "worum": "Ihr Vertrieb fügt eine Anfrage ein. Das Programm zeigt ähnliche Teile von früher und was vor dem Angebot zu klären ist. Den Werkstoff wählen Ihre Fachleute.",
+  "titel": "Was fehlt in der Anfrage? Hatten wir so ein Teil schon?",
+  "worum": "So könnte Ihr Vertrieb eine Anfrage prüfen. Probieren Sie es aus, es dauert eine Minute.",
   "wer": "Diese Anfrage kommt herein",
   "gefunden": "So ein Teil gab es schon",
   "klaeren": "Das ist vor dem Angebot zu klären",
   "mensch": "Das Programm gibt keinen Werkstoff frei und verschickt nichts. Das entscheiden Ihre Fachleute.",
-  "fuss": "Sie können die Anfrage auch selbst umschreiben. Alles bleibt in Ihrem Browser. Kunden, Teile und Werkzeuge sind erfunden. Die Hinweise zu den Werkstoffen folgen Ihrer Website, die Grenze von 100 °C ist nur ein Beispiel. Wie zuverlässig das in Ihrem Alltag wäre, zeigt die Demo noch nicht.",
+  "fuss": "Kunden, Teile und Werkzeuge sind erfunden. Die Hinweise zu den Werkstoffen folgen Ihrer Website, die Grenze von 100 °C ist nur ein Beispiel. Wie zuverlässig das in Ihrem Alltag wäre, zeigt die Demo noch nicht.",
   "anruf": "Schicken Sie mir eine anonymisierte Anfrage und bis zu drei frühere Teile, ohne vertrauliche Angaben. Nach zwei Werktagen sehen Sie das Ergebnis.",
   "antwort": {
    "start": "vielen Dank für Ihre Anfrage.",
@@ -243,6 +243,8 @@
     },
     "notiz": "Auftrag, Januar 2025\nMembran für eine Pumpe\nEPDM, 50 Shore A, bis 25 °C\n400 Stück, Formpressen\nWerkzeug 0389"
    }
-  ]
+  ],
+  "knopf": "Anfrage prüfen lassen",
+  "fertig": "Alles da. Ihre Fachleute können übernehmen."
  }
 }
