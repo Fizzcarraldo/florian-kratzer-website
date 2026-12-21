@@ -53,6 +53,20 @@ form button{margin-top:18px}.fehler{color:var(--rust-text);font-weight:700;margi
 :focus-visible,.wahl input:focus-visible+span{outline:3px solid var(--rust);outline-offset:3px}#termin>.w>.zwei>div:first-child :focus-visible{outline-color:#fff}
 a{color:var(--forest)}footer.w{padding-top:22px;padding-bottom:34px;font-size:15px}
 [hidden]{display:none!important}.hp{position:absolute;left:-9999px}
+.mit .w.kopf{padding-top:clamp(22px,3vw,34px);padding-bottom:clamp(20px,2.6vw,30px)}.mit h1{font-size:clamp(34px,4.6vw,54px);max-width:24ch}.mit .lead{max-width:none;margin-top:10px}
+/* Eigene Demo: Text ändern, Ergebnis rechnet mit */
+.w.live{padding-top:28px;padding-bottom:40px}.live h2{font:500 12.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--rust-text);margin-bottom:12px}
+.wahlen{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}.wahlen button{width:auto;min-height:46px;padding:10px 16px;font-size:16px;font-weight:600;background:#fff;color:var(--ink);border:1px solid #626f64}
+.wahlen button[aria-pressed=true]{background:var(--forest);color:#fff;border-color:var(--forest)}
+.tisch{display:grid;gap:30px}.papier{position:relative;background:var(--sand);box-shadow:0 1px 0 #cdbd9f,0 14px 26px -20px rgba(48,45,39,.55)}
+.papier pre,.papier textarea{display:block;width:100%;margin:0;padding:20px;border:0;font:16px/1.7 var(--mono);letter-spacing:0;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal}
+.papier pre{min-height:250px;color:transparent}.papier mark{color:transparent;background:#f6eee0;box-shadow:0 2px 0 var(--rust)}
+.papier textarea{position:absolute;inset:0;height:100%;background:none;color:var(--ink);resize:none;overflow:hidden;border-radius:0;-webkit-appearance:none;appearance:none}
+.live .ziel{opacity:1}.live dl{grid-template-columns:minmax(104px,auto) 1fr}.live dd{overflow-wrap:anywhere}
+.hinw{list-style:none}.hinw li{padding:13px 16px;border-left:3px solid var(--rust);background:#faefe8;color:var(--rust-text);border-bottom:1px solid #efd9cd}
+.hinw li.gut{border-color:var(--forest);background:var(--sage);color:var(--forest);font-weight:600}
+.antw{margin-top:18px;border:1px solid var(--line);background:#fff;padding:18px 16px}.antw p{white-space:pre-wrap;margin-top:6px}.antw b{font-size:16px}
+@media(min-width:820px){.w.live{padding-top:44px;padding-bottom:60px}.tisch{grid-template-columns:1fr 1fr;gap:56px;align-items:start}.papier pre,.papier textarea{padding:28px;font-size:17px}.papier pre{min-height:330px}}
 @media(min-width:820px){.w.demo{grid-template-columns:1fr 150px 1fr;align-items:start;padding-top:52px;padding-bottom:56px}.blatt{padding:28px;font-size:17px}
  .faden,.demo:not(.an) .faden{height:auto;margin:100px 0 0;align-self:start;min-height:2px}.faden i,.an .faden i{height:2px;width:100%;transform:scaleX(0);transform-origin:left;transition:transform .45s ease}.an .faden i{transform:none}
  .faden button{position:static;width:calc(100% - 24px);margin-left:12px;padding:16px 10px}.zwei{grid-template-columns:1fr 1fr;gap:64px;align-items:start}.karte{padding:32px}}
@@ -62,13 +76,20 @@ a{color:var(--forest)}footer.w{padding-top:22px;padding-bottom:34px;font-size:15
 <body>
 <header class="w"><div class="marke"><b>Florian Kratzer</b><span>Individuelle Softwareentwicklung</span></div><img src="../bilder/florian.jpg" alt="Florian Kratzer" width="46" height="46"></header>
 <main>
-  <section class="w kopf"><p class="eb">Zu meinem Brief</p><h1 id="titel"></h1><p class="lead">Probieren Sie es aus. Ein Tippen genügt.</p></section>
+  <section class="w kopf"><p class="eb">Zu meinem Brief</p><h1 id="titel"></h1><p class="lead" id="lead">Probieren Sie es aus. Ein Tippen genügt.</p></section>
   <section class="buehne"><div class="w demo" id="demo">
     <div><h2>Kommt bei Ihnen an</h2><div class="blatt" id="roh"></div></div>
     <div class="faden"><i></i><button id="los" type="button" aria-controls="fertig">Vorbereiten</button></div>
     <div><h2>Liegt für Ihr Team bereit</h2>
       <div class="ziel" id="fertig" tabindex="-1" aria-live="polite"><dl id="felder"></dl><p class="offen"><span><b>Bitte prüfen:</b> <span id="offen"></span></span></p></div>
       <p class="klein">Beispiel mit erfundenen Daten. Es zeigt die Idee, kein fertiges Produkt.</p></div>
+  </div><div class="w live" id="live" hidden>
+    <div class="wahlen" id="wahlen" role="group" aria-label="Beispiel wählen"></div>
+    <div class="tisch"><div><h2 id="ein">Kommt bei Ihnen an</h2><div class="papier"><pre id="spur" aria-hidden="true"></pre><textarea id="text" aria-labelledby="ein" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="3000"></textarea></div>
+      <p class="klein">Ändern Sie den Text. Das Ergebnis rechnet sofort mit. Alles bleibt in Ihrem Browser.</p></div>
+    <div><h2>Liegt für Ihr Team bereit</h2><div class="ziel"><dl id="live-felder"></dl><ul class="hinw" id="hinw" aria-live="polite"></ul></div>
+      <div class="antw" id="antw" hidden><b>Rückfrage, schon formuliert:</b><p id="antwtext"></p></div>
+      <p class="klein">Beispiel mit erfundenen Daten und einfachen Regeln. Es zeigt die Idee, kein fertiges Produkt.</p></div></div>
   </div></section>
   <section id="termin"><div class="w zwei">
     <div><p class="eb">Kostenlos, ohne Termin</p><h2>Jetzt mit einem Beispiel aus Ihrem Betrieb.</h2><p>Schicken Sie mir eine Bestellung oder Anfrage. Bitte Namen und Preise vorher schwärzen. Nach zwei Werktagen sehen Sie, was die Software daraus macht.</p></div>
@@ -96,6 +117,7 @@ a{color:var(--forest)}footer.w{padding-top:22px;padding-bottom:34px;font-size:15
   </div></section>
 </main>
 <footer class="w"><a href="../">Mehr über meine Arbeit</a> · <a href="mailto:webmaster@florian-kratzer.com?subject=Ihr%20Brief">E-Mail schreiben</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></footer>
+<script src="demo.js"></script>
 <script>
 (function () {
   var F = {
@@ -117,10 +139,29 @@ a{color:var(--forest)}footer.w{padding-top:22px;padding-bottom:34px;font-size:15
   var nr = (/^[a-z0-9]{6}$/.exec(new URLSearchParams(location.search).get('b') || '') || [''])[0];
   function zaehl(n) { try { if (window.umami) nr ? umami.track(function (p) { return Object.assign({}, p, { url: '/brief/' + nr + '/' + n }); }) : umami.track('brief-' + n, { beispiel: key }); } catch (e) {} }
   // Eigenes Beispiel zum Brief. Kommt es nicht, bleibt das allgemeine stehen.
+  function live(k) {
+    var gezaehlt = false, el = function (t, x, c) { var e = document.createElement(t); e.textContent = x; if (c) e.className = c; return e; };
+    function rechne() {
+      var t = $('text').value, e = Demo.lies(k, t), pos = 0, spur = $('spur');
+      spur.textContent = '';
+      e.stellen.sort(function (a, b) { return a[0] - b[0]; }).forEach(function (s) { if (s[0] < pos) return; spur.append(t.slice(pos, s[0]), el('mark', t.slice(s[0], s[1]))); pos = s[1]; });
+      spur.append(t.slice(pos) + '\n');
+      $('live-felder').textContent = ''; e.felder.forEach(function (f) { $('live-felder').append(el('dt', f.name), el('dd', f.wert)); });
+      var h = $('hinw'), neu = e.hinweise.length ? e.hinweise : ['Vollständig. Ihr Team kann übernehmen.'];
+      if (h.dataset.x !== neu.join('|')) { h.dataset.x = neu.join('|'); h.textContent = ''; neu.forEach(function (x) { h.appendChild(el('li', x, e.hinweise.length ? '' : 'gut')); }); }
+      $('antwtext').textContent = Demo.brief(e.fragen); $('antw').hidden = !e.fragen.length;
+    }
+    function waehle(i) { $('text').value = k.beispiele[i].text; [].forEach.call($('wahlen').children, function (b, j) { b.setAttribute('aria-pressed', i === j); }); rechne(); }
+    function einmal() { if (!gezaehlt) { gezaehlt = true; zaehl('beispiel'); } }
+    k.beispiele.forEach(function (b, i) { var x = el('button', b.name); x.type = 'button'; x.onclick = function () { waehle(i); einmal(); }; $('wahlen').appendChild(x); });
+    $('text').oninput = function () { rechne(); einmal(); };
+    waehle(0); $('titel').textContent = k.titel; $('lead').textContent = k.einstieg || 'Tippen Sie auf ein Beispiel oder ändern Sie den Text.'; $('demo').style.display = 'none'; document.body.classList.add('mit'); $('live').hidden = false;
+  }
   if (nr) fetch('https://stats.scanventure.de/beispiele/' + nr + '.json', { credentials: 'omit' })
     .then(function (r) { if (!r.ok) throw 0; return r.json(); })
     .then(function (d) {
       if ($('demo').classList.contains('an')) return;
+      if (d.demo) return live(d.demo);
       F.eigen = [d.titel, d.eingang.map(function (z) { return z[0] ? z[0] + ': *' + z[1] + '*' : z[1]; }).join('\n'), d.felder, d.pruefen];
       eigen = true; zeig();
     }).catch(function () {});
