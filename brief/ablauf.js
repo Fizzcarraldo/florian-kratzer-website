@@ -103,7 +103,7 @@
     }
 
     function zwei(P, r) {
-      var vor = null, h = el('h2'), T = el('p', '', 'erkannt'), U = el('ul', '', 'hinw'), W = el('div', '', 'wahlen'), li = el('div'), re = el('div', '', 'funde'), weiter, tisch = el('div', '', 'tisch');
+      var vor = null, h = el(k.frueher ? 'h3' : 'h2'), T = el('p', '', 'erkannt'), U = el('ul', '', 'hinw'), W = el('div', '', 'wahlen'), li = el('div'), re = el('div', '', 'funde'), weiter, tisch = el('div', '', 'tisch');
       U.id = 'hinw'; U.setAttribute('aria-live', 'polite'); W.id = 'proben'; re.id = 'treffer';
       function rechne() {
         var e = lies(), offen = e.hinweise, war = vor ? vor.hinweise : offen, fremd = k.fremd && new RegExp(k.fremd.muster, 'i').test(text), leer = fremd || !e.felder.length;
@@ -119,12 +119,12 @@
           offen.forEach(function (x) { var n = war.indexOf(x) < 0, l = el('li', '', n ? 'frisch' : ''); if (n) l.append(el('b', 'neu')); l.append(x); U.append(l); });
           if (!offen.length) U.append(el('li', k.fertig || 'Die wichtigsten Angaben sind da. Ihr Team schaut noch einmal drüber.', 'gut'));
         }
-        if (k.frueher) funde(e.treffer, vor && vor.treffer);
+        if (k.frueher) { funde(e.treffer, vor && vor.treffer); re.hidden = leer; }
         weiter.textContent = e.fragen.length ? (k.weiter || 'Fertige Rückfrage ansehen') : 'Weiter'; weiter.hidden = leer; return e;
       }
       function gedrueckt() { [].forEach.call(W.children, function (b, j) { b.setAttribute('aria-pressed', !!probe[j]); }); }
       function funde(F, alt) {
-        re.textContent = ''; re.append(el('h3', F.length ? k.gefunden : 'Nichts Ähnliches gefunden'));
+        re.textContent = ''; re.append(el('h2', F.length ? k.gefunden : 'Nichts Ähnliches gefunden'));
         if (!F.length) re.append(el('p', 'Das Programm rät nicht, sondern sagt es.'));
         F.forEach(function (x, i) {
           var c = el(i ? 'details' : 'article', '', 'fund' + (i ? '' : ' erst')), kopf = el(i ? 'summary' : 'div', '', 'fk'), auf = el('details', '', 'orig');
@@ -141,9 +141,9 @@
       if (probe.some(Boolean)) { var ist = text; text = b.text; vor = lies(); text = ist; }
       (passt ? b.proben : []).forEach(function (p, j) { W.append(knopf('… ' + p.name, function () {
         text = b.text; vor = lies(); probe[j] = !probe[j]; if (!probe.some(Boolean)) vor = null; text = mit(b);
-        gedrueckt(); rechne(); var o = h.getBoundingClientRect().top; if (o < 56) scrollBy({ top: o - 72, behavior: ruhig ? 'instant' : 'smooth' }); })); }); gedrueckt();
+        gedrueckt(); rechne(); var o = (re.querySelector('.fund.frisch') || h).getBoundingClientRect().top; if (o < 56 || k.frueher && o > innerHeight - 220) scrollBy({ top: o - 72, behavior: ruhig ? 'instant' : 'smooth' }); })); }); gedrueckt();
       li.append(h); if (eigen) li.append(el('p', 'Ihr eigener Text: Die kleine Demo kennt nur wenige Formulierungen und übersieht manches. Schicken Sie ihn mir, dann spiele ich ihn von Hand durch.', 'eigen')); li.append(T, U); if (W.children.length) li.append(el('p', 'Tippen Sie an: Was wäre, wenn …', 'frag'), W);
-      if (k.frueher) { tisch.append(li, re); P.append(tisch); } else P.append(li);
+      if (k.frueher) { tisch.append(re, li); P.append(tisch); } else P.append(li);
       P.append(weiter); if (k.mensch) P.append(el('p', k.mensch, 'klein')); rechne();
     }
 
