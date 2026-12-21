@@ -201,6 +201,79 @@
     }
     rahmen(L, k.schritte || ['Kunde', 'Disposition', 'Ergebnis'], [eins, zwei, drei], zaehl);
   }
-  var api = { start: function (k, L, zaehl, nr) { (k.art === 'stellplatz' ? stellplatz : gespraech)(k, L, zaehl, nr || 0); }, vergleiche: vergleiche, pruefe: pruefe };
+  /* Zwei Papiere Zeile für Zeile vergleichen. Erkennt auch gleiche Angaben in anderer Schreibweise:
+     Datum und Kalenderwoche, mm, cm und m, g, kg und t. */
+  var EINHEIT = { mm: ['l', 1], cm: ['l', 10], m: ['l', 1000], g: ['g', 1], kg: ['g', 1000], t: ['g', 1e6] };
+  function woche(j, m, t) { var d = new Date(Date.UTC(j, m - 1, t)), n; d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7)); n = d.getUTCFullYear(); return [n, Math.ceil(((d - Date.UTC(n, 0, 1)) / 864e5 + 1) / 7)]; }
+  function deute(s) {
+    s = String(s).trim().toLowerCase().replace(/\s+/g, ' '); var m;
+    if ((m = /^(\d{1,2})\.(\d{1,2})\.(\d{4}|\d{2})$/.exec(s))) { var j = m[3].length === 2 ? 2000 + +m[3] : +m[3]; return { art: 'zeit', tag: j * 1e4 + m[2] * 100 + +m[1], kw: woche(j, +m[2], +m[1]) }; }
+    if ((m = /^kw ?(\d{1,2})(?:[ /]+(\d{4}|\d{2}))?$/.exec(s))) return { art: 'zeit', kw: [m[2] ? (m[2].length === 2 ? 2000 + +m[2] : +m[2]) : 0, +m[1]] };
+    if ((m = /^(-?\d{1,3}(?:\.\d{3})+(?:,\d+)?|-?\d+(?:,\d+)?) ?([a-zäöü€%]*)\.?$/.exec(s))) {
+      var z = parseFloat(m[1].replace(/\./g, '').replace(',', '.')), e = EINHEIT[m[2]], w = { stk: 'stück', st: 'stück', eur: '€', euro: '€' }[m[2]] || m[2];
+      return e ? { art: e[0], zahl: Math.round(z * e[1] * 1e6) / 1e6 } : { art: 'zahl', zahl: z, wort: w };
+    }
+    return { art: 'text', text: s.replace(/[\s.\-/]+/g, '') };
+  }
+  /* 'gleich', 'passt' (andere Schreibweise), 'anders' oder 'fehlt' */
+  function stimmt(a, b) {
+    if (!String(b).trim()) return 'fehlt';
+    var x = deute(a), y = deute(b), ok;
+    if (x.art !== y.art) ok = false;
+    else if (x.art === 'zeit') ok = x.tag && y.tag ? x.tag === y.tag : x.kw[1] === y.kw[1] && (!x.kw[0] || !y.kw[0] || x.kw[0] === y.kw[0]);
+    else if (x.art === 'text') ok = x.text === y.text;
+    else ok = x.zahl === y.zahl && (x.art !== 'zahl' || !x.wort || !y.wort || x.wort === y.wort);
+    return !ok ? 'anders' : String(a).trim().toLowerCase() === String(b).trim().toLowerCase() ? 'gleich' : 'passt';
+  }
+  function nebeneinander(links, rechts) {
+    var r = {}; rechts.forEach(function (z) { r[z[0]] = z[1]; });
+    return links.map(function (z) { var b = r[z[0]] === undefined ? '' : r[z[0]]; return { name: z[0], links: z[1], rechts: b, ist: stimmt(z[1], b) }; });
+  }
+  function abgleich(k, L, zaehl) {
+    var A = k.abgleich, nr = 0, rechts, probe = [], eigen = false;
+    function waehle(i) { nr = i; probe = []; eigen = false; rechts = A.faelle[i].rechts.map(function (z) { return z.slice(); }); }
+    function mit(f) { return f.rechts.map(function (z) { var w = z[1]; (f.proben || []).forEach(function (p, j) { if (probe[j] && p.feld === z[0]) w = p.wert; }); return [z[0], w]; }); }
+    function satz(t, z) { return t.replace(/\{(name|links|rechts)\}/g, function (_, n) { return z[n]; }); }
+    function rechne(R) { return nebeneinander(A.faelle[nr].links, R); }
+    function offen(Z) { return Z.filter(function (z) { return z.ist === 'anders' || z.ist === 'fehlt'; }); }
+    waehle(0);
+    function eins(P, r) {
+      var duo = el('div', '', 'papiere'), W = el('div', '', 'wahlen'), l = el('div', '', 'blatt'), b = el('div', '', 'blatt zwei2');
+      l.append(el('h3', A.papiere[0])); b.append(el('h3', A.papiere[1]));
+      A.faelle[nr].links.forEach(function (z) { var p = el('p'); p.append(el('small', z[0]), z[1]); l.append(p); });
+      rechts.forEach(function (z) { var lab = el('label'), i = document.createElement('input'); i.value = z[1]; i.maxLength = 40; i.autocomplete = 'off'; i.oninput = function () { z[1] = i.value; eigen = true; probe = []; }; lab.append(el('small', z[0]), i); b.append(lab); });
+      var los = knopf(k.knopf || 'Vergleichen lassen', function () { r.geh(2); }, 'haupt'); los.id = 'los'; W.id = 'wahlen';
+      A.faelle.forEach(function (f, i) { W.append(knopf(f.name, function () { waehle(i); P.textContent = ''; eins(P, r); if (P.getBoundingClientRect().top < 40) r.oben(); })); }); druck(W, nr);
+      duo.append(l, b); P.append(el('h2', k.wer || 'Ein Fehler steckt drin. Finden Sie ihn?'), duo, los);
+      if (A.faelle.length > 1) P.append(el('p', 'Oder ein anderes Beispiel:', 'frag'), W); P.append(el('p', 'Alle Angaben sind erfunden. Alles bleibt in Ihrem Browser.', 'klein'));
+    }
+    function zwei(P, r) {
+      var f = A.faelle[nr], h = el('h2'), U = el('ul', '', 'hinw'), ok = el('p', '', 'passt'), W = el('div', '', 'wahlen'), weiter = knopf('', function () { r.geh(3); }, 'haupt'); weiter.id = 'weiter'; U.id = 'hinw'; W.id = 'proben'; U.setAttribute('aria-live', 'polite');
+      function male() {
+        var Z = rechne(rechts), O = offen(Z), vor = !eigen && probe.some(Boolean) ? rechne(f.rechts) : Z; U.textContent = ''; ok.textContent = '';
+        h.textContent = !O.length ? 'Keine Abweichung gefunden' : O.length === 1 ? 'Eine Abweichung gefunden' : O.length + ' Abweichungen gefunden';
+        Z.forEach(function (z, i) { var schlecht = z.ist === 'anders' || z.ist === 'fehlt', war = vor[i].ist === 'anders' || vor[i].ist === 'fehlt', neu = vor !== Z && (vor[i].rechts !== z.rechts);
+          if (schlecht) { var li = el('li', '', neu ? 'frisch' : ''); if (neu) li.append(el('b', 'neu')); li.append(satz(z.ist === 'fehlt' ? A.fehlt : A.anders, z)); U.append(li); }
+          else if (neu && war) { var g = el('li', '', 'gut frisch'); g.append(el('b', 'entfällt'), el('s', satz(vor[i].ist === 'fehlt' ? A.fehlt : A.anders, vor[i]))); U.prepend(g); }
+          else if (neu) { var n = el('li', '', 'gut frisch'); n.append(el('b', 'passt'), z.name + ': ' + z.links + ' und ' + z.rechts); U.prepend(n); } });
+        if (!O.length) U.append(el('li', k.fertig, 'gut'));
+        var gut = Z.filter(function (z) { return z.ist === 'gleich' || z.ist === 'passt'; });
+        if (gut.length) ok.append(el('b', '✓ Stimmt überein: '), gut.map(function (z) { return z.name + (z.ist === 'passt' ? ' (' + fest(z.links) + ' und ' + fest(z.rechts) + ')' : ''); }).join(', '));
+        weiter.textContent = O.length ? (k.weiter || 'Fertige Rückfrage ansehen') : 'Weiter'; [].forEach.call(W.children, function (b, j) { b.setAttribute('aria-pressed', !!probe[j]); });
+      }
+      (eigen ? [] : f.proben || []).forEach(function (p, j) { W.append(knopf('… ' + p.name, function () { probe[j] = !probe[j]; rechts = mit(f); male(); var o = h.getBoundingClientRect().top; if (o < 56) scrollBy({ top: o - 72, behavior: ruhig ? 'instant' : 'smooth' }); })); });
+      P.append(h, U, ok); if (W.children.length) P.append(el('p', 'Tippen Sie an: Was wäre, wenn …', 'frag'), W); P.append(weiter); if (k.mensch) P.append(el('p', k.mensch, 'klein')); male();
+    }
+    function drei(P, r) {
+      var O = offen(rechne(rechts)), a = nr + 1 < A.faelle.length ? nr + 1 : 0, p;
+      P.append(el('h2', O.length ? 'Die Rückfrage ist schon geschrieben' : 'Keine Rückfrage nötig'));
+      p = el('p', O.length ? 'Guten Tag,\n\n' + [k.antwort.start].concat(O.map(function (z) { return satz(z.ist === 'fehlt' ? A.fehltFrage : A.andersFrage, z); })).join('\n\n') + '\n\n' + k.antwort.gruss : k.fertig, 'antw'); p.id = 'antw'; P.append(p);
+      if (O.length) P.append(el('p', 'Ihr Team liest sie und schickt sie ab. Von allein geht nichts raus.', 'klein'));
+      P.append(schluss(k, { neu: function () { waehle(a); r.neu(); } }, 'Noch ein Beispiel: ' + A.faelle[a].name), el('p', k.fuss || 'Die Daten sind erfunden und liegen schon sortiert vor. Wie zuverlässig das mit Ihren echten Papieren wäre, zeigt die Demo noch nicht.', 'klein'));
+    }
+    rahmen(L, k.schritte || ['Papiere', 'Vergleich', 'Antwort'], [eins, zwei, drei], zaehl);
+  }
+
+  var api = { stimmt: stimmt, nebeneinander: nebeneinander, start: function (k, L, zaehl, nr) { (k.art === 'stellplatz' ? stellplatz : k.art === 'abgleich' ? abgleich : gespraech)(k, L, zaehl, nr || 0); }, vergleiche: vergleiche, pruefe: pruefe };
   if (typeof module !== 'undefined') module.exports = api; else root.Ablauf = api;
 })(typeof window === 'undefined' ? globalThis : window);

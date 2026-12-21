@@ -1,0 +1,146 @@
+{
+ "demo": {
+  "art": "abgleich",
+  "titel": "Bestellt und bestätigt: Stimmt wirklich alles überein?",
+  "worum": "Sie können rechts auch selbst noch einen Wert ändern. Merkt es das Programm?",
+  "wer": "Ein Fehler steckt schon drin. Finden Sie ihn?",
+  "knopf": "Vergleichen lassen",
+  "fertig": "Beide Papiere stimmen bei diesen Angaben überein.",
+  "mensch": "Das Programm ändert nichts und verschickt nichts. Ihr Einkauf entscheidet.",
+  "antwort": {
+   "start": "vielen Dank für Ihre Auftragsbestätigung. Beim Vergleich mit unserer Bestellung ist uns etwas aufgefallen.",
+   "gruss": "Bitte bestätigen Sie uns das noch einmal.\n\nViele Grüße\nIhr Einkauf"
+  },
+  "anruf": "Eine Bestellung und die Auftragsbestätigung dazu genügen. Namen und Preise bitte schwärzen. Nach zwei Werktagen sehen Sie das Ergebnis.",
+  "abgleich": {
+   "papiere": [
+    "Ihre Bestellung",
+    "Bestätigung vom Lieferanten"
+   ],
+   "anders": "{name}: bestellt {links}, bestätigt {rechts}.",
+   "fehlt": "{name} fehlt in der Bestätigung. Bestellt: {links}.",
+   "andersFrage": "{name}: Bestellt haben wir {links}, in Ihrer Bestätigung steht {rechts}.",
+   "fehltFrage": "{name}: In Ihrer Bestätigung fehlt die Angabe. Bestellt haben wir {links}.",
+   "faelle": [
+    {
+     "name": "Bleche",
+     "links": [
+      [
+       "Artikel",
+       "Blech 3 mm"
+      ],
+      [
+       "Werkstoff",
+       "1.4301"
+      ],
+      [
+       "Menge",
+       "250 Stück"
+      ],
+      [
+       "Länge",
+       "1,2 m"
+      ],
+      [
+       "Termin",
+       "KW 6/2027"
+      ]
+     ],
+     "rechts": [
+      [
+       "Artikel",
+       "Blech 3 mm"
+      ],
+      [
+       "Werkstoff",
+       "1.4307"
+      ],
+      [
+       "Menge",
+       "250 Stk"
+      ],
+      [
+       "Länge",
+       "1.200 mm"
+      ],
+      [
+       "Termin",
+       "12.02.2027"
+      ]
+     ],
+     "proben": [
+      {
+       "name": "der Termin eine Woche später ist?",
+       "feld": "Termin",
+       "wert": "19.02.2027"
+      },
+      {
+       "name": "der Werkstoff stimmt?",
+       "feld": "Werkstoff",
+       "wert": "1.4301"
+      }
+     ]
+    },
+    {
+     "name": "Schrauben",
+     "links": [
+      [
+       "Artikel",
+       "M8 x 40"
+      ],
+      [
+       "Festigkeit",
+       "8.8"
+      ],
+      [
+       "Menge",
+       "5.000 Stück"
+      ],
+      [
+       "Preis je 100",
+       "14,20 €"
+      ],
+      [
+       "Lieferung",
+       "frei Haus"
+      ]
+     ],
+     "rechts": [
+      [
+       "Artikel",
+       "M8 x 40"
+      ],
+      [
+       "Festigkeit",
+       "8.8"
+      ],
+      [
+       "Menge",
+       "5.000 Stück"
+      ],
+      [
+       "Preis je 100",
+       "14,20 Euro"
+      ],
+      [
+       "Lieferung",
+       ""
+      ]
+     ],
+     "proben": [
+      {
+       "name": "der Preis 14,80 € ist?",
+       "feld": "Preis je 100",
+       "wert": "14,80 €"
+      },
+      {
+       "name": "„frei Haus“ dabeisteht?",
+       "feld": "Lieferung",
+       "wert": "frei Haus"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
