@@ -128,8 +128,8 @@
 
     function drei(P, r) {
       var e = lies(), t = root.Demo.brief(e.fragen, k, e.felder), a = nr + 1 < k.beispiele.length ? nr + 1 : 0;
-      P.append(el('h2', t ? 'Die Rückfrage ist schon geschrieben' : 'Keine Rückfrage nötig'));
-      var p = el('p', t || k.fertig || 'Die wichtigsten Angaben sind da. Ihr Team schaut noch einmal drüber.', 'antw'); p.id = 'antw'; P.append(p);
+      P.append(el('h2', t ? 'Die Rückfrage ist schon geschrieben' : e.hinweise.length ? 'Keine Rückfrage, aber etwas für Ihr Team' : 'Keine Rückfrage nötig'));
+      var p = el('p', t || (e.hinweise.length ? e.hinweise.join('\n\n') : k.fertig || 'Die wichtigsten Angaben sind da. Ihr Team schaut noch einmal drüber.'), 'antw'); p.id = 'antw'; P.append(p);
       if (t) P.append(el('p', 'Ihr Team liest sie und schickt sie ab. Von allein geht nichts raus.', 'klein'));
       P.append(schluss(k, { neu: function () { waehle(a); r.neu(); } }, 'Noch ein Beispiel: ' + k.beispiele[a].name));
       P.append(el('p', k.fuss || 'Die Daten sind erfunden und die Regeln einfach. Wie zuverlässig das in Ihrem Alltag wäre, zeigt die Demo noch nicht.', 'klein'));
