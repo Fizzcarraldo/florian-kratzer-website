@@ -20,6 +20,10 @@ h1,h2{font-weight:700;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
 h1{font-size:clamp(30px,4.4vw,50px);max-width:24ch}h2{font-size:clamp(33px,4.6vw,52px)}
 header.w{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:18px;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .marke b{display:block;font-size:20px;line-height:1.1}.marke span{font:500 10.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.marke{color:inherit;text-decoration:none;margin-right:auto}#menue{display:none;width:auto;min-height:46px;padding:8px 14px;font-size:16px;background:none;color:var(--ink);border:1px solid #626f64}#menue:hover{background:var(--matte)}#menue[aria-expanded=true]{background:var(--ink);color:#fff}
+@media(max-width:480px){header.w{gap:10px}.marke span{display:block;letter-spacing:0;font-size:10px}}@media(max-width:380px){header.w img{display:none}}
+.nav{display:flex;align-items:center;gap:22px;font-size:16px}.nav a{color:var(--ink);text-decoration:none;white-space:nowrap}.nav a:hover{text-decoration:underline;text-underline-offset:5px}.nav a:last-child{border:1px solid var(--forest);color:var(--forest);font-weight:700;padding:9px 14px}
+@media(max-width:1019px){header.w{position:relative;z-index:9}#menue{display:block}.nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--matte);border-bottom:2px solid var(--ink);padding:4px var(--g) 18px;box-shadow:0 14px 24px rgba(48,45,39,.16)}.nav.auf{display:block}.nav a{display:block;padding:13px 0;border-bottom:1px solid var(--line);font-size:18px}.nav a:last-child{margin-top:16px;text-align:center;padding:14px}}
 header img{width:46px;height:46px;object-fit:cover;object-position:top;display:block}
 .eb{font:500 12.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:12px;margin-bottom:8px}.eb::before{content:"";width:24px;border-top:2px solid var(--rust)}
 .w.kopf{padding-top:clamp(20px,3vw,40px);padding-bottom:clamp(18px,2.6vw,34px)}.lead{font-size:clamp(18px,1.9vw,21px);line-height:1.4;max-width:52ch;margin-top:10px}
@@ -39,7 +43,7 @@ fieldset{border:0;margin-top:14px}legend{font-weight:600;margin-bottom:8px}
 .wahl{display:flex;flex-wrap:wrap;gap:8px}.wahl label{position:relative}.wahl input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
 .wahl span{display:block;padding:10px 15px;min-height:46px;border:1px solid #626f64;background:#fff}.wahl input:checked+span{background:var(--forest);border-color:var(--forest);color:#fff;font-weight:700}.wahl input:checked+span::before{content:"✓ "}
 .feld{display:block;margin-top:14px;font-weight:600}.feld input{display:block;width:100%;margin-top:6px;font:18px var(--sans);padding:13px;border:1px solid #626f64;border-radius:0;background:#fff;color:var(--ink)}
-form button{margin-top:18px}.fehler{color:var(--rust-text);font-weight:700;margin-top:12px}
+form button{margin-top:18px}.eigen{border-left:4px solid var(--forest);padding:4px 0 4px 14px;margin-bottom:12px;font-size:16px}.fehler{color:var(--rust-text);font-weight:700;margin-top:12px}
 :focus-visible,.wahl input:focus-visible+span{outline:3px solid var(--rust);outline-offset:3px}#termin>.w>.zwei>div:first-child :focus-visible{outline-color:#fff}
 a{color:var(--forest)}footer.w{padding-top:22px;padding-bottom:34px;font-size:15px}
 [hidden]{display:none!important}.hp{position:absolute;left:-9999px}
@@ -60,7 +64,7 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
 .hinw b{display:inline-block;background:var(--rust-text);color:#fff;font-size:14px;line-height:1.3;padding:2px 8px;margin-right:8px}.hinw .gut b{background:var(--forest)}.frisch{animation:komm .35s ease both}
 .antw{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:20px 4px 20px 20px;padding:18px}.schluss{border-top:2px solid var(--rust);margin-top:28px;padding-top:18px}.schluss button:not(.leise){margin-top:14px;background:var(--rust)}
 .tisch{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}.fund{background:#fff;border:1px solid var(--line);padding:14px 16px;margin:0 0 10px}.fund.erst{border:2px solid var(--forest)}.fk{display:flex;justify-content:space-between;gap:12px;align-items:baseline}summary.fk{padding:4px 0;min-height:36px}.fk b{line-height:1.25}.fk span{color:var(--muted);font-size:16px;white-space:nowrap;font-weight:400}
-.loes{font-weight:600;margin-top:8px;padding:8px 12px;background:var(--sand)}.gl{color:var(--forest);font-weight:600;margin-top:8px}.fund table{width:100%;border-collapse:collapse;margin-top:8px;font-size:16px}.fund th{text-align:left;font-size:15px;color:var(--muted);font-weight:600}.fund th,.fund td{padding:4px 8px 4px 0;border-bottom:1px solid #e4e0d2;vertical-align:top}.fund td:last-child{font-weight:700;color:var(--rust-text)}
+.loes{font-weight:600;margin-top:8px;padding:8px 12px;background:var(--sand)}.vor{margin:-4px 0 14px}.acht{margin-top:8px;padding:8px 12px;background:#faefe8;color:var(--rust-text);font-weight:600}.gl{color:var(--forest);font-weight:600;margin-top:8px}.fund table{width:100%;border-collapse:collapse;margin-top:8px;font-size:16px}.fund th{text-align:left;font-size:15px;color:var(--muted);font-weight:600}.fund th,.fund td{padding:4px 8px 4px 0;border-bottom:1px solid #e4e0d2;vertical-align:top}.fund td:last-child{font-weight:700;color:var(--rust-text)}
 .orig{margin-top:4px;border:0;padding:0}.orig p{white-space:pre-wrap;font:15px/1.6 var(--mono);background:var(--sand);padding:12px}
 .handy{border:2px solid var(--ink);border-radius:22px;background:#fff;padding:16px 16px 14px;max-width:440px}.handy .eb::before{display:none}.foto svg,.foto img,.karte2 svg{display:block;width:100%;height:auto}.foto img{aspect-ratio:8/5;object-fit:cover}.handy .foto{margin-bottom:10px}.handy>.foto svg,.handy>.foto img{height:150px;aspect-ratio:auto}
 .karte2{position:relative;display:block;width:100%;padding:0;background:none;border:0;min-height:0}button.karte2:hover{background:none}.pin{position:absolute;width:26px;height:26px;margin:-30px 0 0 -13px;background:var(--rust);border:3px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 2px 6px rgba(0,0,0,.4)}.sagt{font-weight:600;margin-top:10px}
@@ -74,7 +78,9 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
 </style>
 </head>
 <body>
-<header class="w"><div class="marke"><b>Florian Kratzer</b><span>Individuelle Softwareentwicklung</span></div><img src="../../bilder/florian.jpg" alt="Florian Kratzer" width="46" height="46"></header>
+<header class="w"><a class="marke" href="../../"><b>Florian Kratzer</b><span>Individuelle Softwareentwicklung</span></a>
+  <nav class="nav" id="nav" aria-label="Website"><a href="../../">Startseite</a><a href="../../#ablauf">So arbeite ich</a><a href="../../#praxis">Aus der Praxis</a><a href="../../#warum">Warum ich</a><a href="../../#kontakt">Kontakt</a></nav>
+  <img src="../../bilder/florian.jpg" alt="Florian Kratzer" width="46" height="46"><button type="button" id="menue" aria-expanded="false" aria-controls="nav">Menü</button></header>
 <main>
   <section class="w kopf"><p class="eb">Zu meinem Brief</p><h1 id="titel"></h1><p class="lead" id="lead">Probieren Sie es aus. Ein Tippen genügt.</p></section>
   <section class="buehne"><div class="w live" id="live"><p class="klein" style="padding-top:16px">Das Beispiel lädt …</p><noscript><p>Für das Beispiel braucht die Seite JavaScript. Sie können mir auch direkt schreiben.</p></noscript></div></section>
@@ -82,10 +88,10 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
     <div><p class="eb">Kostenlos, ohne Termin</p><h2>Schicken Sie mir ein eigenes Beispiel.</h2><p id="anruf">Schicken Sie mir eine Bestellung oder Anfrage. Bitte Namen und Preise vorher schwärzen. Nach zwei Werktagen sehen Sie, was die Software daraus macht.</p></div>
     <div class="karte">
       <a class="btn" id="schicken" href="mailto:webmaster@florian-kratzer.com?subject=Mein%20Beispiel%20zum%20Test">Beispiel schicken</a>
-      <p class="klein">Öffnet Ihr E-Mail-Programm. Foto, Scan oder PDF genügt.</p>
+      <p class="klein" id="genuegt">Öffnet Ihr E-Mail-Programm. Foto, Scan oder PDF genügt.</p>
       <a class="btn zweit" id="buchen" href="https://calendar.app.google/NYRkrsrheQnjeezr8" rel="noopener">Lieber sprechen: Zeit aussuchen</a>
       <p class="klein">Öffnet meinen Kalender bei Google. Sie sehen sofort alle freien Zeiten.</p>
-      <details id="rueck"><summary>Lieber melde ich mich bei Ihnen?</summary>
+      <details id="rueck"><summary>Soll ich mich bei Ihnen melden?</summary>
         <form id="f">
           <fieldset><legend>Wann passt es meistens?</legend><div class="wahl">
             <label><input type="radio" name="zeit" value="vormittags" required><span>vormittags</span></label>
@@ -107,7 +113,7 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
     <li><b>Potenzialanalyse</b><i>950 € netto</i><p>An mehreren echten Fällen prüfe ich, ob die Idee in Ihrem Alltag trägt, was sie bringt und was als Nächstes sinnvoll ist. Das Ergebnis gehört Ihnen, auch wenn Sie danach nicht weitermachen.</p></li>
     <li><b>Umsetzung, wenn Sie wollen</b><i>ab 2.600 € netto</i><p>Erst dann baue ich die Software. Für jeden Abschnitt vereinbaren wir vorher Umfang und Festpreis.</p></li></ol></section>
 </main>
-<footer class="w"><a href="../../">Mehr über meine Arbeit</a> · <a href="mailto:webmaster@florian-kratzer.com?subject=Ihr%20Brief">E-Mail schreiben</a> · <a href="../../impressum.html">Impressum</a> · <a href="../../datenschutz.html">Datenschutz</a></footer>
+<footer class="w"><a href="../../">Zur Website</a> · <a href="mailto:webmaster@florian-kratzer.com?subject=Ihr%20Brief">E-Mail schreiben</a> · <a href="../../impressum.html">Impressum</a> · <a href="../../datenschutz.html">Datenschutz</a></footer>
 <script src="demo.js"></script><script src="ablauf.js"></script>
 <script>
 (function () {
@@ -116,12 +122,17 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
   var nr = (/^[a-z0-9]{6}$/.exec(new URLSearchParams(location.search).get('b') || '') || [''])[0];
   function zaehl(n) { try { if (window.umami) nr ? umami.track(function (p) { return Object.assign({}, p, { url: '/brief/' + nr + '/' + n }); }) : umami.track('brief-' + n); } catch (e) {} }
   function hol(u) { return fetch(u, { credentials: 'omit' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { if (!d.demo) throw 0; return d.demo; }); }
-  function los(k, i) { $('titel').textContent = k.titel; $('lead').textContent = k.worum || 'Ein Kunde schreibt. Das Programm zeigt, was fehlt, und entwirft die Rückfrage.'; if (k.anruf) $('anruf').textContent = k.anruf; Ablauf.start(k, $('live'), zaehl, i); }
+  function los(k, i) { $('titel').textContent = k.titel; $('lead').textContent = k.worum || 'Ein Kunde schreibt. Das Programm zeigt, was fehlt, und entwirft die Rückfrage.'; if (k.anruf) $('anruf').textContent = k.anruf; if (k.genuegt) { $('genuegt').textContent = 'Öffnet Ihr E-Mail-Programm. ' + k.genuegt; schicken('hier ein erfundenes Beispiel, wie es bei uns ankommen könnte:\n\n'); } Ablauf.start(k, $('live'), zaehl, i); }
   var eigen = !nr ? Promise.reject() : hol(/^(muster|drucke|sonden|mulden|gummis|loehne)$/.test(nr) ? '/qr/brief/' + nr + '.json' : 'https://stats.scanventure.de/beispiele/' + nr + '.json');
   // Kommt das eigene Beispiel nicht, erscheint das allgemeine.
   eigen.then(function (k) { los(k, 0); }).catch(function () { return hol('/qr/brief/allgemein.json').then(function (k) { los(k, Math.max(0, thema)); }); }).catch(function () { $('live').textContent = 'Das Beispiel lädt gerade nicht. Bitte laden Sie die Seite neu.'; });
   if (nr) addEventListener('load', function () { zaehl('offen'); });
-  $('schicken').href = 'mailto:webmaster@florian-kratzer.com?subject=' + encodeURIComponent('Mein Beispiel zum Test' + (nr ? ' (' + nr + ')' : '')) + '&body=' + encodeURIComponent('Guten Tag,\n\nanbei ein Beispiel von uns. (Bitte Foto, Scan oder PDF anhängen und Namen vorher schwärzen.)\n\nViele Grüße\n');
+  function schicken(t) { $('schicken').href = 'mailto:webmaster@florian-kratzer.com?subject=' + encodeURIComponent('Mein Beispiel zum Test' + (nr ? ' (' + nr + ')' : '')) + '&body=' + encodeURIComponent('Guten Tag,\n\n' + t + '\n\nViele Grüße\n'); }
+  schicken('anbei ein Beispiel von uns. (Bitte Foto, Scan oder PDF anhängen und Namen vorher schwärzen.)');
+  function menue(an) { $('nav').classList.toggle('auf', an); $('menue').setAttribute('aria-expanded', an); }
+  $('menue').onclick = function () { menue(!$('nav').classList.contains('auf')); };
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('nav').classList.contains('auf')) { menue(false); $('menue').focus(); } });
+  addEventListener('click', function (e) { if (!e.target.closest('header')) menue(false); if (e.target.closest('header a, footer a[href="../../"]')) zaehl('website'); });
   if (window.IntersectionObserver) new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { o.disconnect(); zaehl('preis'); } }, { threshold: .5 }).observe($('weg'));
   $('schicken').addEventListener('click', function () { zaehl('schicken'); });
   $('buchen').addEventListener('click', function () { zaehl('kalender'); });

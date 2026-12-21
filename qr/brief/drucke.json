@@ -7,11 +7,11 @@
   "gefunden": "So etwas haben Sie schon angeboten",
   "mensch": "Das Programm schlägt keinen Preis vor und verschickt nichts. Rechnen Sie immer mit aktuellen Papierpreisen.",
   "fuss": "Kunden und Angebote sind erfunden, die Regeln einfach. Wie zuverlässig das in Ihrem Alltag wäre, zeigt die Demo noch nicht.",
-  "anruf": "Schicken Sie mir eine Anfrage und bis zu drei alte Angebote. Kundennamen und Preise bitte schwärzen. Nach zwei Werktagen sehen Sie das Ergebnis.",
+  "anruf": "Eine typische Anfrage genügt. Wenn Sie mögen, legen Sie ein altes Angebot dazu. Kundennamen und Preise bitte schwärzen. Nach zwei Werktagen sehen Sie das Ergebnis.",
   "merkmale": [
    {
     "name": "Produkt",
-    "muster": "(Katalog|Buch|Broschüre|Bildband|Plakat)",
+    "muster": "(Katalog|Buch|Broschüre|Bildband|Plakat|Flyer|Faltblatt|Visitenkarte|Postkarte|Kalender|Magazin)",
     "gewicht": 5,
     "frage": "Was genau sollen wir für Sie drucken?",
     "form": "",
@@ -19,7 +19,7 @@
    },
    {
     "name": "Format",
-    "muster": "(A[3-6]|\\d{2,3} ?[x×] ?\\d{2,3} ?cm)",
+    "muster": "(DIN lang|A[0-7](?!\\d)|\\d{2,3} ?[x×] ?\\d{2,3} ?cm)",
     "gewicht": 1.5,
     "frage": "Welches Format soll es haben, zum Beispiel A4?",
     "form": "",
@@ -29,14 +29,14 @@
     "name": "Umfang",
     "muster": "(\\d+ Seiten)",
     "gewicht": 2,
-    "frage": "Wie viele Seiten werden es ungefähr?",
+    "frage": "",
     "form": "",
     "alle": false,
     "zahl": true
    },
    {
     "name": "Auflage",
-    "muster": "(\\d[\\d.]* (?:Stück|Exemplare))",
+    "muster": "(\\d[\\d.]* (?:Stück|Exemplare|Kataloge|Bücher|Broschüren|Plakate|Flyer|Visitenkarten|Postkarten))",
     "gewicht": 2,
     "frage": "Wie viele Stück brauchen Sie?",
     "form": "",
@@ -45,7 +45,7 @@
    },
    {
     "name": "Papier",
-    "muster": "(\\d{2,3} ?g(?: Bilderdruck(?: matt| glänzend)?| Offset| Naturpapier)?)",
+    "muster": "(\\d{2,3} ?g(?![a-z])(?: Bilderdruck(?: matt| glänzend)?| Offset| Naturpapier)?)",
     "gewicht": 1.5,
     "frage": "Haben Sie schon ein Papier im Sinn, oder dürfen wir Ihnen eines vorschlagen?",
     "form": "",
@@ -55,7 +55,41 @@
     "name": "Bindung",
     "muster": "(Klebebindung|Fadenheftung|Rückstichheftung|Hardcover)",
     "gewicht": 3,
-    "frage": "Welche Bindung wünschen Sie sich?",
+    "frage": "",
+    "form": "",
+    "alle": false
+   },
+   {
+    "name": "Farbe",
+    "muster": "(\\d/\\d(?:[ -]?farbig)?|vierfarbig|einfarbig|farbig|schwarz-?weiß)",
+    "gewicht": 0,
+    "frage": "Soll alles farbig gedruckt werden?",
+    "form": "",
+    "alle": false
+   },
+   {
+    "name": "Umschlag",
+    "muster": "(Umschlag)",
+    "gewicht": 0,
+    "frage": "",
+    "form": "",
+    "alle": false,
+    "still": true
+   },
+   {
+    "name": "Blatt",
+    "muster": "(Plakat|Flyer|Visitenkarte|Postkarte)",
+    "gewicht": 0,
+    "frage": "",
+    "form": "",
+    "alle": false,
+    "still": true
+   },
+   {
+    "name": "Termin",
+    "muster": "(bis (?:Anfang|Mitte|Ende) [a-zäöü]+|KW ?\\d+)",
+    "gewicht": 0,
+    "frage": "",
     "form": "",
     "alle": false
    }
@@ -63,7 +97,7 @@
   "beispiele": [
    {
     "name": "Katalog",
-    "text": "Guten Tag, wir brauchen unseren neuen Katalog: A4, 240 Seiten, Klebebindung, 3.000 Stück. Bitte bis Ende März. Was würde das kosten?\nBeispiel Werkzeuge GmbH",
+    "text": "Guten Tag, wir brauchen unseren neuen Katalog: A4, 240 Seiten farbig, Klebebindung, 3.000 Stück. Bitte bis Ende März. Was würde das kosten?\nBeispiel Werkzeuge GmbH",
     "proben": [
      {
       "name": "es nur 1.000 Stück sind?",
@@ -100,7 +134,7 @@
    },
    {
     "name": "Broschüre",
-    "text": "Servus, eine Broschüre bitte wieder: A5, 32 Seiten, Rückstichheftung, 135 g Bilderdruck matt, 5.000 Stück.\nTourismusverband Beispieltal",
+    "text": "Servus, eine Broschüre bitte wieder: A5, 32 Seiten, Rückstichheftung, 135 g Bilderdruck matt, farbig, 5.000 Stück.\nTourismusverband Beispieltal",
     "proben": [
      {
       "name": "sie 48 Seiten hat?",
@@ -182,6 +216,66 @@
   "antwort": {
    "start": "vielen Dank für Ihre Anfrage.",
    "gruss": "Viele Grüße\nIhre Kalkulation"
-  }
+  },
+  "regeln": [
+   {
+    "wenn": [
+     [
+      "Umfang",
+      "fehlt"
+     ],
+     [
+      "Blatt",
+      "fehlt"
+     ]
+    ],
+    "sage": "Umfang fehlt.",
+    "frage": "Wie viele Seiten werden es ungefähr?"
+   },
+   {
+    "wenn": [
+     [
+      "Bindung",
+      "fehlt"
+     ],
+     [
+      "Blatt",
+      "fehlt"
+     ]
+    ],
+    "sage": "Bindung fehlt.",
+    "frage": "Welche Bindung wünschen Sie sich?"
+   },
+   {
+    "wenn": [
+     [
+      "Bindung",
+      "enthält",
+      "Klebebindung"
+     ],
+     [
+      "Umschlag",
+      "fehlt"
+     ]
+    ],
+    "sage": "Für den Umschlag fehlt das Papier.",
+    "frage": "Welches Papier soll der Umschlag haben, oder dürfen wir Ihnen eines vorschlagen?"
+   },
+   {
+    "wenn": [
+     [
+      "Bindung",
+      "enthält",
+      "Fadenheftung"
+     ],
+     [
+      "Umschlag",
+      "fehlt"
+     ]
+    ],
+    "sage": "Für den Umschlag fehlt das Papier.",
+    "frage": "Welches Papier soll der Umschlag haben, oder dürfen wir Ihnen eines vorschlagen?"
+   }
+  ]
  }
 }

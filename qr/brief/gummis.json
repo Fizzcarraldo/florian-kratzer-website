@@ -8,7 +8,7 @@
   "klaeren": "Das ist vor dem Angebot zu klären",
   "mensch": "Das Programm gibt keinen Werkstoff frei und verschickt nichts. Das entscheiden Ihre Fachleute.",
   "fuss": "Kunden, Teile und Werkzeuge sind erfunden. Die Hinweise zu den Werkstoffen folgen Ihrer Website, die Grenze von 100 °C ist nur ein Beispiel. Wie zuverlässig das in Ihrem Alltag wäre, zeigt die Demo noch nicht.",
-  "anruf": "Schicken Sie mir eine anonymisierte Anfrage und bis zu drei frühere Teile, ohne vertrauliche Angaben. Nach zwei Werktagen sehen Sie das Ergebnis.",
+  "anruf": "Eine anonymisierte Anfrage genügt. Wenn Sie mögen, legen Sie ein früheres Teil dazu. Bitte ohne vertrauliche Angaben. Nach zwei Werktagen sehen Sie das Ergebnis.",
   "antwort": {
    "start": "vielen Dank für Ihre Anfrage.",
    "gruss": "Viele Grüße\nIhr Vertrieb"
@@ -16,7 +16,7 @@
   "merkmale": [
    {
     "name": "Teil",
-    "muster": "(Dichtung|Membran|Kabeltülle|Puffer|Schutzkappe)",
+    "muster": "(Dichtung|Membran|Kabeltülle|Puffer|Schutzkappe|O-Ring|Schlauch|Manschette|Profil|Matte)",
     "gewicht": 4,
     "frage": "Um welches Teil geht es genau? Eine Zeichnung oder ein Muster hilft uns.",
     "form": "",
@@ -24,7 +24,7 @@
    },
    {
     "name": "Umgebung",
-    "muster": "(Getriebeöl|Hydrauliköl|Motoröl|Heißwasser|Trinkwasser|Lebensmittel|im Freien|Öl)",
+    "muster": "(Getriebeöl|Hydrauliköl|Motoröl|Heißwasser|Trinkwasser|Lebensmittel|im Freien|Benzin|Diesel|Öl)",
     "gewicht": 4,
     "frage": "Womit kommt das Teil in Berührung, zum Beispiel mit Öl, Wasser oder Sonne?",
     "form": "",
@@ -32,12 +32,13 @@
    },
    {
     "name": "Temperatur",
-    "muster": "(\\d+ ?°C)",
+    "muster": "(\\d+ ?(?:°C|Grad))",
     "gewicht": 1.5,
     "frage": "Wie warm wird es an der Stelle höchstens?",
     "form": "",
     "alle": false,
-    "zahl": true
+    "zahl": true,
+    "warnung": "Achtung, damals nur bis {damals}. Nicht einfach übernehmen."
    },
    {
     "name": "Werkstoff",
@@ -49,7 +50,7 @@
    },
    {
     "name": "Härte",
-    "muster": "(\\d+ Shore A)",
+    "muster": "(\\d+ ?Shore(?: A)?)",
     "gewicht": 1,
     "frage": "Welche Härte brauchen Sie, falls sie schon feststeht?",
     "form": "",
@@ -58,12 +59,20 @@
    },
    {
     "name": "Stückzahl",
-    "muster": "(\\d[\\d.]* Stück)",
+    "muster": "(\\d[\\d.]* (?:Stück|Stk|O-Ringe|Dichtungen|Tüllen|Kabeltüllen|Membranen))",
     "gewicht": 1.5,
     "frage": "Wie viele Stück brauchen Sie, einmalig oder im Jahr?",
     "form": "",
     "alle": false,
     "zahl": true
+   },
+   {
+    "name": "Vorlage",
+    "muster": "(Zeichnung|Muster|\\d+(?:,\\d+)? ?[x×] ?\\d+(?:,\\d+)? ?mm)",
+    "gewicht": 0,
+    "frage": "",
+    "form": "",
+    "alle": false
    }
   ],
   "regeln": [
@@ -120,6 +129,37 @@
     ],
     "sage": "Kontakt mit Lebensmitteln. Bitte klären, ob BfR oder FDA verlangt ist.",
     "frage": "Brauchen Sie für den Kontakt mit Lebensmitteln eine Qualität nach BfR oder FDA?"
+   },
+   {
+    "wenn": [
+     [
+      "Werkstoff",
+      "fehlt"
+     ]
+    ],
+    "sage": "Der Werkstoff ist noch offen.",
+    "frage": "Haben Sie schon einen Werkstoff im Sinn, oder dürfen wir Ihnen einen vorschlagen?"
+   },
+   {
+    "wenn": [
+     [
+      "Vorlage",
+      "fehlt"
+     ]
+    ],
+    "sage": "Keine Zeichnung, kein Muster, keine Maße.",
+    "frage": "Haben Sie eine Zeichnung oder ein Muster für uns?"
+   },
+   {
+    "wenn": [
+     [
+      "Vorlage",
+      "enthält",
+      "Muster"
+     ]
+    ],
+    "sage": "Der Kunde bietet ein Muster an.",
+    "frage": "Das Muster hilft uns sehr, bitte schicken Sie es uns zu."
    }
   ],
   "beispiele": [
