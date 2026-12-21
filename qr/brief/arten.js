@@ -9,7 +9,7 @@
   /* Findet zu einer neuen Anfrage die ähnlichsten früheren Vorgänge.
      merkmale: [{name, muster, form?, gewicht, zahl?}], frueher: [{name, datum, werte:{Merkmal: Wert}, notiz}] */
   function vergleiche(k, text) {
-    var e = root.Demo.lies({ felder: k.merkmale }, text), neu = {};
+    var e = root.Demo.lies({ felder: k.merkmale, regeln: k.regeln }, text), neu = {};
     e.felder.forEach(function (f) { if (!(f.name in neu)) neu[f.name] = f.wert; });
     var treffer = k.frueher.map(function (a) {
       var gleich = [], anders = [], punkte = 0, moeglich = 0;
@@ -21,7 +21,7 @@
       });
       return { a: a, gleich: gleich, anders: anders, wert: moeglich ? punkte : 0 };
     }).filter(function (t) { return t.gleich.length; }).sort(function (x, y) { return y.wert - x.wert; }).slice(0, 2);
-    return { neu: neu, treffer: treffer, fehlt: k.merkmale.filter(function (m) { return m.pflicht && !neu[m.name]; }).map(function (m) { return m.name; }), stellen: e.stellen };
+    return { neu: neu, treffer: treffer, fehlt: k.merkmale.filter(function (m) { return m.pflicht && !neu[m.name]; }).map(function (m) { return m.name; }), stellen: e.stellen, hinweise: e.hinweise, fragen: e.fragen };
   }
 
   function suche(k, L, zaehl) {
@@ -39,13 +39,14 @@
       v.treffer.forEach(function (x, i) {
         var c = el('article', '', 'fund' + (i ? '' : ' erst')), d = el('details'), s = el('summary', 'Original ansehen'), kopf = el('div', '', 'fk');
         kopf.append(el('b', x.a.name), el('span', x.a.datum)); c.append(kopf);
+        if (x.a.loesung) c.append(el('p', x.a.loesung, 'loes'));
         if (x.gleich.length) c.append(el('p', '✓ Gleich: ' + x.gleich.map(function (g) { return g.jetzt.replace(/ /g, '\u00a0'); }).join(', '), 'gl'));
         if (x.anders.length) { var tb = el('table'), r = el('tr'); r.append(el('th', 'Anders'), el('th', 'damals'), el('th', 'jetzt')); tb.append(r); x.anders.forEach(function (g) { var z = el('tr'); z.append(el('td', g.name), el('td', g.damals), el('td', g.jetzt)); tb.append(z); }); c.append(tb); }
         d.append(s, el('p', x.a.notiz)); c.append(d); aus.append(c);
       });
-      fehlt.textContent = ''; fehlt.append(schritt(3, 'Das fehlt noch in der Anfrage')); var u = el('ul', '', 'hinw');
-      if (v.fehlt.length) v.fehlt.forEach(function (n) { u.append(el('li', n)); }); else u.append(el('li', 'Nichts. Alle wichtigen Angaben sind da.', 'gut'));
-      fehlt.append(u, el('p', k.mensch, 'klein'));
+      fehlt.textContent = ''; fehlt.append(schritt(3, k.klaeren || 'Das fehlt noch in der Anfrage')); var u = el('ul', '', 'hinw');
+      var offen = k.regeln ? v.hinweise : v.fehlt; if (offen.length) offen.forEach(function (n) { u.append(el('li', n)); }); else u.append(el('li', 'Nichts. Alle wichtigen Angaben sind da.', 'gut'));
+      fehlt.append(u); if (k.regeln && v.fragen.length) fehlt.append(el('p', 'Die Rückfrage ist schon formuliert:', 'frag'), el('p', root.Demo.brief(v.fragen, k, []), 'antw')); fehlt.append(el('p', k.mensch, 'klein'));
     }
     function druck(B, i) { [].forEach.call(B.children, function (b, j) { b.setAttribute('aria-pressed', i === j); }); }
     function los() { if (!einmal) { einmal = true; zaehl('beispiel'); } }
