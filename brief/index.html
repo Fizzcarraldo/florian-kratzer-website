@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>30 Minuten an Ihrem echten Fall · Florian Kratzer</title>
+<!-- Ziel des QR-Codes auf Briefen: /brief/#bestellung | #anfrage | #formular. Der Anker wählt nur das Beispiel.
+     Ein Code je Thema, nie je Empfänger. Gezählt wird der Aufruf ohne Anker. -->
+<script defer src="https://stats.scanventure.de/script.js" data-website-id="b85b6f55-c445-4ee0-b3a5-51a88c743d86" data-domains="florian-kratzer.com,www.florian-kratzer.com" data-exclude-hash="true" data-exclude-search="true"></script>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+/* Gestaltung nach dem akzeptierten Stand A+ / B4.6 (design-tokens.css) */
+:root{--ink:#302d27;--muted:#4b4a40;--rust:#a3442e;--rust-text:#803522;--paper:#f3ebde;--sand:#e8dcc7;--matte:#faf7ef;--sage:#dce1d4;--forest:#34483d;--line:#b6b5a5;--inv:#faf3e6;
+ --sans:'Source Sans 3',Arial,sans-serif;--mono:'IBM Plex Mono',monospace;--g:clamp(20px,5vw,64px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:18px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+.w{max-width:1080px;margin:0 auto;padding:0 var(--g)}
+h1,h2{font-weight:700;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(40px,7.2vw,76px);max-width:16ch;text-wrap:balance}h2{font-size:clamp(33px,4.6vw,52px)}
+header.w{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:18px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.marke b{display:block;font-size:20px;line-height:1.1}.marke span{font:500 10.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+header img{width:46px;height:46px;object-fit:cover;object-position:top;display:block}
+.eb{font:500 12.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:12px;margin-bottom:14px}.eb::before{content:"";width:24px;border-top:2px solid var(--rust)}
+.w.kopf{padding-top:clamp(28px,6vw,68px);padding-bottom:clamp(26px,4vw,48px)}.lead{font-size:clamp(19px,2vw,22px);line-height:1.45;max-width:34ch;margin-top:16px}
+.buehne{background:var(--matte);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.w.demo{display:grid;grid-template-columns:1fr;padding-top:28px;padding-bottom:36px}
+.demo h2{font:500 12.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--rust-text);margin-bottom:12px}
+.blatt{background:var(--sand);padding:20px;font:15.5px/1.7 var(--mono);white-space:pre-wrap;box-shadow:0 1px 0 #cdbd9f,0 14px 26px -20px rgba(48,45,39,.55)}
+.blatt mark{white-space:nowrap;background:none;color:inherit;transition:background .35s,box-shadow .35s}.an .blatt mark{background:#f6eee0;box-shadow:0 2px 0 var(--rust)}
+.faden{height:52px;margin-left:28px;position:relative}
+.faden i{position:absolute;left:0;top:0;width:2px;height:0;background:var(--rust);transition:height .45s ease}.an .faden i{height:100%}
+.faden button{position:absolute;left:-28px;width:calc(100% + 28px);top:14px}
+.an .faden button{display:none}.demo:not(.an) .faden{height:84px}
+.ziel{border:1px solid var(--line);background:#fff;opacity:.28;transition:opacity .45s .2s}.an .ziel{opacity:1}
+dl{display:grid;grid-template-columns:minmax(92px,auto) 1fr}dt,dd{padding:11px 16px;border-bottom:1px solid #dcdacd}dt{color:var(--muted);padding-right:4px}dd{font-weight:600}
+.demo:not(.an) dd{visibility:hidden}
+.offen{display:flex;gap:12px;padding:14px 16px;border-left:3px solid var(--rust);background:#faefe8;color:var(--rust-text)}.demo:not(.an) .offen{visibility:hidden}
+.klein{font-size:15px;line-height:1.45;margin-top:12px;color:var(--muted)}
+button,.btn{display:inline-block;text-align:center;text-decoration:none;font:700 18px/1.2 var(--sans);background:var(--forest);color:#fff;border:0;padding:17px 24px;min-height:54px;cursor:pointer;width:100%}
+button:hover,.btn:hover{background:#263a30}button:disabled{opacity:.6;cursor:wait}
+#termin{background:var(--forest);color:var(--inv);padding:clamp(40px,6vw,80px) 0}
+#termin .eb{color:var(--sage)}#termin .eb::before{border-color:#d98a72}
+.zwei{display:grid;gap:30px}.zwei p:not(.eb){margin-top:14px;max-width:38ch;font-size:19px}
+.karte{background:var(--matte);color:var(--ink);padding:24px 20px}
+.karte .btn{font-size:20px;padding:20px 24px}.karte .klein{margin-top:10px}
+details{margin-top:22px;border-top:1px solid var(--line);padding-top:6px}summary{font-weight:700;padding:12px 0;min-height:44px;cursor:pointer}
+fieldset{border:0;margin-top:14px}legend{font-weight:600;margin-bottom:8px}
+.wahl{display:flex;flex-wrap:wrap;gap:8px}.wahl label{position:relative}.wahl input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.wahl span{display:block;padding:10px 15px;min-height:46px;border:1px solid #626f64;background:#fff}.wahl input:checked+span{background:var(--forest);border-color:var(--forest);color:#fff;font-weight:700}.wahl input:checked+span::before{content:"✓ "}
+.feld{display:block;margin-top:14px;font-weight:600}.feld input{display:block;width:100%;margin-top:6px;font:18px var(--sans);padding:13px;border:1px solid #626f64;border-radius:0;background:#fff;color:var(--ink)}
+form button{margin-top:18px}.fehler{color:var(--rust-text);font-weight:700;margin-top:12px}
+:focus-visible,.wahl input:focus-visible+span{outline:3px solid var(--rust);outline-offset:3px}#termin>.w>.zwei>div:first-child :focus-visible{outline-color:#fff}
+a{color:var(--forest)}footer.w{padding-top:22px;padding-bottom:34px;font-size:15px}
+[hidden]{display:none!important}.hp{position:absolute;left:-9999px}
+@media(min-width:820px){.w.demo{grid-template-columns:1fr 150px 1fr;align-items:start;padding-top:52px;padding-bottom:56px}.blatt{padding:28px;font-size:17px}
+ .faden,.demo:not(.an) .faden{height:auto;margin:100px 0 0;align-self:start;min-height:2px}.faden i,.an .faden i{height:2px;width:100%;transform:scaleX(0);transform-origin:left;transition:transform .45s ease}.an .faden i{transform:none}
+ .faden button{position:static;width:calc(100% - 24px);margin-left:12px;padding:16px 10px}.zwei{grid-template-columns:1fr 1fr;gap:64px;align-items:start}.karte{padding:32px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="w"><div class="marke"><b>Florian Kratzer</b><span>Individuelle Softwareentwicklung</span></div><img src="../bilder/florian.jpg" alt="Florian Kratzer" width="46" height="46"></header>
+<main>
+  <section class="w kopf"><p class="eb">Zu meinem Brief</p><h1 id="titel"></h1><p class="lead">Probieren Sie es aus. Ein Tippen genügt.</p></section>
+  <section class="buehne"><div class="w demo" id="demo">
+    <div><h2>Kommt bei Ihnen an</h2><div class="blatt" id="roh"></div></div>
+    <div class="faden"><i></i><button id="los" type="button" aria-controls="fertig">Vorbereiten</button></div>
+    <div><h2>Liegt für Ihr Team bereit</h2>
+      <div class="ziel" id="fertig" tabindex="-1" aria-live="polite"><dl id="felder"></dl><p class="offen"><span><b>Bitte prüfen:</b> <span id="offen"></span></span></p></div>
+      <p class="klein">Beispiel mit erfundenen Daten. Es zeigt die Idee, kein fertiges Produkt.</p></div>
+  </div></section>
+  <section id="termin"><div class="w zwei">
+    <div><p class="eb">30 Minuten, kostenlos</p><h2>Jetzt mit einem echten Fall aus Ihrem Betrieb.</h2><p>Sie bringen eine Bestellung oder Anfrage mit. Wir schauen gemeinsam, was sich vorbereiten lässt. Danach wissen Sie, ob es sich lohnt.</p></div>
+    <div class="karte">
+      <a class="btn" id="buchen" href="https://calendar.app.google/NYRkrsrheQnjeezr8" rel="noopener">Freie Zeit aussuchen</a>
+      <p class="klein">Öffnet meinen Kalender bei Google. Sie sehen sofort alle freien Zeiten.</p>
+      <details id="rueck"><summary>Lieber melde ich mich bei Ihnen?</summary>
+        <form id="f">
+          <fieldset><legend>Wann passt es meistens?</legend><div class="wahl">
+            <label><input type="radio" name="zeit" value="vormittags" required><span>vormittags</span></label>
+            <label><input type="radio" name="zeit" value="nachmittags"><span>nachmittags</span></label>
+            <label><input type="radio" name="zeit" value="egal"><span>egal</span></label></div></fieldset>
+          <label class="feld">Name und Firma<input type="text" name="name" autocomplete="name" required maxlength="120"></label>
+          <label class="feld">Telefon oder E-Mail<input type="text" name="kontakt" required maxlength="120" minlength="6"></label>
+          <label class="hp" aria-hidden="true">Bitte leer lassen<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+          <button>Bitte melden Sie sich</button>
+          <p id="fehler" class="fehler" role="alert" hidden>Das hat nicht geklappt. Schreiben Sie mir bitte kurz an <a href="mailto:webmaster@florian-kratzer.com?subject=Termin">webmaster@florian-kratzer.com</a>.</p>
+          <p class="klein">Ihre Angaben laufen über den Dienst Formspree (USA). <a href="../datenschutz.html">Datenschutz</a></p>
+        </form>
+        <div id="danke" tabindex="-1" hidden><p><b>Danke, ist angekommen.</b> Ich melde mich mit zwei Terminen zur Auswahl.</p></div>
+      </details>
+    </div>
+  </div></section>
+</main>
+<footer class="w"><a href="../">Mehr über meine Arbeit</a> · <a href="mailto:webmaster@florian-kratzer.com?subject=Ihr%20Brief">E-Mail schreiben</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></footer>
+<script>
+(function () {
+  var F = {
+    bestellung: ['Einmal bestellt. Einmal eingegeben.', 'Guten Morgen,\nwir brauchen wieder *20* von den *Winkeln 40er verzinkt* und *2 Kartons* *Schrauben M8*.\nLieferung bitte *KW 5*.\nGruß, *Beispiel Metallbau*',
+      [['Kunde', 'Beispiel Metallbau'], ['Pos. 1', 'Winkel 40, verzinkt · 20 Stück'], ['Pos. 2', 'Schrauben M8 · 2 Kartons'], ['Lieferung', 'KW 5']], 'Schrauben M8: Die Länge fehlt. Rückfrage ist schon formuliert.'],
+    anfrage: ['Von der Anfrage zum Angebot.', 'Guten Tag,\nkönnen Sie uns *50 Platten 600×400* anbieten, *6 mm* stark, mit *zwei Bohrungen*?\nWir bräuchten sie *Ende März*.\n*Beispiel Leichtbau*',
+      [['Kunde', 'Beispiel Leichtbau'], ['Teil', 'Platte 600 × 400 × 6 mm'], ['Menge', '50 Stück'], ['Bearbeitung', '2 Bohrungen'], ['Termin', 'Ende März']], 'Material und Bohrdurchmesser fehlen. Rückfrage ist schon formuliert.'],
+    formular: ['Ihr Formular, einmal ausgefüllt.', 'BESTELLSCHEIN\nFirma: *Beispiel Bau*\nArtikel: *1047*  Menge: *12*\nArtikel: *2210*  Menge: ____\nAbholung: *Freitag*',
+      [['Kunde', 'Beispiel Bau'], ['Pos. 1', 'Artikel 1047 · 12 Stück'], ['Pos. 2', 'Artikel 2210'], ['Abholung', 'Freitag']], 'Pos. 2: Die Menge fehlt. Rückfrage ist schon formuliert.']
+  };
+  var $ = function (id) { return document.getElementById(id); }, key = 'bestellung', eigen = false;
+  function zeig() {
+    key = F[location.hash.slice(1)] ? location.hash.slice(1) : 'bestellung';
+    var x = eigen ? F.eigen : F[key]; $('titel').textContent = x[0]; $('roh').textContent = ''; x[1].split('*').forEach(function (t, i) { var e = document.createElement(i % 2 ? 'mark' : 'span'); e.textContent = t; $('roh').appendChild(e); }); $('offen').textContent = x[3];
+    $('felder').textContent = ''; $('demo').classList.remove('an');
+    x[2].forEach(function (z) { ['dt', 'dd'].forEach(function (t, i) { var e = document.createElement(t); e.textContent = z[i]; $('felder').appendChild(e); }); });
+  }
+  // Briefnummer aus dem Code, im Brief und in der Datenschutzerklärung genannt. Nichts wird im Browser gespeichert.
+  var nr = (/^[a-z0-9]{6}$/.exec(new URLSearchParams(location.search).get('b') || '') || [''])[0];
+  function zaehl(n) { try { if (window.umami) nr ? umami.track(function (p) { return Object.assign({}, p, { url: '/brief/' + nr + '/' + n }); }) : umami.track('brief-' + n, { beispiel: key }); } catch (e) {} }
+  // Eigenes Beispiel zum Brief. Kommt es nicht, bleibt das allgemeine stehen.
+  if (nr) fetch('https://stats.scanventure.de/beispiele/' + nr + '.json', { credentials: 'omit' })
+    .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    .then(function (d) {
+      if ($('demo').classList.contains('an')) return;
+      F.eigen = [d.titel, d.eingang.map(function (z) { return z[0] ? z[0] + ': *' + z[1] + '*' : z[1]; }).join('\n'), d.felder, d.pruefen];
+      eigen = true; zeig();
+    }).catch(function () {});
+  if (nr) addEventListener('load', function () { zaehl('offen'); });
+  zeig(); addEventListener('hashchange', zeig);
+  $('los').onclick = function () { $('demo').classList.add('an'); $('fertig').focus({ preventScroll: true }); zaehl('beispiel'); };
+  $('buchen').addEventListener('click', function () { zaehl('kalender'); });
+  $('f').onsubmit = function (e) {
+    e.preventDefault(); var b = $('f').querySelector('button'), d = new FormData($('f'));
+    d.append('_subject', 'Bitte melden, über Brief (' + key + (nr ? ', ' + nr : '') + ')'); b.disabled = true; $('fehler').hidden = true;
+    fetch('https://formspree.io/f/xqeraqej', { method: 'POST', body: d, headers: { Accept: 'application/json' } })
+      .then(function (r) { if (!r.ok) throw 0; $('f').hidden = true; $('danke').hidden = false; $('danke').focus(); zaehl('formular'); })
+      .catch(function () { b.disabled = false; $('fehler').hidden = false; });
+  };
+})();
+</script>
+</body>
+</html>
