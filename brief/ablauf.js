@@ -49,15 +49,15 @@
   function vergleiche(k, felder) {
     var neu = {}; felder.forEach(function (f) { if (!(f.name in neu)) neu[f.name] = f.wert; });
     return (k.frueher || []).map(function (a) {
-      var gleich = [], anders = [], punkte = 0, moeglich = 0;
+      var gleich = [], anders = [], punkte = 0, moeglich = 0, verglichen = 0, enge = 0;
       (k.merkmale || k.felder).forEach(function (m) {
         var n = neu[m.name], w = a.werte[m.name]; if (!m.gewicht || !n && !w) return;
         if (!n || !w) { anders.push({ name: m.name, damals: w || 'nicht notiert', jetzt: n || 'nicht genannt', achtung: '' }); return; }
         var nah = m.zahl ? Math.max(0, 1 - Math.abs(Math.log(zahl(n) / zahl(w)))) : 0, eins = m.zahl ? zahl(n) === zahl(w) : einerlei(k, n, w);
-        moeglich += m.gewicht; punkte += m.gewicht * (eins ? 1 : nah);
-        (eins ? gleich : anders).push({ name: m.name, damals: w, jetzt: n, achtung: m.warnung && zahl(n) > zahl(w) ? m.warnung.replace('{damals}', w) : '' });
+        moeglich += m.gewicht; punkte += m.gewicht * (eins ? 1 : nah); verglichen++; if (eins || nah >= .8) enge++;
+        (eins ? gleich : anders).push({ name: m.name, damals: w, jetzt: n, achtung: m.warnung && !eins && (!m.zahl || zahl(n) > zahl(w)) ? m.warnung.replace('{damals}', w) : '' });
       });
-      return { a: a, gleich: gleich, anders: anders, wert: moeglich ? punkte / moeglich : 0 };
+      return { a: a, gleich: gleich, anders: anders, wert: moeglich && enge * 2 >= verglichen ? punkte / moeglich : 0 };
     }).filter(function (t) { return t.gleich.length && t.wert >= .5; }).sort(function (x, y) { return y.wert - x.wert; }).slice(0, 2);
   }
 
