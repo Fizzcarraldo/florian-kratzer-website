@@ -83,7 +83,7 @@
         var e = lies(), offen = e.hinweise, war = vor ? vor.hinweise : offen, fremd = k.fremd && new RegExp(k.fremd.muster, 'i').test(text), leer = fremd || !e.felder.length;
         if (eigen) offen = offen.map(function (x) { return x.replace(/ fehlt\.$/, ' nicht gefunden.'); });
         if (!vor) war = offen;
-        h.textContent = fremd ? 'Dafür ist diese Demo nicht gebaut' : leer ? 'Dazu erkennt das Programm noch nichts' : !offen.length ? (k.klar || 'Alles da, nichts zu klären') : (offen.length === 1 ? 'Ein Punkt ist' : offen.length + ' Punkte sind') + ' zu klären';
+        h.textContent = fremd ? 'Dafür ist diese Demo nicht gebaut' : leer ? 'Dazu erkennt das Programm noch nichts' : !offen.length ? (k.klar || 'Keine Lücke gefunden') : (offen.length === 1 ? 'Ein Punkt ist' : offen.length + ' Punkte sind') + ' zu klären';
         T.textContent = ''; T.append(el('span', 'Erkannt: ')); var alt = vor ? vor.felder.map(function (f) { return f.name + f.wert; }) : null;
         e.felder.forEach(function (f) { var t = el('i', fest(f.wert)); t.title = f.name; if (alt && alt.indexOf(f.name + f.wert) < 0) t.className = 'frisch'; T.append(t, ' '); }); T.hidden = leer;
         U.textContent = '';
@@ -91,7 +91,7 @@
         else {
           war.filter(function (x) { return offen.indexOf(x) < 0; }).forEach(function (x) { var l = el('li', '', 'gut frisch'); l.append(el('b', 'entfällt'), el('s', x)); U.append(l); });
           offen.forEach(function (x) { var n = war.indexOf(x) < 0, l = el('li', '', n ? 'frisch' : ''); if (n) l.append(el('b', 'neu')); l.append(x); U.append(l); });
-          if (!offen.length) U.append(el('li', k.fertig || 'Alles da. Ihr Team kann übernehmen.', 'gut'));
+          if (!offen.length) U.append(el('li', k.fertig || 'Die wichtigsten Angaben sind da. Ihr Team schaut noch einmal drüber.', 'gut'));
         }
         if (k.frueher) funde(e.treffer, vor && vor.treffer);
         weiter.textContent = e.fragen.length ? (k.weiter || 'Fertige Rückfrage ansehen') : 'Weiter'; weiter.hidden = leer; return e;
@@ -124,7 +124,7 @@
     function drei(P, r) {
       var e = lies(), t = root.Demo.brief(e.fragen, k, e.felder), a = nr + 1 < k.beispiele.length ? nr + 1 : 0;
       P.append(el('h2', t ? 'Die Rückfrage ist schon geschrieben' : 'Keine Rückfrage nötig'));
-      var p = el('p', t || k.fertig || 'Alles da. Ihr Team kann übernehmen.', 'antw'); p.id = 'antw'; P.append(p);
+      var p = el('p', t || k.fertig || 'Die wichtigsten Angaben sind da. Ihr Team schaut noch einmal drüber.', 'antw'); p.id = 'antw'; P.append(p);
       if (t) P.append(el('p', 'Ihr Team liest sie und schickt sie ab. Von allein geht nichts raus.', 'klein'));
       P.append(schluss(k, { neu: function () { waehle(a); r.neu(); } }, 'Noch ein Beispiel: ' + k.beispiele[a].name));
       P.append(el('p', k.fuss || 'Die Daten sind erfunden und die Regeln einfach. Wie zuverlässig das in Ihrem Alltag wäre, zeigt die Demo noch nicht.', 'klein'));
