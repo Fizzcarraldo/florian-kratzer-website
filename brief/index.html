@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>30 Minuten an Ihrem echten Fall · Florian Kratzer</title>
+<title>Der Test mit Ihrem eigenen Beispiel · Florian Kratzer</title>
 <!-- Ziel des QR-Codes auf Briefen: /brief/#bestellung | #anfrage | #formular. Der Anker wählt nur das Beispiel.
      Ein Code je Thema, nie je Empfänger. Gezählt wird der Aufruf ohne Anker. -->
 <script defer src="https://stats.scanventure.de/script.js" data-website-id="b85b6f55-c445-4ee0-b3a5-51a88c743d86" data-domains="florian-kratzer.com,www.florian-kratzer.com" data-exclude-hash="true" data-exclude-search="true"></script>
@@ -44,7 +44,7 @@ button:hover,.btn:hover{background:#263a30}button:disabled{opacity:.6;cursor:wai
 .zwei{display:grid;gap:30px}.zwei p:not(.eb){margin-top:14px;max-width:38ch;font-size:19px}
 .karte{background:var(--matte);color:var(--ink);padding:24px 20px}
 .karte .btn{font-size:20px;padding:20px 24px}.karte .klein{margin-top:10px}
-details{margin-top:22px;border-top:1px solid var(--line);padding-top:6px}summary{font-weight:700;padding:12px 0;min-height:44px;cursor:pointer}
+.zweit{background:none!important;color:var(--forest,#34483d)!important;border:2px solid #34483d;margin-top:18px}details{margin-top:22px;border-top:1px solid var(--line);padding-top:6px}summary{font-weight:700;padding:12px 0;min-height:44px;cursor:pointer}
 fieldset{border:0;margin-top:14px}legend{font-weight:600;margin-bottom:8px}
 .wahl{display:flex;flex-wrap:wrap;gap:8px}.wahl label{position:relative}.wahl input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
 .wahl span{display:block;padding:10px 15px;min-height:46px;border:1px solid #626f64;background:#fff}.wahl input:checked+span{background:var(--forest);border-color:var(--forest);color:#fff;font-weight:700}.wahl input:checked+span::before{content:"✓ "}
@@ -71,9 +71,11 @@ a{color:var(--forest)}footer.w{padding-top:22px;padding-bottom:34px;font-size:15
       <p class="klein">Beispiel mit erfundenen Daten. Es zeigt die Idee, kein fertiges Produkt.</p></div>
   </div></section>
   <section id="termin"><div class="w zwei">
-    <div><p class="eb">30 Minuten, kostenlos</p><h2>Jetzt mit einem echten Fall aus Ihrem Betrieb.</h2><p>Sie bringen eine Bestellung oder Anfrage mit. Wir schauen gemeinsam, was sich vorbereiten lässt. Danach wissen Sie, ob es sich lohnt.</p></div>
+    <div><p class="eb">Kostenlos, ohne Termin</p><h2>Jetzt mit einem Beispiel aus Ihrem Betrieb.</h2><p>Schicken Sie mir eine Bestellung oder Anfrage. Bitte Namen und Preise vorher schwärzen. Nach zwei Werktagen sehen Sie, was die Software daraus macht.</p></div>
     <div class="karte">
-      <a class="btn" id="buchen" href="https://calendar.app.google/NYRkrsrheQnjeezr8" rel="noopener">Freie Zeit aussuchen</a>
+      <a class="btn" id="schicken" href="mailto:webmaster@florian-kratzer.com?subject=Mein%20Beispiel%20zum%20Test">Beispiel schicken</a>
+      <p class="klein">Öffnet Ihr E-Mail-Programm. Foto, Scan oder PDF genügt.</p>
+      <a class="btn zweit" id="buchen" href="https://calendar.app.google/NYRkrsrheQnjeezr8" rel="noopener">Lieber sprechen: Zeit aussuchen</a>
       <p class="klein">Öffnet meinen Kalender bei Google. Sie sehen sofort alle freien Zeiten.</p>
       <details id="rueck"><summary>Lieber melde ich mich bei Ihnen?</summary>
         <form id="f">
@@ -125,6 +127,8 @@ a{color:var(--forest)}footer.w{padding-top:22px;padding-bottom:34px;font-size:15
   if (nr) addEventListener('load', function () { zaehl('offen'); });
   zeig(); addEventListener('hashchange', zeig);
   $('los').onclick = function () { $('demo').classList.add('an'); $('fertig').focus({ preventScroll: true }); zaehl('beispiel'); };
+  if (nr) $('schicken').href += '%20(' + nr + ')';
+  $('schicken').addEventListener('click', function () { zaehl('schicken'); });
   $('buchen').addEventListener('click', function () { zaehl('kalender'); });
   $('f').onsubmit = function (e) {
     e.preventDefault(); var b = $('f').querySelector('button'), d = new FormData($('f'));
