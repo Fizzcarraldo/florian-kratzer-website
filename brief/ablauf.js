@@ -27,8 +27,8 @@
       scrollTo({ top: L.getBoundingClientRect().top + scrollY, behavior: 'instant' });
       var h = platz.querySelector('h2'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
     }
-    function geh(n) { if (n === jetzt) return; history.pushState({ schritt: n }, ''); zeig(n); }
-    addEventListener('popstate', function (e) { var n = e.state && e.state.schritt || 1; if (n !== jetzt) zeig(n); });
+    function geh(n) { if (n === jetzt) return; history.pushState({ schritt: n, teil: n === 1 && api.stand ? api.stand() : 0 }, ''); zeig(n); }
+    addEventListener('popstate', function (e) { var st = e.state || {}, n = st.schritt || 1; if (api.teil && n === 1) api.teil(st.teil || 0); if (n !== jetzt || api.teil) zeig(n); });
     var api = { geh: geh, neu: function () { weit = 1; if (jetzt === 1) zeig(1); else geh(1); }, oben: oben };
     zeig(1, true);
   }
@@ -49,7 +49,7 @@
         var n = neu[m.name], w = a.werte[m.name]; if (!n || !w) return;
         var nah = m.zahl ? Math.max(0, 1 - Math.abs(Math.log(zahl(n) / zahl(w))) / 2) : 0, eins = m.zahl ? zahl(n) === zahl(w) : n.toLowerCase() === w.toLowerCase();
         moeglich += m.gewicht; punkte += m.gewicht * (eins ? 1 : nah);
-        (eins ? gleich : anders).push({ name: m.name, damals: w, jetzt: n });
+        (eins ? gleich : anders).push({ name: m.name, damals: w, jetzt: n, achtung: m.warnung && zahl(n) > zahl(w) ? m.warnung.replace('{damals}', w) : '' });
       });
       return { a: a, gleich: gleich, anders: anders, wert: moeglich ? punkte / moeglich : 0 };
     }).filter(function (t) { return t.gleich.length && t.wert >= .34; }).sort(function (x, y) { return y.wert - x.wert; }).slice(0, 2);
@@ -57,9 +57,10 @@
 
   /* Anfrage → Prüfung → Antwort */
   function gespraech(k, L, zaehl, start) {
-    var nr = k.beispiele[start] ? start : 0, text = k.beispiele[nr].text, probe = -1, felder = k.felder || k.merkmale;
+    var nr = k.beispiele[start] ? start : 0, text = k.beispiele[nr].text, probe = [], felder = k.felder || k.merkmale;
     function lies() { var e = root.Demo.lies({ felder: felder, regeln: k.regeln }, text); e.treffer = vergleiche(k, e.felder); return e; }
-    function waehle(i) { nr = i; text = k.beispiele[i].text; probe = -1; }
+    function waehle(i) { nr = i; text = k.beispiele[i].text; probe = []; }
+    function mit(b) { return b.proben.reduce(function (t, p, j) { return probe[j] ? t.replace(p.suche, function () { return p.ersatz; }) : t; }, b.text); }
 
     function eins(P, r) {
       var blatt = el('div', '', 'papier' + (k.vordruck ? ' vordruck' : '')), spur = el('pre'), ta = el('textarea'), W = el('div', '', 'wahlen'), los, h = el('h2', k.wer || 'Das schickt Ihr Kunde');
@@ -69,22 +70,24 @@
         if (an) lies().stellen.sort(function (a, b) { return a[0] - b[0]; }).forEach(function (s) { if (s[0] < pos) return; var m = el('mark', text.slice(s[0], s[1])); m.style.setProperty('--i', n++); spur.append(text.slice(pos, s[0]), m); pos = s[1]; });
         spur.append(text.slice(pos) + '\n'); return n;
       }
-      ta.value = text; male(false); ta.oninput = function () { text = ta.value; probe = -1; male(false); los.disabled = !text.trim(); };
-      los = knopf(k.knopf || 'Jetzt prüfen lassen', function () { var n = male(true); los.disabled = true; setTimeout(function () { r.geh(2); }, ruhig ? 0 : Math.min(1500, 500 + n * 130)); }, 'haupt'); los.id = 'los'; los.disabled = !text.trim();
-      W.id = 'wahlen'; k.beispiele.forEach(function (b, i) { W.append(knopf(b.name, function () { waehle(i); ta.value = text; male(false); los.disabled = false; druck(W, i); })); }); druck(W, nr);
-      blatt.append(spur, ta); P.append(h, blatt, los, el('p', 'Oder ein anderes Beispiel:', 'frag'), W, el('p', 'Sie können den Text auch antippen und ändern. Alles bleibt in Ihrem Browser.', 'klein'));
+      ta.value = text; male(false); ta.oninput = function () { text = ta.value; probe = []; male(false); los.disabled = !text.trim(); los.textContent = text.trim() ? los.sagt : 'Bitte erst etwas eingeben'; };
+      los = knopf(k.knopf || 'Jetzt prüfen lassen', function () { var n = male(true); los.disabled = true; setTimeout(function () { r.geh(2); }, ruhig ? 0 : Math.min(1500, 500 + n * 130)); }, 'haupt'); los.sagt = los.textContent; los.id = 'los'; los.disabled = !text.trim();
+      W.id = 'wahlen'; k.beispiele.forEach(function (b, i) { W.append(knopf(b.name, function () { waehle(i); ta.value = text; male(false); los.disabled = false; los.textContent = los.sagt; druck(W, i); if (blatt.getBoundingClientRect().top < 56) r.oben(); })); }); druck(W, nr);
+      blatt.append(spur, ta); P.append(h, blatt, los, el('p', 'Oder ein anderes Beispiel:', 'frag'), W, el('p', 'Sie können den Text auch antippen und ändern. Die Demo versteht einfache Formulierungen. Alles bleibt in Ihrem Browser.', 'klein'));
     }
 
     function zwei(P, r) {
       var vor = null, h = el('h2'), T = el('p', '', 'erkannt'), U = el('ul', '', 'hinw'), W = el('div', '', 'wahlen'), li = el('div'), re = el('div', '', 'funde'), weiter, tisch = el('div', '', 'tisch');
       U.id = 'hinw'; U.setAttribute('aria-live', 'polite'); W.id = 'proben'; re.id = 'treffer';
       function rechne() {
-        var e = lies(), offen = e.hinweise, war = vor ? vor.hinweise : offen, leer = !e.felder.length;
-        h.textContent = leer ? 'Dazu erkennt das Programm noch nichts' : !offen.length ? (k.klar || 'Alles da, nichts zu klären') : (offen.length === 1 ? 'Ein Punkt ist' : offen.length + ' Punkte sind') + ' zu klären';
+        var e = lies(), offen = e.hinweise, war = vor ? vor.hinweise : offen, fremd = k.fremd && new RegExp(k.fremd.muster, 'i').test(text), leer = fremd || !e.felder.length;
+        if (eigen) offen = offen.map(function (x) { return x.replace(/ fehlt\.$/, ' nicht gefunden.'); });
+        if (!vor) war = offen;
+        h.textContent = fremd ? 'Dafür ist diese Demo nicht gebaut' : leer ? 'Dazu erkennt das Programm noch nichts' : !offen.length ? (k.klar || 'Alles da, nichts zu klären') : (offen.length === 1 ? 'Ein Punkt ist' : offen.length + ' Punkte sind') + ' zu klären';
         T.textContent = ''; T.append(el('span', 'Erkannt: ')); var alt = vor ? vor.felder.map(function (f) { return f.name + f.wert; }) : null;
         e.felder.forEach(function (f) { var t = el('i', fest(f.wert)); t.title = f.name; if (alt && alt.indexOf(f.name + f.wert) < 0) t.className = 'frisch'; T.append(t, ' '); }); T.hidden = leer;
         U.textContent = '';
-        if (leer) U.append(el('li', 'Gehen Sie zurück und wählen Sie ein Beispiel. Das Programm rät nicht, es sagt, wenn es nichts findet.'));
+        if (leer) U.append(el('li', fremd ? k.fremd.sage : 'Gehen Sie zurück und wählen Sie ein Beispiel. Das Programm rät nicht, es sagt, wenn es nichts findet.'));
         else {
           war.filter(function (x) { return offen.indexOf(x) < 0; }).forEach(function (x) { var l = el('li', '', 'gut frisch'); l.append(el('b', 'entfällt'), el('s', x)); U.append(l); });
           offen.forEach(function (x) { var n = war.indexOf(x) < 0, l = el('li', '', n ? 'frisch' : ''); if (n) l.append(el('b', 'neu')); l.append(x); U.append(l); });
@@ -93,6 +96,7 @@
         if (k.frueher) funde(e.treffer, vor && vor.treffer);
         weiter.textContent = e.fragen.length ? (k.weiter || 'Fertige Rückfrage ansehen') : 'Weiter'; weiter.hidden = leer; return e;
       }
+      function gedrueckt() { [].forEach.call(W.children, function (b, j) { b.setAttribute('aria-pressed', !!probe[j]); }); }
       function funde(F, alt) {
         re.textContent = ''; re.append(el('h3', F.length ? k.gefunden : 'Nichts Ähnliches gefunden'));
         if (!F.length) re.append(el('p', 'Das Programm rät nicht, sondern sagt es.'));
@@ -102,16 +106,17 @@
           if (x.a.loesung) c.append(el('p', x.a.loesung, 'loes'));
           c.append(el('p', '✓ Gleich: ' + x.gleich.map(function (g) { return fest(g.jetzt); }).join(', '), 'gl'));
           if (x.anders.length) { var tb = el('table'), z = el('tr'); z.append(el('th', 'Anders'), el('th', 'damals'), el('th', 'jetzt')); tb.append(z); x.anders.forEach(function (g) { var y = el('tr'); y.append(el('td', g.name), el('td', g.damals), el('td', g.jetzt)); tb.append(y); }); c.append(tb); }
+          x.anders.forEach(function (g) { if (g.achtung) c.append(el('p', g.achtung, 'acht')); });
           if (!i) { auf.append(el('summary', 'Alten Vorgang öffnen'), el('p', x.a.notiz)); c.append(auf); } re.append(c);
         });
       }
       weiter = knopf('', function () { r.geh(3); }, 'haupt'); weiter.id = 'weiter';
-      var b = k.beispiele[nr], passt = b.proben && text === b.text || probe >= 0;
-      if (probe >= 0) { var ist = text; text = b.text; vor = lies(); text = ist; }
+      var b = k.beispiele[nr], passt = b.proben && text === b.text || probe.some(Boolean), eigen = !passt;
+      if (probe.some(Boolean)) { var ist = text; text = b.text; vor = lies(); text = ist; }
       (passt ? b.proben : []).forEach(function (p, j) { W.append(knopf('… ' + p.name, function () {
-        text = b.text; vor = lies(); var an = probe !== j; probe = an ? j : -1; if (an) text = b.text.replace(p.suche, function () { return p.ersatz; }); else vor = null;
-        druck(W, probe); rechne(); var o = h.getBoundingClientRect().top; if (o < 56) scrollBy({ top: o - 72, behavior: ruhig ? 'instant' : 'smooth' }); })); }); druck(W, probe);
-      li.append(h, T, U); if (W.children.length) li.append(el('p', 'Tippen Sie an: Was wäre, wenn …', 'frag'), W);
+        text = b.text; vor = lies(); probe[j] = !probe[j]; if (!probe.some(Boolean)) vor = null; text = mit(b);
+        gedrueckt(); rechne(); var o = h.getBoundingClientRect().top; if (o < 56) scrollBy({ top: o - 72, behavior: ruhig ? 'instant' : 'smooth' }); })); }); gedrueckt();
+      li.append(h); if (eigen) li.append(el('p', 'Ihr eigener Text: Die kleine Demo kennt nur wenige Formulierungen und übersieht manches. Schicken Sie ihn mir, dann spiele ich ihn von Hand durch.', 'eigen')); li.append(T, U); if (W.children.length) li.append(el('p', 'Tippen Sie an: Was wäre, wenn …', 'frag'), W);
       if (k.frueher) { tisch.append(li, re); P.append(tisch); } else P.append(li);
       P.append(weiter); if (k.mensch) P.append(el('p', k.mensch, 'klein')); rechne();
     }
@@ -132,12 +137,12 @@
     hof: '<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Hofeinfahrt zwischen zwei Mauern"><rect width="320" height="200" fill="#cfdbe0"/><path d="M190 40l50-26 60 26v70H190z" fill="#eadcc4"/><path d="M182 44l58-32 66 32" fill="none" stroke="#a3442e" stroke-width="9"/><rect x="212" y="58" width="22" height="24" fill="#6d7f86"/><rect x="256" y="58" width="22" height="24" fill="#6d7f86"/><rect y="106" width="320" height="94" fill="#b9b4a6"/><path d="M118 106h64l46 94H72z" fill="#d6d1c3"/><rect x="0" y="82" width="112" height="60" fill="#b98f6d"/><rect x="190" y="82" width="130" height="60" fill="#b98f6d"/><path d="M0 102h112M0 122h112M190 102h130M190 122h130" stroke="#94694a"/><rect x="104" y="70" width="14" height="78" fill="#8b6a4e"/><rect x="184" y="70" width="14" height="78" fill="#8b6a4e"/></svg>',
     zaun: '<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Baustelle mit Bauzaun"><rect width="320" height="200" fill="#cfdbe0"/><rect x="176" y="34" width="120" height="82" fill="#d9d2c2"/><path d="M176 62h120M176 90h120M216 34v82M256 34v82" stroke="#a59c88" stroke-width="4"/><rect y="112" width="320" height="88" fill="#b99f7c"/><path d="M20 200l90-88h60l70 88z" fill="#cbb591"/><g fill="none" stroke="#6b7376" stroke-width="4"><rect x="6" y="84" width="92" height="66"/><rect x="196" y="84" width="92" height="66"/><path d="M6 106h92M6 128h92M28 84v66M52 84v66M76 84v66M196 106h92M196 128h92M220 84v66M244 84v66M266 84v66"/></g></svg>' };
   var KARTE = '<svg viewBox="0 0 320 220" aria-hidden="true"><rect width="320" height="220" fill="#c9d3bb"/><rect y="164" width="320" height="56" fill="#a9a79d"/><path d="M0 192h320" stroke="#fff" stroke-width="3" stroke-dasharray="16 12"/><rect x="40" y="26" width="112" height="76" fill="#dcc7a8" stroke="#8b6a4e" stroke-width="3"/><path d="M40 64h112" stroke="#8b6a4e" stroke-width="2"/><path d="M164 164V26h84v138z" fill="#dedacd"/><g font-family="Source Sans 3,Arial" font-size="15" font-weight="600" fill="#302d27"><text x="78" y="56">Haus</text><text x="186" y="50">Hof</text><text x="262" y="96">Wiese</text><text x="52" y="136">Wiese</text><text x="18" y="184">Straße</text></g></svg>';
-  function ort(x, y) { return y > 164 ? 'Straße' : x > 164 && x < 248 && y > 26 ? 'Hof' : x > 40 && x < 152 && y > 26 && y < 102 ? 'Haus' : 'Wiese'; }
+  function ort(x, y) { return y > 164 ? 'Straße' : x > 152 && x < 254 && y > 26 ? 'Hof' : x > 40 && x < 152 && y > 26 && y < 102 ? 'Haus' : 'Wiese'; }
   function meter(n) { return n.toFixed(2).replace('.', ',') + ' m'; }
   /* Grenzen stammen aus dem Merkblatt des Betriebs. */
   function pruefe(s, k) {
     var h = [], min = k.breite[s.strasse], o = ort(s.x, s.y);
-    if (s.breite < min) h.push(['Einfahrt ' + meter(s.breite) + '. Ihr Merkblatt nennt hier mindestens ' + meter(min) + '.', 'Ihre Einfahrt ist ' + meter(s.breite) + ' breit. Unser Lkw braucht dort mindestens ' + meter(min) + '. Gibt es eine zweite Zufahrt?']);
+    if (s.breite < min && o !== 'Straße') h.push(['Einfahrt ' + meter(s.breite) + '. Ihr Merkblatt nennt hier mindestens ' + meter(min) + '.', 'Ihre Einfahrt ist ' + meter(s.breite) + ' breit. Unser Lkw braucht dort mindestens ' + meter(min) + '. Gibt es eine zweite Zufahrt?']);
     if (o === 'Wiese') h.push(['Der Container soll auf die Wiese. Trägt der Boden den Lkw?', 'Der Container soll auf die Wiese. Ist der Boden dort fest genug für einen Lkw, oder geht auch der Hof?']);
     if (o === 'Straße') h.push(['Der Container soll auf die Straße. Dafür braucht es eine Stellgenehmigung.', 'Auf der Straße brauchen wir eine Stellgenehmigung. Haben Sie schon eine, oder sollen wir sie für Sie beantragen?']);
     if (o === 'Haus') h.push(['Die Markierung liegt auf dem Haus. Bitte nachfragen.', 'Ihre Markierung liegt auf dem Haus. Wo genau soll der Container stehen?']);
@@ -155,8 +160,9 @@
       return d;
     }
     function eins(P, r) {
-      var H = el('div', '', 'handy'), w = el('div', '', 'wahlen'); P.append(el('h2', 'Sie sind jetzt Ihr Kunde und bestellen einen Container'), H);
-      function teile(n) { teil = n; P.textContent = ''; eins(P, r); r.oben(); }
+      var H = el('div', '', 'handy'), w = el('div', '', 'wahlen'); P.append(el('h2', 'Sie sind jetzt Ihr Kunde und bestellen einen Container'), el('p', 'Größe, Abfall und Tag sind schon gewählt. Jetzt geht es um den Stellplatz.', 'vor'), H);
+      r.teil = function (n) { teil = n; }; r.stand = function () { return teil; };
+      function teile(n) { teil = n; history.pushState({ schritt: 1, teil: n }, ''); P.textContent = ''; eins(P, r); r.oben(); }
       H.append(el('p', 'Frage ' + (teil + 1) + ' von 3', 'eb'));
       if (teil === 0) {
         var f = bild(), n = document.createElement('input'), lab = el('label', 'Eigenes Foto', 'dat');
@@ -188,7 +194,7 @@
       if (was === 'frage') P.append(el('h2', 'Diese Nachricht liegt bereit'), el('p', 'Guten Tag,\n\nvielen Dank für die Bilder. ' + (h.length ? h.map(function (x) { return x[1]; }).join('\n\n') : 'Eine Frage haben wir noch: Ist die Einfahrt am Liefertag frei?') + '\n\nViele Grüße\nIhre Disposition', 'antw'), el('p', 'Ihre Disposition liest sie und schickt sie ab.', 'klein'));
       else {
         var H = el('div', '', 'handy'), d = el('div', '', 'duo'), dl = el('dl'); d.append(bild(), karte(true));
-        [['Stellplatz', ort(s.x, s.y)], ['Einfahrt', meter(s.breite) + ', ' + s.strasse], ['Vor Ort', 'Polier, Beispiel Bau']].concat(h.length ? [['Achtung', h.map(function (x) { return x[0]; }).join(' ')]] : []).forEach(function (x) { dl.append(el('dt', x[0]), el('dd', x[1])); });
+        [['Stellplatz', ort(s.x, s.y)], ['Einfahrt', meter(s.breite) + ', ' + s.strasse], ['Vor Ort', s.bild === 'zaun' ? 'Polier, Beispiel Bau' : 'Familie Beispiel']].concat(h.length ? [['Achtung', h.map(function (x) { return x[0]; }).join(' ')]] : []).forEach(function (x) { dl.append(el('dt', x[0]), el('dd', x[1])); });
         H.append(d, dl); P.append(el('h2', 'Das hat Ihr Fahrer auf dem Handy'), H);
       }
       P.append(schluss(k, { neu: function () { teil = 0; r.neu(); } }, 'Noch einmal von vorn'), el('p', k.fuss, 'klein'));

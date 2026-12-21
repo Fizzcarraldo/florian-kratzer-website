@@ -45,42 +45,86 @@
   ],
   "felder": [
    {
+    "name": "Firma",
+    "muster": "Firma: (.+)",
+    "form": "",
+    "alle": false,
+    "frage": ""
+   },
+   {
     "name": "Menge",
-    "muster": "(\\d[\\d.]* Stück)",
+    "muster": "((?:\\d[\\d.]*|einen?) ?(?:Stück|Stk|Meter|[a-zäöüß]*(?:Winkel|Konsole|Platte|Geländer|Träger|Blech|Rohr|Halter|Treppe|Zaun|Rahmen))[a-zäöüß]*)",
     "form": "",
     "alle": false,
     "frage": "Wie viele Stück brauchen Sie?"
    },
    {
     "name": "Artikel",
-    "muster": "(Winkel|Schrauben M\\d+|Platten|Artikel: ?\\d+)",
+    "muster": "(Schrauben M\\d+|Artikel: ?\\d+|[a-zäöüß]*(?:Winkel|Konsole|Platte|Geländer|Träger|Blech|Rohr|Halter|Treppe|Zaun|Rahmen)[a-zäöüß]*)",
     "form": "",
     "alle": true,
     "frage": "Um welchen Artikel geht es?"
    },
    {
     "name": "Maße",
-    "muster": "(\\d+ × \\d+(?: × \\d+)? mm)",
+    "muster": "(\\d+ ?[x×] ?\\d+(?: ?[x×] ?\\d+)? ?mm)",
     "form": "",
     "alle": false,
     "frage": ""
    },
    {
     "name": "Material",
-    "muster": "(verzinkt|Aluminium|Edelstahl|Stahl)",
+    "muster": "(verzinkt|Aluminium|Edelstahl|V2A|V4A|Stahl)",
+    "form": "",
+    "alle": false,
+    "frage": ""
+   },
+   {
+    "name": "Bohrungen",
+    "muster": "((?:\\d+|zwei|drei|vier) Bohrungen)",
+    "form": "",
+    "alle": false,
+    "frage": ""
+   },
+   {
+    "name": "Durchmesser",
+    "muster": "(Ø ?\\d+|Durchmesser:? \\d+(?: ?mm)?)",
     "form": "",
     "alle": false,
     "frage": ""
    },
    {
     "name": "Termin",
-    "muster": "(KW ?\\d+|Ende [A-ZÄ][a-zä]+|Montag|Dienstag|Mittwoch|Donnerstag|Freitag)",
+    "muster": "(KW ?\\d+|(?:Anfang|Mitte|Ende) [A-ZÄ][a-zä]+|(?:Mon|Diens|Donners|Frei)tag|Mittwoch|\\d{1,2}\\.\\d{1,2}\\.)",
     "form": "",
     "alle": false,
-    "frage": "Bis wann brauchen Sie die Ware?"
+    "frage": ""
+   },
+   {
+    "name": "Abholung",
+    "muster": "(Abholung)",
+    "form": "",
+    "alle": false,
+    "frage": "",
+    "still": true
    }
   ],
   "regeln": [
+   {
+    "wenn": [
+     [
+      "Artikel",
+      "enthält",
+      "Winkel"
+     ],
+     [
+      "Maße",
+      "fehlt"
+     ]
+    ],
+    "sage": "Bei den Winkeln steht keine Größe.",
+    "frage": "Welche Größe sollen die Winkel haben?"
+   },
    {
     "wenn": [
      [
@@ -106,6 +150,48 @@
     ],
     "sage": "Das Material der Platten fehlt.",
     "frage": "Aus welchem Material sollen die Platten sein?"
+   },
+   {
+    "wenn": [
+     [
+      "Bohrungen",
+      "da"
+     ],
+     [
+      "Durchmesser",
+      "fehlt"
+     ]
+    ],
+    "sage": "Zu den Bohrungen fehlen Durchmesser und Lage.",
+    "frage": "Welchen Durchmesser haben die Bohrungen, und wo sollen sie sitzen? Eine Skizze genügt."
+   },
+   {
+    "wenn": [
+     [
+      "Termin",
+      "fehlt"
+     ],
+     [
+      "Abholung",
+      "fehlt"
+     ]
+    ],
+    "sage": "Termin fehlt.",
+    "frage": "Bis wann brauchen Sie die Ware?"
+   },
+   {
+    "wenn": [
+     [
+      "Termin",
+      "fehlt"
+     ],
+     [
+      "Abholung",
+      "da"
+     ]
+    ],
+    "sage": "Der Abholtag fehlt.",
+    "frage": "Wann holen Sie ab?"
    }
   ]
  }
