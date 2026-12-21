@@ -63,7 +63,7 @@
 
   /* Technische Zeichnung als Bild über dem Schriftfeld. Schraffur und Mittellinien wie auf echten Blättern. */
   var TEIL = {
-    platte: '<path d="M40 34h180v74H40z"/><path d="M56 48h44v46H56zM110 48h44v46h-44zM164 48h40v46h-40z" class="d"/><path d="M40 128h180v12H40z"/><path d="M56 128v7h44v-7M110 128v7h44v-7M164 128v7h40v-7" class="d"/><g class="m"><path d="M40 22h180M40 18v12M220 18v12"/><path d="M240 34v74M234 34h12M234 108h12"/></g>',
+    platte: '<path d="M40 34h180v74H40z"/><path d="M56 48h44v46H56zM110 48h44v46h-44zM164 48h40v46h-40z" class="d"/><circle cx="47" cy="41" r="2.4"/><circle cx="47" cy="101" r="2.4"/><circle cx="105" cy="41" r="2.4"/><circle cx="105" cy="101" r="2.4"/><circle cx="159" cy="41" r="2.4"/><circle cx="159" cy="101" r="2.4"/><circle cx="213" cy="41" r="2.4"/><circle cx="213" cy="101" r="2.4"/><path d="M40 128h180v12H40z"/><path d="M56 128v7h44v-7M110 128v7h44v-7M164 128v7h40v-7" class="d"/><g class="m"><path d="M40 22h180M40 18v12M220 18v12"/><path d="M240 34v74M234 34h12M234 108h12"/></g>',
     block: '<path d="M60 40h120v76H60z"/><path d="M86 58h68v40H86z" class="d"/><circle cx="72" cy="52" r="4"/><circle cx="168" cy="52" r="4"/><circle cx="72" cy="104" r="4"/><circle cx="168" cy="104" r="4"/><path d="M206 40h40v76h-40z"/><path d="M206 58h22v40h-22" class="v"/><g class="m"><path d="M60 26h120M60 22v12M180 22v12"/><path d="M52 78h136M120 34v90" class="c"/></g>',
     winkel: '<path d="M60 30h14v78h100v14H60z"/><path d="M196 44h50v78h-50z"/><circle cx="212" cy="64" r="4"/><circle cx="230" cy="64" r="4"/><path d="M196 108h50" class="v"/><g class="m"><path d="M48 30v92M42 30h12M42 122h12"/><path d="M60 136h114M60 130v12M174 130v12"/></g>',
     drehteil: '<path d="M44 58h40v-14h70v14h46v40h-46v14H84V98H44z"/><path d="M84 44v68M154 44v68"/><circle cx="240" cy="78" r="26"/><circle cx="240" cy="78" r="12"/><g class="m"><path d="M34 78h176M206 78h68M240 44v68" class="c"/><path d="M44 130h156M44 124v12M200 124v12"/></g>'
@@ -129,11 +129,11 @@
         F.forEach(function (x, i) {
           var c = el(i ? 'details' : 'article', '', 'fund' + (i ? '' : ' erst')), kopf = el(i ? 'summary' : 'div', '', 'fk'), auf = el('details', '', 'orig');
           kopf.append(el('b', (i ? 'Auch ähnlich: ' : '') + x.a.name), el('span', x.a.datum)); if (!i && alt && alt[0] && alt[0].a !== x.a) { c.className += ' frisch'; } c.append(kopf);
-          if (x.a.loesung) c.append(el('p', x.a.loesung, 'loes'));
+          if (x.a.loesung) { var lo = el('p', x.a.loesung, 'loes'); if (x.a.notiz) lo.append(el('span', x.a.notiz)); c.append(lo); }
           c.append(el('p', '✓ Gleich: ' + x.gleich.map(function (g) { return fest(g.jetzt); }).join(', '), 'gl'));
           if (x.anders.length) { var tb = el('table'), z = el('tr'); z.append(el('th', 'Anders'), el('th', 'damals'), el('th', 'jetzt')); tb.append(z); x.anders.forEach(function (g) { var y = el('tr'); y.append(el('td', g.name), el('td', g.damals), el('td', g.jetzt)); tb.append(y); }); c.append(tb); }
           x.anders.forEach(function (g) { if (g.achtung) c.append(el('p', g.achtung, 'acht')); });
-          if (!i) { auf.append(el('summary', 'Alten Vorgang öffnen'), el('p', x.a.notiz)); c.append(auf); } re.append(c);
+          if (!i && !x.a.loesung) { auf.append(el('summary', 'Alten Vorgang öffnen'), el('p', x.a.notiz)); c.append(auf); } re.append(c);
         });
       }
       weiter = knopf('', function () { r.geh(3); }, 'haupt'); weiter.id = 'weiter';
