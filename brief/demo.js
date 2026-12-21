@@ -36,11 +36,16 @@
           default: throw new Error('Unbekannte Prüfung ' + b[1]);
         }
       });
-      if (ok) { hinweise.push(r.sage); if (r.frage) fragen.push(r.frage); }
+      if (ok) { if (r.sage) hinweise.push(r.sage); if (r.frage) fragen.push(r.frage); }
     });
     return { felder: felder, stellen: stellen, hinweise: hinweise, fragen: fragen };
   }
-  function brief(fragen) {
+  /* Mit k.antwort {start, gruss} sind die Fragen fertige Sätze: Die Antwort spricht den Absender an und liest sich wie geschrieben. */
+  function brief(fragen, k, felder) {
+    if (fragen.length && k && k.antwort) {
+      var n = (felder || []).filter(function (f) { return f.name === 'Name'; })[0];
+      return (n ? 'Hallo ' + n.wert : 'Guten Tag') + ',\n\n' + [k.antwort.start + ' ' + fragen[0]].concat(fragen.slice(1)).join('\n\n') + '\n\n' + k.antwort.gruss;
+    }
     return fragen.length ? 'Guten Tag,\n\nvielen Dank für Ihre Nachricht. Damit wir gleich loslegen können, noch kurz:\n\n' + fragen.map(function (f) { return '• ' + f; }).join('\n') + '\n\nFreundliche Grüße' : '';
   }
   var api = { lies: lies, brief: brief };

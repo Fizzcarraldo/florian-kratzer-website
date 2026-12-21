@@ -1,26 +1,75 @@
 {
  "demo": {
-  "titel": "Von der Nachricht zur Beratung",
-  "einstieg": "Tippen Sie auf ein Beispiel oder ändern Sie den Text.",
+  "titel": "Das Wunschfoto ist da. Sie wissen vorher, was zu klären ist.",
   "beispiele": [
    {
+    "name": "Wunschfoto",
+    "text": "Hallo, ich möchte genau die Frisur auf dem Bild, lang und richtig voll. Das Bild habe ich mit KI gemacht. Meine Haare sind kinnlang und sehr fein. Was kostet das?\nLG Sarah",
+    "proben": [
+     {
+      "name": "sie dickes Haar hat?",
+      "suche": "sehr fein",
+      "ersatz": "sehr dick"
+     },
+     {
+      "name": "sie ihr eigenes Haar mitfotografiert?",
+      "suche": "Was kostet das?",
+      "ersatz": "Ein Foto von meinen Haaren ist dabei. Was kostet das?"
+     }
+    ]
+   },
+   {
     "name": "Hochzeit",
-    "text": "Hallo, ich heirate am 14. Mai und hätte\ngern langes Haar. Meine Haare sind jetzt\nschulterlang, fein und dunkelbraun.\nWas kostet eine Haarverlängerung?\nLiebe Grüße, Lena"
+    "text": "Hallo, ich heirate am 14. Mai und hätte gern langes Haar. Meine Haare sind jetzt schulterlang, fein und dunkelbraun. Was kostet eine Haarverlängerung?\nLiebe Grüße, Lena",
+    "proben": [
+     {
+      "name": "sie die Länge gleich nennt?",
+      "suche": "gern langes Haar",
+      "ersatz": "gern Haar bis zur Taille"
+     },
+     {
+      "name": "sie gar nicht heiratet?",
+      "suche": "ich heirate am 14. Mai und hätte",
+      "ersatz": "ich hätte"
+     }
+    ]
    },
    {
     "name": "Schnitt am Samstag",
-    "text": "Hi, habt ihr am Samstag um 15 Uhr was frei?\nWaschen, Schneiden, Föhnen,\nmeine Haare sind lang.\nDanke! Mia"
-   },
-   {
-    "name": "Mehr Volumen",
-    "text": "Guten Tag, ich habe sehr feine Haare\nund wünsche mir mehr Volumen.\nIch trage schon Extensions, die sind\nvon einem anderen Salon.\nFarbe: blond. Viele Grüße, Julia"
+    "text": "Hi, habt ihr am Samstag um 15 Uhr was frei? Waschen, Schneiden, Föhnen, meine Haare sind lang.\nDanke! Mia",
+    "proben": [
+     {
+      "name": "sie um 10 Uhr kommen will?",
+      "suche": "15 Uhr",
+      "ersatz": "10 Uhr"
+     },
+     {
+      "name": "ihre Haare kurz sind?",
+      "suche": "sind lang",
+      "ersatz": "sind kurz"
+     }
+    ]
    }
   ],
   "felder": [
    {
     "name": "Wunsch",
-    "muster": "(Haarverlängerung|Haarverdichtung|Verlängerung|Verdichtung|mehr Volumen|Schneiden,? (?:und )?Föhnen|Schneiden|Brautfrisur|Hochstecken|Strähnen|Farbe färben|Dauerwelle)",
+    "muster": "(Frisur auf dem Bild|Frisur auf dem Foto|Haarverlängerung|Haarverdichtung|Verlängerung|Verdichtung|mehr Volumen|Schneiden,? (?:und )?Föhnen|Schneiden|Brautfrisur|Hochstecken|Strähnen|Farbe färben|Dauerwelle)",
     "frage": "Was wünschen Sie sich genau?"
+   },
+   {
+    "name": "Vorlage",
+    "muster": "(mit KI|KI-Bild|ChatGPT|Instagram|Pinterest)",
+    "form": "",
+    "alle": false,
+    "frage": ""
+   },
+   {
+    "name": "Eigenes Foto",
+    "muster": "(Foto von meine[nm] Haare?n?)",
+    "form": "",
+    "alle": false,
+    "frage": ""
    },
    {
     "name": "Name",
@@ -64,6 +113,101 @@
    {
     "wenn": [
      [
+      "Vorlage",
+      "enthält",
+      "KI"
+     ],
+     [
+      "Haarstruktur",
+      "enthält",
+      "fein"
+     ]
+    ],
+    "sage": "Das Wunschbild kommt von einer KI, ihr Haar ist fein. Vorher klären, was wirklich geht.",
+    "frage": "Ihr Bild zeigt uns gut, was Ihnen gefällt. KI-Bilder zeigen aber oft mehr Haar, als in Wirklichkeit möglich ist."
+   },
+   {
+    "wenn": [
+     [
+      "Vorlage",
+      "enthält",
+      "KI"
+     ],
+     [
+      "Haarstruktur",
+      "ohne",
+      "fein"
+     ]
+    ],
+    "sage": "Das Wunschbild kommt von einer KI. Im Gespräch klären, was davon geht.",
+    "frage": "Ihr Bild zeigt uns gut, was Ihnen gefällt. Ob es mit Ihrem Haar genauso geht, sehen wir erst vor Ort."
+   },
+   {
+    "wenn": [
+     [
+      "Wunsch",
+      "enthält",
+      "Frisur auf"
+     ]
+    ],
+    "sage": "",
+    "frage": "Was zu Ihrem Haar passt und was es kostet, sagen wir Ihnen ehrlich bei einer Beratung."
+   },
+   {
+    "wenn": [
+     [
+      "Wunsch",
+      "enthält",
+      "Frisur auf"
+     ],
+     [
+      "Eigenes Foto",
+      "fehlt"
+     ]
+    ],
+    "sage": "Ein Foto von ihrem jetzigen Haar fehlt.",
+    "frage": "Könnten Sie uns vorab ein Foto von Ihren Haaren schicken, am besten bei Tageslicht?"
+   },
+   {
+    "wenn": [
+     [
+      "Wunsch",
+      "enthält",
+      "Frisur auf"
+     ],
+     [
+      "Farbe",
+      "fehlt"
+     ]
+    ],
+    "sage": "Sie schreibt nicht, ob ihr Haar gefärbt oder blondiert ist.",
+    "frage": "Sind Ihre Haare gefärbt oder blondiert?"
+   },
+   {
+    "wenn": [
+     [
+      "Anlass",
+      "enthält",
+      "heirate"
+     ]
+    ],
+    "sage": "",
+    "frage": "Herzlichen Glückwunsch zur Hochzeit!"
+   },
+   {
+    "wenn": [
+     [
+      "Wunsch",
+      "enthält",
+      "läng"
+     ]
+    ],
+    "sage": "",
+    "frage": "Was Ihre Haarverlängerung kostet, hängt von Länge und Haarmenge ab. Das schauen wir uns am besten bei einer Beratung an."
+   },
+   {
+    "wenn": [
+     [
       "Wunsch",
       "enthält",
       "läng"
@@ -73,8 +217,8 @@
       "fehlt"
      ]
     ],
-    "sage": "Wunschlänge fehlt.",
-    "frage": "Bis wohin sollen die Haare reichen, zum Beispiel bis zur Brust oder bis zur Taille?"
+    "sage": "Sie schreibt nicht, wie lang die Haare werden sollen.",
+    "frage": "Wie lang sollen Ihre Haare denn werden, bis zur Brust oder bis zur Taille?"
    },
    {
     "wenn": [
@@ -88,7 +232,7 @@
       "fehlt"
      ]
     ],
-    "sage": "Haarstruktur fehlt.",
+    "sage": "Sie schreibt nicht, ob ihr Haar fein oder dick ist.",
     "frage": "Ist Ihr Haar eher fein oder eher dick?"
    },
    {
@@ -99,19 +243,8 @@
       "heirate"
      ]
     ],
-    "sage": "Brautfrisur gleich mit anbieten? Bei Ihnen ab 79 €.",
-    "frage": "Dürfen wir Ihre Brautfrisur gleich mit einplanen?"
-   },
-   {
-    "wenn": [
-     [
-      "Anlass",
-      "enthält",
-      "Hochzeit"
-     ]
-    ],
-    "sage": "Brautfrisur gleich mit anbieten? Bei Ihnen ab 79 €.",
-    "frage": "Dürfen wir Ihre Brautfrisur gleich mit einplanen?"
+    "sage": "Sie heiratet: Brautfrisur gleich mit anbieten, bei Ihnen ab 79 €.",
+    "frage": "Sollen wir Ihre Brautfrisur gleich mit einplanen?"
    },
    {
     "wenn": [
@@ -126,8 +259,29 @@
       13
      ]
     ],
-    "sage": "Samstags schließen Sie um 14 Uhr.",
-    "frage": "Samstags sind wir bis 14 Uhr da. Passt es Ihnen auch am Vormittag?"
+    "sage": "Das ist zu spät: Samstags schließen Sie um 14 Uhr.",
+    "frage": "Samstags sind wir leider nur bis 14 Uhr da. Passt es Ihnen auch am Vormittag?"
+   },
+   {
+    "wenn": [
+     [
+      "Termin",
+      "enthält",
+      "Samstag"
+     ],
+     [
+      "Uhrzeit",
+      "<",
+      14
+     ],
+     [
+      "Uhrzeit",
+      ">",
+      7
+     ]
+    ],
+    "sage": "Die Uhrzeit passt. Bitte im Kalender nachsehen, ob sie noch frei ist.",
+    "frage": "Ich sehe gleich nach, ob Ihre Wunschzeit noch frei ist."
    },
    {
     "wenn": [
@@ -137,7 +291,7 @@
       "Sonntag"
      ]
     ],
-    "sage": "Sonntags ist geschlossen.",
+    "sage": "Sonntags ist bei Ihnen geschlossen.",
     "frage": "Sonntags haben wir geschlossen. Welcher andere Tag passt Ihnen?"
    },
    {
@@ -153,8 +307,8 @@
       "lang"
      ]
     ],
-    "sage": "Lange Haare: 58 € beim Top Stylist, 64 € beim Master Stylist.",
-    "frage": "Möchten Sie zum Top Stylist (58 €) oder zum Master Stylist (64 €)?"
+    "sage": "Der Preis steht fest: 58 € beim Top Stylist, 64 € beim Master Stylist.",
+    "frage": "Waschen, Schneiden und Föhnen kostet bei langem Haar 58 € beim Top Stylist und 64 € beim Master Stylist. Zu wem möchten Sie?"
    },
    {
     "wenn": [
@@ -169,8 +323,8 @@
       "kurz"
      ]
     ],
-    "sage": "Kurze Haare: 52 € beim Top Stylist, 56 € beim Master Stylist.",
-    "frage": "Möchten Sie zum Top Stylist (52 €) oder zum Master Stylist (56 €)?"
+    "sage": "Der Preis steht fest: 52 € beim Top Stylist, 56 € beim Master Stylist.",
+    "frage": "Waschen, Schneiden und Föhnen kostet bei kurzem Haar 52 € beim Top Stylist und 56 € beim Master Stylist. Zu wem möchten Sie?"
    },
    {
     "wenn": [
@@ -184,8 +338,8 @@
       "fehlt"
      ]
     ],
-    "sage": "Haarlänge fehlt, davon hängt der Preis ab.",
-    "frage": "Sind Ihre Haare kurz oder lang?"
+    "sage": "Kurz oder lang? Davon hängt der Preis ab.",
+    "frage": "Sind Ihre Haare kurz oder lang? Dann kann ich Ihnen gleich den Preis nennen."
    },
    {
     "wenn": [
@@ -194,20 +348,17 @@
       "da"
      ]
     ],
-    "sage": "Trägt schon Extensions. Vor der Beratung klären, seit wann.",
-    "frage": "Seit wann tragen Sie die Extensions? Ein Foto vom Ansatz hilft uns sehr."
-   },
-   {
-    "wenn": [
-     [
-      "Wunsch",
-      "enthält",
-      "Volumen"
-     ]
-    ],
-    "sage": "Klingt nach Haarverdichtung, Preis nach Beratung.",
-    "frage": "Wann haben Sie Zeit für eine persönliche Beratung?"
+    "sage": "Sie trägt schon Extensions. Seit wann, sollten Sie vorher wissen.",
+    "frage": "Seit wann tragen Sie Ihre Extensions? Ein Foto vom Ansatz hilft uns sehr."
    }
-  ]
+  ],
+  "worum": "Die Software liest, was eine Kundin schreibt, merkt, wo Wunsch und Haar nicht zusammenpassen könnten, und bereitet Ihre Antwort vor. Was machbar ist, entscheiden Sie.",
+  "wer": "Das schreibt eine Kundin",
+  "nachricht": true,
+  "fertig": "Nichts fehlt. Sie können direkt antworten.",
+  "antwort": {
+   "start": "vielen Dank für Ihre Nachricht.",
+   "gruss": "Viele Grüße\nIhr Salon-Team"
+  }
  }
 }
