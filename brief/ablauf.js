@@ -5,6 +5,8 @@
   function el(t, x, c) { var e = document.createElement(t); if (x) e.textContent = x; if (c) e.className = c; return e; }
   function knopf(x, f, c) { var b = el('button', x, c); b.type = 'button'; b.onclick = f; return b; }
   function zahl(s) { var m = /\d+(?:\.\d{3})*(?:,\d+)?/.exec(String(s)); return m ? parseFloat(m[0].replace(/\./g, '').replace(',', '.')) : NaN; }
+  /* Zahl mit Längeneinheit in Millimetern, damit 1,01 m und 1010 mm zusammenfinden. */
+  function mass(s) { var u = /\d\s*(cm|m)(?![\wäöüß²³])/.exec(String(s)); return Math.round(zahl(s) * (u ? u[1] === 'cm' ? 10 : 1000 : 1) * 1e4) / 1e4; }
   function fest(s) { return s.replace(/ /g, '\u00a0'); }
   function druck(B, i) { [].forEach.call(B.children, function (b, j) { b.setAttribute('aria-pressed', i === j); }); }
   var ruhig = root.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -53,13 +55,29 @@
       (k.merkmale || k.felder).forEach(function (m) {
         var n = neu[m.name], w = a.werte[m.name]; if (!m.gewicht || !n && !w) return;
         if (!n || !w) { anders.push({ name: m.name, damals: w || 'nicht notiert', jetzt: n || 'nicht genannt', achtung: '' }); return; }
-        var nah = m.zahl ? Math.max(0, 1 - Math.abs(Math.log(zahl(n) / zahl(w)))) : 0, eins = m.zahl ? zahl(n) === zahl(w) : einerlei(k, n, w);
+        var nah = m.zahl ? Math.max(0, 1 - Math.abs(Math.log(mass(n) / mass(w)))) : 0, eins = m.zahl ? mass(n) === mass(w) : einerlei(k, n, w);
         moeglich += m.gewicht; punkte += m.gewicht * (eins ? 1 : nah); verglichen++; if (eins || nah >= .8) enge++;
-        (eins ? gleich : anders).push({ name: m.name, damals: w, jetzt: n, nah: !eins && nah >= .85, achtung: m.warnung && !eins && (!m.zahl || zahl(n) > zahl(w) * 1.15) ? m.warnung.replace('{damals}', w) : '' });
+        (eins ? gleich : anders).push({ name: m.name, damals: w, jetzt: n, nah: !eins && nah >= .85, achtung: m.warnung && !eins && (!m.zahl || mass(n) > mass(w) * 1.15) ? m.warnung.replace('{damals}', w) : '' });
       });
       return { a: a, gleich: gleich, anders: anders, wert: moeglich && enge * 2 >= verglichen ? punkte / moeglich : 0 };
     }).filter(function (t) { return t.gleich.length && t.wert >= .5; }).sort(function (x, y) { return y.wert - x.wert; }).slice(0, 2);
   }
+
+  /* Zeilen der Mail, in denen das Programm nichts erkannt hat. Anrede, Gruß und Namen am Ende zählen nicht. */
+  function rest(t, stellen, teile) {
+    var pos = 0, aus = [], ende = false;
+    t.split('\n').forEach(function (z) {
+      var a = pos, b = pos + z.length; pos = b + 1;
+      if (/^\s*(viele|freundliche|beste|liebe|schöne|mit)\s+(freundlichen\s+)?gr(ü|ue)(ß|ss)/i.test(z)) ende = true;
+      if (ende || !z.trim() || /^\s*(guten|hallo|sehr geehrte|moin|servus|grüß|liebe[rs]?\s)/i.test(z)) return;
+      (teile ? z.split(/([,;]\s+)/) : [z]).forEach(function (x) {
+          var c = a; a += x.length; var y = x.trim().replace(/[.,:;]+$/, '');
+          if (y.length > 2 && !/^(bitte( um)?( ein)? angebot|bitte|danke\w*|vielen dank)$/i.test(y) && !stellen.some(function (s) { return s[0] < c + x.length && s[1] > c; })) aus.push(y);
+        });
+    });
+    return aus;
+  }
+  function offenbar(p, R, wort) { p.textContent = R.length ? wort + ', bitte selbst lesen: ' + R.slice(0, 6).map(function (x) { return '„' + x + '“'; }).join(', ') + (R.length > 6 ? ' und mehr' : '') : ''; p.hidden = !R.length; }
 
   /* Technische Zeichnung als Bild über dem Schriftfeld. Schraffur und Mittellinien wie auf echten Blättern. */
   var TEIL = {
@@ -103,7 +121,7 @@
     }
 
     function zwei(P, r) {
-      var vor = null, h = el(k.frueher ? 'h3' : 'h2'), T = el('p', '', 'erkannt'), U = el('ul', '', 'hinw'), W = el('div', '', 'wahlen'), li = el('div'), re = el('div', '', 'funde'), weiter, tisch = el('div', '', 'tisch');
+      var vor = null, h = el(k.frueher ? 'h3' : 'h2'), T = el('p', '', 'erkannt'), U = el('ul', '', 'hinw'), W = el('div', '', 'wahlen'), li = el('div'), re = el('div', '', 'funde'), weiter, tisch = el('div', '', 'tisch'), nicht = el('p', '', 'klein');
       U.id = 'hinw'; U.setAttribute('aria-live', 'polite'); W.id = 'proben'; re.id = 'treffer';
       function rechne() {
         var e = lies(), offen = e.hinweise, war = vor ? vor.hinweise : offen, fremd = k.fremd && new RegExp(k.fremd.muster, 'i').test(text), leer = fremd || !e.felder.length;
@@ -119,6 +137,7 @@
           offen.forEach(function (x) { var n = war.indexOf(x) < 0, l = el('li', '', n ? 'frisch' : ''); if (n) l.append(el('b', 'neu')); l.append(x); U.append(l); });
           if (!offen.length) U.append(el('li', k.fertig || 'Die wichtigsten Angaben sind da. Ihr Team schaut noch einmal drüber.', 'gut'));
         }
+        offenbar(nicht, !k.frueher || leer ? [] : rest(text, e.stellen, true), 'Nicht ausgewertet');
         if (k.frueher) { funde(e.treffer, vor && vor.treffer); re.hidden = leer; }
         weiter.textContent = e.fragen.length ? (k.weiter || 'Fertige Rückfrage ansehen') : 'Weiter'; weiter.hidden = leer; return e;
       }
@@ -143,7 +162,7 @@
       (passt ? b.proben : []).forEach(function (p, j) { W.append(knopf('… ' + p.name, function () {
         text = b.text; vor = lies(); probe[j] = !probe[j]; if (!probe.some(Boolean)) vor = null; text = mit(b);
         gedrueckt(); rechne(); var o = (re.querySelector('.fund.frisch') || h).getBoundingClientRect().top; if (o < 56 || k.frueher && o > innerHeight - 220) scrollBy({ top: o - 72, behavior: ruhig ? 'instant' : 'smooth' }); })); }); gedrueckt();
-      li.append(h); if (eigen) li.append(el('p', 'Ihr eigener Text: Die kleine Demo kennt nur wenige Formulierungen und übersieht manches. Schicken Sie ihn mir, dann spiele ich ihn von Hand durch.', 'eigen')); li.append(T, U); if (W.children.length) li.append(el('p', 'Tippen Sie an: Was wäre, wenn …', 'frag'), W);
+      li.append(h); if (eigen) li.append(el('p', 'Ihr eigener Text: Die kleine Demo kennt nur wenige Formulierungen und übersieht manches. Schicken Sie ihn mir, dann spiele ich ihn von Hand durch.', 'eigen')); li.append(T, U, nicht); if (W.children.length) li.append(el('p', 'Tippen Sie an: Was wäre, wenn …', 'frag'), W);
       if (k.frueher) { tisch.append(re, li); P.append(tisch); } else P.append(li);
       P.append(weiter); if (k.mensch) P.append(el('p', k.mensch, 'klein')); rechne();
     }
@@ -271,17 +290,6 @@
       var e = root.Demo.lies(k, t), Z = nebeneinander(A.faelle[nr].links, e.felder, k.gleiche), O = Z.filter(function (z) { return z.ist === 'anders' || z.ist === 'nur'; });
       return { stellen: e.stellen, zeilen: Z, offen: O.map(function (z) { return satz(A[z.ist], z); }), team: e.hinweise, fragen: O.map(function (z) { return satz(A[z.ist + 'Frage'], z); }), leer: !e.felder.length };
     }
-    /* Zeilen der Mail, in denen das Programm nichts erkannt hat. Anrede, Gruß und Namen am Ende zählen nicht. */
-    function rest(t, stellen) {
-      var pos = 0, aus = [], ende = false;
-      t.split('\n').forEach(function (z) {
-        var a = pos, b = pos + z.length; pos = b + 1;
-        if (/^\s*(viele|freundliche|beste|liebe|schöne|mit)\s+(freundlichen\s+)?gr(ü|ue)(ß|ss)/i.test(z)) ende = true;
-        if (ende || !z.trim() || /^\s*(guten|hallo|sehr geehrte|moin|servus|grüß|liebe[rs]?\s)/i.test(z)) return;
-        if (!stellen.some(function (s) { return s[0] < b && s[1] > a; })) aus.push(z.trim());
-      });
-      return aus;
-    }
     function eins(P, r) {
       var W = el('div', '', 'wahlen'), l = el('dl', '', 'soll'), Z = zettel(k.vordruck, A.papiere[1] + ', änderbar'), h1 = el('h3'), los;
       function male(an) { return Z.male(text, an ? lies(text).stellen : []); }
@@ -303,7 +311,7 @@
         var gut = e.zeilen.filter(function (z) { return z.ist === 'gleich' || z.ist === 'passt'; }), weg = e.zeilen.filter(function (z) { return z.ist === 'fehlt'; });
         if (gut.length) ok.append(el('b', '✓ Stimmt überein: '), gut.map(function (z) { return z.name + (z.ist === 'passt' ? ' (' + fest(z.links) + ' und ' + fest(z.rechts) + ')' : ''); }).join(', '));
         still.textContent = e.leer || !weg.length ? '' : A.fehlt + ' ' + weg.map(function (z) { return z.name + ' ' + fest(z.links); }).join(', ') + '.';
-        var R = e.leer ? [] : rest(text, e.stellen); nicht.textContent = R.length ? 'Nicht verglichen, bitte selbst lesen: ' + R.map(function (x) { return '„' + x.replace(/[,.:;]$/, '') + '“'; }).join(', ') : ''; nicht.hidden = !R.length;
+        offenbar(nicht, e.leer ? [] : rest(text, e.stellen), 'Nicht verglichen');
         weiter.textContent = e.fragen.length ? (k.weiter || 'Fertige Rückfrage ansehen') : 'Weiter'; weiter.hidden = e.leer; [].forEach.call(W.children, function (b, j) { b.setAttribute('aria-pressed', !!probe[j]); });
       }
       (eigen ? [] : f.proben || []).forEach(function (p, j) { W.append(knopf('… ' + p.name, function () { probe[j] = !probe[j]; text = mit(f); male(); var o = h.getBoundingClientRect().top; if (o < 56) scrollBy({ top: o - 72, behavior: ruhig ? 'instant' : 'smooth' }); })); });
