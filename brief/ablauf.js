@@ -45,8 +45,8 @@
     var neu = {}; felder.forEach(function (f) { if (!(f.name in neu)) neu[f.name] = f.wert; });
     return (k.frueher || []).map(function (a) {
       var gleich = [], anders = [], punkte = 0, moeglich = 0;
-      k.merkmale.forEach(function (m) {
-        var n = neu[m.name], w = a.werte[m.name]; if (!n || !w) return;
+      (k.merkmale || k.felder).forEach(function (m) {
+        var n = neu[m.name], w = a.werte[m.name]; if (!n || !w || !m.gewicht) return;
         var nah = m.zahl ? Math.max(0, 1 - Math.abs(Math.log(zahl(n) / zahl(w))) / 2) : 0, eins = m.zahl ? zahl(n) === zahl(w) : n.toLowerCase() === w.toLowerCase();
         moeglich += m.gewicht; punkte += m.gewicht * (eins ? 1 : nah);
         (eins ? gleich : anders).push({ name: m.name, damals: w, jetzt: n, achtung: m.warnung && zahl(n) > zahl(w) ? m.warnung.replace('{damals}', w) : '' });
