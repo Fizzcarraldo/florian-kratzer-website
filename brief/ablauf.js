@@ -270,6 +270,17 @@
       var e = root.Demo.lies(k, t), Z = nebeneinander(A.faelle[nr].links, e.felder, k.gleiche), O = Z.filter(function (z) { return z.ist === 'anders' || z.ist === 'nur'; });
       return { stellen: e.stellen, zeilen: Z, offen: O.map(function (z) { return satz(A[z.ist], z); }), team: e.hinweise, fragen: O.map(function (z) { return satz(A[z.ist + 'Frage'], z); }), leer: !e.felder.length };
     }
+    /* Zeilen der Mail, in denen das Programm nichts erkannt hat. Anrede, Gruß und Namen am Ende zählen nicht. */
+    function rest(t, stellen) {
+      var pos = 0, aus = [], ende = false;
+      t.split('\n').forEach(function (z) {
+        var a = pos, b = pos + z.length; pos = b + 1;
+        if (/^\s*(viele|freundliche|beste|liebe|schöne|mit)\s+(freundlichen\s+)?gr(ü|ue)(ß|ss)/i.test(z)) ende = true;
+        if (ende || !z.trim() || /^\s*(guten|hallo|sehr geehrte|moin|servus|grüß|liebe[rs]?\s)/i.test(z)) return;
+        if (!stellen.some(function (s) { return s[0] < b && s[1] > a; })) aus.push(z.trim());
+      });
+      return aus;
+    }
     function eins(P, r) {
       var W = el('div', '', 'wahlen'), l = el('dl', '', 'soll'), Z = zettel(k.vordruck, A.papiere[1] + ', änderbar'), h1 = el('h3'), los;
       function male(an) { return Z.male(text, an ? lies(text).stellen : []); }
@@ -281,7 +292,7 @@
       P.append(el('h2', k.wer || 'Eine Abweichung steckt drin. Finden Sie sie?'), duo, los, el('p', 'Oder ein anderes Beispiel:', 'frag'), W, el('p', 'Sie können den Text auch antippen und ändern. Alle Angaben sind erfunden. Alles bleibt in Ihrem Browser.', 'klein')); zeig();
     }
     function zwei(P, r) {
-      var f = A.faelle[nr], eigen = text !== f.text && !probe.some(Boolean), h = el('h2'), U = el('ul', '', 'hinw'), ok = el('p', '', 'passt'), still = el('p', '', 'klein'), W = el('div', '', 'wahlen'), weiter = knopf('', function () { r.geh(3); }, 'haupt'); weiter.id = 'weiter'; U.id = 'hinw'; W.id = 'proben'; U.setAttribute('aria-live', 'polite');
+      var f = A.faelle[nr], eigen = text !== f.text && !probe.some(Boolean), h = el('h2'), U = el('ul', '', 'hinw'), ok = el('p', '', 'passt'), still = el('p', '', 'klein'), nicht = el('p', '', 'klein'), W = el('div', '', 'wahlen'), weiter = knopf('', function () { r.geh(3); }, 'haupt'); weiter.id = 'weiter'; U.id = 'hinw'; W.id = 'proben'; U.setAttribute('aria-live', 'polite');
       function male() {
         var e = lies(text), O = e.offen.concat(e.team), war = eigen || !probe.some(Boolean) ? O : (function (v) { return v.offen.concat(v.team); })(lies(f.text)); U.textContent = ''; ok.textContent = '';
         h.textContent = e.leer ? 'Dazu erkennt das Programm noch nichts' : !e.offen.length ? 'Keine Abweichung gefunden' : e.offen.length === 1 ? 'Eine Abweichung gefunden' : e.offen.length + ' Abweichungen gefunden';
@@ -291,10 +302,11 @@
         var gut = e.zeilen.filter(function (z) { return z.ist === 'gleich' || z.ist === 'passt'; }), weg = e.zeilen.filter(function (z) { return z.ist === 'fehlt'; });
         if (gut.length) ok.append(el('b', '✓ Stimmt überein: '), gut.map(function (z) { return z.name + (z.ist === 'passt' ? ' (' + fest(z.links) + ' und ' + fest(z.rechts) + ')' : ''); }).join(', '));
         still.textContent = e.leer || !weg.length ? '' : A.fehlt + ' ' + weg.map(function (z) { return z.name + ' ' + fest(z.links); }).join(', ') + '.';
+        var R = e.leer ? [] : rest(text, e.stellen); nicht.textContent = R.length ? 'Nicht verglichen, bitte selbst lesen: ' + R.map(function (x) { return '„' + x.replace(/[,.:;]$/, '') + '“'; }).join(', ') : ''; nicht.hidden = !R.length;
         weiter.textContent = e.fragen.length ? (k.weiter || 'Fertige Rückfrage ansehen') : 'Weiter'; weiter.hidden = e.leer; [].forEach.call(W.children, function (b, j) { b.setAttribute('aria-pressed', !!probe[j]); });
       }
       (eigen ? [] : f.proben || []).forEach(function (p, j) { W.append(knopf('… ' + p.name, function () { probe[j] = !probe[j]; text = mit(f); male(); var o = h.getBoundingClientRect().top; if (o < 56) scrollBy({ top: o - 72, behavior: ruhig ? 'instant' : 'smooth' }); })); });
-      P.append(h, U, ok, still); if (W.children.length) P.append(el('p', 'Tippen Sie an: Was wäre, wenn …', 'frag'), W); P.append(weiter); if (k.mensch) P.append(el('p', k.mensch, 'klein')); male();
+      P.append(h, U, ok, still, nicht); if (W.children.length) P.append(el('p', 'Tippen Sie an: Was wäre, wenn …', 'frag'), W); P.append(weiter); if (k.mensch) P.append(el('p', k.mensch, 'klein')); male();
     }
     function drei(P, r) {
       var e = lies(text), a = nr + 1 < A.faelle.length ? nr + 1 : 0, p;

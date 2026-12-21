@@ -92,10 +92,10 @@
     "Die Bestellung kommt als Mail"
    ],
    "anders": "{name}: angeboten {links}, bestellt {rechts}.",
-   "fehlt": "Steht nicht in der Mail, es gilt Ihr Angebot:",
+   "fehlt": "Steht nicht in der Mail. Im Angebot steht:",
    "nur": "{name} steht nur in der Bestellung: {rechts}. Im Angebot ist das nicht enthalten.",
    "andersFrage": "{name}: Angeboten hatten wir {links}, bestellt haben Sie {rechts}. Was soll gelten? Bei einer Änderung passen wir das Angebot an.",
-   "nurFrage": "Sie wünschen zusätzlich {rechts}. Das war im Angebot noch nicht enthalten. Sollen wir es ergänzen?",
+   "nurFrage": "In Ihrer Bestellung steht zusätzlich {name}: {rechts}. Das war im Angebot noch nicht enthalten. Wir prüfen es und melden uns.",
    "faelle": [
     {
      "name": "Katalog",
