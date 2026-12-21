@@ -1,142 +1,174 @@
 {
  "demo": {
   "art": "abgleich",
-  "titel": "Bestellt und bestätigt: Stimmt wirklich alles überein?",
-  "worum": "Sie können rechts auch selbst noch einen Wert ändern. Merkt es das Programm?",
-  "wer": "Ein Fehler steckt schon drin. Finden Sie ihn?",
+  "titel": "Angeboten und bestellt: Ist es wirklich dasselbe?",
+  "worum": "Oben Ihr Angebot, darunter die Mail des Kunden. Das Programm vergleicht beides.",
+  "wer": "Eine Abweichung steckt drin. Finden Sie sie?",
   "knopf": "Vergleichen lassen",
-  "fertig": "Beide Papiere stimmen bei diesen Angaben überein.",
-  "mensch": "Das Programm ändert nichts und verschickt nichts. Ihr Einkauf entscheidet.",
+  "fertig": "Was in der Mail steht, passt zum Angebot.",
+  "mensch": "Das Programm ändert nichts und verschickt nichts. Ihr Team entscheidet.",
   "antwort": {
-   "start": "vielen Dank für Ihre Auftragsbestätigung. Beim Vergleich mit unserer Bestellung ist uns etwas aufgefallen.",
-   "gruss": "Bitte bestätigen Sie uns das noch einmal.\n\nViele Grüße\nIhr Einkauf"
+   "start": "vielen Dank für Ihre Bestellung. Beim Vergleich mit unserem Angebot ist uns etwas aufgefallen.",
+   "gruss": "Viele Grüße\nIhre Auftragsabwicklung"
   },
-  "anruf": "Eine Bestellung und die Auftragsbestätigung dazu genügen. Namen und Preise bitte schwärzen. Nach zwei Werktagen sehen Sie das Ergebnis.",
+  "anruf": "Ein Angebot und die Bestellung dazu genügen. Namen und Preise bitte schwärzen. Nach zwei Werktagen sehen Sie das Ergebnis.",
+  "gleiche": [
+   [
+    "Fadenheftung",
+    "fadengeheftet"
+   ],
+   [
+    "Klebebindung",
+    "klebegebunden"
+   ],
+   [
+    "210 x 297 mm",
+    "A4",
+    "DIN A4"
+   ]
+  ],
+  "felder": [
+   {
+    "name": "Auflage",
+    "muster": "(\\d[\\d.]*) ?(?:Stück|Stk|Ex(?:emplare)?\\b)",
+    "form": "$1 Stück",
+    "alle": false,
+    "frage": "",
+    "still": false
+   },
+   {
+    "name": "Umfang",
+    "muster": "(\\d+) ?(?:Seiten|S\\.)",
+    "form": "$1 Seiten",
+    "alle": false,
+    "frage": "",
+    "still": false
+   },
+   {
+    "name": "Format",
+    "muster": "((?:DIN )?A[3-6]\\b|\\d+(?:,\\d+)? ?x ?\\d+(?:,\\d+)?(?: ?[mc]m)?)",
+    "form": "",
+    "alle": false,
+    "frage": "",
+    "still": false
+   },
+   {
+    "name": "Papier",
+    "muster": "(\\d{2,3}) ?g\\b",
+    "form": "$1 g",
+    "alle": false,
+    "frage": "",
+    "still": false
+   },
+   {
+    "name": "Bindung",
+    "muster": "(Fadenheftung|fadengeheftet|Klebebindung|klebegebunden|Klammerheftung)",
+    "form": "",
+    "alle": false,
+    "frage": "",
+    "still": false
+   },
+   {
+    "name": "Termin",
+    "muster": "(KW ?\\d+|\\d{1,2}\\.\\d{1,2}\\.\\d{4})",
+    "form": "",
+    "alle": false,
+    "frage": "",
+    "still": false
+   },
+   {
+    "name": "Folie",
+    "muster": "(Mattfolie|Glanzfolie|Folienkaschierung)",
+    "form": "",
+    "alle": false,
+    "frage": "",
+    "still": false
+   }
+  ],
+  "regeln": [],
   "abgleich": {
    "papiere": [
-    "Ihre Bestellung",
-    "Bestätigung vom Lieferanten"
+    "Ihr Angebot",
+    "Die Bestellung kommt als Mail"
    ],
-   "anders": "{name}: bestellt {links}, bestätigt {rechts}.",
-   "fehlt": "{name} fehlt in der Bestätigung. Bestellt: {links}.",
-   "andersFrage": "{name}: Bestellt haben wir {links}, in Ihrer Bestätigung steht {rechts}.",
-   "fehltFrage": "{name}: In Ihrer Bestätigung fehlt die Angabe. Bestellt haben wir {links}.",
+   "anders": "{name}: angeboten {links}, bestellt {rechts}.",
+   "fehlt": "Steht nicht in der Mail, es gilt Ihr Angebot:",
+   "nur": "{name} steht nur in der Bestellung: {rechts}. Im Angebot ist das nicht enthalten.",
+   "andersFrage": "{name}: Angeboten hatten wir {links}, bestellt haben Sie {rechts}. Was soll gelten? Bei einer Änderung passen wir das Angebot an.",
+   "nurFrage": "Sie wünschen zusätzlich {rechts}. Das war im Angebot noch nicht enthalten. Sollen wir es ergänzen?",
    "faelle": [
     {
-     "name": "Bleche",
+     "name": "Katalog",
      "links": [
       [
-       "Artikel",
-       "Blech 3 mm"
+       "Auflage",
+       "12.000 Stück"
       ],
       [
-       "Werkstoff",
-       "1.4301"
+       "Umfang",
+       "192 Seiten"
       ],
       [
-       "Menge",
-       "250 Stück"
+       "Format",
+       "210 x 297 mm"
       ],
       [
-       "Länge",
-       "1,2 m"
+       "Papier",
+       "115 g"
       ],
       [
-       "Termin",
-       "KW 6/2027"
-      ]
-     ],
-     "rechts": [
-      [
-       "Artikel",
-       "Blech 3 mm"
-      ],
-      [
-       "Werkstoff",
-       "1.4307"
-      ],
-      [
-       "Menge",
-       "250 Stk"
-      ],
-      [
-       "Länge",
-       "1.200 mm"
+       "Bindung",
+       "Klebebindung"
       ],
       [
        "Termin",
-       "12.02.2027"
+       "KW 10"
       ]
      ],
+     "text": "Hallo Frau Beispiel,\n\ndas Angebot passt, bitte drucken:\n12000 Exemplare, DIN A4, 208 Seiten\nauf 115 g/m², klebegebunden.\nWir brauchen sie bis 12.03.2027.\n\nViele Grüße\nJonas Muster",
      "proben": [
       {
-       "name": "der Termin eine Woche später ist?",
-       "feld": "Termin",
-       "wert": "19.02.2027"
+       "name": "er doch 192 Seiten schreibt?",
+       "suche": "208 Seiten",
+       "ersatz": "192 Seiten"
       },
       {
-       "name": "der Werkstoff stimmt?",
-       "feld": "Werkstoff",
-       "wert": "1.4301"
+       "name": "er noch eine Mattfolie will?",
+       "suche": "klebegebunden.",
+       "ersatz": "klebegebunden, Umschlag mit Mattfolie."
       }
      ]
     },
     {
-     "name": "Schrauben",
+     "name": "Buch",
      "links": [
       [
-       "Artikel",
-       "M8 x 40"
+       "Auflage",
+       "2.500 Stück"
       ],
       [
-       "Festigkeit",
-       "8.8"
+       "Umfang",
+       "320 Seiten"
       ],
       [
-       "Menge",
-       "5.000 Stück"
+       "Format",
+       "170 x 240 mm"
       ],
       [
-       "Preis je 100",
-       "14,20 €"
+       "Papier",
+       "90 g"
       ],
       [
-       "Lieferung",
-       "frei Haus"
+       "Bindung",
+       "Fadenheftung"
       ]
      ],
-     "rechts": [
-      [
-       "Artikel",
-       "M8 x 40"
-      ],
-      [
-       "Festigkeit",
-       "8.8"
-      ],
-      [
-       "Menge",
-       "5.000 Stück"
-      ],
-      [
-       "Preis je 100",
-       "14,20 Euro"
-      ],
-      [
-       "Lieferung",
-       ""
-      ]
-     ],
+     "text": "Guten Tag,\n\nhiermit bestellen wir gemäß Angebot\n2500 Ex. unserer Chronik, 320 Seiten,\n17 x 24 cm. Bitte mit Klebebindung.\n\nHeimatverein Beispielstadt",
      "proben": [
       {
-       "name": "der Preis 14,80 € ist?",
-       "feld": "Preis je 100",
-       "wert": "14,80 €"
-      },
-      {
-       "name": "„frei Haus“ dabeisteht?",
-       "feld": "Lieferung",
-       "wert": "frei Haus"
+       "name": "sie Fadenheftung schreiben?",
+       "suche": "Klebebindung",
+       "ersatz": "Fadenheftung"
       }
      ]
     }

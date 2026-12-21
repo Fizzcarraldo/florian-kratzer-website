@@ -55,10 +55,21 @@
         if (!n || !w) { anders.push({ name: m.name, damals: w || 'nicht notiert', jetzt: n || 'nicht genannt', achtung: '' }); return; }
         var nah = m.zahl ? Math.max(0, 1 - Math.abs(Math.log(zahl(n) / zahl(w)))) : 0, eins = m.zahl ? zahl(n) === zahl(w) : einerlei(k, n, w);
         moeglich += m.gewicht; punkte += m.gewicht * (eins ? 1 : nah); verglichen++; if (eins || nah >= .8) enge++;
-        (eins ? gleich : anders).push({ name: m.name, damals: w, jetzt: n, achtung: m.warnung && !eins && (!m.zahl || zahl(n) > zahl(w)) ? m.warnung.replace('{damals}', w) : '' });
+        (eins ? gleich : anders).push({ name: m.name, damals: w, jetzt: n, achtung: m.warnung && !eins && (!m.zahl || zahl(n) > zahl(w) * 1.15) ? m.warnung.replace('{damals}', w) : '' });
       });
       return { a: a, gleich: gleich, anders: anders, wert: moeglich && enge * 2 >= verglichen ? punkte / moeglich : 0 };
     }).filter(function (t) { return t.gleich.length && t.wert >= .5; }).sort(function (x, y) { return y.wert - x.wert; }).slice(0, 2);
+  }
+
+  /* Ein Zettel, in den man tippen kann. Gelesene Stellen werden nacheinander angestrichen. */
+  function zettel(vordruck, name) {
+    var blatt = el('div', '', 'papier' + (vordruck ? ' vordruck' : '')), spur = el('pre'), ta = el('textarea');
+    spur.setAttribute('aria-hidden', 'true'); ta.id = 'text'; ta.setAttribute('aria-label', name); ta.spellcheck = false; ta.maxLength = 3000; blatt.append(spur, ta);
+    return { blatt: blatt, ta: ta, male: function (text, stellen) {
+      var pos = 0, n = 0; spur.textContent = '';
+      stellen.sort(function (a, b) { return a[0] - b[0]; }).forEach(function (s) { if (s[0] < pos) return; var m = el('mark', text.slice(s[0], s[1])); m.style.setProperty('--i', n++); spur.append(text.slice(pos, s[0]), m); pos = s[1]; });
+      spur.append(text.slice(pos) + '\n'); return n;
+    } };
   }
 
   /* Anfrage → Prüfung → Antwort */
@@ -69,17 +80,12 @@
     function mit(b) { return b.proben.reduce(function (t, p, j) { return probe[j] ? t.replace(p.suche, function () { return p.ersatz; }) : t; }, b.text); }
 
     function eins(P, r) {
-      var blatt = el('div', '', 'papier' + (k.vordruck ? ' vordruck' : '')), spur = el('pre'), ta = el('textarea'), W = el('div', '', 'wahlen'), los, h = el('h2', k.wer || 'Das schickt Ihr Kunde');
-      spur.setAttribute('aria-hidden', 'true'); ta.id = 'text'; ta.setAttribute('aria-label', 'Text der Anfrage, änderbar'); ta.spellcheck = false; ta.maxLength = 3000;
-      function male(an) {
-        var pos = 0, n = 0; spur.textContent = '';
-        if (an) lies().stellen.sort(function (a, b) { return a[0] - b[0]; }).forEach(function (s) { if (s[0] < pos) return; var m = el('mark', text.slice(s[0], s[1])); m.style.setProperty('--i', n++); spur.append(text.slice(pos, s[0]), m); pos = s[1]; });
-        spur.append(text.slice(pos) + '\n'); return n;
-      }
+      var W = el('div', '', 'wahlen'), los, h = el('h2', k.wer || 'Das schickt Ihr Kunde'), Z = zettel(k.vordruck, 'Text der Anfrage, änderbar'), ta = Z.ta, blatt = Z.blatt;
+      function male(an) { return Z.male(text, an ? lies().stellen : []); }
       ta.value = text; male(false); ta.oninput = function () { text = ta.value; probe = []; male(false); los.disabled = !text.trim(); los.textContent = text.trim() ? los.sagt : 'Bitte erst etwas eingeben'; };
       los = knopf(k.knopf || 'Jetzt prüfen lassen', function () { var n = male(true); los.disabled = true; setTimeout(function () { r.geh(2); }, ruhig ? 0 : Math.min(1500, 500 + n * 130)); }, 'haupt'); los.sagt = los.textContent; los.id = 'los'; los.disabled = !text.trim();
       W.id = 'wahlen'; k.beispiele.forEach(function (b, i) { W.append(knopf(b.name, function () { waehle(i); ta.value = text; male(false); los.disabled = false; los.textContent = los.sagt; druck(W, i); if (blatt.getBoundingClientRect().top < 56) r.oben(); })); }); druck(W, nr);
-      blatt.append(spur, ta); P.append(h, blatt, los, el('p', 'Oder ein anderes Beispiel:', 'frag'), W, el('p', 'Sie können den Text auch antippen und ändern. Die Demo versteht einfache Formulierungen. Alles bleibt in Ihrem Browser.', 'klein'));
+      P.append(h, blatt, los, el('p', 'Oder ein anderes Beispiel:', 'frag'), W, el('p', 'Sie können den Text auch antippen und ändern. Die Demo versteht einfache Formulierungen. Alles bleibt in Ihrem Browser.', 'klein'));
     }
 
     function zwei(P, r) {
@@ -235,51 +241,53 @@
     else ok = x.zahl === y.zahl && (x.art !== 'zahl' || !x.wort || !y.wort || x.wort === y.wort);
     return !ok ? 'anders' : String(a).trim().toLowerCase() === String(b).trim().toLowerCase() ? 'gleich' : 'passt';
   }
-  function nebeneinander(links, rechts, gleiche) {
-    var r = {}; rechts.forEach(function (z) { r[z[0]] = z[1]; });
-    return links.map(function (z) { var b = r[z[0]] === undefined ? '' : r[z[0]]; return { name: z[0], links: z[1], rechts: b, ist: stimmt(z[1], b, gleiche) }; });
+  /* Zeilen des eigenen Papiers gegen das, was im fremden Text steht. 'nur' steht allein im fremden Text. */
+  function nebeneinander(links, felder, gleiche) {
+    var da = {}, r = {}; felder.forEach(function (f) { if (!(f.name in r)) r[f.name] = f.wert; });
+    return links.map(function (z) { da[z[0]] = 1; var b = r[z[0]] || ''; return { name: z[0], links: z[1], rechts: b, ist: stimmt(z[1], b, gleiche) }; })
+      .concat(Object.keys(r).filter(function (n) { return !da[n]; }).map(function (n) { return { name: n, links: '', rechts: r[n], ist: 'nur' }; }));
   }
-  function abgleich(k, L, zaehl) {
-    var A = k.abgleich, nr = 0, rechts, probe = [], eigen = false;
-    function waehle(i) { nr = i; probe = []; eigen = false; rechts = A.faelle[i].rechts.map(function (z) { return z.slice(); }); }
-    function mit(f) { return f.rechts.map(function (z) { var w = z[1]; (f.proben || []).forEach(function (p, j) { if (probe[j] && p.feld === z[0]) w = p.wert; }); return [z[0], w]; }); }
+  function abgleich(k, L, zaehl, start) {
+    var A = k.abgleich, nr = A.faelle[start] ? start : 0, text = A.faelle[nr].text, probe = [];
+    function waehle(i) { nr = i; probe = []; text = A.faelle[i].text; }
+    function mit(f) { return (f.proben || []).reduce(function (t, p, j) { return probe[j] ? t.replace(p.suche, function () { return p.ersatz; }) : t; }, f.text); }
     function satz(t, z) { return t.replace(/\{(name|links|rechts)\}/g, function (_, n) { return z[n]; }); }
-    function rechne(R) { return nebeneinander(A.faelle[nr].links, R, k.gleiche); }
-    function offen(Z) { return Z.filter(function (z) { return z.ist === 'anders' || z.ist === 'fehlt'; }); }
-    waehle(0);
+    function lies(t) {
+      var e = root.Demo.lies(k, t), Z = nebeneinander(A.faelle[nr].links, e.felder, k.gleiche), O = Z.filter(function (z) { return z.ist === 'anders' || z.ist === 'nur'; });
+      return { stellen: e.stellen, zeilen: Z, offen: O.map(function (z) { return satz(A[z.ist], z); }), team: e.hinweise, fragen: O.map(function (z) { return satz(A[z.ist + 'Frage'], z); }), leer: !e.felder.length };
+    }
     function eins(P, r) {
-      var duo = el('div', '', 'papiere'), W = el('div', '', 'wahlen'), l = el('div', '', 'blatt'), b = el('div', '', 'blatt zwei2');
-      l.append(el('h3', A.papiere[0])); b.append(el('h3', A.papiere[1]));
-      A.faelle[nr].links.forEach(function (z) { var p = el('p'); p.append(el('small', z[0]), z[1]); l.append(p); });
-      rechts.forEach(function (z) { var lab = el('label'), i = document.createElement('input'); i.value = z[1]; i.maxLength = 40; i.autocomplete = 'off'; i.oninput = function () { z[1] = i.value; eigen = true; probe = []; }; lab.append(el('small', z[0]), i); b.append(lab); });
-      var los = knopf(k.knopf || 'Vergleichen lassen', function () { r.geh(2); }, 'haupt'); los.id = 'los'; W.id = 'wahlen';
-      A.faelle.forEach(function (f, i) { W.append(knopf(f.name, function () { waehle(i); P.textContent = ''; eins(P, r); if (P.getBoundingClientRect().top < 40) r.oben(); })); }); druck(W, nr);
-      duo.append(l, b); P.append(el('h2', k.wer || 'Ein Fehler steckt drin. Finden Sie ihn?'), duo, los);
-      if (A.faelle.length > 1) P.append(el('p', 'Oder ein anderes Beispiel:', 'frag'), W); P.append(el('p', 'Alle Angaben sind erfunden. Alles bleibt in Ihrem Browser.', 'klein'));
+      var W = el('div', '', 'wahlen'), l = el('dl', '', 'soll'), Z = zettel(k.vordruck, A.papiere[1] + ', änderbar'), h1 = el('h3'), los;
+      function male(an) { return Z.male(text, an ? lies(text).stellen : []); }
+      function zeig() { l.textContent = ''; A.faelle[nr].links.forEach(function (z) { var d = el('div'); d.append(el('dt', z[0]), el('dd', fest(z[1]))); l.append(d); }); Z.ta.value = text; male(false); druck(W, nr); los.disabled = !text.trim(); }
+      Z.ta.oninput = function () { text = Z.ta.value; probe = []; male(false); los.disabled = !text.trim(); };
+      los = knopf(k.knopf || 'Vergleichen lassen', function () { var n = male(true); los.disabled = true; setTimeout(function () { r.geh(2); }, ruhig ? 0 : Math.min(1500, 500 + n * 130)); }, 'haupt'); los.id = 'los'; W.id = 'wahlen'; h1.textContent = A.papiere[1];
+      A.faelle.forEach(function (f, i) { W.append(knopf(f.name, function () { waehle(i); zeig(); if (l.getBoundingClientRect().top < 56) r.oben(); })); });
+      var S1 = el('div'), S2 = el('div'), duo = el('div', '', 'zwei'); S1.append(el('h3', A.papiere[0]), l); S2.append(h1, Z.blatt); duo.append(S1, S2);
+      P.append(el('h2', k.wer || 'Eine Abweichung steckt drin. Finden Sie sie?'), duo, los, el('p', 'Oder ein anderes Beispiel:', 'frag'), W, el('p', 'Sie können den Text auch antippen und ändern. Alle Angaben sind erfunden. Alles bleibt in Ihrem Browser.', 'klein')); zeig();
     }
     function zwei(P, r) {
-      var f = A.faelle[nr], h = el('h2'), U = el('ul', '', 'hinw'), ok = el('p', '', 'passt'), W = el('div', '', 'wahlen'), weiter = knopf('', function () { r.geh(3); }, 'haupt'); weiter.id = 'weiter'; U.id = 'hinw'; W.id = 'proben'; U.setAttribute('aria-live', 'polite');
+      var f = A.faelle[nr], eigen = text !== f.text && !probe.some(Boolean), h = el('h2'), U = el('ul', '', 'hinw'), ok = el('p', '', 'passt'), still = el('p', '', 'klein'), W = el('div', '', 'wahlen'), weiter = knopf('', function () { r.geh(3); }, 'haupt'); weiter.id = 'weiter'; U.id = 'hinw'; W.id = 'proben'; U.setAttribute('aria-live', 'polite');
       function male() {
-        var Z = rechne(rechts), O = offen(Z), vor = !eigen && probe.some(Boolean) ? rechne(f.rechts) : Z; U.textContent = ''; ok.textContent = '';
-        h.textContent = !O.length ? 'Keine Abweichung gefunden' : O.length === 1 ? 'Eine Abweichung gefunden' : O.length + ' Abweichungen gefunden';
-        Z.forEach(function (z, i) { var schlecht = z.ist === 'anders' || z.ist === 'fehlt', war = vor[i].ist === 'anders' || vor[i].ist === 'fehlt', neu = vor !== Z && (vor[i].rechts !== z.rechts);
-          if (schlecht) { var li = el('li', '', neu ? 'frisch' : ''); if (neu) li.append(el('b', 'neu')); li.append(satz(z.ist === 'fehlt' ? A.fehlt : A.anders, z)); U.append(li); }
-          else if (neu && war) { var g = el('li', '', 'gut frisch'); g.append(el('b', 'entfällt'), el('s', satz(vor[i].ist === 'fehlt' ? A.fehlt : A.anders, vor[i]))); U.prepend(g); }
-          else if (neu) { var n = el('li', '', 'gut frisch'); n.append(el('b', 'passt'), z.name + ': ' + z.links + ' und ' + z.rechts); U.prepend(n); } });
-        if (!O.length) U.append(el('li', k.fertig, 'gut'));
-        var gut = Z.filter(function (z) { return z.ist === 'gleich' || z.ist === 'passt'; });
+        var e = lies(text), O = e.offen.concat(e.team), war = eigen || !probe.some(Boolean) ? O : (function (v) { return v.offen.concat(v.team); })(lies(f.text)); U.textContent = ''; ok.textContent = '';
+        h.textContent = e.leer ? 'Dazu erkennt das Programm noch nichts' : !e.offen.length ? 'Keine Abweichung gefunden' : e.offen.length === 1 ? 'Eine Abweichung gefunden' : e.offen.length + ' Abweichungen gefunden';
+        war.filter(function (x) { return O.indexOf(x) < 0; }).forEach(function (x) { var g = el('li', '', 'gut frisch'); g.append(el('b', 'entfällt'), el('s', x)); U.append(g); });
+        O.forEach(function (x) { var n = war.indexOf(x) < 0, li = el('li', '', n ? 'frisch' : ''); if (n) li.append(el('b', 'neu')); li.append(x); U.append(li); });
+        if (e.leer) U.append(el('li', 'Gehen Sie zurück und wählen Sie ein Beispiel. Das Programm rät nicht, es sagt, wenn es nichts findet.')); else if (!O.length) U.append(el('li', k.fertig, 'gut'));
+        var gut = e.zeilen.filter(function (z) { return z.ist === 'gleich' || z.ist === 'passt'; }), weg = e.zeilen.filter(function (z) { return z.ist === 'fehlt'; });
         if (gut.length) ok.append(el('b', '✓ Stimmt überein: '), gut.map(function (z) { return z.name + (z.ist === 'passt' ? ' (' + fest(z.links) + ' und ' + fest(z.rechts) + ')' : ''); }).join(', '));
-        weiter.textContent = O.length ? (k.weiter || 'Fertige Rückfrage ansehen') : 'Weiter'; [].forEach.call(W.children, function (b, j) { b.setAttribute('aria-pressed', !!probe[j]); });
+        still.textContent = e.leer || !weg.length ? '' : A.fehlt + ' ' + weg.map(function (z) { return z.name + ' ' + fest(z.links); }).join(', ') + '.';
+        weiter.textContent = e.fragen.length ? (k.weiter || 'Fertige Rückfrage ansehen') : 'Weiter'; weiter.hidden = e.leer; [].forEach.call(W.children, function (b, j) { b.setAttribute('aria-pressed', !!probe[j]); });
       }
-      (eigen ? [] : f.proben || []).forEach(function (p, j) { W.append(knopf('… ' + p.name, function () { probe[j] = !probe[j]; rechts = mit(f); male(); var o = h.getBoundingClientRect().top; if (o < 56) scrollBy({ top: o - 72, behavior: ruhig ? 'instant' : 'smooth' }); })); });
-      P.append(h, U, ok); if (W.children.length) P.append(el('p', 'Tippen Sie an: Was wäre, wenn …', 'frag'), W); P.append(weiter); if (k.mensch) P.append(el('p', k.mensch, 'klein')); male();
+      (eigen ? [] : f.proben || []).forEach(function (p, j) { W.append(knopf('… ' + p.name, function () { probe[j] = !probe[j]; text = mit(f); male(); var o = h.getBoundingClientRect().top; if (o < 56) scrollBy({ top: o - 72, behavior: ruhig ? 'instant' : 'smooth' }); })); });
+      P.append(h, U, ok, still); if (W.children.length) P.append(el('p', 'Tippen Sie an: Was wäre, wenn …', 'frag'), W); P.append(weiter); if (k.mensch) P.append(el('p', k.mensch, 'klein')); male();
     }
     function drei(P, r) {
-      var O = offen(rechne(rechts)), a = nr + 1 < A.faelle.length ? nr + 1 : 0, p;
-      P.append(el('h2', O.length ? 'Die Rückfrage ist schon geschrieben' : 'Keine Rückfrage nötig'));
-      p = el('p', O.length ? 'Guten Tag,\n\n' + [k.antwort.start].concat(O.map(function (z) { return satz(z.ist === 'fehlt' ? A.fehltFrage : A.andersFrage, z); })).join('\n\n') + '\n\n' + k.antwort.gruss : k.fertig, 'antw'); p.id = 'antw'; P.append(p);
-      if (O.length) P.append(el('p', 'Ihr Team liest sie und schickt sie ab. Von allein geht nichts raus.', 'klein'));
-      P.append(schluss(k, { neu: function () { waehle(a); r.neu(); } }, 'Noch ein Beispiel: ' + A.faelle[a].name), el('p', k.fuss || 'Die Daten sind erfunden und liegen schon sortiert vor. Wie zuverlässig das mit Ihren echten Papieren wäre, zeigt die Demo noch nicht.', 'klein'));
+      var e = lies(text), a = nr + 1 < A.faelle.length ? nr + 1 : 0, p;
+      P.append(el('h2', e.fragen.length ? 'Die Rückfrage ist schon geschrieben' : e.team.length ? 'Keine Rückfrage, aber etwas für Ihr Team' : 'Keine Rückfrage nötig'));
+      p = el('p', e.fragen.length ? 'Guten Tag,\n\n' + [k.antwort.start].concat(e.fragen).join('\n\n') + '\n\n' + k.antwort.gruss : e.team.join('\n\n') || k.fertig, 'antw'); p.id = 'antw'; P.append(p);
+      if (e.fragen.length) P.append(el('p', 'Ihr Team liest sie und schickt sie ab. Von allein geht nichts raus.', 'klein'));
+      P.append(schluss(k, { neu: function () { waehle(a); r.neu(); } }, 'Noch ein Beispiel: ' + A.faelle[a].name), el('p', k.fuss || 'Die Daten sind erfunden und die Regeln einfach. Wie zuverlässig das mit Ihren echten Papieren wäre, zeigt die Demo noch nicht.', 'klein'));
     }
     rahmen(L, k.schritte || ['Papiere', 'Vergleich', 'Antwort'], [eins, zwei, drei], zaehl);
   }
