@@ -41,13 +41,18 @@
 
   /* Findet zu einer neuen Anfrage die ähnlichsten früheren Vorgänge.
      merkmale: [{name, muster, form?, gewicht, zahl?}], frueher: [{name, datum, loesung?, werte:{Merkmal: Wert}, notiz}] */
+  /* Verschiedene Namen für dasselbe, etwa V2A und 1.4301 */
+  function einerlei(k, a, b) {
+    a = a.toLowerCase(); b = b.toLowerCase();
+    return a === b || (k.gleiche || []).some(function (g) { g = g.map(function (x) { return x.toLowerCase(); }); return g.indexOf(a) >= 0 && g.indexOf(b) >= 0; });
+  }
   function vergleiche(k, felder) {
     var neu = {}; felder.forEach(function (f) { if (!(f.name in neu)) neu[f.name] = f.wert; });
     return (k.frueher || []).map(function (a) {
       var gleich = [], anders = [], punkte = 0, moeglich = 0;
       (k.merkmale || k.felder).forEach(function (m) {
         var n = neu[m.name], w = a.werte[m.name]; if (!n || !w || !m.gewicht) return;
-        var nah = m.zahl ? Math.max(0, 1 - Math.abs(Math.log(zahl(n) / zahl(w))) / 2) : 0, eins = m.zahl ? zahl(n) === zahl(w) : n.toLowerCase() === w.toLowerCase();
+        var nah = m.zahl ? Math.max(0, 1 - Math.abs(Math.log(zahl(n) / zahl(w)))) : 0, eins = m.zahl ? zahl(n) === zahl(w) : einerlei(k, n, w);
         moeglich += m.gewicht; punkte += m.gewicht * (eins ? 1 : nah);
         (eins ? gleich : anders).push({ name: m.name, damals: w, jetzt: n, achtung: m.warnung && zahl(n) > zahl(w) ? m.warnung.replace('{damals}', w) : '' });
       });
