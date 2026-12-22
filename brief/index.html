@@ -124,7 +124,7 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
   function zaehl(n) { try { if (window.umami) nr ? umami.track(function (p) { return Object.assign({}, p, { url: '/brief/' + nr + '/' + n }); }) : umami.track('brief-' + n); } catch (e) {} }
   function hol(u) { return fetch(u, { credentials: 'omit' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { if (!d.demo) throw 0; return d.demo; }); }
   function los(k, i) { $('titel').textContent = k.titel; $('lead').textContent = k.worum || 'Ein Kunde schreibt. Das Programm zeigt, was fehlt, und entwirft die Rückfrage.'; if (k.anruf) $('anruf').textContent = k.anruf; if (k.genuegt) { $('genuegt').textContent = 'Öffnet Ihr E-Mail-Programm. ' + k.genuegt; schicken('hier ein erfundenes Beispiel, wie es bei uns ankommen könnte:\n\n'); } Ablauf.start(k, $('live'), zaehl, i); }
-  var eigen = !nr ? Promise.reject() : hol(/^(muster|drucke|sonden|mulden|gummis|loehne|papier)$/.test(nr) ? '/brief/' + nr + '.json' : 'https://stats.scanventure.de/beispiele/' + nr + '.json');
+  var eigen = !nr ? Promise.reject() : hol(/^(muster|drucke|sonden|mulden|gummis|loehne|papier|metall)$/.test(nr) ? '/brief/' + nr + '.json' : 'https://stats.scanventure.de/beispiele/' + nr + '.json');
   // Kommt das eigene Beispiel nicht, erscheint das allgemeine.
   eigen.then(function (k) { los(k, 0); }).catch(function () { return hol('/brief/allgemein.json').then(function (k) { los(k, Math.max(0, thema)); }); }).catch(function () { $('live').textContent = 'Das Beispiel lädt gerade nicht. Bitte laden Sie die Seite neu.'; });
   if (nr) addEventListener('load', function () { zaehl('offen'); });
