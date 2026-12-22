@@ -1,0 +1,13 @@
+{
+ "demo": {
+  "art": "stellplatz",
+  "titel": "Die Einfahrt sehen, bevor der Lkw losfährt.",
+  "worum": "Seien Sie erst Ihr Kunde, dann Ihre Disposition. Es dauert eine Minute.",
+  "breite": {
+   "Hauptstraße": 3.0,
+   "Nebenstraße": 3.5
+  },
+  "fuss": "Fotos bleiben auf Ihrem Gerät, es wird nichts gesendet. Das Foto wertet niemand automatisch aus, anschauen müssen es Ihre Leute. Die Baustelle ist erfunden, die Mindestbreiten stehen in Ihrem Merkblatt. Wie gut das in Ihrem Alltag funktioniert, zeigt die Demo noch nicht.",
+  "anruf": "Schicken Sie mir einen typischen Auftrag, bitte ohne Kundennamen. Nach zwei Werktagen sehen Sie, wie die Seite für ihn aussähe."
+ }
+}

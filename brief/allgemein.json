@@ -1,0 +1,199 @@
+{
+ "demo": {
+  "titel": "Eine Bestellung kommt an. Was fehlt noch?",
+  "worum": "Das Programm liest mit, zeigt die Lücken und entwirft die Rückfrage. Probieren Sie es aus, es dauert eine Minute.",
+  "knopf": "Jetzt prüfen lassen",
+  "mensch": "Das Programm verschickt nichts. Ihr Team entscheidet.",
+  "antwort": {
+   "start": "vielen Dank für Ihre Nachricht.",
+   "gruss": "Viele Grüße\nIhr Team"
+  },
+  "beispiele": [
+   {
+    "name": "Bestellung",
+    "text": "Guten Morgen,\nwir brauchen wieder 20 Stück von den Winkeln, verzinkt. Dazu Schrauben M8, wie letztes Mal.\nGruß, Beispiel Metallbau",
+    "proben": [
+     {
+      "name": "der Termin dabeisteht?",
+      "suche": "wie letztes Mal.",
+      "ersatz": "wie letztes Mal. Lieferung bitte KW 5."
+     }
+    ]
+   },
+   {
+    "name": "Anfrage",
+    "text": "Hallo, was kosten 50 Stück Platten, 600 × 400 × 6 mm, mit zwei Bohrungen? Wir brauchen sie bis Ende März.\nBeispiel Leichtbau",
+    "proben": [
+     {
+      "name": "das Material feststeht?",
+      "suche": "Platten,",
+      "ersatz": "Platten aus Aluminium,"
+     }
+    ]
+   },
+   {
+    "name": "Bestellschein",
+    "text": "BESTELLSCHEIN\nFirma: Beispiel Bau\nArtikel: 1047\nMenge: 12 Stück\nAbholung:",
+    "proben": [
+     {
+      "name": "der Tag eingetragen ist?",
+      "suche": "Abholung:",
+      "ersatz": "Abholung: Freitag"
+     }
+    ]
+   }
+  ],
+  "felder": [
+   {
+    "name": "Firma",
+    "muster": "Firma: (.+)",
+    "form": "",
+    "alle": false,
+    "frage": ""
+   },
+   {
+    "name": "Menge",
+    "muster": "((?:\\d[\\d.]*|einen?) ?(?:Stück|Stk|Meter|[a-zäöüß]*(?:Winkel|Konsole|Platte|Geländer|Träger|Blech|Rohr|Halter|Treppe|Zaun|Rahmen))[a-zäöüß]*)",
+    "form": "",
+    "alle": false,
+    "frage": "Wie viele Stück brauchen Sie?"
+   },
+   {
+    "name": "Artikel",
+    "muster": "(Schrauben M\\d+|Artikel: ?\\d+|[a-zäöüß]*(?:Winkel|Konsole|Platte|Geländer|Träger|Blech|Rohr|Halter|Treppe|Zaun|Rahmen)[a-zäöüß]*)",
+    "form": "",
+    "alle": true,
+    "frage": "Um welchen Artikel geht es?"
+   },
+   {
+    "name": "Maße",
+    "muster": "(\\d+ ?[x×] ?\\d+(?: ?[x×] ?\\d+)? ?mm)",
+    "form": "",
+    "alle": false,
+    "frage": ""
+   },
+   {
+    "name": "Material",
+    "muster": "(verzinkt|Aluminium|Edelstahl|V2A|V4A|Stahl)",
+    "form": "",
+    "alle": false,
+    "frage": ""
+   },
+   {
+    "name": "Bohrungen",
+    "muster": "((?:\\d+|zwei|drei|vier) Bohrungen)",
+    "form": "",
+    "alle": false,
+    "frage": ""
+   },
+   {
+    "name": "Durchmesser",
+    "muster": "(Ø ?\\d+|Durchmesser:? \\d+(?: ?mm)?)",
+    "form": "",
+    "alle": false,
+    "frage": ""
+   },
+   {
+    "name": "Termin",
+    "muster": "(KW ?\\d+|(?:Anfang|Mitte|Ende) [A-ZÄ][a-zä]+|(?:Mon|Diens|Donners|Frei)tag|Mittwoch|\\d{1,2}\\.\\d{1,2}\\.)",
+    "form": "",
+    "alle": false,
+    "frage": ""
+   },
+   {
+    "name": "Abholung",
+    "muster": "(Abholung)",
+    "form": "",
+    "alle": false,
+    "frage": "",
+    "still": true
+   }
+  ],
+  "regeln": [
+   {
+    "wenn": [
+     [
+      "Artikel",
+      "enthält",
+      "Winkel"
+     ],
+     [
+      "Maße",
+      "fehlt"
+     ]
+    ],
+    "sage": "Bei den Winkeln steht keine Größe.",
+    "frage": "Welche Größe sollen die Winkel haben?"
+   },
+   {
+    "wenn": [
+     [
+      "Artikel",
+      "enthält",
+      "Schrauben"
+     ]
+    ],
+    "sage": "Bei den Schrauben steht keine Menge, nur „wie letztes Mal“.",
+    "frage": "Wie viele Schrauben sollen es diesmal sein?"
+   },
+   {
+    "wenn": [
+     [
+      "Artikel",
+      "enthält",
+      "Platten"
+     ],
+     [
+      "Material",
+      "fehlt"
+     ]
+    ],
+    "sage": "Das Material der Platten fehlt.",
+    "frage": "Aus welchem Material sollen die Platten sein?"
+   },
+   {
+    "wenn": [
+     [
+      "Bohrungen",
+      "da"
+     ],
+     [
+      "Durchmesser",
+      "fehlt"
+     ]
+    ],
+    "sage": "Zu den Bohrungen fehlen Durchmesser und Lage.",
+    "frage": "Welchen Durchmesser haben die Bohrungen, und wo sollen sie sitzen? Eine Skizze genügt."
+   },
+   {
+    "wenn": [
+     [
+      "Termin",
+      "fehlt"
+     ],
+     [
+      "Abholung",
+      "fehlt"
+     ]
+    ],
+    "sage": "Termin fehlt.",
+    "frage": "Bis wann brauchen Sie die Ware?"
+   },
+   {
+    "wenn": [
+     [
+      "Termin",
+      "fehlt"
+     ],
+     [
+      "Abholung",
+      "da"
+     ]
+    ],
+    "sage": "Der Abholtag fehlt.",
+    "frage": "Wann holen Sie ab?"
+   }
+  ],
+  "fertig": "Die wichtigsten Angaben sind da. Ihr Team schaut noch einmal drüber."
+ }
+}

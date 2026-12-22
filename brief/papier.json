@@ -1,0 +1,178 @@
+{
+ "demo": {
+  "art": "abgleich",
+  "titel": "Angeboten und bestellt: Ist es wirklich dasselbe?",
+  "worum": "Oben Ihr Angebot, darunter die Mail des Kunden. Das Programm vergleicht beides.",
+  "wer": "Eine Abweichung steckt drin. Finden Sie sie?",
+  "knopf": "Vergleichen lassen",
+  "fertig": "Was in der Mail steht, passt zum Angebot.",
+  "mensch": "Das Programm ändert nichts und verschickt nichts. Ihr Team entscheidet.",
+  "antwort": {
+   "start": "vielen Dank für Ihre Bestellung. Beim Vergleich mit unserem Angebot ist uns etwas aufgefallen.",
+   "gruss": "Viele Grüße\nIhre Auftragsabwicklung"
+  },
+  "anruf": "Ein Angebot und die Bestellung dazu genügen. Namen und Preise bitte schwärzen. Nach zwei Werktagen sehen Sie das Ergebnis.",
+  "gleiche": [
+   [
+    "Fadenheftung",
+    "fadengeheftet"
+   ],
+   [
+    "Klebebindung",
+    "klebegebunden"
+   ],
+   [
+    "210 x 297 mm",
+    "A4",
+    "DIN A4"
+   ]
+  ],
+  "felder": [
+   {
+    "name": "Auflage",
+    "muster": "(\\d[\\d.]*) ?(?:Stück|Stk|Ex(?:emplare)?\\b)",
+    "form": "$1 Stück",
+    "alle": false,
+    "frage": "",
+    "still": false
+   },
+   {
+    "name": "Umfang",
+    "muster": "(\\d+) ?(?:Seiten|S\\.)",
+    "form": "$1 Seiten",
+    "alle": false,
+    "frage": "",
+    "still": false
+   },
+   {
+    "name": "Format",
+    "muster": "((?:DIN )?A[3-6]\\b|\\d+(?:,\\d+)? ?x ?\\d+(?:,\\d+)?(?: ?[mc]m)?)",
+    "form": "",
+    "alle": false,
+    "frage": "",
+    "still": false
+   },
+   {
+    "name": "Papier",
+    "muster": "(\\d{2,3}) ?g\\b",
+    "form": "$1 g",
+    "alle": false,
+    "frage": "",
+    "still": false
+   },
+   {
+    "name": "Bindung",
+    "muster": "(Fadenheftung|fadengeheftet|Klebebindung|klebegebunden|Klammerheftung)",
+    "form": "",
+    "alle": false,
+    "frage": "",
+    "still": false
+   },
+   {
+    "name": "Termin",
+    "muster": "(KW ?\\d+|\\d{1,2}\\.\\d{1,2}\\.\\d{4})",
+    "form": "",
+    "alle": false,
+    "frage": "",
+    "still": false
+   },
+   {
+    "name": "Folie",
+    "muster": "(Mattfolie|Glanzfolie|Folienkaschierung)",
+    "form": "",
+    "alle": false,
+    "frage": "",
+    "still": false
+   }
+  ],
+  "regeln": [],
+  "abgleich": {
+   "papiere": [
+    "Ihr Angebot",
+    "Die Bestellung kommt als Mail"
+   ],
+   "anders": "{name}: angeboten {links}, bestellt {rechts}.",
+   "fehlt": "Steht nicht in der Mail. Im Angebot steht:",
+   "nur": "{name} steht nur in der Bestellung: {rechts}. Im Angebot ist das nicht enthalten.",
+   "andersFrage": "{name}: Angeboten hatten wir {links}, bestellt haben Sie {rechts}. Was soll gelten? Bei einer Änderung passen wir das Angebot an.",
+   "nurFrage": "In Ihrer Bestellung steht zusätzlich {name}: {rechts}. Das war im Angebot noch nicht enthalten. Wir prüfen es und melden uns.",
+   "faelle": [
+    {
+     "name": "Katalog",
+     "links": [
+      [
+       "Auflage",
+       "12.000 Stück"
+      ],
+      [
+       "Umfang",
+       "192 Seiten"
+      ],
+      [
+       "Format",
+       "210 x 297 mm"
+      ],
+      [
+       "Papier",
+       "115 g"
+      ],
+      [
+       "Bindung",
+       "Klebebindung"
+      ],
+      [
+       "Termin",
+       "KW 10"
+      ]
+     ],
+     "text": "Hallo Frau Beispiel,\n\ndas Angebot passt, bitte drucken:\n12000 Exemplare, DIN A4, 208 Seiten\nauf 115 g/m², klebegebunden.\nWir brauchen sie bis 12.03.2027.\n\nViele Grüße\nJonas Muster",
+     "proben": [
+      {
+       "name": "er doch 192 Seiten schreibt?",
+       "suche": "208 Seiten",
+       "ersatz": "192 Seiten"
+      },
+      {
+       "name": "er noch eine Mattfolie will?",
+       "suche": "klebegebunden.",
+       "ersatz": "klebegebunden, Umschlag mit Mattfolie."
+      }
+     ]
+    },
+    {
+     "name": "Buch",
+     "links": [
+      [
+       "Auflage",
+       "2.500 Stück"
+      ],
+      [
+       "Umfang",
+       "320 Seiten"
+      ],
+      [
+       "Format",
+       "170 x 240 mm"
+      ],
+      [
+       "Papier",
+       "90 g"
+      ],
+      [
+       "Bindung",
+       "Fadenheftung"
+      ]
+     ],
+     "text": "Guten Tag,\n\nhiermit bestellen wir gemäß Angebot\n2500 Ex. unserer Chronik, 320 Seiten,\n17 x 24 cm. Bitte mit Klebebindung.\n\nHeimatverein Beispielstadt",
+     "proben": [
+      {
+       "name": "sie Fadenheftung schreiben?",
+       "suche": "Klebebindung",
+       "ersatz": "Fadenheftung"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,290 @@
+{
+ "demo": {
+  "art": "suche",
+  "titel": "Was fehlt in der Anfrage? Hatten wir so ein Teil schon?",
+  "worum": "So könnte Ihr Vertrieb eine Anfrage prüfen. Probieren Sie es aus, es dauert eine Minute.",
+  "wer": "Diese Anfrage kommt herein",
+  "gefunden": "So ein Teil gab es schon",
+  "klaeren": "Das ist vor dem Angebot zu klären",
+  "mensch": "Das Programm gibt keinen Werkstoff frei und verschickt nichts. Das entscheiden Ihre Fachleute.",
+  "fuss": "Kunden, Teile und Werkzeuge sind erfunden. Die Hinweise zu den Werkstoffen folgen Ihrer Website, die Grenze von 100 °C ist nur ein Beispiel. Wie zuverlässig das in Ihrem Alltag wäre, zeigt die Demo noch nicht.",
+  "anruf": "Eine anonymisierte Anfrage genügt. Wenn Sie mögen, legen Sie ein früheres Teil dazu. Bitte ohne vertrauliche Angaben. Nach zwei Werktagen sehen Sie das Ergebnis.",
+  "antwort": {
+   "start": "vielen Dank für Ihre Anfrage.",
+   "gruss": "Viele Grüße\nIhr Vertrieb"
+  },
+  "merkmale": [
+   {
+    "name": "Teil",
+    "muster": "(Dichtung|Membran|Kabeltülle|Puffer|Schutzkappe|O-Ring|Schlauch|Manschette|Profil|Matte)",
+    "gewicht": 4,
+    "frage": "Um welches Teil geht es genau? Eine Zeichnung oder ein Muster hilft uns.",
+    "form": "",
+    "alle": false
+   },
+   {
+    "name": "Umgebung",
+    "muster": "(Getriebeöl|Hydrauliköl|Motoröl|Heißwasser|Trinkwasser|Lebensmittel|im Freien|Benzin|Diesel|Öl)",
+    "gewicht": 4,
+    "frage": "Womit kommt das Teil in Berührung, zum Beispiel mit Öl, Wasser oder Sonne?",
+    "form": "",
+    "alle": false
+   },
+   {
+    "name": "Temperatur",
+    "muster": "(\\d+ ?(?:°C|Grad))",
+    "gewicht": 1.5,
+    "frage": "Wie warm wird es an der Stelle höchstens?",
+    "form": "",
+    "alle": false,
+    "zahl": true,
+    "warnung": "Achtung, damals nur bis {damals}. Nicht einfach übernehmen."
+   },
+   {
+    "name": "Werkstoff",
+    "muster": "(EPDM|HNBR|NBR|FKM|FPM|Silikon)",
+    "gewicht": 1,
+    "frage": "",
+    "form": "",
+    "alle": false
+   },
+   {
+    "name": "Härte",
+    "muster": "(\\d+ ?Shore(?: A)?)",
+    "gewicht": 1,
+    "frage": "Welche Härte brauchen Sie, falls sie schon feststeht?",
+    "form": "",
+    "alle": false,
+    "zahl": true
+   },
+   {
+    "name": "Stückzahl",
+    "muster": "(\\d[\\d.]* (?:Stück|Stk|O-Ringe|Dichtungen|Tüllen|Kabeltüllen|Membranen))",
+    "gewicht": 1.5,
+    "frage": "Wie viele Stück brauchen Sie, einmalig oder im Jahr?",
+    "form": "",
+    "alle": false,
+    "zahl": true
+   },
+   {
+    "name": "Vorlage",
+    "muster": "(Zeichnung|Muster|\\d+(?:,\\d+)? ?[x×] ?\\d+(?:,\\d+)? ?mm)",
+    "gewicht": 0,
+    "frage": "",
+    "form": "",
+    "alle": false
+   }
+  ],
+  "regeln": [
+   {
+    "wenn": [
+     [
+      "Werkstoff",
+      "enthält",
+      "EPDM"
+     ],
+     [
+      "Umgebung",
+      "enthält",
+      "öl"
+     ]
+    ],
+    "sage": "Gewünscht ist EPDM, das Teil kommt aber mit Öl in Berührung. Für Öle nennt Ihre Website NBR als erste Wahl.",
+    "frage": "Sie wünschen EPDM, das Teil kommt aber mit Öl in Berührung. Ist der Werkstoff fest vorgegeben, oder dürfen wir Ihnen einen passenden vorschlagen?"
+   },
+   {
+    "wenn": [
+     [
+      "Umgebung",
+      "enthält",
+      "öl"
+     ],
+     [
+      "Temperatur",
+      ">",
+      "100"
+     ]
+    ],
+    "sage": "Öl und mehr als 100 °C. Bei höheren Temperaturen empfiehlt Ihre Website HNBR oder FPM.",
+    "frage": "Liegt die Temperatur dauerhaft an oder nur kurz?"
+   },
+   {
+    "wenn": [
+     [
+      "Umgebung",
+      "enthält",
+      "Trinkwasser"
+     ]
+    ],
+    "sage": "Kontakt mit Trinkwasser. Bitte klären, ob ein Nachweis nötig ist, zum Beispiel KTW.",
+    "frage": "Brauchen Sie für das Trinkwasser einen Nachweis, zum Beispiel nach KTW?"
+   },
+   {
+    "wenn": [
+     [
+      "Umgebung",
+      "enthält",
+      "Lebensmittel"
+     ]
+    ],
+    "sage": "Kontakt mit Lebensmitteln. Bitte klären, ob BfR oder FDA verlangt ist.",
+    "frage": "Brauchen Sie für den Kontakt mit Lebensmitteln eine Qualität nach BfR oder FDA?"
+   },
+   {
+    "wenn": [
+     [
+      "Werkstoff",
+      "fehlt"
+     ]
+    ],
+    "sage": "Der Werkstoff ist noch offen.",
+    "frage": "Haben Sie schon einen Werkstoff im Sinn, oder dürfen wir Ihnen einen vorschlagen?"
+   },
+   {
+    "wenn": [
+     [
+      "Vorlage",
+      "fehlt"
+     ]
+    ],
+    "sage": "Keine Zeichnung, kein Muster, keine Maße.",
+    "frage": "Haben Sie eine Zeichnung oder ein Muster für uns?"
+   },
+   {
+    "wenn": [
+     [
+      "Vorlage",
+      "enthält",
+      "Muster"
+     ]
+    ],
+    "sage": "Der Kunde bietet ein Muster an.",
+    "frage": "Das Muster hilft uns sehr, bitte schicken Sie es uns zu."
+   }
+  ],
+  "beispiele": [
+   {
+    "name": "Dichtung",
+    "text": "Guten Tag, wir brauchen eine Dichtung für ein Gehäuse, Zeichnung anbei. Werkstoff EPDM, 70 Shore A, 2.000 Stück im Jahr. Innen läuft Getriebeöl. Was kostet das Teil?\nBeispiel Antriebe GmbH",
+    "proben": [
+     {
+      "name": "der Kunde NBR schreibt?",
+      "suche": "EPDM",
+      "ersatz": "NBR"
+     },
+     {
+      "name": "es 120 °C heiß wird?",
+      "suche": "Innen läuft Getriebeöl.",
+      "ersatz": "Innen läuft Getriebeöl, bis 120 °C."
+     }
+    ]
+   },
+   {
+    "name": "Kabeltülle",
+    "text": "Hallo, wir suchen eine Kabeltülle für einen Schaltkasten im Freien, bis 60 °C. Erst einmal 500 Stück, ein Muster können wir schicken.\nBeispiel Elektrotechnik",
+    "proben": [
+     {
+      "name": "die Härte feststeht?",
+      "suche": "bis 60 °C",
+      "ersatz": "bis 60 °C, 60 Shore A"
+     },
+     {
+      "name": "es 40.000 Stück werden?",
+      "suche": "500 Stück",
+      "ersatz": "40.000 Stück"
+     }
+    ]
+   },
+   {
+    "name": "Membran",
+    "text": "Grüß Gott, unser Lieferant hört auf. Es geht um eine Membran für eine Dosierpumpe, 50 Shore A, Kontakt mit Trinkwasser, 300 Stück.\nBeispiel Pumpenbau",
+    "proben": [
+     {
+      "name": "die Temperatur dabeisteht?",
+      "suche": "Trinkwasser,",
+      "ersatz": "Trinkwasser, bis 30 °C,"
+     },
+     {
+      "name": "es um Lebensmittel geht?",
+      "suche": "Trinkwasser",
+      "ersatz": "Lebensmittel"
+     }
+    ]
+   }
+  ],
+  "frueher": [
+   {
+    "name": "Dichtung für ein Getriebe",
+    "datum": "Mai 2025",
+    "loesung": "Damals: NBR, Formpressen, Werkzeug 0412",
+    "werte": {
+     "Teil": "Dichtung",
+     "Umgebung": "Getriebeöl",
+     "Temperatur": "80 °C",
+     "Werkstoff": "NBR",
+     "Härte": "70 Shore A",
+     "Stückzahl": "1.500 Stück"
+    },
+    "notiz": "Auftrag, Mai 2025\nDichtung für ein Getriebe\nNBR, 70 Shore A, bis 80 °C\n1.500 Stück, Formpressen\nWerkzeug 0412"
+   },
+   {
+    "name": "Dichtung für ein Ventil",
+    "datum": "Oktober 2024",
+    "loesung": "Damals: HNBR, Spritzguss, Werkzeug 0377",
+    "werte": {
+     "Teil": "Dichtung",
+     "Umgebung": "Hydrauliköl",
+     "Temperatur": "130 °C",
+     "Werkstoff": "HNBR",
+     "Härte": "80 Shore A",
+     "Stückzahl": "12.000 Stück"
+    },
+    "notiz": "Auftrag, Oktober 2024\nDichtung für ein Ventil\nHNBR, 80 Shore A, bis 130 °C\n12.000 Stück, Spritzguss\nWerkzeug 0377"
+   },
+   {
+    "name": "Kabeltülle für eine Leuchte",
+    "datum": "März 2026",
+    "loesung": "Damals: EPDM, Formpressen, Werkzeug 0451",
+    "werte": {
+     "Teil": "Kabeltülle",
+     "Umgebung": "im Freien",
+     "Temperatur": "70 °C",
+     "Werkstoff": "EPDM",
+     "Härte": "60 Shore A",
+     "Stückzahl": "800 Stück"
+    },
+    "notiz": "Auftrag, März 2026\nKabeltülle für eine Leuchte\nEPDM, 60 Shore A, bis 70 °C\n800 Stück, Formpressen\nWerkzeug 0451"
+   },
+   {
+    "name": "Schutzkappe für einen Schalter",
+    "datum": "Juli 2023",
+    "loesung": "Damals: EPDM, Spritzguss, Werkzeug 0298",
+    "werte": {
+     "Teil": "Schutzkappe",
+     "Umgebung": "im Freien",
+     "Temperatur": "60 °C",
+     "Werkstoff": "EPDM",
+     "Härte": "50 Shore A",
+     "Stückzahl": "25.000 Stück"
+    },
+    "notiz": "Auftrag, Juli 2023\nSchutzkappe für einen Schalter\nEPDM, 50 Shore A, bis 60 °C\n25.000 Stück, Spritzguss\nWerkzeug 0298"
+   },
+   {
+    "name": "Membran für eine Pumpe",
+    "datum": "Januar 2025",
+    "loesung": "Damals: EPDM, Formpressen, Werkzeug 0389",
+    "werte": {
+     "Teil": "Membran",
+     "Umgebung": "Trinkwasser",
+     "Temperatur": "25 °C",
+     "Werkstoff": "EPDM",
+     "Härte": "50 Shore A",
+     "Stückzahl": "400 Stück"
+    },
+    "notiz": "Auftrag, Januar 2025\nMembran für eine Pumpe\nEPDM, 50 Shore A, bis 25 °C\n400 Stück, Formpressen\nWerkzeug 0389"
+   }
+  ],
+  "knopf": "Anfrage prüfen lassen",
+  "fertig": "Die wichtigsten Angaben sind da. Ob es passt, entscheiden Ihre Fachleute."
+ }
+}
