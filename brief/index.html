@@ -76,6 +76,7 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
 @media(min-width:820px){.w.live{padding-bottom:56px}.leiste{max-width:calc(680px + 2*var(--g))}.s2 .tisch{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}.s2 .haupt{max-width:460px}.schluss button{width:auto}.zweier{grid-template-columns:1fr 1fr}}
 @media(min-width:820px){.zwei{grid-template-columns:1fr 1fr;gap:64px;align-items:start}.karte{padding:32px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.story{padding-top:8px;padding-bottom:20px}.story h2{font-size:19px;margin:8px 0 10px}.story ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;counter-reset:b}.story li{border:1.5px solid var(--forest);background:#faf7ef;counter-increment:b}.story li div{aspect-ratio:1;display:block}.story li svg{display:block;width:100%;height:100%}.story svg text{font-family:inherit}.story li p{margin:0;padding:7px 9px 9px;font-size:14px;line-height:1.35;border-top:1.5px solid var(--forest)}.story li p::before{content:counter(b);display:inline-block;width:18px;height:18px;line-height:18px;margin-right:6px;border-radius:50%;background:var(--rust);color:#fff;font-size:11px;font-weight:600;text-align:center}.story video{display:block;width:100%;max-width:360px;margin:0 auto 6px;border:1.5px solid var(--forest);background:#faf7ef;aspect-ratio:9/16}@media(max-width:420px){.story ol{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -84,6 +85,7 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
   <img src="../bilder/florian.jpg" alt="Florian Kratzer" width="46" height="46"><button type="button" id="menue" aria-expanded="false" aria-controls="nav">Menü</button></header>
 <main>
   <section class="w kopf"><p class="eb">Zu meinem Brief</p><h1 id="titel"></h1><p class="lead" id="lead">Probieren Sie es aus. Ein Tippen genügt.</p></section>
+  <section class="w story" id="story" hidden><h2 id="storytitel">Die Geschichte dazu</h2><div id="film"></div><ol id="bilder"></ol><p class="klein">Erfundene Geschichte mit erfundenen Daten. <a href="#live">Gleich selbst ausprobieren</a></p></section>
   <section class="buehne"><div class="w live" id="live"><p class="klein" style="padding-top:16px">Das Beispiel lädt …</p><noscript><p>Für das Beispiel braucht die Seite JavaScript. Sie können mir auch direkt schreiben.</p></noscript></div></section>
   <section id="termin"><div class="w zwei">
     <div><p class="eb">Kostenlos, ohne Termin</p><h2>Schicken Sie mir ein eigenes Beispiel.</h2><p id="anruf">Schicken Sie mir eine Bestellung oder Anfrage. Bitte Namen und Preise vorher schwärzen. Nach zwei Werktagen sehen Sie, was die Software daraus macht.</p></div>
@@ -123,7 +125,14 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
   var nr = (/^[a-z0-9]{6}$/.exec(new URLSearchParams(location.search).get('b') || '') || [''])[0];
   function zaehl(n) { try { if (window.umami) nr ? umami.track(function (p) { return Object.assign({}, p, { url: '/brief/' + nr + '/' + n }); }) : umami.track('brief-' + n); } catch (e) {} }
   function hol(u) { return fetch(u, { credentials: 'omit' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { if (!d.demo) throw 0; return d.demo; }); }
-  function los(k, i) { $('titel').textContent = k.titel; $('lead').textContent = k.worum || 'Ein Kunde schreibt. Das Programm zeigt, was fehlt, und entwirft die Rückfrage.'; if (k.anruf) $('anruf').textContent = k.anruf; if (k.genuegt) { $('genuegt').textContent = 'Öffnet Ihr E-Mail-Programm. ' + k.genuegt; schicken('hier ein erfundenes Beispiel, wie es bei uns ankommen könnte:\n\n'); } Ablauf.start(k, $('live'), zaehl, i); }
+  function los(k, i) { $('titel').textContent = k.titel; $('lead').textContent = k.worum || 'Ein Kunde schreibt. Das Programm zeigt, was fehlt, und entwirft die Rückfrage.'; if (k.anruf) $('anruf').textContent = k.anruf; if (k.genuegt) { $('genuegt').textContent = 'Öffnet Ihr E-Mail-Programm. ' + k.genuegt; schicken('hier ein erfundenes Beispiel, wie es bei uns ankommen könnte:\n\n'); } Ablauf.start(k, $('live'), zaehl, i); geschichte(k); }
+  // Die Bildgeschichte von der Rückseite des Briefs, als Film oder als Bilder. Die Bilder stammen aus eigener Erzeugung, kein fremder Inhalt.
+  function geschichte(k) {
+    var c = k.comic, v = k.video; if (!c && !v) return;
+    if (v) { var f = document.createElement('video'); f.controls = true; f.playsInline = true; f.preload = 'none'; f.src = v.src; if (v.bild) f.poster = v.bild; f.setAttribute('aria-label', 'Kurzer Film zur Geschichte, mit Untertiteln'); f.onplay = function () { zaehl('film'); f.onplay = null; }; $('film').append(f); }
+    else c.forEach(function (b) { var li = document.createElement('li'), d = document.createElement('div'), t = document.createElement('p'); d.innerHTML = b.bild; t.textContent = b.text; li.append(d, t); $('bilder').append(li); });
+    $('story').hidden = false;
+  }
   var eigen = !nr ? Promise.reject() : hol(/^(muster|drucke|sonden|mulden|gummis|loehne|papier|metall)$/.test(nr) ? '/brief/' + nr + '.json' : 'https://stats.scanventure.de/beispiele/' + nr + '.json');
   // Kommt das eigene Beispiel nicht, erscheint das allgemeine.
   eigen.then(function (k) { los(k, 0); }).catch(function () { return hol('/brief/allgemein.json').then(function (k) { los(k, Math.max(0, thema)); }); }).catch(function () { $('live').textContent = 'Das Beispiel lädt gerade nicht. Bitte laden Sie die Seite neu.'; });
