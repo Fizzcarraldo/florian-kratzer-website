@@ -86,7 +86,7 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
 .ende b{font-size:26px;line-height:1.1}.ende span{font-size:17px}.ende button{width:auto;min-height:0;font-weight:400;order:-1;margin-bottom:auto;margin-top:14px;background:none;border:1px solid #faf3e6;color:#faf3e6;font:inherit;font-size:14px;padding:6px 12px;cursor:pointer}
 .ende i{width:0;height:0;border:22px solid transparent;border-top:30px solid #e0a23c;border-bottom:0;margin-top:10px;animation:hupf 1s ease-in-out infinite}
 @keyframes hupf{50%{transform:translateY(10px)}}@keyframes puls{50%{box-shadow:0 0 0 10px rgba(224,162,60,.35)}}
-.btn.ruf{display:block;margin:12px auto 6px;max-width:430px}.btn.ruf.jetzt{background:var(--rust);border-color:var(--rust);animation:puls 1.2s ease-in-out infinite}
+.btn.ruf,.btn.mehr{display:block;margin:12px auto 6px;max-width:430px}.btn.ruf.jetzt{background:var(--rust);border-color:var(--rust);animation:puls 1.2s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.ende i,.btn.ruf.jetzt{animation:none}}@media(max-width:420px){.story ol{grid-template-columns:1fr}}
 </style>
 </head>
@@ -146,15 +146,17 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
       var f = document.createElement('video'), los = document.createElement('button'), ende = document.createElement('div'), ruf = document.createElement('a');
       f.playsInline = true; f.preload = 'metadata'; f.src = v.src; if (v.bild) f.poster = v.bild; f.setAttribute('aria-label', 'Kurzer Film zur Geschichte, mit Untertiteln');
       los.type = 'button'; los.className = 'spiel'; los.innerHTML = '<i></i><span>Film ansehen' + (v.dauer ? ' · ' + v.dauer + ' Sekunden' : '') + '</span>';
-      ende.className = 'ende'; ende.hidden = true; ende.innerHTML = '<b>Kennen Sie das?</b><span>Dann lernen wir uns kennen.</span><i aria-hidden="true"></i><button type="button">Film noch einmal</button>';
+      ende.className = 'ende'; ende.hidden = true; ende.innerHTML = '<b>Kennen Sie das?</b><span>Wie möchten Sie weitermachen?</span><i aria-hidden="true"></i><button type="button">Film noch einmal</button>';
       ruf.className = 'btn ruf'; ruf.href = $('buchen').href; ruf.rel = 'noopener'; ruf.textContent = 'Kennenlerngespräch: Zeit aussuchen';
       var klein = document.createElement('p'); klein.className = 'klein'; klein.textContent = '20 Minuten, kostenlos, am Telefon oder bei Ihnen im Betrieb.';
+      var mehr = document.createElement('a'); mehr.className = 'btn zweit mehr'; mehr.href = '#live'; mehr.textContent = 'Erst selbst ausprobieren'; mehr.addEventListener('click', function () { zaehl('mehr'); });
+      var klein2 = document.createElement('p'); klein2.className = 'klein'; klein2.textContent = 'Ein Beispiel zum Antippen, dauert eine Minute.';
       function spiel() { ende.hidden = true; los.hidden = true; ruf.classList.remove('jetzt'); f.controls = true; f.currentTime = 0; f.play(); }
       los.onclick = spiel; ende.querySelector('button').onclick = spiel;
       f.addEventListener('play', function () { zaehl('film'); }, { once: true });
       f.addEventListener('ended', function () { zaehl('filmende'); f.controls = false; ende.hidden = false; ruf.classList.add('jetzt'); ruf.scrollIntoView({ block: 'end', behavior: 'smooth' }); });
       ruf.addEventListener('click', function () { zaehl('kalender'); });
-      var b = document.createElement('div'); b.className = 'leinwand'; b.append(f, los, ende); $('film').append(b, ruf, klein);
+      var b = document.createElement('div'); b.className = 'leinwand'; b.append(f, los, ende); $('film').append(b, ruf, klein, mehr, klein2);
       document.body.classList.add('film'); $('storytitel').hidden = true;
     }
     else c.forEach(function (b) { var li = document.createElement('li'), d = document.createElement('div'), t = document.createElement('p'); d.innerHTML = b.bild; t.textContent = b.text; li.append(d, t); $('bilder').append(li); });
