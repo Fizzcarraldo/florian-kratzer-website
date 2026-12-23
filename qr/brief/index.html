@@ -43,7 +43,7 @@ fieldset{border:0;margin-top:14px}legend{font-weight:600;margin-bottom:8px}
 .wahl{display:flex;flex-wrap:wrap;gap:8px}.wahl label{position:relative}.wahl input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
 .wahl span{display:block;padding:10px 15px;min-height:46px;border:1px solid #626f64;background:#fff}.wahl input:checked+span{background:var(--forest);border-color:var(--forest);color:#fff;font-weight:700}.wahl input:checked+span::before{content:"✓ "}
 .feld{display:block;margin-top:14px;font-weight:600}.feld input{display:block;width:100%;margin-top:6px;font:18px var(--sans);padding:13px;border:1px solid #626f64;border-radius:0;background:#fff;color:var(--ink)}
-form button{margin-top:18px}.eigen{border-left:4px solid var(--forest);padding:4px 0 4px 14px;margin-bottom:12px;font-size:16px}.fehler{color:var(--rust-text);font-weight:700;margin-top:12px}
+form button{margin-top:18px}.eigen{border-left:4px solid var(--forest);padding:4px 0 4px 14px;margin-bottom:12px;font-size:16px}.fehler{color:var(--rust-text);font-weight:700;margin-top:12px}.feldfehler{display:block;color:var(--rust-text);font-weight:700;font-size:16px;margin-top:6px}.feld input[aria-invalid=true]{border:2px solid var(--rust)}
 :focus-visible,.wahl input:focus-visible+span{outline:3px solid var(--rust);outline-offset:3px}#termin>.w>.zwei>div:first-child :focus-visible{outline-color:#fff}
 a{color:var(--forest)}footer.w{padding-top:22px;padding-bottom:34px;font-size:15px}
 [hidden]{display:none!important}.hp{position:absolute;left:-9999px}
@@ -76,18 +76,36 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
 @media(min-width:820px){.w.live{padding-bottom:56px}.leiste{max-width:calc(680px + 2*var(--g))}.s2 .tisch{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}.s2 .haupt{max-width:460px}.schluss button{width:auto}.zweier{grid-template-columns:1fr 1fr}}
 @media(min-width:820px){.zwei{grid-template-columns:1fr 1fr;gap:64px;align-items:start}.karte{padding:32px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-.story{padding-top:8px;padding-bottom:20px}.story h2{font-size:19px;margin:8px 0 10px}.story ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;counter-reset:b}.story li{border:1.5px solid var(--forest);background:#faf7ef;counter-increment:b}.story li div{aspect-ratio:1;display:block}.story li svg{display:block;width:100%;height:100%}.story svg text{font-family:inherit}.story li p{margin:0;padding:7px 9px 9px;font-size:14px;line-height:1.35;border-top:1.5px solid var(--forest)}.story li p::before{content:counter(b);display:inline-block;width:18px;height:18px;line-height:18px;margin-right:6px;border-radius:50%;background:var(--rust);color:#fff;font-size:11px;font-weight:600;text-align:center}.film .kopf,.film #story>.klein{display:none}.film .story{padding-top:10px;text-align:center}
-.leinwand{position:relative;margin:0 auto;height:calc(100svh - 215px);max-height:760px;aspect-ratio:9/16;max-width:100%;border:1.5px solid var(--forest);background:#f3ebde;overflow:hidden}
+.story{padding-top:8px;padding-bottom:20px}.story h2{font-size:19px;margin:8px 0 10px}.story ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;counter-reset:b}.story li{border:1.5px solid var(--forest);background:#faf7ef;counter-increment:b}.story li div{aspect-ratio:1;display:block}.story li svg{display:block;width:100%;height:100%}.story svg text{font-family:inherit}.story li p{margin:0;padding:7px 9px 9px;font-size:14px;line-height:1.35;border-top:1.5px solid var(--forest)}.story li p::before{content:counter(b);display:inline-block;width:18px;height:18px;line-height:18px;margin-right:6px;border-radius:50%;background:var(--rust);color:#fff;font-size:11px;font-weight:600;text-align:center}.film .kopf,.film #story>.klein{display:none}
+/* Film-Modus (?b=… mit Film): Maße allein aus CSS. --vh ist die kleinste Fensterhöhe (svh), sie ändert sich nicht, wenn die Adressleiste ein- oder ausfährt.
+   Ohne svh (ältere Browser): 100vh abzüglich einer Reserve für die Leisten. Bildhöhe = Fenster minus Kopf, Titelzeile und Knopfleiste, gedeckelt durch die Breite. */
+.film{--vh:calc(100vh - 90px);--kh:clamp(48px,calc(var(--vh)*.1),64px);--zt:clamp(30px,calc(var(--vh)*.06),40px);--fh:max(180px,min(calc(var(--vh) - var(--kh) - var(--zt) - 77px - env(safe-area-inset-bottom,0px)),calc((100vw - 2*var(--g))*16/9),760px));--fw:calc(var(--fh)*9/16)}
+@supports(height:100svh){.film{--vh:100svh}}
+.film header.w{height:var(--kh);padding-top:0;padding-bottom:0}.film header img{width:min(46px,calc(var(--kh) - 10px));height:min(46px,calc(var(--kh) - 10px))}.film .marke{display:flex;flex-direction:column;justify-content:center;min-height:44px}
+.film #menue,.film .buehne{display:none}.film .story{padding-top:0;padding-bottom:0}
+.zubrief{margin:0;height:var(--zt);font-size:16px;line-height:var(--zt);font-weight:600;text-align:center;white-space:nowrap}
+.leinwand{position:relative;z-index:10;margin:0 auto;width:var(--fw);height:var(--fh);aspect-ratio:9/16;border:1.5px solid var(--forest);background:#f3ebde;overflow:hidden}
 .leinwand video{display:block;width:100%;height:100%;object-fit:contain;background:#f3ebde}
-.spiel{position:absolute;inset:0;height:100%;padding:0;border:0;background:rgba(48,45,39,.18);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:16%;gap:12px;font:inherit;color:#fff}
-.spiel i{width:84px;height:84px;border-radius:50%;background:var(--rust);box-shadow:0 6px 24px rgba(0,0,0,.25);position:relative}.spiel i::after{content:"";position:absolute;left:33px;top:24px;border:18px solid transparent;border-left:28px solid #fff;border-right:0}
-.spiel span{background:var(--forest);padding:7px 14px;font-weight:600;font-size:16px}
-.ende{position:absolute;inset:0;background:#34483d;color:#faf3e6;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 18px;gap:14px}.ende[hidden],.spiel[hidden]{display:none}
-.ende b{font-size:24px;line-height:1.1}.ende span{font-size:17px}.ende button{position:absolute;left:0;right:0;bottom:10px;margin:auto;width:auto;min-height:0;background:none;border:0;color:#faf3e6;font:inherit;font-size:14px;font-weight:400;text-decoration:underline;padding:6px 12px;cursor:pointer}
-.ende i{width:0;height:0;border:16px solid transparent;border-top:22px solid #e0a23c;border-bottom:0;margin-top:10px;animation:hupf 1s ease-in-out infinite}
-@keyframes hupf{50%{transform:translateY(10px)}}@keyframes puls{50%{box-shadow:0 0 0 10px rgba(224,162,60,.35)}}
-.film #menue{display:none}.nachfilm{position:relative}.nachfilm .vor{display:none}.nachfilm.an>*{visibility:visible}.nachfilm.an .vor{display:none}.wege{margin:10px auto 0;max-width:430px;display:flex;gap:10px;justify-content:center;font-size:16px}.wege a{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;border:2px solid var(--forest);color:var(--forest);font-weight:600;text-decoration:none;padding:4px 8px}.zubrief{margin:0 0 8px;font-size:16px;font-weight:600;text-align:center}.film .buehne{display:none}.btn.ruf.jetzt{min-height:60px;font-size:19px;display:flex;align-items:center;justify-content:center}
-.btn.ruf,.btn.mehr{display:block;margin:10px auto 4px;max-width:430px;padding:13px 16px;min-height:0}.film #film .klein{margin:0;font-size:15px;color:#302d27}@media(max-height:600px){.film #film .klein{display:none}}.btn.ruf.jetzt{background:var(--rust);border-color:var(--rust);animation:puls 1.2s ease-in-out infinite}
+/* Startfläche: Kreis auf dem Schreibtisch, Beschriftung als Band am unteren Rand. Das Gesicht im Vorschaubild bleibt frei. */
+.spiel,.spiel:hover{position:absolute;top:0;left:0;width:100%;height:100%;min-height:0;padding:0;border:0;background:rgba(48,45,39,.1);cursor:pointer;font:inherit;color:#fff}
+.spiel i{position:absolute;left:50%;top:66%;width:1em;height:1em;margin:-.5em 0 0 -.5em;font-size:clamp(56px,calc(var(--fw)*.3),84px);border-radius:50%;background:var(--rust);box-shadow:0 6px 24px rgba(0,0,0,.25)}.spiel i::after{content:"";position:absolute;left:.39em;top:.29em;border:.21em solid transparent;border-left:.33em solid #fff;border-right:0}
+.spiel span{position:absolute;left:0;right:0;bottom:0;background:var(--forest);padding:8px 4px;font-size:clamp(15px,calc(var(--fw)*.06),17px);line-height:1.25}.spiel span b,.spiel span em{display:block;white-space:nowrap;font-style:normal}.spiel span em{font-weight:400}
+.ende{position:absolute;top:0;left:0;width:100%;height:100%;background:#34483d;color:#faf3e6;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 12px 48px;gap:12px;text-align:center}.ende[hidden],.spiel[hidden]{display:none}
+.ende b{max-width:100%;font-size:clamp(15px,calc(var(--fw)*.088),26px);line-height:1.14;overflow-wrap:break-word}.ende button,.ende button:hover{position:absolute;left:0;right:0;bottom:4px;width:100%;min-height:48px;background:none;border:0;color:#faf3e6;font:inherit;font-size:15px;line-height:1.2;font-weight:400;text-decoration:underline;text-underline-offset:3px;padding:6px 8px;cursor:pointer}
+.ende i{width:0;height:0;border:16px solid transparent;border-top:22px solid #e0a23c;border-bottom:0;animation:hupf 1s ease-in-out infinite}
+@keyframes hupf{50%{transform:translateY(10px)}}@keyframes puls{50%{box-shadow:0 0 0 8px rgba(163,68,46,.3)}}
+.film #film .klein{margin:12px auto 0;max-width:430px;font-size:15px;color:#302d27;text-align:center}
+.wege{margin:10px auto 0;max-width:430px;display:flex;gap:10px;justify-content:center;font-size:16px}.wege a{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;border:2px solid var(--forest);color:var(--forest);font-weight:600;text-decoration:none;padding:4px 8px}
+/* Der eine Knopf: klebt am unteren Fensterrand, solange der Film-Abschnitt im Bild ist, und dockt danach unter den beiden Wegen an. */
+.nachfilm{position:-webkit-sticky;position:sticky;bottom:0;z-index:11;margin:12px calc(-1*var(--g)) 0;padding:8px var(--g) calc(8px + env(safe-area-inset-bottom,0px));background:var(--paper);border-top:1px solid var(--line)}
+.btn.ruf{display:flex;align-items:center;justify-content:center;margin:0 auto;max-width:430px;min-height:54px;padding:6px 10px;font-size:clamp(16px,4.9vw,18px);background:var(--rust)}.btn.ruf:hover{background:var(--rust-text)}.btn.ruf.jetzt{animation:puls 1.2s ease-in-out infinite}
+/* Handy quer: Film links über die ganze Höhe, rechts daneben Kopf, Knopf und Wege. */
+@media(orientation:landscape) and (max-height:540px){.film{--kh:48px;--fh:max(180px,calc(var(--vh) - 16px - env(safe-area-inset-bottom,0px)))}
+ .film header.w{padding-left:calc(var(--g) + var(--fw) + 24px);border-bottom:0}.film .story{margin-top:calc(-1*var(--kh));padding-top:8px;padding-bottom:8px}
+ .film #film{display:grid;grid-template-columns:var(--fw) minmax(0,1fr);grid-template-rows:calc(var(--kh) - 8px) auto auto auto auto 1fr;column-gap:24px;height:var(--fh)}
+ .leinwand{grid-column:1;grid-row:1/7;margin:0}.zubrief{grid-column:2;grid-row:2;text-align:left;height:auto;line-height:1.3;white-space:normal;padding:4px 0 8px}
+ .nachfilm{grid-column:2;grid-row:3;position:static;margin:0;padding:0;border:0;background:none}.btn.ruf{margin:0;max-width:430px}
+ .film #film .klein{grid-column:2;grid-row:4;margin:8px 0 0;text-align:left;max-width:430px}.wege{grid-column:2;grid-row:5;margin:8px 0 0}}
 @media(prefers-reduced-motion:reduce){.ende i,.btn.ruf.jetzt{animation:none}}@media(max-width:420px){.story ol{grid-template-columns:1fr}}
 </style>
 </head>
@@ -108,14 +126,14 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
       <p class="klein" id="anruf">Schicken Sie mir eine Bestellung oder Anfrage. Bitte Namen und Preise vorher schwärzen. Nach zwei Werktagen sehen Sie, was die Software daraus macht.</p>
       <p class="klein" id="genuegt">Öffnet Ihr E-Mail-Programm. Foto, Scan oder PDF genügt.</p>
       <details id="rueck"><summary>Soll ich mich bei Ihnen melden?</summary>
-        <form id="f">
+        <form id="f" novalidate>
           <fieldset><legend>Wann passt es meistens?</legend><div class="wahl">
             <label><input type="radio" name="zeit" value="vormittags" required><span>vormittags</span></label>
             <label><input type="radio" name="zeit" value="nachmittags"><span>nachmittags</span></label>
             <label><input type="radio" name="zeit" value="egal"><span>egal</span></label></div></fieldset>
           <label class="feld">Was ist es bei Ihnen? Ein Satz genügt.<input type="text" name="anliegen" maxlength="300"></label>
           <label class="feld">Name und Firma<input type="text" name="name" autocomplete="name" required maxlength="120"></label>
-          <label class="feld">Telefon oder E-Mail<input type="text" name="kontakt" required maxlength="120" minlength="6"></label>
+          <label class="feld">Telefon oder E-Mail<input type="text" name="kontakt" autocomplete="tel" autocapitalize="none" autocorrect="off" spellcheck="false" required maxlength="120" minlength="6"></label>
           <label class="hp" aria-hidden="true">Bitte leer lassen<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
           <button>Bitte melden Sie sich</button>
           <p id="fehler" class="fehler" role="alert" hidden>Das hat nicht geklappt. Schreiben Sie mir bitte kurz an <a href="mailto:webmaster@florian-kratzer.com?subject=Termin">webmaster@florian-kratzer.com</a>.</p>
@@ -144,11 +162,13 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
   function geschichte(k) {
     var c = k.comic, v = k.video; if (!c && !v) return;
     if (v) {
-      // Film zuerst: füllt den ersten Bildschirm, darunter der eine Knopf. Am Ende zeigt ein Pfeil darauf.
+      // Film zuerst: füllt den ersten Bildschirm, der eine Knopf klebt darunter am Fensterrand. Alle Maße kommen aus dem CSS (.film), hier wird nichts gerechnet.
       var f = document.createElement('video'), los = document.createElement('button'), ende = document.createElement('div'), ruf = document.createElement('a');
-      f.playsInline = true; f.preload = 'metadata'; f.src = v.src; if (v.bild) f.poster = v.bild; f.setAttribute('aria-label', 'Kurzer Film zur Geschichte, mit Untertiteln');
-      los.type = 'button'; los.className = 'spiel'; los.innerHTML = '<i></i><span>Film ansehen' + (v.dauer ? ' · ' + v.dauer + ' Sek.' : '') + ' · mit Untertiteln</span>';
-      ende.className = 'ende'; ende.hidden = true; ende.innerHTML = '<b>Nächster Schritt: Kennenlerngespräch</b><i aria-hidden="true"></i><button type="button">Film noch einmal ansehen</button>';
+      // Tonspur: sobald die Filmdatei Ton hat, in den Daten "ton": true setzen. Dann steht es auf der Startfläche. Gestartet wird immer per Tippen und nie stumm.
+      var ton = !!v.ton, hinweis = ton ? 'mit Ton und Untertiteln' : 'mit Untertiteln';
+      f.playsInline = true; f.preload = 'metadata'; f.src = v.src; if (v.bild) f.poster = v.bild; f.setAttribute('aria-label', 'Kurzer Film zur Geschichte, ' + hinweis);
+      los.type = 'button'; los.className = 'spiel'; los.innerHTML = '<i></i><span><b>Film ansehen' + (v.dauer ? ' · ' + v.dauer + ' Sek.' : '') + '</b> <em>' + hinweis + '</em></span>';
+      ende.className = 'ende'; ende.hidden = true; ende.innerHTML = '<b>Nächster Schritt: Kennenlern&shy;gespräch</b><i aria-hidden="true"></i><button type="button">Film noch einmal ansehen</button>';
       ruf.className = 'btn ruf'; ruf.href = $('buchen').href; ruf.rel = 'noopener'; ruf.target = '_blank'; ruf.textContent = 'Ja, 20 Minuten kostenlos sprechen';
       var klein = document.createElement('p'); klein.className = 'klein'; klein.textContent = 'Kennenlerngespräch am Telefon oder bei Ihnen im Betrieb. Ich rufe nicht von mir aus an. Der Knopf öffnet meinen Kalender bei Google.';
       var mehr = document.createElement('p'); mehr.className = 'wege';
@@ -156,19 +176,15 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
       mehr.addEventListener('click', function (e) { var z = e.target.getAttribute && e.target.getAttribute('data-z'); if (!z) return; zaehl(z); if (z === 'anders') $('rueck').open = true; });
       var TEL = '';   // Geschäftsnummer, z. B. '+498251000000'; leer = kein Anrufweg
       if (TEL) { var an = document.createElement('a'); an.href = 'tel:' + TEL; an.setAttribute('data-z', 'anruf'); an.textContent = 'Lieber anrufen'; mehr.prepend(an); }
-      var wahl = document.createElement('div'), vor = document.createElement('p'); wahl.className = 'nachfilm'; vor.className = 'vor'; vor.textContent = 'Danach wählen Sie: Gespräch, Preise oder Ihre eigene Frage.'; wahl.append(vor, ruf, klein, mehr);
-      var fertig = false; function spiel() { fertig = false; pass(); ende.hidden = true; los.hidden = true; f.controls = true; f.currentTime = 0; f.play(); }
+      var leiste = document.createElement('div'); leiste.className = 'nachfilm'; leiste.append(ruf);
+      function spiel() { ende.hidden = true; los.hidden = true; f.controls = true; f.muted = false; f.currentTime = 0; var p = f.play(); if (p && p.catch) p.catch(function () { los.hidden = false; f.controls = false; }); }
       los.onclick = spiel; ende.querySelector('button').onclick = spiel;
       f.addEventListener('play', function () { zaehl('film'); }, { once: true });
-      f.addEventListener('ended', function () { zaehl('filmende'); f.controls = false; ende.hidden = false; wahl.classList.add('an'); ruf.classList.add('jetzt'); fertig = true; pass(); scrollTo({ top: 0, behavior: 'smooth' }); try { ruf.focus({ preventScroll: true }); } catch (e) {} });
+      // Am Ende verschiebt sich nichts: Endkarte über dem Bild, der Knopf pulsiert an seiner Stelle.
+      f.addEventListener('ended', function () { zaehl('filmende'); f.controls = false; ende.hidden = false; leiste.classList.add('an'); ruf.classList.add('jetzt'); try { ruf.focus({ preventScroll: true }); } catch (e) {} });
       ruf.addEventListener('click', function () { zaehl('kalender'); });
-      var b = document.createElement('div'), zu = document.createElement('p'); b.className = 'leinwand'; b.append(f, los, ende); zu.className = 'zubrief'; zu.textContent = 'Der Film zu meinem Brief an Sie'; $('film').append(zu, b, wahl);
+      var b = document.createElement('div'), zu = document.createElement('p'); b.className = 'leinwand'; b.append(f, los, ende); zu.className = 'zubrief'; zu.textContent = 'Der Film zu meinem Brief an Sie'; $('film').append(zu, b, klein, mehr, leiste);
       document.body.classList.add('film'); $('storytitel').hidden = true;
-      // Film und beide Knöpfe passen zusammen auf den ersten Bildschirm, egal wie groß er ist.
-      function pass() { var oben = b.getBoundingClientRect().top + scrollY, unten = $('film').offsetHeight - b.offsetHeight; b.style.height = Math.max(230, Math.min(760, innerHeight - oben - unten - 10)) + 'px'; }
-      // Nach dem Film wird das Bild kleiner, damit der Knopf die Hauptsache ist.
-      var pass0 = pass, breit = 0; pass = function () { if (innerWidth === breit && !f.paused) return; breit = innerWidth; pass0(); };
-      pass(); addEventListener('resize', pass); addEventListener('load', pass); if (document.fonts && document.fonts.ready) document.fonts.ready.then(pass);
     }
     else c.forEach(function (b) { var li = document.createElement('li'), d = document.createElement('div'), t = document.createElement('p'); d.innerHTML = b.bild; t.textContent = b.text; li.append(d, t); $('bilder').append(li); });
     $('story').hidden = false;
@@ -186,12 +202,25 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
   if (window.IntersectionObserver) new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { o.disconnect(); zaehl('preis'); } }, { threshold: .5 }).observe($('weg'));
   $('schicken').addEventListener('click', function () { zaehl('schicken'); });
   $('buchen').addEventListener('click', function () { zaehl('kalender'); }); $('buchen2').addEventListener('click', function () { zaehl('kalender'); });
+  // Pflichtfelder prüft die Seite selbst, damit die Meldung in Sie-Form kommt und direkt am Feld steht.
+  var MELD = { zeit: 'Bitte wählen Sie aus, wann es meistens passt.', name: 'Bitte tragen Sie Namen und Firma ein.', kontakt: 'Bitte tragen Sie Telefon oder E-Mail ein, mindestens 6 Zeichen.' };
+  function pruef(n) {
+    var alle = $('f').querySelectorAll('[name=' + n + ']'), i = alle[0], m = $('m-' + n);
+    var gut = n === 'zeit' ? !!$('f').querySelector('[name=zeit]:checked') : i.value.trim().length >= (n === 'kontakt' ? 6 : 1);
+    [].forEach.call(alle, function (x) { x.setCustomValidity(gut ? '' : MELD[n]); if (gut) x.removeAttribute('aria-invalid'); else x.setAttribute('aria-invalid', 'true'); });
+    if (!gut && !m) { m = document.createElement('span'); m.id = 'm-' + n; m.className = 'feldfehler'; m.textContent = MELD[n]; i.closest(n === 'zeit' ? 'fieldset' : 'label').append(m); [].forEach.call(alle, function (x) { x.setAttribute('aria-describedby', m.id); }); }
+    if (m) m.hidden = gut; return gut ? null : i;
+  }
+  function nach(e) { var n = e.target.name; if (MELD[n] && $('m-' + n)) pruef(n); }
+  $('f').addEventListener('input', nach); $('f').addEventListener('change', nach);
   $('f').onsubmit = function (e) {
-    e.preventDefault(); var b = $('f').querySelector('button'), d = new FormData($('f'));
+    e.preventDefault(); var falsch = ['zeit', 'name', 'kontakt'].map(pruef).filter(Boolean);
+    if (falsch.length) { try { falsch[0].focus({ preventScroll: true }); } catch (x) { falsch[0].focus(); } falsch[0].closest('fieldset,label').scrollIntoView({ block: 'center' }); return; }
+    var b = $('f').querySelector('button'), d = new FormData($('f'));
     d.append('_subject', 'Bitte melden, über Brief' + (nr ? ' (' + nr + ')' : '')); b.disabled = true; $('fehler').hidden = true;
     fetch('https://formspree.io/f/xqeraqej', { method: 'POST', body: d, headers: { Accept: 'application/json' } })
       .then(function (r) { if (!r.ok) throw 0; $('f').hidden = true; $('danke').hidden = false; $('danke').focus(); zaehl('formular'); })
-      .catch(function () { b.disabled = false; $('fehler').hidden = false; });
+      .catch(function () { b.disabled = false; $('fehler').hidden = false; $('fehler').scrollIntoView({ block: 'nearest' }); });
   };
 })();
 </script>
