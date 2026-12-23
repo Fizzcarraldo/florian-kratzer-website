@@ -123,10 +123,10 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
       </details>
     </div>
   </div></section>
-  <section class="w weg" id="weg"><h2>Und danach? Nur, wenn Sie wollen.</h2><ol>
-    <li><b>Ein eigenes Beispiel</b><i>einmalig kostenlos</i><p>Ich spiele ein Beispiel aus Ihrer Firma von Hand durch. Nach zwei Werktagen sehen Sie auf einer Seite, wie das Ergebnis für Sie aussähe. Eine fertige Software ist das noch nicht.</p></li>
+  <section class="w weg" id="weg"><h2>Was kostet das?</h2><p>Drei Schritte. Nach jedem entscheiden Sie neu, ob es weitergeht.</p><ol>
+    <li><b>Kennenlerngespräch</b><i>kostenlos</i><p>20 Minuten am Telefon oder bei Ihnen im Betrieb. Sie erzählen, wo es hakt. Ich sage ehrlich, ob Software dabei hilft. Auf Wunsch spiele ich danach ein Beispiel aus Ihrer Firma einmal von Hand durch.</p></li>
     <li><b>Potenzialanalyse</b><i>950 € netto</i><p>An mehreren echten Fällen prüfe ich, ob die Idee in Ihrem Alltag trägt, was sie bringt und was als Nächstes sinnvoll ist. Das Ergebnis gehört Ihnen, auch wenn Sie danach nicht weitermachen.</p></li>
-    <li><b>Umsetzung, wenn Sie wollen</b><i>ab 2.600 € netto</i><p>Erst dann baue ich die Software. Für jeden Abschnitt vereinbaren wir vorher Umfang und Festpreis.</p></li></ol></section>
+    <li><b>Umsetzung, wenn Sie wollen</b><i>ab 2.600 € netto</i><p>Erst dann baue ich die Software. Für jeden Abschnitt vereinbaren wir vorher Umfang und Festpreis.</p></li></ol><a class="btn" id="buchen2" href="https://calendar.app.google/NYRkrsrheQnjeezr8" rel="noopener">Mit Schritt 1 anfangen: Zeit aussuchen</a></section>
 </main>
 <footer class="w"><a href="../">Zur Website</a> · <a href="mailto:webmaster@florian-kratzer.com?subject=Ihr%20Brief">E-Mail schreiben</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></footer>
 <script src="demo.js"></script><script src="ablauf.js"></script>
@@ -149,8 +149,8 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
       ende.className = 'ende'; ende.hidden = true; ende.innerHTML = '<b>Kennen Sie das?</b><span>Wie möchten Sie weitermachen?</span><i aria-hidden="true"></i><button type="button">Film noch einmal</button>';
       ruf.className = 'btn ruf'; ruf.href = $('buchen').href; ruf.rel = 'noopener'; ruf.textContent = 'Kennenlerngespräch: Zeit aussuchen';
       var klein = document.createElement('p'); klein.className = 'klein'; klein.textContent = '20 Minuten, kostenlos, am Telefon oder bei Ihnen im Betrieb.';
-      var mehr = document.createElement('a'); mehr.className = 'btn zweit mehr'; mehr.href = '#live'; mehr.textContent = 'Erst selbst ausprobieren'; mehr.addEventListener('click', function () { zaehl('mehr'); });
-      var klein2 = document.createElement('p'); klein2.className = 'klein'; klein2.textContent = 'Ein Beispiel zum Antippen, dauert eine Minute.';
+      var mehr = document.createElement('a'); mehr.className = 'btn zweit mehr'; mehr.href = '#weg'; mehr.textContent = 'Was kostet das?'; mehr.addEventListener('click', function () { zaehl('preis'); });
+      var klein2 = document.createElement('p'); klein2.className = 'klein'; klein2.textContent = 'Drei Schritte mit festen Preisen. Der erste kostet nichts.';
       function spiel() { ende.hidden = true; los.hidden = true; ruf.classList.remove('jetzt'); f.controls = true; f.currentTime = 0; f.play(); }
       los.onclick = spiel; ende.querySelector('button').onclick = spiel;
       f.addEventListener('play', function () { zaehl('film'); }, { once: true });
@@ -177,7 +177,7 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
   addEventListener('click', function (e) { if (!e.target.closest('header')) menue(false); if (e.target.closest('header a, footer a[href="../"]')) zaehl('website'); });
   if (window.IntersectionObserver) new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { o.disconnect(); zaehl('preis'); } }, { threshold: .5 }).observe($('weg'));
   $('schicken').addEventListener('click', function () { zaehl('schicken'); });
-  $('buchen').addEventListener('click', function () { zaehl('kalender'); });
+  $('buchen').addEventListener('click', function () { zaehl('kalender'); }); $('buchen2').addEventListener('click', function () { zaehl('kalender'); });
   $('f').onsubmit = function (e) {
     e.preventDefault(); var b = $('f').querySelector('button'), d = new FormData($('f'));
     d.append('_subject', 'Bitte melden, über Brief' + (nr ? ' (' + nr + ')' : '')); b.disabled = true; $('fehler').hidden = true;
