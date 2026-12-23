@@ -86,7 +86,7 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
 .ende b{font-size:26px;line-height:1.1}.ende span{font-size:17px}.ende button{position:absolute;left:0;right:0;bottom:10px;margin:auto;width:auto;min-height:0;background:none;border:0;color:#faf3e6;font:inherit;font-size:14px;font-weight:400;text-decoration:underline;padding:6px 12px;cursor:pointer}
 .ende i{width:0;height:0;border:22px solid transparent;border-top:30px solid #e0a23c;border-bottom:0;margin-top:10px;animation:hupf 1s ease-in-out infinite}
 @keyframes hupf{50%{transform:translateY(10px)}}@keyframes puls{50%{box-shadow:0 0 0 10px rgba(224,162,60,.35)}}
-.film #menue{display:none}.wahl{position:relative}.wahl>*{visibility:hidden}.wahl .vor{visibility:visible;position:absolute;left:0;right:0;top:34%;margin:0;color:#4b4a40}.wahl.an>*{visibility:visible}.wahl.an .vor{display:none}.wege{margin:10px 0 0;display:flex;gap:18px;justify-content:center;flex-wrap:wrap;font-size:15px}.wege a{color:var(--forest);padding:6px 2px}
+.film #menue{display:none}.nachfilm{position:relative}.nachfilm>*{visibility:hidden}.nachfilm .vor{visibility:visible;position:absolute;left:0;right:0;top:34%;margin:0;color:#4b4a40}.nachfilm.an>*{visibility:visible}.nachfilm.an .vor{display:none}.wege{margin:10px 0 0;display:flex;gap:18px;justify-content:center;flex-wrap:wrap;font-size:15px}.wege a{color:var(--forest);padding:6px 2px}
 .btn.ruf,.btn.mehr{display:block;margin:10px auto 4px;max-width:430px;padding:13px 16px;min-height:0}.film #film .klein{margin:0;font-size:14px}@media(max-height:600px){.film #film .klein{display:none}}.btn.ruf.jetzt{background:var(--rust);border-color:var(--rust);animation:puls 1.2s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.ende i,.btn.ruf.jetzt{animation:none}}@media(max-width:420px){.story ol{grid-template-columns:1fr}}
 </style>
@@ -149,12 +149,14 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
       f.playsInline = true; f.preload = 'metadata'; f.src = v.src; if (v.bild) f.poster = v.bild; f.setAttribute('aria-label', 'Kurzer Film zur Geschichte, mit Untertiteln');
       los.type = 'button'; los.className = 'spiel'; los.innerHTML = '<i></i><span>Film ansehen' + (v.dauer ? ' · ' + v.dauer + ' Sekunden' : '') + '</span>';
       ende.className = 'ende'; ende.hidden = true; ende.innerHTML = '<b>Kennen Sie das aus Ihrem Betrieb?</b><i aria-hidden="true"></i><button type="button">Film noch einmal ansehen</button>';
-      ruf.className = 'btn ruf'; ruf.href = $('buchen').href; ruf.rel = 'noopener'; ruf.textContent = 'Ja, 20 Minuten besprechen';
+      ruf.className = 'btn ruf'; ruf.href = $('buchen').href; ruf.rel = 'noopener'; ruf.textContent = 'Ja, 20 Minuten kostenlos sprechen';
       var klein = document.createElement('p'); klein.className = 'klein'; klein.textContent = 'Kennenlerngespräch, kostenlos, am Telefon oder bei Ihnen im Betrieb. Bringt Software Ihnen nichts, sage ich das.';
       var mehr = document.createElement('p'); mehr.className = 'wege';
       mehr.innerHTML = '<a href="#weg" data-z="preis">Erst die Preise sehen</a><a href="#rueck" data-z="anders">Bei uns ist es etwas anderes</a>';
       mehr.addEventListener('click', function (e) { var z = e.target.getAttribute && e.target.getAttribute('data-z'); if (!z) return; zaehl(z); if (z === 'anders') $('rueck').open = true; });
-      var wahl = document.createElement('div'), vor = document.createElement('p'); wahl.className = 'wahl'; vor.className = 'vor'; vor.textContent = 'Danach entscheiden Sie, wie es weitergeht.'; wahl.append(vor, ruf, klein, mehr);
+      var TEL = '';   // Geschäftsnummer, z. B. '+498251000000'; leer = kein Anrufweg
+      if (TEL) { var an = document.createElement('a'); an.href = 'tel:' + TEL; an.setAttribute('data-z', 'anruf'); an.textContent = 'Lieber anrufen'; mehr.prepend(an); }
+      var wahl = document.createElement('div'), vor = document.createElement('p'); wahl.className = 'nachfilm'; vor.className = 'vor'; vor.textContent = 'Danach entscheiden Sie, wie es weitergeht.'; wahl.append(vor, ruf, klein, mehr);
       function spiel() { ende.hidden = true; los.hidden = true; f.controls = true; f.currentTime = 0; f.play(); }
       los.onclick = spiel; ende.querySelector('button').onclick = spiel;
       f.addEventListener('play', function () { zaehl('film'); }, { once: true });
