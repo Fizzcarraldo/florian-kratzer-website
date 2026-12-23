@@ -126,8 +126,8 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
     </div>
   </div></section>
   <section class="w weg" id="weg"><h2>Was kostet das?</h2><p>Drei Schritte. Nach jedem entscheiden Sie neu, ob es weitergeht.</p><ol>
-    <li><b>Kennenlerngespräch</b><i>kostenlos</i><p>20 Minuten am Telefon oder bei Ihnen im Betrieb. Sie erzählen, wo es hakt. Ich sage ehrlich, ob Software dabei hilft. Auf Wunsch spiele ich danach ein Beispiel aus Ihrer Firma einmal von Hand durch.</p></li>
-    <li><b>Bedarfscheck</b><i>950 € netto, Festpreis</i><p>An mehreren echten Fällen aus Ihrem Betrieb prüfe ich, ob die Idee im Alltag trägt. Sie bekommen einen Bericht: was sich lohnt, was es bringt, was es kostet. Er gehört Ihnen, auch wenn Sie danach nicht weitermachen.</p></li>
+    <li><b>Kennenlerngespräch</b><i>kostenlos</i><p>20 Minuten am Telefon oder bei Ihnen im Betrieb. Sie erzählen, wo es hakt. Ich sage ehrlich, ob Software dabei hilft.</p></li>
+    <li><b>Bedarfscheck</b><i>950 € netto, Festpreis</i><p>An drei bis fünf echten Fällen aus Ihrem Betrieb, etwa Ihren letzten Angeboten, prüfe ich, was Software Ihnen abnehmen kann. Sie bekommen einen schriftlichen Bericht: was sich lohnt, was es bringt, was es kostet. Er gehört Ihnen, auch wenn Sie danach nicht weitermachen.</p></li>
     <li><b>Umsetzung, wenn Sie wollen</b><i>ab 2.600 € netto</i><p>Erst dann baue ich die Software. Für jeden Abschnitt vereinbaren wir vorher Umfang und Festpreis.</p></li></ol><a class="btn" id="buchen2" href="https://calendar.app.google/NYRkrsrheQnjeezr8" rel="noopener">Mit Schritt 1 anfangen: Zeit aussuchen</a></section>
 </main>
 <footer class="w"><a href="../../">Zur Website</a> · <a href="mailto:webmaster@florian-kratzer.com?subject=Ihr%20Brief">E-Mail schreiben</a> · <a href="../../impressum.html">Impressum</a> · <a href="../../datenschutz.html">Datenschutz</a></footer>
@@ -148,9 +148,9 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
       var f = document.createElement('video'), los = document.createElement('button'), ende = document.createElement('div'), ruf = document.createElement('a');
       f.playsInline = true; f.preload = 'metadata'; f.src = v.src; if (v.bild) f.poster = v.bild; f.setAttribute('aria-label', 'Kurzer Film zur Geschichte, mit Untertiteln');
       los.type = 'button'; los.className = 'spiel'; los.innerHTML = '<i></i><span>Film ansehen' + (v.dauer ? ' · ' + v.dauer + ' Sek.' : '') + ' · mit Untertiteln</span>';
-      ende.className = 'ende'; ende.hidden = true; ende.innerHTML = '<b>Kennen Sie das?</b><i aria-hidden="true"></i><button type="button">Film noch einmal ansehen</button>';
+      ende.className = 'ende'; ende.hidden = true; ende.innerHTML = '<b>Nächster Schritt: Kennenlerngespräch</b><i aria-hidden="true"></i><button type="button">Film noch einmal ansehen</button>';
       ruf.className = 'btn ruf'; ruf.href = $('buchen').href; ruf.rel = 'noopener'; ruf.target = '_blank'; ruf.textContent = 'Ja, 20 Minuten kostenlos sprechen';
-      var klein = document.createElement('p'); klein.className = 'klein'; klein.textContent = 'Am Telefon oder bei Ihnen im Betrieb. Ich rufe nicht von mir aus an. Der Knopf öffnet meinen Kalender bei Google.';
+      var klein = document.createElement('p'); klein.className = 'klein'; klein.textContent = 'Kennenlerngespräch am Telefon oder bei Ihnen im Betrieb. Ich rufe nicht von mir aus an. Der Knopf öffnet meinen Kalender bei Google.';
       var mehr = document.createElement('p'); mehr.className = 'wege';
       mehr.innerHTML = '<a href="#weg" data-z="preis">Preise ansehen</a><a href="#rueck" data-z="anders">Frage stellen</a>';
       mehr.addEventListener('click', function (e) { var z = e.target.getAttribute && e.target.getAttribute('data-z'); if (!z) return; zaehl(z); if (z === 'anders') $('rueck').open = true; });
