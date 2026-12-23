@@ -77,7 +77,7 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
 @media(min-width:820px){.zwei{grid-template-columns:1fr 1fr;gap:64px;align-items:start}.karte{padding:32px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .story{padding-top:8px;padding-bottom:20px}.story h2{font-size:19px;margin:8px 0 10px}.story ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;counter-reset:b}.story li{border:1.5px solid var(--forest);background:#faf7ef;counter-increment:b}.story li div{aspect-ratio:1;display:block}.story li svg{display:block;width:100%;height:100%}.story svg text{font-family:inherit}.story li p{margin:0;padding:7px 9px 9px;font-size:14px;line-height:1.35;border-top:1.5px solid var(--forest)}.story li p::before{content:counter(b);display:inline-block;width:18px;height:18px;line-height:18px;margin-right:6px;border-radius:50%;background:var(--rust);color:#fff;font-size:11px;font-weight:600;text-align:center}.film .kopf,.film #story>.klein{display:none}.film .story{padding-top:10px;text-align:center}
-.leinwand{position:relative;margin:0 auto;height:calc(100svh - 215px);min-height:300px;max-height:760px;aspect-ratio:9/16;max-width:100%;border:1.5px solid var(--forest);background:#f3ebde;overflow:hidden}
+.leinwand{position:relative;margin:0 auto;height:calc(100svh - 215px);max-height:760px;aspect-ratio:9/16;max-width:100%;border:1.5px solid var(--forest);background:#f3ebde;overflow:hidden}
 .leinwand video{display:block;width:100%;height:100%;object-fit:contain;background:#f3ebde}
 .spiel{position:absolute;inset:0;height:100%;padding:0;border:0;background:rgba(48,45,39,.18);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font:inherit;color:#fff}
 .spiel i{width:84px;height:84px;border-radius:50%;background:var(--rust);box-shadow:0 6px 24px rgba(0,0,0,.25);position:relative}.spiel i::after{content:"";position:absolute;left:33px;top:24px;border:18px solid transparent;border-left:28px solid #fff;border-right:0}
@@ -86,7 +86,7 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
 .ende b{font-size:26px;line-height:1.1}.ende span{font-size:17px}.ende button{width:auto;min-height:0;font-weight:400;order:-1;margin-bottom:auto;margin-top:14px;background:none;border:1px solid #faf3e6;color:#faf3e6;font:inherit;font-size:14px;padding:6px 12px;cursor:pointer}
 .ende i{width:0;height:0;border:22px solid transparent;border-top:30px solid #e0a23c;border-bottom:0;margin-top:10px;animation:hupf 1s ease-in-out infinite}
 @keyframes hupf{50%{transform:translateY(10px)}}@keyframes puls{50%{box-shadow:0 0 0 10px rgba(224,162,60,.35)}}
-.btn.ruf,.btn.mehr{display:block;margin:10px auto 4px;max-width:430px;padding:13px 16px;min-height:0}.film #film .klein{margin:0;font-size:14px}.btn.ruf.jetzt{background:var(--rust);border-color:var(--rust);animation:puls 1.2s ease-in-out infinite}
+.btn.ruf,.btn.mehr{display:block;margin:10px auto 4px;max-width:430px;padding:13px 16px;min-height:0}.film #film .klein{margin:0;font-size:14px}@media(max-height:600px){.film #film .klein{display:none}}.btn.ruf.jetzt{background:var(--rust);border-color:var(--rust);animation:puls 1.2s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.ende i,.btn.ruf.jetzt{animation:none}}@media(max-width:420px){.story ol{grid-template-columns:1fr}}
 </style>
 </head>
