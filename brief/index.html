@@ -86,7 +86,7 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
 .ende b{font-size:26px;line-height:1.1}.ende span{font-size:17px}.ende button{width:auto;min-height:0;font-weight:400;order:-1;margin-bottom:auto;margin-top:14px;background:none;border:1px solid #faf3e6;color:#faf3e6;font:inherit;font-size:14px;padding:6px 12px;cursor:pointer}
 .ende i{width:0;height:0;border:22px solid transparent;border-top:30px solid #e0a23c;border-bottom:0;margin-top:10px;animation:hupf 1s ease-in-out infinite}
 @keyframes hupf{50%{transform:translateY(10px)}}@keyframes puls{50%{box-shadow:0 0 0 10px rgba(224,162,60,.35)}}
-.btn.ruf,.btn.mehr{display:block;margin:12px auto 6px;max-width:430px}.btn.ruf.jetzt{background:var(--rust);border-color:var(--rust);animation:puls 1.2s ease-in-out infinite}
+.btn.ruf,.btn.mehr{display:block;margin:10px auto 4px;max-width:430px;padding:13px 16px;min-height:0}.film #film .klein{margin:0;font-size:14px}.btn.ruf.jetzt{background:var(--rust);border-color:var(--rust);animation:puls 1.2s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.ende i,.btn.ruf.jetzt{animation:none}}@media(max-width:420px){.story ol{grid-template-columns:1fr}}
 </style>
 </head>
@@ -154,10 +154,13 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
       function spiel() { ende.hidden = true; los.hidden = true; ruf.classList.remove('jetzt'); f.controls = true; f.currentTime = 0; f.play(); }
       los.onclick = spiel; ende.querySelector('button').onclick = spiel;
       f.addEventListener('play', function () { zaehl('film'); }, { once: true });
-      f.addEventListener('ended', function () { zaehl('filmende'); f.controls = false; ende.hidden = false; ruf.classList.add('jetzt'); ruf.scrollIntoView({ block: 'end', behavior: 'smooth' }); });
+      f.addEventListener('ended', function () { zaehl('filmende'); f.controls = false; ende.hidden = false; ruf.classList.add('jetzt'); scrollTo({ top: 0, behavior: 'smooth' }); });
       ruf.addEventListener('click', function () { zaehl('kalender'); });
       var b = document.createElement('div'); b.className = 'leinwand'; b.append(f, los, ende); $('film').append(b, ruf, klein, mehr, klein2);
       document.body.classList.add('film'); $('storytitel').hidden = true;
+      // Film und beide Knöpfe passen zusammen auf den ersten Bildschirm, egal wie groß er ist.
+      function pass() { var oben = b.getBoundingClientRect().top + scrollY, unten = $('film').offsetHeight - b.offsetHeight; b.style.height = Math.max(230, Math.min(760, innerHeight - oben - unten - 10)) + 'px'; }
+      pass(); addEventListener('resize', pass); addEventListener('load', pass); if (document.fonts && document.fonts.ready) document.fonts.ready.then(pass);
     }
     else c.forEach(function (b) { var li = document.createElement('li'), d = document.createElement('div'), t = document.createElement('p'); d.innerHTML = b.bild; t.textContent = b.text; li.append(d, t); $('bilder').append(li); });
     $('story').hidden = false;
