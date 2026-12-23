@@ -7,8 +7,8 @@
 <title>Zum Ausprobieren · Florian Kratzer</title>
 <!-- Ziel des QR-Codes auf Briefen: /brief/?b=<Briefnummer>. Ohne Nummer erscheint das allgemeine Beispiel,
      #bestellung | #anfrage | #formular wählt dann den Anfang. Gezählt wird der Aufruf ohne Anker. -->
-<script defer src="" data-website-id="b85b6f55-c445-4ee0-b3a5-51a88c743d86" data-domains="florian-kratzer.com,www.florian-kratzer.com" data-exclude-hash="true" data-exclude-search="true"></script>
-<link rel="stylesheet" href="../../fonts/fonts.css">
+<script defer src="https://stats.scanventure.de/script.js" data-website-id="b85b6f55-c445-4ee0-b3a5-51a88c743d86" data-domains="florian-kratzer.com,www.florian-kratzer.com" data-exclude-hash="true" data-exclude-search="true"></script>
+<link rel="stylesheet" href="../fonts/fonts.css">
 <style>
 /* Gestaltung nach dem akzeptierten Stand A+ / B4.6 (design-tokens.css) */
 :root{--ink:#302d27;--muted:#4b4a40;--rust:#a3442e;--rust-text:#803522;--paper:#f3ebde;--sand:#e8dcc7;--matte:#faf7ef;--sage:#dce1d4;--forest:#34483d;--line:#b6b5a5;--inv:#faf3e6;
@@ -76,22 +76,36 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
 @media(min-width:820px){.w.live{padding-bottom:56px}.leiste{max-width:calc(680px + 2*var(--g))}.s2 .tisch{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}.s2 .haupt{max-width:460px}.schluss button{width:auto}.zweier{grid-template-columns:1fr 1fr}}
 @media(min-width:820px){.zwei{grid-template-columns:1fr 1fr;gap:64px;align-items:start}.karte{padding:32px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.story{padding-top:8px;padding-bottom:20px}.story h2{font-size:19px;margin:8px 0 10px}.story ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;counter-reset:b}.story li{border:1.5px solid var(--forest);background:#faf7ef;counter-increment:b}.story li div{aspect-ratio:1;display:block}.story li svg{display:block;width:100%;height:100%}.story svg text{font-family:inherit}.story li p{margin:0;padding:7px 9px 9px;font-size:14px;line-height:1.35;border-top:1.5px solid var(--forest)}.story li p::before{content:counter(b);display:inline-block;width:18px;height:18px;line-height:18px;margin-right:6px;border-radius:50%;background:var(--rust);color:#fff;font-size:11px;font-weight:600;text-align:center}.film .kopf,.film #story>.klein{display:none}.film .story{padding-top:10px;text-align:center}
+.leinwand{position:relative;margin:0 auto;height:calc(100svh - 215px);min-height:300px;max-height:760px;aspect-ratio:9/16;max-width:100%;border:1.5px solid var(--forest);background:#f3ebde;overflow:hidden}
+.leinwand video{display:block;width:100%;height:100%;object-fit:contain;background:#f3ebde}
+.spiel{position:absolute;inset:0;height:100%;padding:0;border:0;background:rgba(48,45,39,.18);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font:inherit;color:#fff}
+.spiel i{width:84px;height:84px;border-radius:50%;background:var(--rust);box-shadow:0 6px 24px rgba(0,0,0,.25);position:relative}.spiel i::after{content:"";position:absolute;left:33px;top:24px;border:18px solid transparent;border-left:28px solid #fff;border-right:0}
+.spiel span{background:var(--forest);padding:7px 14px;font-weight:600;font-size:16px}
+.ende{position:absolute;inset:0;background:rgba(52,72,61,.94);color:#faf3e6;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 16px 14px;gap:6px}.ende[hidden],.spiel[hidden]{display:none}
+.ende b{font-size:26px;line-height:1.1}.ende span{font-size:17px}.ende button{width:auto;min-height:0;font-weight:400;order:-1;margin-bottom:auto;margin-top:14px;background:none;border:1px solid #faf3e6;color:#faf3e6;font:inherit;font-size:14px;padding:6px 12px;cursor:pointer}
+.ende i{width:0;height:0;border:22px solid transparent;border-top:30px solid #e0a23c;border-bottom:0;margin-top:10px;animation:hupf 1s ease-in-out infinite}
+@keyframes hupf{50%{transform:translateY(10px)}}@keyframes puls{50%{box-shadow:0 0 0 10px rgba(224,162,60,.35)}}
+.btn.ruf{display:block;margin:12px auto 6px;max-width:430px}.btn.ruf.jetzt{background:var(--rust);border-color:var(--rust);animation:puls 1.2s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.ende i,.btn.ruf.jetzt{animation:none}}@media(max-width:420px){.story ol{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header class="w"><a class="marke" href="../../"><b>Florian Kratzer</b><span>Individuelle Softwareentwicklung</span></a>
-  <nav class="nav" id="nav" aria-label="Website"><a href="../../">Startseite</a><a href="../../#ablauf">So arbeite ich</a><a href="../../#praxis">Aus der Praxis</a><a href="../../#warum">Warum ich</a><a href="../../#kontakt">Kontakt</a></nav>
-  <img src="../../bilder/florian.jpg" alt="Florian Kratzer" width="46" height="46"><button type="button" id="menue" aria-expanded="false" aria-controls="nav">Menü</button></header>
+<header class="w"><a class="marke" href="../"><b>Florian Kratzer</b><span>Individuelle Softwareentwicklung</span></a>
+  <nav class="nav" id="nav" aria-label="Website"><a href="../">Startseite</a><a href="../#ablauf">So arbeite ich</a><a href="../#praxis">Aus der Praxis</a><a href="../#warum">Warum ich</a><a href="../#kontakt">Kontakt</a></nav>
+  <img src="../bilder/florian.jpg" alt="Florian Kratzer" width="46" height="46"><button type="button" id="menue" aria-expanded="false" aria-controls="nav">Menü</button></header>
 <main>
   <section class="w kopf"><p class="eb">Zu meinem Brief</p><h1 id="titel"></h1><p class="lead" id="lead">Probieren Sie es aus. Ein Tippen genügt.</p></section>
+  <section class="w story" id="story" hidden><h2 id="storytitel">Die Geschichte dazu</h2><div id="film"></div><ol id="bilder"></ol><p class="klein">Erfundene Geschichte mit erfundenen Daten. <a href="#live">Gleich selbst ausprobieren</a></p></section>
   <section class="buehne"><div class="w live" id="live"><p class="klein" style="padding-top:16px">Das Beispiel lädt …</p><noscript><p>Für das Beispiel braucht die Seite JavaScript. Sie können mir auch direkt schreiben.</p></noscript></div></section>
   <section id="termin"><div class="w zwei">
-    <div><p class="eb">Kostenlos, ohne Termin</p><h2>Schicken Sie mir ein eigenes Beispiel.</h2><p id="anruf">Schicken Sie mir eine Bestellung oder Anfrage. Bitte Namen und Preise vorher schwärzen. Nach zwei Werktagen sehen Sie, was die Software daraus macht.</p></div>
+    <div><p class="eb">Der nächste Schritt</p><h2>Lernen wir uns kennen: 20 Minuten, kostenlos.</h2><p>Am Telefon oder bei Ihnen im Betrieb. Sie erzählen, wo es hakt. Ich sage ehrlich, ob Software dabei hilft.</p></div>
     <div class="karte">
-      <a class="btn" id="schicken" href="mailto:webmaster@florian-kratzer.com?subject=Mein%20Beispiel%20zum%20Test">Beispiel schicken</a>
-      <p class="klein" id="genuegt">Öffnet Ihr E-Mail-Programm. Foto, Scan oder PDF genügt.</p>
-      <a class="btn zweit" id="buchen" href="https://calendar.app.google/NYRkrsrheQnjeezr8" rel="noopener">Lieber sprechen: Zeit aussuchen</a>
+      <a class="btn" id="buchen" href="https://calendar.app.google/NYRkrsrheQnjeezr8" rel="noopener">Zeit für ein Kennenlerngespräch aussuchen</a>
       <p class="klein">Öffnet meinen Kalender bei Google. Sie sehen sofort alle freien Zeiten.</p>
+      <a class="btn zweit" id="schicken" href="mailto:webmaster@florian-kratzer.com?subject=Mein%20Beispiel%20zum%20Test">Lieber erst testen: eigenes Beispiel schicken</a>
+      <p class="klein" id="anruf">Schicken Sie mir eine Bestellung oder Anfrage. Bitte Namen und Preise vorher schwärzen. Nach zwei Werktagen sehen Sie, was die Software daraus macht.</p>
+      <p class="klein" id="genuegt">Öffnet Ihr E-Mail-Programm. Foto, Scan oder PDF genügt.</p>
       <details id="rueck"><summary>Soll ich mich bei Ihnen melden?</summary>
         <form id="f">
           <fieldset><legend>Wann passt es meistens?</legend><div class="wahl">
@@ -103,7 +117,7 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
           <label class="hp" aria-hidden="true">Bitte leer lassen<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
           <button>Bitte melden Sie sich</button>
           <p id="fehler" class="fehler" role="alert" hidden>Das hat nicht geklappt. Schreiben Sie mir bitte kurz an <a href="mailto:webmaster@florian-kratzer.com?subject=Termin">webmaster@florian-kratzer.com</a>.</p>
-          <p class="klein">Ihre Angaben laufen über den Dienst Formspree (USA). <a href="../../datenschutz.html">Datenschutz</a></p>
+          <p class="klein">Ihre Angaben laufen über den Dienst Formspree (USA). <a href="../datenschutz.html">Datenschutz</a></p>
         </form>
         <div id="danke" tabindex="-1" hidden><p><b>Danke, ist angekommen.</b> Ich melde mich mit zwei Terminen zur Auswahl.</p></div>
       </details>
@@ -114,7 +128,7 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
     <li><b>Potenzialanalyse</b><i>950 € netto</i><p>An mehreren echten Fällen prüfe ich, ob die Idee in Ihrem Alltag trägt, was sie bringt und was als Nächstes sinnvoll ist. Das Ergebnis gehört Ihnen, auch wenn Sie danach nicht weitermachen.</p></li>
     <li><b>Umsetzung, wenn Sie wollen</b><i>ab 2.600 € netto</i><p>Erst dann baue ich die Software. Für jeden Abschnitt vereinbaren wir vorher Umfang und Festpreis.</p></li></ol></section>
 </main>
-<footer class="w"><a href="../../">Zur Website</a> · <a href="mailto:webmaster@florian-kratzer.com?subject=Ihr%20Brief">E-Mail schreiben</a> · <a href="../../impressum.html">Impressum</a> · <a href="../../datenschutz.html">Datenschutz</a></footer>
+<footer class="w"><a href="../">Zur Website</a> · <a href="mailto:webmaster@florian-kratzer.com?subject=Ihr%20Brief">E-Mail schreiben</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></footer>
 <script src="demo.js"></script><script src="ablauf.js"></script>
 <script>
 (function () {
@@ -123,7 +137,29 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
   var nr = (/^[a-z0-9]{6}$/.exec(new URLSearchParams(location.search).get('b') || '') || [''])[0];
   function zaehl(n) { try { if (window.umami) nr ? umami.track(function (p) { return Object.assign({}, p, { url: '/qr/brief/' + nr + '/' + n }); }) : umami.track('brief-' + n); } catch (e) {} }
   function hol(u) { return fetch(u, { credentials: 'omit' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { if (!d.demo) throw 0; return d.demo; }); }
-  function los(k, i) { $('titel').textContent = k.titel; $('lead').textContent = k.worum || 'Ein Kunde schreibt. Das Programm zeigt, was fehlt, und entwirft die Rückfrage.'; if (k.anruf) $('anruf').textContent = k.anruf; if (k.genuegt) { $('genuegt').textContent = 'Öffnet Ihr E-Mail-Programm. ' + k.genuegt; schicken('hier ein erfundenes Beispiel, wie es bei uns ankommen könnte:\n\n'); } Ablauf.start(k, $('live'), zaehl, i); }
+  function los(k, i) { $('titel').textContent = k.titel; $('lead').textContent = k.worum || 'Ein Kunde schreibt. Das Programm zeigt, was fehlt, und entwirft die Rückfrage.'; if (k.anruf) $('anruf').textContent = k.anruf; if (k.genuegt) { $('genuegt').textContent = 'Öffnet Ihr E-Mail-Programm. ' + k.genuegt; schicken('hier ein erfundenes Beispiel, wie es bei uns ankommen könnte:\n\n'); } Ablauf.start(k, $('live'), zaehl, i); geschichte(k); }
+  // Die Bildgeschichte von der Rückseite des Briefs, als Film oder als Bilder. Die Bilder stammen aus eigener Erzeugung, kein fremder Inhalt.
+  function geschichte(k) {
+    var c = k.comic, v = k.video; if (!c && !v) return;
+    if (v) {
+      // Film zuerst: füllt den ersten Bildschirm, darunter der eine Knopf. Am Ende zeigt ein Pfeil darauf.
+      var f = document.createElement('video'), los = document.createElement('button'), ende = document.createElement('div'), ruf = document.createElement('a');
+      f.playsInline = true; f.preload = 'metadata'; f.src = v.src; if (v.bild) f.poster = v.bild; f.setAttribute('aria-label', 'Kurzer Film zur Geschichte, mit Untertiteln');
+      los.type = 'button'; los.className = 'spiel'; los.innerHTML = '<i></i><span>Film ansehen' + (v.dauer ? ' · ' + v.dauer + ' Sekunden' : '') + '</span>';
+      ende.className = 'ende'; ende.hidden = true; ende.innerHTML = '<b>Kennen Sie das?</b><span>Dann lernen wir uns kennen.</span><i aria-hidden="true"></i><button type="button">Film noch einmal</button>';
+      ruf.className = 'btn ruf'; ruf.href = $('buchen').href; ruf.rel = 'noopener'; ruf.textContent = 'Kennenlerngespräch: Zeit aussuchen';
+      var klein = document.createElement('p'); klein.className = 'klein'; klein.textContent = '20 Minuten, kostenlos, am Telefon oder bei Ihnen im Betrieb.';
+      function spiel() { ende.hidden = true; los.hidden = true; ruf.classList.remove('jetzt'); f.controls = true; f.currentTime = 0; f.play(); }
+      los.onclick = spiel; ende.querySelector('button').onclick = spiel;
+      f.addEventListener('play', function () { zaehl('film'); }, { once: true });
+      f.addEventListener('ended', function () { zaehl('filmende'); f.controls = false; ende.hidden = false; ruf.classList.add('jetzt'); ruf.scrollIntoView({ block: 'end', behavior: 'smooth' }); });
+      ruf.addEventListener('click', function () { zaehl('kalender'); });
+      var b = document.createElement('div'); b.className = 'leinwand'; b.append(f, los, ende); $('film').append(b, ruf, klein);
+      document.body.classList.add('film'); $('storytitel').hidden = true;
+    }
+    else c.forEach(function (b) { var li = document.createElement('li'), d = document.createElement('div'), t = document.createElement('p'); d.innerHTML = b.bild; t.textContent = b.text; li.append(d, t); $('bilder').append(li); });
+    $('story').hidden = false;
+  }
   var eigen = !nr ? Promise.reject() : hol(/^(muster|drucke|sonden|mulden|gummis|loehne|papier|metall)$/.test(nr) ? '/qr/brief/' + nr + '.json' : 'https://stats.scanventure.de/beispiele/' + nr + '.json');
   // Kommt das eigene Beispiel nicht, erscheint das allgemeine.
   eigen.then(function (k) { los(k, 0); }).catch(function () { return hol('/qr/brief/allgemein.json').then(function (k) { los(k, Math.max(0, thema)); }); }).catch(function () { $('live').textContent = 'Das Beispiel lädt gerade nicht. Bitte laden Sie die Seite neu.'; });
@@ -133,7 +169,7 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
   function menue(an) { $('nav').classList.toggle('auf', an); $('menue').setAttribute('aria-expanded', an); }
   $('menue').onclick = function () { menue(!$('nav').classList.contains('auf')); };
   addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('nav').classList.contains('auf')) { menue(false); $('menue').focus(); } });
-  addEventListener('click', function (e) { if (!e.target.closest('header')) menue(false); if (e.target.closest('header a, footer a[href="../../"]')) zaehl('website'); });
+  addEventListener('click', function (e) { if (!e.target.closest('header')) menue(false); if (e.target.closest('header a, footer a[href="../"]')) zaehl('website'); });
   if (window.IntersectionObserver) new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { o.disconnect(); zaehl('preis'); } }, { threshold: .5 }).observe($('weg'));
   $('schicken').addEventListener('click', function () { zaehl('schicken'); });
   $('buchen').addEventListener('click', function () { zaehl('kalender'); });
