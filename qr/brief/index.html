@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Zum Ausprobieren · Florian Kratzer</title>
-<!-- Ziel des QR-Codes auf Briefen: /brief/?b=<Briefnummer>. Ohne Nummer erscheint das allgemeine Beispiel,
-     #bestellung | #anfrage | #formular wählt dann den Anfang. Gezählt wird der Aufruf ohne Anker. -->
+<!-- Ziel des QR-Codes auf Briefen: /brief/?b=<Briefnummer>. Ganz ohne ?b= entscheidet standard.json ({"b": "metall"}), welcher Brief erscheint
+     (eingetippte Adresse). Fehlt die Datei, ist sie leer oder ist die Nummer unbekannt, erscheint das allgemeine Beispiel;
+     #bestellung | #anfrage | #formular wählt dort den Anfang. Gezählt wird der Aufruf ohne Anker. -->
 <script defer src="https://stats.scanventure.de/script.js" data-website-id="b85b6f55-c445-4ee0-b3a5-51a88c743d86" data-domains="florian-kratzer.com,www.florian-kratzer.com" data-exclude-hash="true" data-exclude-search="true"></script>
 <link rel="stylesheet" href="../../../fonts/fonts.css">
 <style>
@@ -31,7 +32,16 @@ header img{width:46px;height:46px;object-fit:cover;object-position:top;display:b
 .klein{font-size:15px;line-height:1.45;margin-top:12px;color:var(--muted)}
 button,.btn{display:inline-block;text-align:center;text-decoration:none;font:700 18px/1.2 var(--sans);background:var(--forest);color:#fff;border:0;padding:17px 24px;min-height:54px;cursor:pointer;width:100%}
 button:hover,.btn:hover{background:#263a30}button:disabled{opacity:.6;cursor:wait}
-.weg{padding-top:44px;padding-bottom:48px}.weg h2{font-size:clamp(29px,3.6vw,42px)}.weg ol{list-style:none;counter-reset:n;display:grid;gap:26px;margin-top:24px}.weg li{counter-increment:n;border-top:2px solid var(--rust);padding-top:14px}.weg b{display:block;font-size:21px;line-height:1.25}.weg b::before{content:counter(n) ". "}.weg i{display:inline-block;font:500 14px/1.4 var(--mono);color:var(--rust-text);margin:6px 0}.weg p{max-width:44ch}
+.weg{padding-top:44px;padding-bottom:48px}.weg h2{font-size:clamp(29px,3.6vw,42px)}.weg ol{list-style:none;counter-reset:n;display:grid;gap:26px;margin-top:24px}.weg li{counter-increment:n;border-top:2px solid var(--rust);padding-top:14px}.weg li>b{display:block;font-size:21px;line-height:1.25}.weg li>b::before{content:counter(n) ". "}.weg i{display:block;font:700 18px/1.3 var(--sans);color:var(--rust-text);margin:4px 0 8px}.weg p{max-width:44ch}/* Je Schritt vier feste Zeilen: Preis, Dauer, Das haben Sie danach, Aussteigen. Schmal untereinander, ab 480 px nebeneinander. */
+.weg dl{grid-template-columns:1fr;margin-top:12px;max-width:44ch}.weg dt{padding:8px 0 0;border:0;font-size:15px;line-height:1.3}.weg dd{padding:1px 0 9px;line-height:1.35}@media(min-width:480px) and (max-width:819px){.weg dl{grid-template-columns:11em 1fr;max-width:none}.weg dt{padding:9px 14px 9px 0;border-bottom:1px solid #dcdacd;font-size:16px}.weg dd{padding:9px 0}}
+/* Drei Sicherheiten beim Knopf */
+.sicher{list-style:none;margin-top:12px;font-size:16px;line-height:1.3;font-weight:600;text-align:left}.sicher li{padding:3px 0 3px 26px;text-indent:-26px}.sicher li::before{content:"✓";display:inline-block;width:26px;text-indent:0;color:var(--forest);font-weight:700}.unter .sicher{display:inline-block}.story .sicher li{border:0;background:none}.weg .sicher li{border:0;padding-top:3px;counter-increment:none}.weg .danach{margin-top:22px}.weg .vorab+p{margin:-14px 0 30px;max-width:44ch}
+.weg .start{margin-top:28px;font-size:19px;line-height:1.35;font-weight:700}.btn.rot{display:flex;align-items:center;justify-content:center;max-width:430px;margin-top:16px;padding:6px 10px;line-height:1.15;background:var(--rust)}.btn.rot:hover{background:var(--rust-text)}
+.weg .vorab{max-width:34ch;margin-bottom:26px;padding-left:14px;border-left:4px solid var(--rust);font-size:20px;line-height:1.3;font-weight:600}.weg .dazu{margin-top:30px;max-width:680px}.weg .dazu:empty{display:none}.weg .dazu details{margin-top:0}.weg .dazu details p{padding-bottom:12px}
+/* Wörter, die nur neben einem Film stimmen ("wie im Film"): .nf; ihr Ersatz ohne Film: .oa */
+.nf{display:none}.film .nf{display:inline}.film .oa{display:none}
+/* Knopftext aus zwei Teilen: steht der zweite in einer neuen Zeile (Klasse .zwei, setzt das Skript), entfällt der Mittelpunkt. */
+.t2 .b{white-space:nowrap}.t2.zwei .p{display:none}.t2.zwei .b{display:block}
 @media(min-width:820px){.weg ol{grid-template-columns:repeat(3,1fr);gap:40px}}
 #termin{background:var(--forest);color:var(--inv);padding:clamp(40px,6vw,80px) 0}
 #termin .eb{color:var(--sage)}#termin .eb::before{border-color:#d98a72}
@@ -79,34 +89,40 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
 .story{padding-top:8px;padding-bottom:20px}.story h2{font-size:19px;margin:8px 0 10px}.story ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;counter-reset:b}.story li{border:1.5px solid var(--forest);background:#faf7ef;counter-increment:b}.story li div{aspect-ratio:1;display:block}.story li svg{display:block;width:100%;height:100%}.story svg text{font-family:inherit}.story li p{margin:0;padding:7px 9px 9px;font-size:14px;line-height:1.35;border-top:1.5px solid var(--forest)}.story li p::before{content:counter(b);display:inline-block;width:18px;height:18px;line-height:18px;margin-right:6px;border-radius:50%;background:var(--rust);color:#fff;font-size:11px;font-weight:600;text-align:center}.film .kopf,.film #story>.klein{display:none}
 /* Film-Modus (?b=… mit Film): Maße allein aus CSS. --vh ist die kleinste Fensterhöhe (svh), sie ändert sich nicht, wenn die Adressleiste ein- oder ausfährt.
    Ohne svh (ältere Browser): 100vh abzüglich einer Reserve für die Leisten. Bildhöhe = Fenster minus Kopf, Titelzeile und Knopfleiste, gedeckelt durch die Breite. */
-.film{--vh:calc(100vh - 90px);--kh:clamp(48px,calc(var(--vh)*.1),64px);--zt:clamp(30px,calc(var(--vh)*.06),40px);--fh:max(180px,min(calc(var(--vh) - var(--kh) - var(--zt) - 77px - env(safe-area-inset-bottom,0px)),calc((100vw - 2*var(--g))*16/9),760px));--fw:calc(var(--fh)*9/16)}
+.film{--vh:calc(100vh - 90px);--kh:clamp(48px,calc(var(--vh)*.1),64px);--zt:clamp(36px,calc(var(--vh)*.07),44px);--fh:max(180px,min(calc(var(--vh) - var(--kh) - var(--zt) - 77px - env(safe-area-inset-bottom,0px)),calc((100vw - 2*var(--g))*16/9),760px));--fw:calc(var(--fh)*9/16)}
 @supports(height:100svh){.film{--vh:100svh}}
 .film header.w{height:var(--kh);padding-top:0;padding-bottom:0}.film header img{width:min(46px,calc(var(--kh) - 10px));height:min(46px,calc(var(--kh) - 10px))}.film .marke{display:flex;flex-direction:column;justify-content:center;min-height:44px}
-.film #menue,.film .buehne{display:none}.film .story{padding-top:0;padding-bottom:0}
-.zubrief{margin:0;height:var(--zt);font-size:16px;line-height:var(--zt);font-weight:600;text-align:center;white-space:nowrap}
+.film #menue,.film .buehne,.film #termin .zwei>div:first-child,.film #buchen,.film #buchen+.klein{display:none}.film #termin .zweit{margin-top:0}.film .story{padding-top:0;padding-bottom:0}
+/* Zeile über dem Film: jeder Satz bleibt ganz, zwei Sätze stehen bei wenig Breite untereinander. */
+.zubrief{margin:0;height:var(--zt);display:flex;flex-wrap:wrap;align-content:center;justify-content:center;column-gap:.25em;font-size:clamp(14px,4vw,16px);line-height:1.2;font-weight:600;text-align:center}.zubrief span{white-space:nowrap}
+/* Filmende: Das letzte Filmbild bleibt frei stehen. „Film noch einmal ansehen“ tritt an die Stelle der Zeile über dem Film, in deren fester Höhe; die Tippfläche (44 px) ragt durchsichtig darüber hinaus. */
+.zubrief.aus span{display:none}.zubrief .ende,.zubrief .ende:hover{flex:none;width:auto;height:44px;min-height:0;margin:-8px 0;padding:0 14px;background:none;border:0;color:var(--forest);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .leinwand{position:relative;z-index:10;margin:0 auto;width:var(--fw);height:var(--fh);aspect-ratio:9/16;border:1.5px solid var(--forest);background:#f3ebde;overflow:hidden}
 .leinwand video{display:block;width:100%;height:100%;object-fit:contain;background:#f3ebde}
 /* Startfläche: Kreis auf dem Schreibtisch, Beschriftung als Band am unteren Rand. Das Gesicht im Vorschaubild bleibt frei. */
 .spiel,.spiel:hover{position:absolute;top:0;left:0;width:100%;height:100%;min-height:0;padding:0;border:0;background:rgba(48,45,39,.1);cursor:pointer;font:inherit;color:#fff}
 .spiel i{position:absolute;left:50%;top:66%;width:1em;height:1em;margin:-.5em 0 0 -.5em;font-size:clamp(56px,calc(var(--fw)*.3),84px);border-radius:50%;background:var(--rust);box-shadow:0 6px 24px rgba(0,0,0,.25)}.spiel i::after{content:"";position:absolute;left:.39em;top:.29em;border:.21em solid transparent;border-left:.33em solid #fff;border-right:0}
 .spiel span{position:absolute;left:0;right:0;bottom:0;background:var(--forest);padding:8px 4px;font-size:clamp(15px,calc(var(--fw)*.06),17px);line-height:1.25}.spiel span b,.spiel span em{display:block;white-space:nowrap;font-style:normal}.spiel span em{font-weight:400}
-.ende{position:absolute;top:0;left:0;width:100%;height:100%;background:#34483d;color:#faf3e6;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 12px 48px;gap:12px;text-align:center}.ende[hidden],.spiel[hidden]{display:none}
-.ende b{max-width:100%;font-size:clamp(15px,calc(var(--fw)*.088),26px);line-height:1.14;overflow-wrap:break-word}.ende button,.ende button:hover{position:absolute;left:0;right:0;bottom:4px;width:100%;min-height:48px;background:none;border:0;color:#faf3e6;font:inherit;font-size:15px;line-height:1.2;font-weight:400;text-decoration:underline;text-underline-offset:3px;padding:6px 8px;cursor:pointer}
-.ende i{width:0;height:0;border:16px solid transparent;border-top:22px solid #e0a23c;border-bottom:0;animation:hupf 1s ease-in-out infinite}
-@keyframes hupf{50%{transform:translateY(10px)}}@keyframes puls{50%{box-shadow:0 0 0 8px rgba(163,68,46,.3)}}
-.film #film .klein{margin:12px auto 0;max-width:430px;font-size:15px;color:#302d27;text-align:center}
-.wege{margin:10px auto 0;max-width:430px;display:flex;gap:10px;justify-content:center;font-size:16px}.wege a{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;border:2px solid var(--forest);color:var(--forest);font-weight:600;text-decoration:none;padding:4px 8px}
+.spiel[hidden]{display:none}
+@keyframes puls{50%{box-shadow:0 0 0 8px rgba(163,68,46,.3)}}
+/* Unter dem Film, im Fluss der Seite: Versprechen, Hinweis (zugleich Statuszeile), Rückruf-Knopf, zwei Nebenwege. */
+.unter{margin:0 auto;max-width:430px;text-align:center}.vsp{margin-top:14px;font-size:17px;line-height:1.35;font-weight:600}
+.film #film .klein{margin:6px 0 0;font-size:15px;color:#302d27}.film #film .stat{margin-top:12px;scroll-margin-bottom:calc(84px + env(safe-area-inset-bottom,0px))}.film #film .stat a{display:block;min-height:44px;padding:11px 0;font-weight:600}
+.btn.rr{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:14px;padding:6px 10px;font-size:17px;background:none;color:var(--forest);border:2px solid var(--forest)}.btn.rr:hover{background:var(--matte)}
+.wege{margin:10px 0 0;display:flex;gap:10px;justify-content:center;font-size:16px}.wege a{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;border:2px solid var(--forest);color:var(--forest);font-weight:600;text-decoration:none;padding:4px 8px}
 /* Der eine Knopf: klebt am unteren Fensterrand, solange der Film-Abschnitt im Bild ist, und dockt danach unter den beiden Wegen an. */
 .nachfilm{position:-webkit-sticky;position:sticky;bottom:0;z-index:11;margin:12px calc(-1*var(--g)) 0;padding:8px var(--g) calc(8px + env(safe-area-inset-bottom,0px));background:var(--paper);border-top:1px solid var(--line)}
-.btn.ruf{display:flex;align-items:center;justify-content:center;margin:0 auto;max-width:430px;min-height:54px;padding:6px 10px;font-size:clamp(16px,4.9vw,18px);background:var(--rust)}.btn.ruf:hover{background:var(--rust-text)}.btn.ruf.jetzt{animation:puls 1.2s ease-in-out infinite}
+/* Zwei Zustände, gleiche Maße: vor dem Filmende ruhig (Rahmen), ab dem Filmende gefüllt (.jetzt). Zwei Zeilen passen in die 54 px. */
+.btn.ruf{display:flex;align-items:center;justify-content:center;margin:0 auto;max-width:430px;min-height:54px;padding:3px 8px;border:2px solid var(--rust-text);font-size:clamp(16px,4.9vw,18px);line-height:1.15;background:var(--paper);color:var(--rust-text)}.btn.ruf:hover{background:var(--matte)}
+.btn.ruf.jetzt{background:var(--rust);border-color:var(--rust);color:#fff;animation:puls 1.2s ease-in-out infinite}.btn.ruf.jetzt:hover{background:var(--rust-text);border-color:var(--rust-text)}
 /* Handy quer: Film links über die ganze Höhe, rechts daneben Kopf, Knopf und Wege. */
 @media(orientation:landscape) and (max-height:540px){.film{--kh:48px;--fh:max(180px,calc(var(--vh) - 16px - env(safe-area-inset-bottom,0px)))}
  .film header.w{padding-left:calc(var(--g) + var(--fw) + 24px);border-bottom:0}.film .story{margin-top:calc(-1*var(--kh));padding-top:8px;padding-bottom:8px}
- .film #film{display:grid;grid-template-columns:var(--fw) minmax(0,1fr);grid-template-rows:calc(var(--kh) - 8px) auto auto auto auto 1fr;column-gap:24px;height:var(--fh)}
- .leinwand{grid-column:1;grid-row:1/7;margin:0}.zubrief{grid-column:2;grid-row:2;text-align:left;height:auto;line-height:1.3;white-space:normal;padding:4px 0 8px}
+ .film #film{display:grid;grid-template-columns:var(--fw) minmax(0,1fr);grid-template-rows:calc(var(--kh) - 8px) auto auto 1fr;column-gap:24px;min-height:var(--fh)}
+ .leinwand{grid-column:1;grid-row:1/5;margin:0;align-self:start}.zubrief{grid-column:2;grid-row:2;justify-content:flex-start;text-align:left;height:auto;min-height:48px;line-height:1.3;padding:0 0 4px}.zubrief .ende,.zubrief .ende:hover{margin:0;padding:0}
  .nachfilm{grid-column:2;grid-row:3;position:static;margin:0;padding:0;border:0;background:none}.btn.ruf{margin:0;max-width:430px}
- .film #film .klein{grid-column:2;grid-row:4;margin:8px 0 0;text-align:left;max-width:430px}.wege{grid-column:2;grid-row:5;margin:8px 0 0}}
-@media(prefers-reduced-motion:reduce){.ende i,.btn.ruf.jetzt{animation:none}}@media(max-width:420px){.story ol{grid-template-columns:1fr}}
+ .unter{grid-column:2;grid-row:4;margin:0;text-align:left}.vsp{margin-top:10px}.film #film .stat{scroll-margin-bottom:8px}}
+@media(prefers-reduced-motion:reduce){.btn.ruf.jetzt{animation:none}}@media(max-width:420px){.story ol{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -127,26 +143,38 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
       <p class="klein" id="genuegt">Öffnet Ihr E-Mail-Programm. Foto, Scan oder PDF genügt.</p>
       <details id="rueck"><summary>Soll ich mich bei Ihnen melden?</summary>
         <form id="f" novalidate>
-          <fieldset><legend>Wann passt es meistens?</legend><div class="wahl">
+          <fieldset id="fzeit"><legend>Wann passt es meistens?</legend><div class="wahl">
             <label><input type="radio" name="zeit" value="vormittags" required><span>vormittags</span></label>
             <label><input type="radio" name="zeit" value="nachmittags"><span>nachmittags</span></label>
             <label><input type="radio" name="zeit" value="egal"><span>egal</span></label></div></fieldset>
-          <label class="feld">Was ist es bei Ihnen? Ein Satz genügt.<input type="text" name="anliegen" maxlength="300"></label>
+          <label class="feld" id="fanl">Wo hakt es bei Ihnen? Ein Satz genügt, das Feld darf leer bleiben.<input type="text" name="anliegen" maxlength="300"></label>
           <label class="feld">Name und Firma<input type="text" name="name" autocomplete="name" required maxlength="120"></label>
-          <label class="feld">Telefon oder E-Mail<input type="text" name="kontakt" autocomplete="tel" autocapitalize="none" autocorrect="off" spellcheck="false" required maxlength="120" minlength="6"></label>
+          <label class="feld"><span id="lkontakt">Telefon oder E-Mail</span><input type="text" name="kontakt" autocomplete="tel" autocapitalize="none" autocorrect="off" spellcheck="false" required maxlength="120" minlength="6"></label>
+          <label class="feld" id="fwann" hidden>Wann passt es Ihnen?<input type="text" name="wann" maxlength="200"></label>
           <label class="hp" aria-hidden="true">Bitte leer lassen<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+          <p class="klein" id="einw" hidden>Mit dem Absenden bitten Sie mich um einen Rückruf unter dieser Nummer. Ich rufe nur auf diesen Wunsch hin an und nutze die Nummer für nichts anderes.</p>
           <button>Bitte melden Sie sich</button>
           <p id="fehler" class="fehler" role="alert" hidden>Das hat nicht geklappt. Schreiben Sie mir bitte kurz an <a href="mailto:webmaster@florian-kratzer.com?subject=Termin">webmaster@florian-kratzer.com</a>.</p>
           <p class="klein">Ihre Angaben laufen über den Dienst Formspree (USA). <a href="../../datenschutz.html">Datenschutz</a></p>
         </form>
-        <div id="danke" tabindex="-1" hidden><p><b>Danke, ist angekommen.</b> Ich melde mich mit zwei Terminen zur Auswahl.</p></div>
+        <div id="danke" tabindex="-1" hidden><p><b>Danke, ist angekommen.</b> <span id="danketext">Ich melde mich mit zwei Terminen zur Auswahl.</span></p></div>
       </details>
     </div>
   </div></section>
-  <section class="w weg" id="weg"><h2>Was kostet das?</h2><p>Drei Schritte. Nach jedem entscheiden Sie neu, ob es weitergeht.</p><ol>
-    <li><b>Kennenlerngespräch</b><i>kostenlos</i><p>20 Minuten am Telefon oder bei Ihnen im Betrieb. Sie erzählen, wo es hakt. Ich sage ehrlich, ob Software dabei hilft.</p></li>
-    <li><b>Bedarfscheck</b><i>950 € netto, Festpreis</i><p>An drei bis fünf echten Fällen aus Ihrem Betrieb, etwa Ihren letzten Angeboten, prüfe ich, was Software Ihnen abnehmen kann. Sie bekommen einen schriftlichen Bericht: was sich lohnt, was es bringt, was es kostet. Er gehört Ihnen, auch wenn Sie danach nicht weitermachen.</p></li>
-    <li><b>Umsetzung, wenn Sie wollen</b><i>ab 2.600 € netto</i><p>Erst dann baue ich die Software. Für jeden Abschnitt vereinbaren wir vorher Umfang und Festpreis.</p></li></ol><a class="btn" id="buchen2" href="https://calendar.app.google/NYRkrsrheQnjeezr8" rel="noopener">Mit Schritt 1 anfangen: Zeit aussuchen</a></section>
+  <section class="w weg" id="weg"><p class="vorab">Ich bin Florian Kratzer, Softwareentwickler aus Aichach, seit zehn Jahren im Beruf. Ich helfe Ihrem Betrieb, KI sinnvoll zu nutzen. Oft reicht es, Werkzeuge zu verbinden, die Sie schon haben. Wenn nicht, baue ich, was fehlt.</p>
+    <p><span class="nf">Der Film zeigt ein Beispiel. </span>Gebaut wird, was in Ihrem Betrieb Zeit frisst. Kein Programm von der Stange.</p>
+    <h2>So läuft es ab</h2><p>Drei Schritte. Nach jedem entscheiden Sie neu, ob es weitergeht.</p><ol>
+    <li><b>Kennenlerngespräch</b><i>20 Minuten · kostenlos</i><p>Am Telefon oder bei Ihnen im Betrieb. Sie erzählen, wo es bei Ihnen hakt.</p>
+      <dl><dt>Preis</dt><dd>kostenlos</dd><dt>Dauer</dt><dd>20 Minuten</dd><dt>Das haben Sie danach</dt><dd>Sie wissen, ob Software dabei hilft und was das ungefähr kostet. Reicht ein fertiges Programm, sage ich das.</dd><dt>Aussteigen</dt><dd>Jederzeit. Es folgt nichts von selbst.</dd></dl></li>
+    <li><b>Bedarfscheck</b><i>Festpreis 950&nbsp;€ netto</i><p>Ich sehe mir drei bis fünf echte Fälle aus Ihrem Betrieb an, etwa Ihre letzten Angebote.</p>
+      <dl><dt>Preis</dt><dd>950&nbsp;€ netto, fest</dd><dt>Dauer</dt><dd>Den Termin für den Bericht vereinbaren wir vorher.</dd><dt>Das haben Sie danach</dt><dd>Einen schriftlichen Bericht: welches Problem sich lohnt, was Software Ihnen dabei abnimmt, was es bringt und was die erste Etappe kostet. Er gehört Ihnen.</dd><dt>Aussteigen</dt><dd>Nach dem Bericht, ohne weitere Kosten.</dd></dl></li>
+    <li><b>Umsetzung in Etappen</b><i>nach jeder entscheiden Sie neu</i><p>Ich verbinde, was Sie schon haben, oder baue, was fehlt. Den festen Preis jeder Etappe kennen Sie, bevor ich anfange.</p>
+      <dl><dt>Preis</dt><dd><span class="nf">Ein Werkzeug wie im Film: </span><span class="oa">Zur Größenordnung: </span>Probelauf 2.600&nbsp;€ netto, bis zum Alltagswerkzeug nach meiner Schätzung 5.200 bis 9.750&nbsp;€ netto. Kleinere Lösungen mit vorhandenen Werkzeugen kosten weniger.</dd><dt>Dauer</dt><dd>Etwa zwei Wochen je Etappe</dd><dt>Das haben Sie danach</dt><dd>Nach jeder Etappe etwas, das läuft und das Sie an Ihren eigenen Fällen ausprobieren.</dd><dt>Aussteigen</dt><dd>Nach jeder Etappe. Sie zahlen nur die Etappen, die Sie bestellt haben.</dd></dl></li></ol>
+    <p class="danach">Läuft das Werkzeug, halte ich es auf Wunsch am Laufen: laufende Betreuung nach Absprache.</p>
+    <div class="dazu" id="fragen"></div>
+    <p class="start">Angefangen wird mit Schritt 1: einem unverbindlichen Kennenlerngespräch. Mehr müssen Sie heute nicht entscheiden.</p>
+    <a class="btn rot t2" id="buchen2" href="https://calendar.app.google/NYRkrsrheQnjeezr8" rel="noopener"><span><span class="a">Kennenlerngespräch buchen</span><span class="p"> · </span><span class="b">20 Minuten, kostenlos</span></span></a>
+    <ul class="sicher"><li>Kostenlos und unverbindlich</li><li>Kein Vertrag, kein Abo</li><li>Ich rufe nur an, wenn Sie es wünschen</li></ul></section>
 </main>
 <footer class="w"><a href="../../">Zur Website</a> · <a href="mailto:webmaster@florian-kratzer.com?subject=Ihr%20Brief">E-Mail schreiben</a> · <a href="../../impressum.html">Impressum</a> · <a href="../../datenschutz.html">Datenschutz</a></footer>
 <script src="demo.js"></script><script src="ablauf.js"></script>
@@ -154,8 +182,22 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
 (function () {
   var $ = function (id) { return document.getElementById(id); }, thema = ['bestellung', 'anfrage', 'formular'].indexOf(location.hash.slice(1));
   // Briefnummer aus dem Code, im Brief und in der Datenschutzerklärung genannt. Nichts wird im Browser gespeichert.
-  var nr = (/^[a-z0-9]{6}$/.exec(new URLSearchParams(location.search).get('b') || '') || [''])[0];
-  function zaehl(n) { try { if (window.umami) nr ? umami.track(function (p) { return Object.assign({}, p, { url: '/qr/brief/' + nr + '/' + n }); }) : umami.track('brief-' + n); } catch (e) {} }
+  var roh = new URLSearchParams(location.search).get('b'), nr = (/^[a-z0-9]{6}$/.exec(roh || '') || [''])[0], LOKAL = /^(muster|drucke|sonden|mulden|gummis|loehne|papier|metall)$/;
+  // Gezählt wird unter der Briefnummer. Zeigt standard.json den Brief (Adresse eingetippt), steht das Merkmal dabei: /brief/metall/eingetippt/film.
+  var tipp = '';
+  function zaehl(n) { var z = nr || (tipp && tipp + '/eingetippt'); try { if (window.umami) z ? umami.track(function (p) { return Object.assign({}, p, { url: '/qr/brief/' + z + '/' + n }); }) : umami.track('brief-' + n); } catch (e) {} }
+  // Knopftext aus zwei Teilen: Rutscht der zweite Teil in die nächste Zeile, entfällt der Mittelpunkt dazwischen (kein Punkt am Zeilenende).
+  function umbruch() { [].forEach.call(document.querySelectorAll('.t2'), function (k) { var a = k.querySelector('.a'), b = k.querySelector('.b'); k.classList.remove('zwei'); if (a && b && b.offsetTop > a.offsetTop + 2) k.classList.add('zwei'); }); }
+  addEventListener('resize', umbruch); addEventListener('load', umbruch); if (document.fonts) { if (document.fonts.ready) document.fonts.ready.then(umbruch); if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', umbruch); }
+  // Das Formular in zwei Fassungen: Frage (wie bisher) oder Rückruf (Name, Telefonnummer, Wunschzeit, Einwilligungszeile); „Wo hakt es bei Ihnen?“ steht freiwillig in beiden.
+  function formart(a) {
+    var r = a === 'rueckruf', f = $('f'), k = f.querySelector('[name=kontakt]'); if ((f.getAttribute('data-art') || 'frage') === a) return; f.setAttribute('data-art', a);
+    $('fzeit').hidden = r; $('fwann').hidden = !r; $('einw').hidden = !r; $('lkontakt').textContent = r ? 'Telefonnummer' : 'Telefon oder E-Mail'; k.type = r ? 'tel' : 'text';
+    $('rueck').querySelector('summary').textContent = r ? 'Rückruf: Ich rufe Sie an' : 'Soll ich mich bei Ihnen melden?'; f.querySelector('button').textContent = r ? 'Bitte rufen Sie mich an' : 'Bitte melden Sie sich';
+    $('danketext').textContent = r ? 'Ich rufe Sie unter dieser Nummer an.' : 'Ich melde mich mit zwei Terminen zur Auswahl.';
+    ['zeit', 'name', 'kontakt'].forEach(function (n) { var m = $('m-' + n); if (m) m.remove(); [].forEach.call(f.querySelectorAll('[name=' + n + ']'), function (x) { x.setCustomValidity(''); x.removeAttribute('aria-invalid'); x.removeAttribute('aria-describedby'); }); });
+  }
+  function rueckruf() { return $('f').getAttribute('data-art') === 'rueckruf'; }
   function hol(u) { return fetch(u, { credentials: 'omit' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { if (!d.demo) throw 0; return d.demo; }); }
   function los(k, i) { $('titel').textContent = k.titel; $('lead').textContent = k.worum || 'Ein Kunde schreibt. Das Programm zeigt, was fehlt, und entwirft die Rückfrage.'; if (k.anruf) $('anruf').textContent = k.anruf; if (k.genuegt) { $('genuegt').textContent = 'Öffnet Ihr E-Mail-Programm. ' + k.genuegt; schicken('hier ein erfundenes Beispiel, wie es bei uns ankommen könnte:\n\n'); } Ablauf.start(k, $('live'), zaehl, i); geschichte(k); }
   // Die Bildgeschichte von der Rückseite des Briefs, als Film oder als Bilder. Die Bilder stammen aus eigener Erzeugung, kein fremder Inhalt.
@@ -163,33 +205,65 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
     var c = k.comic, v = k.video; if (!c && !v) return;
     if (v) {
       // Film zuerst: füllt den ersten Bildschirm, der eine Knopf klebt darunter am Fensterrand. Alle Maße kommen aus dem CSS (.film), hier wird nichts gerechnet.
-      var f = document.createElement('video'), los = document.createElement('button'), ende = document.createElement('div'), ruf = document.createElement('a');
+      var f = document.createElement('video'), los = document.createElement('button'), ende = document.createElement('button'), ruf = document.createElement('a');
       // Tonspur: sobald die Filmdatei Ton hat, in den Daten "ton": true setzen. Dann steht es auf der Startfläche. Gestartet wird immer per Tippen und nie stumm.
       var ton = !!v.ton, hinweis = ton ? 'mit Ton und Untertiteln' : 'mit Untertiteln';
       f.playsInline = true; f.preload = 'metadata'; f.src = v.src; if (v.bild) f.poster = v.bild; f.setAttribute('aria-label', 'Kurzer Film zur Geschichte, ' + hinweis);
       los.type = 'button'; los.className = 'spiel'; los.innerHTML = '<i></i><span><b>Film ansehen' + (v.dauer ? ' · ' + v.dauer + ' Sek.' : '') + '</b> <em>' + hinweis + '</em></span>';
-      ende.className = 'ende'; ende.hidden = true; ende.innerHTML = '<b>Nächster Schritt: Kennenlern&shy;gespräch</b><i aria-hidden="true"></i><button type="button">Film noch einmal ansehen</button>';
-      ruf.className = 'btn ruf'; ruf.href = $('buchen').href; ruf.rel = 'noopener'; ruf.target = '_blank'; ruf.textContent = 'Ja, 20 Minuten kostenlos sprechen';
-      var klein = document.createElement('p'); klein.className = 'klein'; klein.textContent = 'Kennenlerngespräch am Telefon oder bei Ihnen im Betrieb. Ich rufe nicht von mir aus an. Der Knopf öffnet meinen Kalender bei Google.';
+      ende.type = 'button'; ende.className = 'ende'; ende.hidden = true; ende.textContent = 'Film noch einmal ansehen';
+      // Der Knopf: bis zum Filmende ruhig, ab dem Filmende gefüllt, nach der Rückkehr vom Kalender wieder ruhig.
+      function knopf(a, b) { ruf.innerHTML = '<span><span class="a">' + a + '</span>' + (b ? '<span class="p"> · </span><span class="b">' + b + '</span>' : '') + '</span>'; umbruch(); }
+      ruf.className = 'btn ruf t2'; ruf.href = $('buchen').href; ruf.rel = 'noopener'; ruf.target = '_blank'; knopf('Kennenlerngespräch', '20 Minuten · kostenlos');
+      // Unter dem Film: das Versprechen fürs Gespräch, dann der Hinweis. Der Hinweis ist zugleich die Statuszeile: Nach der Rückkehr vom Kalender steht hier, wie es weitergeht (wird höflich vorgelesen).
+      var unter = document.createElement('div'), vsp = document.createElement('p'), klein = document.createElement('p'), rr = document.createElement('a'); unter.className = 'unter';
+      vsp.className = 'vsp'; vsp.textContent = v.versprechen || 'Sie erzählen, wo es bei Ihnen hakt. Nach 20 Minuten wissen Sie, ob Software dabei hilft und was das ungefähr kostet. Wenn nicht, sage ich das.'; unter.append(vsp); unter.insertAdjacentHTML('beforeend', '<ul class="sicher"><li>Kostenlos und unverbindlich</li><li>Kein Vertrag, kein Abo</li><li>Ich rufe nur an, wenn Sie es wünschen</li></ul>');
+      if (v.bereit) { var vor = document.createElement('p'); vor.className = 'klein'; vor.textContent = v.bereit; unter.append(vor); }
+      klein.className = 'klein stat'; klein.setAttribute('role', 'status'); klein.setAttribute('aria-live', 'polite');
+      klein.textContent = 'Am Telefon oder bei Ihnen im Betrieb. Der Knopf „Kennenlerngespräch“ öffnet meinen Kalender bei Google, dort wählen Sie eine Zeit.';
+      klein.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a[href="#rueck"]')) { zaehl('anders'); formart('frage'); $('rueck').open = true; } });
+      // Zweiter Weg zum Gespräch: Rückruf auf Wunsch. Öffnet das Formular in der Rückruf-Fassung.
+      rr.className = 'btn rr'; rr.href = '#rueck'; rr.textContent = 'Lieber zurückrufen lassen';
+      rr.addEventListener('click', function () { zaehl('rueckruf'); formart('rueckruf'); $('rueck').open = true; });
       var mehr = document.createElement('p'); mehr.className = 'wege';
-      mehr.innerHTML = '<a href="#weg" data-z="preis">Preise ansehen</a><a href="#rueck" data-z="anders">Frage stellen</a>';
-      mehr.addEventListener('click', function (e) { var z = e.target.getAttribute && e.target.getAttribute('data-z'); if (!z) return; zaehl(z); if (z === 'anders') $('rueck').open = true; });
+      mehr.innerHTML = '<a href="#weg" data-z="preis">Ablauf und Preise</a><a href="#rueck" data-z="anders">Frage stellen</a>';
+      mehr.addEventListener('click', function (e) { var z = e.target.getAttribute && e.target.getAttribute('data-z'); if (!z) return; zaehl(z); if (z === 'anders') { formart('frage'); $('rueck').open = true; } });
       var TEL = '';   // Geschäftsnummer, z. B. '+498251000000'; leer = kein Anrufweg
       if (TEL) { var an = document.createElement('a'); an.href = 'tel:' + TEL; an.setAttribute('data-z', 'anruf'); an.textContent = 'Lieber anrufen'; mehr.prepend(an); }
       var leiste = document.createElement('div'); leiste.className = 'nachfilm'; leiste.append(ruf);
-      function spiel() { ende.hidden = true; los.hidden = true; f.controls = true; f.muted = false; f.currentTime = 0; var p = f.play(); if (p && p.catch) p.catch(function () { los.hidden = false; f.controls = false; }); }
-      los.onclick = spiel; ende.querySelector('button').onclick = spiel;
+      function spiel() { ende.hidden = true; zu.classList.remove('aus'); los.hidden = true; f.controls = true; f.muted = false; f.currentTime = 0; var p = f.play(); if (p && p.catch) p.catch(function () { los.hidden = false; f.controls = false; }); }
+      los.onclick = spiel; ende.onclick = spiel;
       f.addEventListener('play', function () { zaehl('film'); }, { once: true });
-      // Am Ende verschiebt sich nichts: Endkarte über dem Bild, der Knopf pulsiert an seiner Stelle.
-      f.addEventListener('ended', function () { zaehl('filmende'); f.controls = false; ende.hidden = false; leiste.classList.add('an'); ruf.classList.add('jetzt'); try { ruf.focus({ preventScroll: true }); } catch (e) {} });
-      ruf.addEventListener('click', function () { zaehl('kalender'); });
-      var b = document.createElement('div'), zu = document.createElement('p'); b.className = 'leinwand'; b.append(f, los, ende); zu.className = 'zubrief'; zu.textContent = 'Der Film zu meinem Brief an Sie'; $('film').append(zu, b, klein, mehr, leiste);
+      // Am Ende verschiebt sich nichts: Das letzte Filmbild bleibt frei stehen, der Knopf wird an seiner Stelle rot und pulsiert, die Zeile über dem Film wird zu „Film noch einmal ansehen“.
+      var geklickt = false, fort = false, zurueck = false;
+      f.addEventListener('ended', function () { zaehl('filmende'); f.controls = false; zu.classList.add('aus'); ende.hidden = false; leiste.classList.add('an'); if (!zurueck) { knopf('Ja, Kennenlerngespräch buchen', '20 Min., kostenlos'); ruf.classList.add('jetzt'); } try { ruf.focus({ preventScroll: true }); } catch (e) {} });
+      ruf.addEventListener('click', function () { zaehl('kalender'); geklickt = true; fort = false; });
+      [$('buchen'), $('buchen2')].forEach(function (a) { a.target = '_blank'; a.addEventListener('click', function () { geklickt = true; fort = false; }); });
+      // Rückkehr vom Kalender (neues Fenster): Die Seite weiß nicht, ob gebucht wurde, und sagt deshalb beides. Nur einmal, nur nach einem Klick auf den Knopf.
+      function ging() { if (geklickt) fort = true; }
+      function kam() {
+        if (!fort || zurueck) return; zurueck = true; zaehl('zurueck'); ruf.classList.remove('jetzt'); knopf('Kalender noch einmal öffnen');
+        klein.innerHTML = '<b>Termin gewählt?</b> Dann schickt Google Ihnen eine Bestätigung per E-Mail. Mehr ist nicht zu tun. Ich rufe zur gebuchten Zeit an. <b>Keine passende Zeit dabei?</b> <a href="#rueck">Schreiben Sie mir zwei Zeiten, die Ihnen passen.</a>';
+        // Liegt der Text unter der festen Leiste, rückt die Seite gerade so weit, dass er zu lesen ist.
+        try { klein.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); } catch (e) {}
+      }
+      document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') ging(); else kam(); });
+      addEventListener('blur', ging); addEventListener('pagehide', ging); addEventListener('focus', kam); addEventListener('pageshow', kam);
+      // Zeile über dem Film: aus den Daten (video.zeile), sonst neutral. Jeder Satz bleibt beim Umbruch ganz.
+      var b = document.createElement('div'), zu = document.createElement('p'); b.className = 'leinwand'; b.append(f, los); zu.className = 'zubrief';
+      (String(v.zeile || 'Der Film zu meinem Brief an Sie').match(/[^.!?]+[.!?]*\s*/g) || []).forEach(function (t) { var sp = document.createElement('span'); sp.textContent = t.trim(); zu.append(sp); });
+      zu.append(ende); unter.append(klein, rr, mehr); $('film').append(zu, b, unter, leiste);
+      // Der Ablauf mit Preisen steht im Film-Modus direkt unter dem Film, vor dem grünen Abschnitt mit dem Formular. Dazu die kurzen Antworten aus den Daten (video.fragen).
+      $('termin').before($('weg'));
+      (v.fragen || []).forEach(function (q) { var d = document.createElement('details'), su = document.createElement('summary'), a = document.createElement('p'); su.textContent = q[0]; a.textContent = q[1]; d.append(su, a); $('fragen').append(d); });
+      umbruch();
       document.body.classList.add('film'); $('storytitel').hidden = true;
     }
     else c.forEach(function (b) { var li = document.createElement('li'), d = document.createElement('div'), t = document.createElement('p'); d.innerHTML = b.bild; t.textContent = b.text; li.append(d, t); $('bilder').append(li); });
-    $('story').hidden = false;
+    $('story').hidden = false; umbruch();
   }
-  var eigen = !nr ? Promise.reject() : hol(/^(muster|drucke|sonden|mulden|gummis|loehne|papier|metall)$/.test(nr) ? '/qr/brief/' + nr + '.json' : 'https://stats.scanventure.de/beispiele/' + nr + '.json');
+  // Eingetippte Adresse ganz ohne ?b= und ohne Anker: standard.json nennt den Brief, der gerade unterwegs ist. Fehlt sie, ist sie leer oder nennt sie Unbekanntes, bleibt es beim Allgemeinen.
+  function standard() { return fetch('/qr/brief/standard.json', { credentials: 'omit' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (s) { var n = s && s.b; if (typeof n !== 'string' || !LOKAL.test(n)) throw 0; return hol('/qr/brief/' + n + '.json').then(function (k) { tipp = n; if (document.readyState === 'complete') zaehl('offen'); else addEventListener('load', function () { zaehl('offen'); }); return k; }); }); }
+  var eigen = nr ? hol(LOKAL.test(nr) ? '/qr/brief/' + nr + '.json' : 'https://stats.scanventure.de/beispiele/' + nr + '.json') : roh === null && thema < 0 ? standard() : Promise.reject();
   // Kommt das eigene Beispiel nicht, erscheint das allgemeine.
   eigen.then(function (k) { los(k, 0); }).catch(function () { return hol('/qr/brief/allgemein.json').then(function (k) { los(k, Math.max(0, thema)); }); }).catch(function () { $('live').textContent = 'Das Beispiel lädt gerade nicht. Bitte laden Sie die Seite neu.'; });
   if (nr) addEventListener('load', function () { zaehl('offen'); });
@@ -203,12 +277,13 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
   $('schicken').addEventListener('click', function () { zaehl('schicken'); });
   $('buchen').addEventListener('click', function () { zaehl('kalender'); }); $('buchen2').addEventListener('click', function () { zaehl('kalender'); });
   // Pflichtfelder prüft die Seite selbst, damit die Meldung in Sie-Form kommt und direkt am Feld steht.
-  var MELD = { zeit: 'Bitte wählen Sie aus, wann es meistens passt.', name: 'Bitte tragen Sie Namen und Firma ein.', kontakt: 'Bitte tragen Sie Telefon oder E-Mail ein, mindestens 6 Zeichen.' };
+  var MELD = { zeit: 'Bitte wählen Sie aus, wann es meistens passt.', name: 'Bitte tragen Sie Namen und Firma ein.', kontakt: 'Bitte tragen Sie Telefon oder E-Mail ein, mindestens 6 Zeichen.' }, MELDTEL = 'Bitte tragen Sie Ihre Telefonnummer ein, mindestens 6 Ziffern.';
   function pruef(n) {
     var alle = $('f').querySelectorAll('[name=' + n + ']'), i = alle[0], m = $('m-' + n);
-    var gut = n === 'zeit' ? !!$('f').querySelector('[name=zeit]:checked') : i.value.trim().length >= (n === 'kontakt' ? 6 : 1);
-    [].forEach.call(alle, function (x) { x.setCustomValidity(gut ? '' : MELD[n]); if (gut) x.removeAttribute('aria-invalid'); else x.setAttribute('aria-invalid', 'true'); });
-    if (!gut && !m) { m = document.createElement('span'); m.id = 'm-' + n; m.className = 'feldfehler'; m.textContent = MELD[n]; i.closest(n === 'zeit' ? 'fieldset' : 'label').append(m); [].forEach.call(alle, function (x) { x.setAttribute('aria-describedby', m.id); }); }
+    var r = rueckruf(), text = r && n === 'kontakt' ? MELDTEL : MELD[n];
+    var gut = n === 'zeit' ? r || !!$('f').querySelector('[name=zeit]:checked') : n === 'kontakt' && r ? (i.value.match(/\d/g) || []).length >= 6 : i.value.trim().length >= (n === 'kontakt' ? 6 : 1);
+    [].forEach.call(alle, function (x) { x.setCustomValidity(gut ? '' : text); if (gut) x.removeAttribute('aria-invalid'); else x.setAttribute('aria-invalid', 'true'); });
+    if (!gut && !m) { m = document.createElement('span'); m.id = 'm-' + n; m.className = 'feldfehler'; m.textContent = text; i.closest(n === 'zeit' ? 'fieldset' : 'label').append(m); [].forEach.call(alle, function (x) { x.setAttribute('aria-describedby', m.id); }); }
     if (m) m.hidden = gut; return gut ? null : i;
   }
   function nach(e) { var n = e.target.name; if (MELD[n] && $('m-' + n)) pruef(n); }
@@ -216,10 +291,12 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
   $('f').onsubmit = function (e) {
     e.preventDefault(); var falsch = ['zeit', 'name', 'kontakt'].map(pruef).filter(Boolean);
     if (falsch.length) { try { falsch[0].focus({ preventScroll: true }); } catch (x) { falsch[0].focus(); } falsch[0].closest('fieldset,label').scrollIntoView({ block: 'center' }); return; }
-    var b = $('f').querySelector('button'), d = new FormData($('f'));
-    d.append('_subject', 'Bitte melden, über Brief' + (nr ? ' (' + nr + ')' : '')); b.disabled = true; $('fehler').hidden = true;
+    var b = $('f').querySelector('button'), d = new FormData($('f')), r = rueckruf();
+    // Beide Fassungen gehen an dieselbe Adresse. Betreff und Feld „art“ unterscheiden sie; Felder der anderen Fassung werden nicht mitgeschickt.
+    (r ? ['zeit'] : ['wann']).forEach(function (n) { d.delete(n); }); d.append('art', r ? 'Rückruf auf Wunsch' : 'Frage');
+    d.append('_subject', (r ? 'Rückruf erbeten, über Brief' : 'Bitte melden, über Brief') + (nr ? ' (' + nr + ')' : tipp ? ' (' + tipp + ', eingetippt)' : '')); b.disabled = true; $('fehler').hidden = true;
     fetch('https://formspree.io/f/xqeraqej', { method: 'POST', body: d, headers: { Accept: 'application/json' } })
-      .then(function (r) { if (!r.ok) throw 0; $('f').hidden = true; $('danke').hidden = false; $('danke').focus(); zaehl('formular'); })
+      .then(function (r) { if (!r.ok) throw 0; $('f').hidden = true; $('danke').hidden = false; $('danke').focus(); zaehl(r ? 'rueckrufbitte' : 'formular'); })
       .catch(function () { b.disabled = false; $('fehler').hidden = false; $('fehler').scrollIntoView({ block: 'nearest' }); });
   };
 })();
