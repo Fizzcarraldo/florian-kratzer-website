@@ -79,13 +79,14 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
 .story{padding-top:8px;padding-bottom:20px}.story h2{font-size:19px;margin:8px 0 10px}.story ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;counter-reset:b}.story li{border:1.5px solid var(--forest);background:#faf7ef;counter-increment:b}.story li div{aspect-ratio:1;display:block}.story li svg{display:block;width:100%;height:100%}.story svg text{font-family:inherit}.story li p{margin:0;padding:7px 9px 9px;font-size:14px;line-height:1.35;border-top:1.5px solid var(--forest)}.story li p::before{content:counter(b);display:inline-block;width:18px;height:18px;line-height:18px;margin-right:6px;border-radius:50%;background:var(--rust);color:#fff;font-size:11px;font-weight:600;text-align:center}.film .kopf,.film #story>.klein{display:none}.film .story{padding-top:10px;text-align:center}
 .leinwand{position:relative;margin:0 auto;height:calc(100svh - 215px);max-height:760px;aspect-ratio:9/16;max-width:100%;border:1.5px solid var(--forest);background:#f3ebde;overflow:hidden}
 .leinwand video{display:block;width:100%;height:100%;object-fit:contain;background:#f3ebde}
-.spiel{position:absolute;inset:0;height:100%;padding:0;border:0;background:rgba(48,45,39,.18);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font:inherit;color:#fff}
+.spiel{position:absolute;inset:0;height:100%;padding:0;border:0;background:rgba(48,45,39,.18);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:16%;gap:12px;font:inherit;color:#fff}
 .spiel i{width:84px;height:84px;border-radius:50%;background:var(--rust);box-shadow:0 6px 24px rgba(0,0,0,.25);position:relative}.spiel i::after{content:"";position:absolute;left:33px;top:24px;border:18px solid transparent;border-left:28px solid #fff;border-right:0}
 .spiel span{background:var(--forest);padding:7px 14px;font-weight:600;font-size:16px}
-.ende{position:absolute;inset:0;background:rgba(52,72,61,.94);color:#faf3e6;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 16px 14px;gap:6px}.ende[hidden],.spiel[hidden]{display:none}
-.ende b{font-size:26px;line-height:1.1}.ende span{font-size:17px}.ende button{width:auto;min-height:0;font-weight:400;order:-1;margin-bottom:auto;margin-top:14px;background:none;border:1px solid #faf3e6;color:#faf3e6;font:inherit;font-size:14px;padding:6px 12px;cursor:pointer}
+.ende{position:absolute;inset:0;background:#34483d;color:#faf3e6;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 18px;gap:14px}.ende[hidden],.spiel[hidden]{display:none}
+.ende b{font-size:26px;line-height:1.1}.ende span{font-size:17px}.ende button{position:absolute;left:0;right:0;bottom:10px;margin:auto;width:auto;min-height:0;background:none;border:0;color:#faf3e6;font:inherit;font-size:14px;font-weight:400;text-decoration:underline;padding:6px 12px;cursor:pointer}
 .ende i{width:0;height:0;border:22px solid transparent;border-top:30px solid #e0a23c;border-bottom:0;margin-top:10px;animation:hupf 1s ease-in-out infinite}
 @keyframes hupf{50%{transform:translateY(10px)}}@keyframes puls{50%{box-shadow:0 0 0 10px rgba(224,162,60,.35)}}
+.film #menue{display:none}.wahl{position:relative}.wahl>*{visibility:hidden}.wahl .vor{visibility:visible;position:absolute;left:0;right:0;top:34%;margin:0;color:#4b4a40}.wahl.an>*{visibility:visible}.wahl.an .vor{display:none}.wege{margin:10px 0 0;display:flex;gap:18px;justify-content:center;flex-wrap:wrap;font-size:15px}.wege a{color:var(--forest);padding:6px 2px}
 .btn.ruf,.btn.mehr{display:block;margin:10px auto 4px;max-width:430px;padding:13px 16px;min-height:0}.film #film .klein{margin:0;font-size:14px}@media(max-height:600px){.film #film .klein{display:none}}.btn.ruf.jetzt{background:var(--rust);border-color:var(--rust);animation:puls 1.2s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.ende i,.btn.ruf.jetzt{animation:none}}@media(max-width:420px){.story ol{grid-template-columns:1fr}}
 </style>
@@ -112,6 +113,7 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
             <label><input type="radio" name="zeit" value="vormittags" required><span>vormittags</span></label>
             <label><input type="radio" name="zeit" value="nachmittags"><span>nachmittags</span></label>
             <label><input type="radio" name="zeit" value="egal"><span>egal</span></label></div></fieldset>
+          <label class="feld">Was ist es bei Ihnen? Ein Satz genügt.<input type="text" name="anliegen" maxlength="300"></label>
           <label class="feld">Name und Firma<input type="text" name="name" autocomplete="name" required maxlength="120"></label>
           <label class="feld">Telefon oder E-Mail<input type="text" name="kontakt" required maxlength="120" minlength="6"></label>
           <label class="hp" aria-hidden="true">Bitte leer lassen<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
@@ -125,7 +127,7 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
   </div></section>
   <section class="w weg" id="weg"><h2>Was kostet das?</h2><p>Drei Schritte. Nach jedem entscheiden Sie neu, ob es weitergeht.</p><ol>
     <li><b>Kennenlerngespräch</b><i>kostenlos</i><p>20 Minuten am Telefon oder bei Ihnen im Betrieb. Sie erzählen, wo es hakt. Ich sage ehrlich, ob Software dabei hilft. Auf Wunsch spiele ich danach ein Beispiel aus Ihrer Firma einmal von Hand durch.</p></li>
-    <li><b>Potenzialanalyse</b><i>950 € netto</i><p>An mehreren echten Fällen prüfe ich, ob die Idee in Ihrem Alltag trägt, was sie bringt und was als Nächstes sinnvoll ist. Das Ergebnis gehört Ihnen, auch wenn Sie danach nicht weitermachen.</p></li>
+    <li><b>Bedarfscheck</b><i>950 € netto, Festpreis</i><p>An mehreren echten Fällen aus Ihrem Betrieb prüfe ich, ob die Idee im Alltag trägt. Sie bekommen einen Bericht: was sich lohnt, was es bringt, was es kostet. Er gehört Ihnen, auch wenn Sie danach nicht weitermachen.</p></li>
     <li><b>Umsetzung, wenn Sie wollen</b><i>ab 2.600 € netto</i><p>Erst dann baue ich die Software. Für jeden Abschnitt vereinbaren wir vorher Umfang und Festpreis.</p></li></ol><a class="btn" id="buchen2" href="https://calendar.app.google/NYRkrsrheQnjeezr8" rel="noopener">Mit Schritt 1 anfangen: Zeit aussuchen</a></section>
 </main>
 <footer class="w"><a href="../../">Zur Website</a> · <a href="mailto:webmaster@florian-kratzer.com?subject=Ihr%20Brief">E-Mail schreiben</a> · <a href="../../impressum.html">Impressum</a> · <a href="../../datenschutz.html">Datenschutz</a></footer>
@@ -146,17 +148,19 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
       var f = document.createElement('video'), los = document.createElement('button'), ende = document.createElement('div'), ruf = document.createElement('a');
       f.playsInline = true; f.preload = 'metadata'; f.src = v.src; if (v.bild) f.poster = v.bild; f.setAttribute('aria-label', 'Kurzer Film zur Geschichte, mit Untertiteln');
       los.type = 'button'; los.className = 'spiel'; los.innerHTML = '<i></i><span>Film ansehen' + (v.dauer ? ' · ' + v.dauer + ' Sekunden' : '') + '</span>';
-      ende.className = 'ende'; ende.hidden = true; ende.innerHTML = '<b>Kennen Sie das?</b><span>Wie möchten Sie weitermachen?</span><i aria-hidden="true"></i><button type="button">Film noch einmal</button>';
-      ruf.className = 'btn ruf'; ruf.href = $('buchen').href; ruf.rel = 'noopener'; ruf.textContent = 'Kennenlerngespräch: Zeit aussuchen';
-      var klein = document.createElement('p'); klein.className = 'klein'; klein.textContent = '20 Minuten, kostenlos, am Telefon oder bei Ihnen im Betrieb.';
-      var mehr = document.createElement('a'); mehr.className = 'btn zweit mehr'; mehr.href = '#weg'; mehr.textContent = 'Was kostet das?'; mehr.addEventListener('click', function () { zaehl('preis'); });
-      var klein2 = document.createElement('p'); klein2.className = 'klein'; klein2.textContent = 'Drei Schritte mit festen Preisen. Der erste kostet nichts.';
-      function spiel() { ende.hidden = true; los.hidden = true; ruf.classList.remove('jetzt'); f.controls = true; f.currentTime = 0; f.play(); }
+      ende.className = 'ende'; ende.hidden = true; ende.innerHTML = '<b>Kennen Sie das aus Ihrem Betrieb?</b><i aria-hidden="true"></i><button type="button">Film noch einmal ansehen</button>';
+      ruf.className = 'btn ruf'; ruf.href = $('buchen').href; ruf.rel = 'noopener'; ruf.textContent = 'Ja, 20 Minuten besprechen';
+      var klein = document.createElement('p'); klein.className = 'klein'; klein.textContent = 'Kennenlerngespräch, kostenlos, am Telefon oder bei Ihnen im Betrieb. Bringt Software Ihnen nichts, sage ich das.';
+      var mehr = document.createElement('p'); mehr.className = 'wege';
+      mehr.innerHTML = '<a href="#weg" data-z="preis">Erst die Preise sehen</a><a href="#rueck" data-z="anders">Bei uns ist es etwas anderes</a>';
+      mehr.addEventListener('click', function (e) { var z = e.target.getAttribute && e.target.getAttribute('data-z'); if (!z) return; zaehl(z); if (z === 'anders') $('rueck').open = true; });
+      var wahl = document.createElement('div'), vor = document.createElement('p'); wahl.className = 'wahl'; vor.className = 'vor'; vor.textContent = 'Danach entscheiden Sie, wie es weitergeht.'; wahl.append(vor, ruf, klein, mehr);
+      function spiel() { ende.hidden = true; los.hidden = true; f.controls = true; f.currentTime = 0; f.play(); }
       los.onclick = spiel; ende.querySelector('button').onclick = spiel;
       f.addEventListener('play', function () { zaehl('film'); }, { once: true });
-      f.addEventListener('ended', function () { zaehl('filmende'); f.controls = false; ende.hidden = false; ruf.classList.add('jetzt'); scrollTo({ top: 0, behavior: 'smooth' }); });
+      f.addEventListener('ended', function () { zaehl('filmende'); f.controls = false; ende.hidden = false; wahl.classList.add('an'); ruf.classList.add('jetzt'); scrollTo({ top: 0, behavior: 'smooth' }); });
       ruf.addEventListener('click', function () { zaehl('kalender'); });
-      var b = document.createElement('div'); b.className = 'leinwand'; b.append(f, los, ende); $('film').append(b, ruf, klein, mehr, klein2);
+      var b = document.createElement('div'); b.className = 'leinwand'; b.append(f, los, ende); $('film').append(b, wahl);
       document.body.classList.add('film'); $('storytitel').hidden = true;
       // Film und beide Knöpfe passen zusammen auf den ersten Bildschirm, egal wie groß er ist.
       function pass() { var oben = b.getBoundingClientRect().top + scrollY, unten = $('film').offsetHeight - b.offsetHeight; b.style.height = Math.max(230, Math.min(760, innerHeight - oben - unten - 10)) + 'px'; }
