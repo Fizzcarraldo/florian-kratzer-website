@@ -8,7 +8,7 @@
 <!-- Ziel des QR-Codes auf Briefen: /brief/?b=<Briefnummer>. Ohne Nummer erscheint das allgemeine Beispiel,
      #bestellung | #anfrage | #formular wählt dann den Anfang. Gezählt wird der Aufruf ohne Anker. -->
 <script defer src="https://stats.scanventure.de/script.js" data-website-id="b85b6f55-c445-4ee0-b3a5-51a88c743d86" data-domains="florian-kratzer.com,www.florian-kratzer.com" data-exclude-hash="true" data-exclude-search="true"></script>
-<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
 <style>
 /* Gestaltung nach dem akzeptierten Stand A+ / B4.6 (design-tokens.css) */
 :root{--ink:#302d27;--muted:#4b4a40;--rust:#a3442e;--rust-text:#803522;--paper:#f3ebde;--sand:#e8dcc7;--matte:#faf7ef;--sage:#dce1d4;--forest:#34483d;--line:#b6b5a5;--inv:#faf3e6;
@@ -91,9 +91,9 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
 </style>
 </head>
 <body>
-<header class="w"><a class="marke" href="../"><b>Florian Kratzer</b><span>Individuelle Softwareentwicklung</span></a>
-  <nav class="nav" id="nav" aria-label="Website"><a href="../">Startseite</a><a href="../#ablauf">So arbeite ich</a><a href="../#praxis">Aus der Praxis</a><a href="../#warum">Warum ich</a><a href="../#kontakt">Kontakt</a></nav>
-  <img src="../bilder/florian.jpg" alt="Florian Kratzer" width="46" height="46"><button type="button" id="menue" aria-expanded="false" aria-controls="nav">Menü</button></header>
+<header class="w"><a class="marke" href="../../"><b>Florian Kratzer</b><span>Individuelle Softwareentwicklung</span></a>
+  <nav class="nav" id="nav" aria-label="Website"><a href="../../">Startseite</a><a href="../../#ablauf">So arbeite ich</a><a href="../../#praxis">Aus der Praxis</a><a href="../../#warum">Warum ich</a><a href="../../#kontakt">Kontakt</a></nav>
+  <img src="../../bilder/florian.jpg" alt="Florian Kratzer" width="46" height="46"><button type="button" id="menue" aria-expanded="false" aria-controls="nav">Menü</button></header>
 <main>
   <section class="w kopf"><p class="eb">Zu meinem Brief</p><h1 id="titel"></h1><p class="lead" id="lead">Probieren Sie es aus. Ein Tippen genügt.</p></section>
   <section class="w story" id="story" hidden><h2 id="storytitel">Die Geschichte dazu</h2><div id="film"></div><ol id="bilder"></ol><p class="klein">Erfundene Geschichte mit erfundenen Daten. <a href="#live">Gleich selbst ausprobieren</a></p></section>
@@ -117,7 +117,7 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
           <label class="hp" aria-hidden="true">Bitte leer lassen<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
           <button>Bitte melden Sie sich</button>
           <p id="fehler" class="fehler" role="alert" hidden>Das hat nicht geklappt. Schreiben Sie mir bitte kurz an <a href="mailto:webmaster@florian-kratzer.com?subject=Termin">webmaster@florian-kratzer.com</a>.</p>
-          <p class="klein">Ihre Angaben laufen über den Dienst Formspree (USA). <a href="../datenschutz.html">Datenschutz</a></p>
+          <p class="klein">Ihre Angaben laufen über den Dienst Formspree (USA). <a href="../../datenschutz.html">Datenschutz</a></p>
         </form>
         <div id="danke" tabindex="-1" hidden><p><b>Danke, ist angekommen.</b> Ich melde mich mit zwei Terminen zur Auswahl.</p></div>
       </details>
@@ -128,7 +128,7 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
     <li><b>Potenzialanalyse</b><i>950 € netto</i><p>An mehreren echten Fällen prüfe ich, ob die Idee in Ihrem Alltag trägt, was sie bringt und was als Nächstes sinnvoll ist. Das Ergebnis gehört Ihnen, auch wenn Sie danach nicht weitermachen.</p></li>
     <li><b>Umsetzung, wenn Sie wollen</b><i>ab 2.600 € netto</i><p>Erst dann baue ich die Software. Für jeden Abschnitt vereinbaren wir vorher Umfang und Festpreis.</p></li></ol></section>
 </main>
-<footer class="w"><a href="../">Zur Website</a> · <a href="mailto:webmaster@florian-kratzer.com?subject=Ihr%20Brief">E-Mail schreiben</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></footer>
+<footer class="w"><a href="../../">Zur Website</a> · <a href="mailto:webmaster@florian-kratzer.com?subject=Ihr%20Brief">E-Mail schreiben</a> · <a href="../../impressum.html">Impressum</a> · <a href="../../datenschutz.html">Datenschutz</a></footer>
 <script src="demo.js"></script><script src="ablauf.js"></script>
 <script>
 (function () {
@@ -171,7 +171,7 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
   function menue(an) { $('nav').classList.toggle('auf', an); $('menue').setAttribute('aria-expanded', an); }
   $('menue').onclick = function () { menue(!$('nav').classList.contains('auf')); };
   addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('nav').classList.contains('auf')) { menue(false); $('menue').focus(); } });
-  addEventListener('click', function (e) { if (!e.target.closest('header')) menue(false); if (e.target.closest('header a, footer a[href="../"]')) zaehl('website'); });
+  addEventListener('click', function (e) { if (!e.target.closest('header')) menue(false); if (e.target.closest('header a, footer a[href="../../"]')) zaehl('website'); });
   if (window.IntersectionObserver) new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { o.disconnect(); zaehl('preis'); } }, { threshold: .5 }).observe($('weg'));
   $('schicken').addEventListener('click', function () { zaehl('schicken'); });
   $('buchen').addEventListener('click', function () { zaehl('kalender'); });
