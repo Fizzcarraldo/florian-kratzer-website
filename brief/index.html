@@ -121,7 +121,7 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
 .leinwand.schau{aspect-ratio:auto;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(8px,calc(var(--fh)*.03),14px) 12px;background:var(--matte);font-size:clamp(13px,calc(var(--fh)*.04),16px);line-height:1.3}
 .schau .st{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:start}.schau .st>b{width:1.9em;height:1.9em;border-radius:50%;background:var(--forest);color:#fff;line-height:1.9em;text-align:center}.schau strong{display:block;font-size:1.2em;line-height:1.2}.schau .pf{margin:0 0 0 .95em;border-left:2px solid var(--rust);align-self:flex-start;flex:1 1 6px;max-height:18px;min-height:4px}
 .blatt{--zt:70px}.blatt .zubrief span{white-space:normal;text-wrap:balance}.vsp.vor{font-weight:400}.vsp.vor+.vsp{margin-top:8px}
-.blatt .btn.ruf.jetzt{animation:none}.blatt #schicken,.blatt #anruf,.blatt #genuegt{display:none}
+.blatt .btn.ruf.jetzt{animation:none}.plan #schicken,.plan #anruf,.plan #genuegt{display:none}.weg .stationen{margin:8px 0 6px;font-weight:700;color:var(--forest)}
 .weg .warum{list-style:none;display:grid;gap:12px;margin:14px 0 40px;max-width:44ch}.weg .warum li{counter-increment:none;border-top:0;padding:0 0 0 14px;border-left:4px solid var(--forest)}.weg h2.klein2{font-size:clamp(24px,3vw,32px)}.weg .ehrlich{margin:34px 0 22px;max-width:36ch;padding-left:14px;border-left:4px solid var(--rust);font-size:19px;line-height:1.3;font-weight:600}.weg .ehrlich~h2{margin-top:34px}.weg .summe{margin-top:26px;padding-top:14px;border-top:2px solid var(--rust);font-size:20px;line-height:1.3;font-weight:700}.weg .lohnt{margin-top:10px}.weg .lohnt+.ehrlich{margin-top:28px}.weg .ehrlich~.dazu{margin-top:10px}
 /* Handy quer: Film links über die ganze Höhe, rechts daneben Kopf, Knopf und Wege. */
 @media(orientation:landscape) and (max-height:540px){.film{--kh:48px;--fh:max(180px,calc(var(--vh) - 16px - env(safe-area-inset-bottom,0px)))}
@@ -132,6 +132,34 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
  .blatt{--fw:min(46vw,380px)}
  .unter{grid-column:2;grid-row:4;margin:0;text-align:left}.rr{justify-content:flex-start;margin:0}.vsp{margin-top:10px}.film #film .stat{scroll-margin-bottom:8px}}
 @media(prefers-reduced-motion:reduce){.btn.ruf.jetzt{animation:none}}@media(max-width:420px){.story ol{grid-template-columns:1fr}}
+/* Breite Fenster (Tablet hochkant, PC): oben zweispaltig, links Film oder Schaubild, rechts Überschrift, Versprechen, Knopf, Zusicherungen. Keine feste Leiste. Das Handy (auch quer, bis 540 px Höhe) bleibt unberührt. */
+@media(min-width:760px) and (min-height:541px){
+ .film{--kh:68px;--fh:max(360px,min(calc(var(--vh) - var(--kh) - 64px),620px));--fw:calc(var(--fh)*9/16)}.blatt{--fw:min(40vw,400px)}
+ .film .story{padding-top:32px;padding-bottom:48px}
+ .film #film{display:grid;grid-template-columns:var(--fw) minmax(0,1fr);grid-template-rows:repeat(8,auto) 1fr;column-gap:clamp(32px,5vw,72px);align-items:start}
+ .film .leinwand{grid-column:1;grid-row:1/10;margin:0}.blatt .leinwand.schau{height:auto;min-height:min(var(--fh),460px);padding:26px 24px;font-size:17px;gap:6px}.blatt .schau .pf{flex:0 0 22px;max-height:none}
+ .film .unter{display:contents;text-align:left}.film #film>.zubrief,.film #film>.nachfilm,.film .unter>*{grid-column:2;max-width:560px}
+ .film .zubrief{order:1;display:block;height:auto;min-height:0;margin:6px 0 0;padding:0;text-align:left;font-size:clamp(30px,3.5vw,46px);line-height:1.08;font-weight:700;letter-spacing:-.03em;text-wrap:balance}
+ .film .zubrief span,.film .zubrief.aus span{display:inline;white-space:normal}.film .zubrief span+span::before{content:" "}
+ .blatt .zubrief{font-size:clamp(28px,3.1vw,40px)}.film:not(.blatt) .zubrief{position:relative;padding-bottom:40px}
+ .film .zubrief .ende:not([hidden]){display:block;position:absolute;left:0;bottom:-6px;height:44px;margin:0;padding:0;font-size:17px;line-height:1.2;font-weight:600;letter-spacing:0}
+ .film .vsp{order:3;margin-top:20px;font-size:20px;text-align:left}.film .vsp.vor{order:2;font-size:19px}.film .vsp.vor+.vsp{margin-top:10px}
+ .film .nachfilm{order:4;position:static;z-index:auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;margin:24px 0 0;padding:0;border:0;background:none}
+ .film .btn.ruf{margin:0;flex:0 1 auto;width:auto;max-width:100%;padding:3px 26px;font-size:18px}.film .rr{margin:0;justify-content:flex-start;font-size:17px}
+ .film .unter .sicher{order:5;display:block;margin-top:18px;font-size:17px}
+ .film #film .klein{order:6;margin-top:14px;font-size:16px;text-align:left}.film #film .stat{order:7}.film .wege{order:8;justify-content:flex-start;max-width:430px;margin-top:16px}
+ .film .weg{padding-top:64px;padding-bottom:80px}.weg .paar{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}.weg .paar .warum{max-width:none;margin-bottom:56px}
+ .plan .weg ol{grid-template-columns:1fr 1fr;gap:36px 48px}.weg .summe{font-size:26px;margin-top:36px;padding-top:20px}.weg .lohnt{font-size:19px;max-width:62ch}.weg .ehrlich{font-size:21px;max-width:40ch}
+ .film .weg p{max-width:66ch}.film .weg .vorab{max-width:34ch}.film #termin .zwei{grid-template-columns:minmax(0,620px)}.film #buchen2{width:auto;display:inline-flex;padding-left:28px;padding-right:28px}
+}
+/* Ab 1000 px stehen die Schritte der Variante ohne Film als Tabelle: Schritt · Preis · Dauer · Das haben Sie danach · Aussteigen. */
+@media(min-width:1000px) and (min-height:541px){
+ .plan .weg ol{grid-template-columns:1fr;gap:0;margin-top:28px}
+ .plan .weg ol li{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.85fr) minmax(0,.8fr) minmax(0,1.45fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:28px;padding:18px 0 24px}
+ .plan .weg ol li>b{grid-column:1;grid-row:1}.plan .weg ol li>i{grid-column:1;grid-row:2}.plan .weg ol li>p{grid-column:1;grid-row:3;font-size:16px;line-height:1.45}
+ .plan .weg ol dl{display:contents}.plan .weg ol dt{grid-row:1;padding:6px 0 0;border:0;font-size:14px}.plan .weg ol dd{grid-row:2/4;padding:4px 0 0;border:0;font-size:16px;line-height:1.4}
+ .plan .weg ol dt:nth-of-type(1),.plan .weg ol dd:nth-of-type(1){grid-column:2}.plan .weg ol dt:nth-of-type(2),.plan .weg ol dd:nth-of-type(2){grid-column:3}.plan .weg ol dt:nth-of-type(3),.plan .weg ol dd:nth-of-type(3){grid-column:4}.plan .weg ol dt:nth-of-type(4),.plan .weg ol dd:nth-of-type(4){grid-column:5}
+}
 </style>
 </head>
 <body>
@@ -190,10 +218,12 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
 (function () {
   var $ = function (id) { return document.getElementById(id); }, thema = ['bestellung', 'anfrage', 'formular'].indexOf(location.hash.slice(1));
   // Briefnummer aus dem Code, im Brief und in der Datenschutzerklärung genannt. Nichts wird im Browser gespeichert.
-  var roh = new URLSearchParams(location.search).get('b'), LOKAL = /^(muster|drucke|sonden|mulden|gummis|loehne|papier|metall|kampagne)$/, nr = (/^[a-z0-9]{6}$/.exec(roh || '') || LOKAL.exec(roh || '') || [''])[0];
+  var qs = new URLSearchParams(location.search), roh = qs.get('b'), LOKAL = /^(muster|drucke|sonden|mulden|gummis|loehne|papier|metall|neukunden)$/, ALT = { kampagne: 'neukunden' }, nr = (/^[a-z0-9]{6}$/.exec(roh || '') || LOKAL.exec(ALT[roh] || roh || '') || [''])[0];
+  // Kennung je Brief (?k=, genau 6 Zeichen a-z/0-9), nur zusammen mit einem lokalen Archetyp. Sie wird nur aus der Adresse gelesen und nirgends gespeichert.
+  var kenn = LOKAL.test(nr) ? (/^[a-z0-9]{6}$/.exec(qs.get('k') || '') || [''])[0] : '';
   // Gezählt wird unter der Briefnummer. Zeigt standard.json den Brief (Adresse eingetippt), steht das Merkmal dabei: /brief/metall/eingetippt/film.
   var tipp = '';
-  function zaehl(n) { var z = nr || (tipp && tipp + '/eingetippt'); try { if (window.umami) z ? umami.track(function (p) { return Object.assign({}, p, { url: '/brief/' + z + '/' + n }); }) : umami.track('brief-' + n); } catch (e) {} }
+  function zaehl(n) { var z = (nr && nr + (kenn ? '/' + kenn : '')) || (tipp && tipp + '/eingetippt'); try { if (window.umami) z ? umami.track(function (p) { return Object.assign({}, p, { url: '/brief/' + z + '/' + n }); }) : umami.track('brief-' + n); } catch (e) {} }
   // Knopftext aus zwei Teilen: Rutscht der zweite Teil in die nächste Zeile, entfällt der Mittelpunkt dazwischen (kein Punkt am Zeilenende).
   function umbruch() { [].forEach.call(document.querySelectorAll('.t2'), function (k) { var a = k.querySelector('.a'), b = k.querySelector('.b'); k.classList.remove('zwei'); if (a && b && b.offsetTop > a.offsetTop + 2) k.classList.add('zwei'); }); }
   addEventListener('resize', umbruch); addEventListener('load', umbruch); if (document.fonts) { if (document.fonts.ready) document.fonts.ready.then(umbruch); if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', umbruch); }
@@ -217,10 +247,14 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
     b.setAttribute('role', 'list'); b.setAttribute('aria-label', 'So funktioniert es, Schritt für Schritt');
     (v.schaubild || []).forEach(function (x, i) { if (i) b.append(el('div', 'pf')); var st = el('div', 'st'), d = el('div'); st.setAttribute('role', 'listitem'); d.append(el('strong', '', fuell(v, x.titel)), el('span', '', fuell(v, x.text))); st.append(el('b', '', i + 1), d); b.append(st); });
   }
-  function ablaufblatt(v) {
+  function ablaufblatt(v, stationen) {
     var w = $('weg'), a = v.ablauf || {}, knopf = $('buchen2'), sicher = w.querySelector('.sicher'), fr = $('fragen'), ol = el('ol'); w.textContent = '';
-    [v.warum, v.nutzen].forEach(function (t) { if (!t) return; var u = el('ul', 'warum'); (t.punkte || []).forEach(function (x) { u.append(el('li', '', fuell(v, x))); }); w.append(el('h2', 'klein2', t.titel), u); });
-    w.append(el('h2', '', a.titel || 'So läuft es ab'), el('p', '', fuell(v, a.einleitung)), ol);
+    var paar = el('div', 'paar'); w.append(paar);   // zwei Abschnitte, am PC nebeneinander
+    [v.warum, v.nutzen].forEach(function (t) { if (!t) return; var u = el('ul', 'warum'), d = el('div'); (t.punkte || []).forEach(function (x) { u.append(el('li', '', fuell(v, x))); }); d.append(el('h2', 'klein2', t.titel), u); paar.append(d); });
+    w.append(el('h2', '', a.titel || 'So läuft es ab'));
+    // Mit Film entfällt das Schaubild oben; seine Stationen stehen dann als eine Zeile unter der Überschrift.
+    if (stationen && (v.schaubild || []).length) w.append(el('p', 'stationen', v.schaubild.map(function (x) { return fuell(v, x.titel); }).join(' → ')));
+    w.append(el('p', '', fuell(v, a.einleitung)), ol);
     (a.schritte || []).forEach(function (x) {
       var li = el('li'), dl = el('dl'); li.append(el('b', '', fuell(v, x.titel)), el('i', '', fuell(v, x.zeile)), el('p', '', fuell(v, x.satz)));
       [['Preis', x.preis], ['Dauer', x.dauer], ['Das haben Sie danach', x.danach], ['Aussteigen', x.aussteigen]].forEach(function (z) { if (z[1]) dl.append(el('dt', '', z[0]), el('dd', '', fuell(v, z[1]))); }); li.append(dl); ol.append(li);
@@ -234,8 +268,9 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
   }
   // Die Bildgeschichte von der Rückseite des Briefs, als Film oder als Bilder. Die Bilder stammen aus eigener Erzeugung, kein fremder Inhalt.
   function geschichte(k) {
-    // "blatt" in den Daten: dieselbe Seite ohne Film, mit Schaubild und eigenem Ablauf (z. B. ?b=kampagne).
-    var c = k.comic, v = k.video || k.blatt, blatt = !k.video && !!k.blatt; if (!c && !v) return;
+    // "blatt" in den Daten: dieselbe Seite ohne Film, mit Schaubild und eigenem Ablauf (z. B. ?b=neukunden).
+    // Beides zugleich (z. B. ?b=neukunden): oben der Film aus "video", darunter Versprechen, Ablauf und Fragen aus "blatt".
+    var c = k.comic, plan = k.blatt, v = k.video && plan ? Object.assign({}, plan, k.video) : k.video || plan, blatt = !k.video && !!plan; if (!c && !v) return;
     if (v) {
       // Film zuerst: füllt den ersten Bildschirm, der eine Knopf klebt darunter am Fensterrand. Alle Maße kommen aus dem CSS (.film), hier wird nichts gerechnet.
       var f = document.createElement('video'), los = document.createElement('button'), ende = document.createElement('button'), ruf = document.createElement('a');
@@ -284,11 +319,12 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
       addEventListener('blur', ging); addEventListener('pagehide', ging); addEventListener('focus', kam); addEventListener('pageshow', kam);
       // Zeile über dem Film: aus den Daten (video.zeile), sonst neutral. Jeder Satz bleibt beim Umbruch ganz.
       var b = document.createElement('div'), zu = document.createElement('p'); b.className = 'leinwand'; zu.className = 'zubrief';
-      if (blatt) { b.className = 'leinwand schau'; schaubild(b, v); ruf.classList.add('jetzt'); document.body.classList.add('blatt'); if (v.zeile2) vsp.before(el('p', 'vsp vor', fuell(v, v.zeile2))); if (k.titel) document.title = k.titel + ' · Florian Kratzer'; } else b.append(f, los);
+      if (blatt) { b.className = 'leinwand schau'; schaubild(b, v); ruf.classList.add('jetzt'); document.body.classList.add('blatt'); if (v.zeile2) vsp.before(el('p', 'vsp vor', fuell(v, v.zeile2))); } else b.append(f, los);
+      if (plan) { document.body.classList.add('plan'); if (k.titel) document.title = k.titel + ' · Florian Kratzer'; }
       (String(v.zeile || 'Der Film zu meinem Brief an Sie').match(/[^.!?]+[.!?]*\s*/g) || []).forEach(function (t) { var sp = document.createElement('span'); sp.textContent = t.trim(); zu.append(sp); });
       zu.append(ende); unter.append(klein, mehr); if (v.kistimme) $('kistimme').hidden = false; $('film').append(zu, b, leiste, unter);
       // Der Ablauf mit Preisen steht im Film-Modus direkt unter dem Film, vor dem grünen Abschnitt mit dem Formular. Dazu die kurzen Antworten aus den Daten (video.fragen).
-      $('termin').before($('weg')); if (blatt) ablaufblatt(v);
+      $('termin').before($('weg')); if (plan) ablaufblatt(v, !blatt);
       (v.fragen || []).forEach(function (q) { var d = document.createElement('details'), su = document.createElement('summary'), a = document.createElement('p'); su.textContent = q[0]; a.textContent = q[1]; d.append(su, a); $('fragen').append(d); });
       umbruch();
       document.body.classList.add('film'); $('storytitel').hidden = true;
@@ -302,7 +338,7 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
   // Kommt das eigene Beispiel nicht, erscheint das allgemeine.
   eigen.then(function (k) { los(k, 0); }).catch(function () { return hol('/brief/allgemein.json').then(function (k) { los(k, Math.max(0, thema)); }); }).catch(function () { $('live').textContent = 'Das Beispiel lädt gerade nicht. Bitte laden Sie die Seite neu.'; });
   if (nr) addEventListener('load', function () { zaehl('offen'); });
-  function schicken(t) { $('schicken').href = 'mailto:webmaster@florian-kratzer.com?subject=' + encodeURIComponent('Mein Beispiel zum Test' + (nr ? ' (' + nr + ')' : '')) + '&body=' + encodeURIComponent('Guten Tag,\n\n' + t + '\n\nViele Grüße\n'); }
+  function schicken(t) { $('schicken').href = 'mailto:webmaster@florian-kratzer.com?subject=' + encodeURIComponent('Mein Beispiel zum Test' + (nr ? ' (' + nr + (kenn ? ', ' + kenn : '') + ')' : '')) + '&body=' + encodeURIComponent('Guten Tag,\n\n' + t + '\n\nViele Grüße\n'); }
   schicken('anbei ein Beispiel von uns. (Bitte Foto, Scan oder PDF anhängen und Namen vorher schwärzen.)');
   function menue(an) { $('nav').classList.toggle('auf', an); $('menue').setAttribute('aria-expanded', an); }
   $('menue').onclick = function () { menue(!$('nav').classList.contains('auf')); };
@@ -329,7 +365,7 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
     var b = $('f').querySelector('button'), d = new FormData($('f')), r = rueckruf();
     // Beide Fassungen gehen an dieselbe Adresse. Betreff und Feld „art“ unterscheiden sie; Felder der anderen Fassung werden nicht mitgeschickt.
     (r ? ['zeit'] : ['wann']).forEach(function (n) { d.delete(n); }); d.append('art', r ? 'Rückruf auf Wunsch' : 'Frage');
-    d.append('_subject', (r ? 'Rückruf erbeten, über Brief' : 'Bitte melden, über Brief') + (nr ? ' (' + nr + ')' : tipp ? ' (' + tipp + ', eingetippt)' : '')); b.disabled = true; $('fehler').hidden = true;
+    d.append('_subject', (r ? 'Rückruf erbeten, über Brief' : 'Bitte melden, über Brief') + (nr ? ' (' + nr + (kenn ? ', ' + kenn : '') + ')' : tipp ? ' (' + tipp + ', eingetippt)' : '')); b.disabled = true; $('fehler').hidden = true;
     fetch('https://formspree.io/f/xqeraqej', { method: 'POST', body: d, headers: { Accept: 'application/json' } })
       .then(function (r) { if (!r.ok) throw 0; $('f').hidden = true; $('danke').hidden = false; $('danke').focus(); zaehl(r ? 'rueckrufbitte' : 'formular'); })
       .catch(function () { b.disabled = false; $('fehler').hidden = false; $('fehler').scrollIntoView({ block: 'nearest' }); });

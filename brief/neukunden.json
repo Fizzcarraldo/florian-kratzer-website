@@ -1,6 +1,15 @@
 {
  "demo": {
   "titel": "KI-Briefkampagne: Ablauf und Preise",
+  "video": {
+   "src": "/brief/film/neukunden.mp4",
+   "bild": "/brief/film/neukunden.jpg",
+   "dauer": 62,
+   "dauertext": "eine Minute",
+   "kistimme": true,
+   "ton": true,
+   "zeile": "Der Vertrieb aus meinem Brief. Jetzt dasselbe noch einmal."
+  },
   "blatt": {
    "zeile": "Neue Kunden finden, die zu Ihnen passen. Und ihnen Ihre Arbeit so zeigen, dass sie hinschauen.",
    "zeile2": "Den Brief haben Sie in der Hand. So einen bekommen Ihre Wunschkunden.",
