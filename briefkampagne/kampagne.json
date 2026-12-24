@@ -1,0 +1,127 @@
+{
+ "demo": {
+  "titel": "KI-Briefkampagne: Ablauf und Preise",
+  "blatt": {
+   "zeile": "Neue Kunden finden, die zu Ihnen passen. Und ihnen Ihre Arbeit so zeigen, dass sie hinschauen.",
+   "zeile2": "Den Brief haben Sie in der Hand. So einen bekommen Ihre Wunschkunden.",
+   "preise": {
+    "recherche": "950",
+    "briefe": "1.900",
+    "weg": "2.350",
+    "runde": "2.600",
+    "porto": "2",
+    "anzahl": "50",
+    "sichtung": "100"
+   },
+   "schaubild": [
+    {
+     "titel": "KI-Kundenrecherche",
+     "text": "{sichtung} Firmen gesichtet, die besten {anzahl} mit Steckbrief."
+    },
+    {
+     "titel": "Brief",
+     "text": "Eine Seite, persönlich, mit Ihrer passenden Fallstudie."
+    },
+    {
+     "titel": "Ihre Website",
+     "text": "Der Code führt auf Ihre Seite. Sie sehen, wer gescannt hat."
+    },
+    {
+     "titel": "Ihr Vertrieb",
+     "text": "Ruft die Richtigen an und weiß, womit er anfängt."
+    }
+   ],
+   "versprechen": "Sie erzählen, welche Kunden Sie sich wünschen. Danach wissen Sie, ob eine KI-Briefkampagne zu Ihnen passt und was sie kostet.",
+   "warum": {
+    "titel": "Warum ein Brief?",
+    "punkte": [
+     "Ein Brief landet auf dem Schreibtisch, nicht im Spamordner.",
+     "Briefe an Firmen sind ohne vorherigen Kontakt erlaubt. Kalte E-Mails und Anrufe sind es meist nicht. Wer Werbung widersprochen hat, bekommt von uns keinen Brief.",
+     "Jeder Brief ist für eine Firma geschrieben. Die KI recherchiert, ich prüfe jeden Brief, Sie geben jeden frei."
+    ]
+   },
+   "nutzen": {
+    "titel": "Was Ihr Vertrieb davon hat",
+    "punkte": [
+     "Er ruft nicht mehr kalt an, sondern bei Firmen, die Ihre Fallstudie gelesen haben.",
+     "Er weiß vor dem Anruf, was die Firma baut und welches Ihrer Projekte dazu passt.",
+     "Die Kampagne ersetzt ihn nicht. Sie füllt ihm die Woche mit den richtigen Gesprächen."
+    ]
+   },
+   "ablauf": {
+    "titel": "So läuft die KI-Briefkampagne ab",
+    "einleitung": "Fünf Schritte. Sie wissen vor jedem, was er kostet.",
+    "schritte": [
+     {
+      "titel": "Kennenlerngespräch",
+      "zeile": "20 Minuten · kostenlos",
+      "satz": "Sie wählen eine Zeit in meinem Kalender. Ich rufe Sie an oder komme zu Ihnen.",
+      "preis": "kostenlos",
+      "dauer": "20 Minuten",
+      "danach": "Sie wissen, ob es passt.",
+      "aussteigen": "Jederzeit. Es kostet nichts."
+     },
+     {
+      "titel": "KI-Kundenrecherche",
+      "zeile": "Festpreis {recherche} € netto",
+      "satz": "Wir legen fest, welche Kunden Sie sich wünschen. Die KI sichtet mindestens {sichtung} Firmen und bewertet, wie gut sie zu Ihren Fallstudien passen. Ich prüfe jeden Treffer. Ihre Bestandskunden nehmen wir vorher heraus. Auf der Liste stehen nur Firmen, die noch nicht bei Ihnen kaufen.",
+      "preis": "{recherche} € netto, fest.",
+      "dauer": "Rund eine Woche.",
+      "danach": "Rangliste mit {sichtung} Firmen. Für die besten {anzahl} je ein Steckbrief mit Produkt, Ansprechperson, passender Fallstudie, Aufhänger und Fundstellen. Firmen mit Werbewiderspruch sind aussortiert.",
+      "aussteigen": "Die Liste gehört Ihnen, auch wenn Sie danach aufhören."
+     },
+     {
+      "titel": "Briefe an die besten {anzahl}",
+      "zeile": "Festpreis {briefe} € netto",
+      "satz": "{anzahl} persönliche Briefe auf Ihrem Briefkopf, jeder mit der passenden Fallstudie. Sie geben jeden Brief frei.",
+      "preis": "{briefe} € netto, fest. Dazu Druck und Porto nach Beleg, etwa {porto} € je Brief.",
+      "dauer": "Rund drei Wochen, bis die Briefe im Kasten sind.",
+      "danach": "{anzahl} verschickte Briefe.",
+      "aussteigen": "Schritte 3 und 4 gehören zusammen. Danach ohne Folgekosten."
+     },
+     {
+      "titel": "Der Weg auf Ihre Website",
+      "zeile": "Festpreis {weg} € netto",
+      "satz": "Jeder Brief trägt einen Code. Er führt auf eine Zielseite fürs Handy: Ihre passende Fallstudie in einer Minute, darunter „Projekt anfragen“ und „Rückruf erbitten“. Im Preis: bis zu drei Zielseiten fürs Handy, eigener Code je Brief, Messung je Firma (gescannt, gelesen, angefragt), Anfrage und Rückruf direkt an Ihren Vertrieb, jede Woche eine Nachfass-Liste, Betrieb der Seiten für drei Monate.",
+      "preis": "{weg} € netto, fest.",
+      "dauer": "Läuft mit den Briefen mit.",
+      "danach": "Sie sehen, welche Firma gescannt hat. Ihr Vertrieb bekommt jede Woche eine Nachfass-Liste und nach vier Wochen eine Auswertung.",
+      "aussteigen": "Schritte 3 und 4 gehören zusammen."
+     },
+     {
+      "titel": "Weitere Runden",
+      "zeile": "{runde} € netto je weitere {anzahl} Firmen",
+      "satz": "Recherche, Briefe und Zielseite für weitere {anzahl} Firmen. Nur wenn die erste Runde etwas gebracht hat.",
+      "preis": "{runde} € netto je Runde. Dazu Druck und Porto.",
+      "dauer": "Rund vier Wochen je Runde.",
+      "danach": "{anzahl} weitere Briefe, eine neue Nachfass-Liste und eine Auswertung.",
+      "aussteigen": "Nach jeder Runde."
+     }
+    ],
+    "summe": "Erste Runde zusammen: {erste} € netto, dazu Druck und Porto.",
+    "lohnt": "Wann sich das lohnt: Der Pilot kostet je angeschriebenem Wunschkunden {jefirma} €. Er hat sich gelohnt, wenn aus {anzahl} Briefen ein einziges Projekt entsteht.",
+    "ehrlich": "Was ich nicht verspreche: eine bestimmte Zahl von Anfragen. Ein Pilot zeigt, ob der Weg bei Ihren Kunden funktioniert. Wenn nicht, sage ich das.",
+    "wer": "Ich bin Florian Kratzer, Softwareentwickler aus Aichach, seit zehn Jahren im Beruf. Ich baue Software, mit der KI Routinearbeit im Betrieb übernimmt. Diese KI-Briefkampagne ist ein Beispiel dafür.",
+    "start": "Angefangen wird mit Schritt 1: einem unverbindlichen Kennenlerngespräch. Mehr müssen Sie heute nicht entscheiden."
+   },
+   "fragen": [
+    [
+     "Schreibt die KI die Briefe allein?",
+     "Nein. Sie recherchiert und entwirft, ich prüfe jeden Brief, Sie geben jeden frei."
+    ],
+    [
+     "Kann ich nur die Recherche bestellen?",
+     "Ja. Die Liste gehört Ihnen und Ihr Vertrieb kann damit auch ohne Briefe arbeiten."
+    ],
+    [
+     "Woher kommen die Adressen?",
+     "Aus öffentlichen Quellen wie Firmenwebsites und Registern. Die Wunschkunden, die Sie nennen, kommen zuerst."
+    ],
+    [
+     "Was ist mit Datenschutz?",
+     "Es werden nur geschäftliche Kontaktdaten aus öffentlichen Quellen verwendet. Jeder Brief nennt den Absender und wie man weitere Post abbestellt."
+    ]
+   ]
+  }
+ }
+}
