@@ -33,11 +33,11 @@
     },
     {
      "titel": "Ihre Website",
-     "text": "Der Code führt auf Ihre Seite. Sie sehen, wer gescannt hat."
+     "text": "Der Code führt zur passenden Fallstudie."
     },
     {
-     "titel": "Ihr Vertrieb",
-     "text": "Ruft die Richtigen an und weiß, womit er anfängt."
+     "titel": "Termin",
+     "text": "Der Interessent macht dort selbst einen Termin aus oder schickt eine Anfrage."
     }
    ],
    "versprechen": "Sie erzählen, welche Kunden Sie sich wünschen. Danach wissen Sie, ob eine KI-Briefkampagne zu Ihnen passt und was sie kostet.",
@@ -52,8 +52,8 @@
    "nutzen": {
     "titel": "Was Ihr Vertrieb davon hat",
     "punkte": [
-     "Er ruft nicht mehr kalt an, sondern bei Firmen, die Ihre Fallstudie gelesen haben.",
-     "Er weiß vor dem Anruf, was die Firma baut und welches Ihrer Projekte dazu passt.",
+     "Er muss nicht mehr kalt anrufen. Wer Interesse hat, meldet sich selbst.",
+     "Er weiß vor dem Gespräch, was die Firma baut und welches Ihrer Projekte dazu passt.",
      "Die Kampagne ersetzt ihn nicht. Sie füllt ihm die Woche mit den richtigen Gesprächen."
     ]
    },
@@ -91,10 +91,10 @@
      {
       "titel": "Der Weg auf Ihre Website",
       "zeile": "Festpreis {weg} € netto",
-      "satz": "Jeder Brief trägt einen Code. Er führt auf eine Zielseite fürs Handy: Ihre passende Fallstudie in einer Minute, darunter „Projekt anfragen“ und „Rückruf erbitten“. Im Preis: bis zu drei Zielseiten fürs Handy, eigener Code je Brief, Messung je Firma (gescannt, gelesen, angefragt), Anfrage und Rückruf direkt an Ihren Vertrieb, jede Woche eine Nachfass-Liste, Betrieb der Seiten für drei Monate.",
+      "satz": "Jeder Brief trägt einen Code. Er führt auf eine Zielseite fürs Handy: Ihre passende Fallstudie in einer Minute, darunter „Termin ausmachen“ und „Projekt anfragen“. Im Preis: bis zu drei Zielseiten, Terminbuchung und Anfrageformular direkt an Ihren Vertrieb, Auswertung, Betrieb der Seiten für drei Monate.",
       "preis": "{weg} € netto, fest.",
       "dauer": "Läuft mit den Briefen mit.",
-      "danach": "Sie sehen, welche Firma gescannt hat. Ihr Vertrieb bekommt jede Woche eine Nachfass-Liste und nach vier Wochen eine Auswertung.",
+      "danach": "Termine und Anfragen kommen direkt bei Ihrem Vertrieb an. Nach vier Wochen eine Auswertung: wie viele Briefe geöffnet wurden, wie viele Termine und Anfragen daraus entstanden sind.",
       "aussteigen": "Schritte 3 und 4 gehören zusammen."
      },
      {
@@ -103,7 +103,7 @@
       "satz": "Recherche, Briefe und Zielseite für weitere {anzahl} Firmen. Nur wenn die erste Runde etwas gebracht hat.",
       "preis": "{runde} € netto je Runde. Dazu Druck und Porto.",
       "dauer": "Rund vier Wochen je Runde.",
-      "danach": "{anzahl} weitere Briefe, eine neue Nachfass-Liste und eine Auswertung.",
+      "danach": "{anzahl} weitere Briefe und eine Auswertung.",
       "aussteigen": "Nach jeder Runde."
      }
     ],
@@ -129,6 +129,10 @@
     [
      "Was ist mit Datenschutz?",
      "Es werden nur geschäftliche Kontaktdaten aus öffentlichen Quellen verwendet. Jeder Brief nennt den Absender und wie man weitere Post abbestellt."
+    ],
+    [
+     "Sehen Sie, wer den Code scannt?",
+     "Wir zählen, wie viele Briefe geöffnet wurden. Das steht offen im Brief. Angerufen wird niemand, der sich nicht selbst gemeldet hat."
     ]
    ]
   }
