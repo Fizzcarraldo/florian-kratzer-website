@@ -218,7 +218,7 @@ dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;border-top:1px solid
 (function () {
   var $ = function (id) { return document.getElementById(id); }, thema = ['bestellung', 'anfrage', 'formular'].indexOf(location.hash.slice(1));
   // Briefnummer aus dem Code, im Brief und in der Datenschutzerklärung genannt. Nichts wird im Browser gespeichert.
-  var qs = new URLSearchParams(location.search), roh = qs.get('b'), LOKAL = /^(muster|drucke|sonden|mulden|gummis|loehne|papier|metall|neukunden)$/, ALT = { kampagne: 'neukunden' }, nr = (/^[a-z0-9]{6}$/.exec(roh || '') || LOKAL.exec(ALT[roh] || roh || '') || [''])[0];
+  var qs = new URLSearchParams(location.search), roh = qs.get('b'), LOKAL = /^(muster|drucke|sonden|mulden|gummis|loehne|papier|metall|neukunden|abtippen)$/, ALT = { kampagne: 'neukunden' }, nr = (/^[a-z0-9]{6}$/.exec(roh || '') || LOKAL.exec(ALT[roh] || roh || '') || [''])[0];
   // Kennung je Brief (?k=, genau 6 Zeichen a-z/0-9), nur zusammen mit einem lokalen Archetyp. Sie wird nur aus der Adresse gelesen und nirgends gespeichert.
   var kenn = LOKAL.test(nr) ? (/^[a-z0-9]{6}$/.exec(qs.get('k') || '') || [''])[0] : '';
   // Gezählt wird unter der Briefnummer. Zeigt standard.json den Brief (Adresse eingetippt), steht das Merkmal dabei: /brief/metall/eingetippt/film.
