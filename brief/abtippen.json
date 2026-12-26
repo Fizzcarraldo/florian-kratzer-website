@@ -1,0 +1,78 @@
+{
+ "demo": {
+  "titel": "Programme verbinden: Ablauf und Preise",
+  "video": {
+   "src": "/brief/film/abtippen.mp4",
+   "bild": "/brief/film/abtippen.jpg",
+   "dauer": 59,
+   "dauertext": "eine Minute",
+   "kistimme": true,
+   "ton": true,
+   "zeile": "Der Tag aus meinem Brief. Jetzt dasselbe noch einmal."
+  },
+  "blatt": {
+   "preise": {
+    "analyse": "950"
+   },
+   "versprechen": "Sie erzählen, wo bei Ihnen abgetippt wird oder Zeit liegen bleibt. Danach wissen Sie, ob sich das verbinden lässt und was es ungefähr kostet. Sie müssen nichts von Computern verstehen.",
+   "warum": {
+    "titel": "Ich lasse Ihre Programme miteinander reden.",
+    "punkte": [
+     "Das Abtippen aus dem Film ist ein Beispiel. Bei Ihnen hakt es vielleicht an einer anderen Stelle.",
+     "Ich finde mit Ihnen heraus, wo. Dann richte ich es ein, mit den Programmen, die Sie schon haben.",
+     "Das ist eine Dienstleistung, kein Programm von der Stange. Bringt es Ihnen nichts, sage ich das."
+    ]
+   },
+   "ablauf": {
+    "titel": "So läuft es ab",
+    "einleitung": "Drei Schritte. Nach jedem können Sie aufhören.",
+    "schritte": [
+     {
+      "titel": "Kennenlerngespräch",
+      "zeile": "20 Minuten · kostenlos",
+      "satz": "Sie wählen eine Zeit in meinem Kalender. Ich rufe Sie dann an, oder ich komme zu Ihnen in den Betrieb. Sie erzählen, wo bei Ihnen abgetippt wird.",
+      "preis": "kostenlos",
+      "dauer": "20 Minuten",
+      "danach": "Sie wissen, ob sich das verbinden lässt und was es ungefähr kostet. Bringt es Ihnen nichts, sage ich das.",
+      "aussteigen": "Jederzeit. Es folgt nichts von selbst."
+     },
+     {
+      "titel": "Potenzialanalyse",
+      "zeile": "Festpreis {analyse} € netto",
+      "satz": "Ich sehe mir an, wie ein Auftrag heute durch Ihre Programme läuft und wo er von Hand übertragen wird.",
+      "preis": "{analyse} € netto, fest",
+      "dauer": "Den Termin für den Bericht vereinbaren wir vorher.",
+      "danach": "Einen schriftlichen Bericht: welche Stelle sich lohnt, was sich verbinden lässt, was es bringt und was der nächste Schritt kostet. Er gehört Ihnen.",
+      "aussteigen": "Nach dem Bericht, ohne weitere Kosten."
+     },
+     {
+      "titel": "Umsetzung Schritt für Schritt",
+      "zeile": "jeder Schritt mit Festpreis",
+      "satz": "Ich verbinde Programme, die Sie schon haben, oder baue, was fehlt.",
+      "preis": "Jeder Schritt hat einen festen Preis. Sie kennen ihn, bevor Sie bestellen. Er steht im Bericht der Potenzialanalyse.",
+      "dauer": "Etwa zwei Wochen je Schritt",
+      "danach": "Nach jedem Schritt etwas, das läuft und das Sie an Ihren eigenen Aufträgen ausprobieren.",
+      "aussteigen": "Nach jedem Schritt. Sie zahlen nur die Schritte, die Sie bestellt haben."
+     }
+    ],
+    "ehrlich": "Was es bei Ihnen bringt, weiß ich erst, wenn ich Ihre Abläufe gesehen habe. Vorher verspreche ich nichts.",
+    "wer": "Ich bin Florian Kratzer, Softwareentwickler aus Aichach, seit zehn Jahren im Beruf. Ich baue Software, mit der KI Routinearbeit im Betrieb übernimmt.",
+    "start": "Angefangen wird mit Schritt 1: einem unverbindlichen Kennenlerngespräch. Mehr müssen Sie heute nicht entscheiden."
+   },
+   "fragen": [
+    [
+     "Müssen wir dafür unsere Programme austauschen?",
+     "Nein. Ich verbinde, was Sie haben."
+    ],
+    [
+     "Was, wenn die KI sich verliest?",
+     "Was nicht zusammenpasst, geht an einen Menschen, bevor etwas rausgeht."
+    ],
+    [
+     "Ersetzt das Mitarbeiter?",
+     "Es nimmt ihnen das Abtippen ab. Die Arbeit mit Kunden bleibt."
+    ]
+   ]
+  }
+ }
+}
