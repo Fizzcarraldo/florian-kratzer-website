@@ -14,10 +14,8 @@
    "zeile": "Neue Kunden finden, die zu Ihnen passen. Und ihnen Ihre Arbeit so zeigen, dass sie hinschauen.",
    "zeile2": "Den Brief haben Sie in der Hand. So einen bekommen Ihre Wunschkunden.",
    "preise": {
-    "recherche": "950",
-    "briefe": "1.900",
-    "weg": "2.350",
-    "runde": "2.600",
+    "recherche": "990",
+    "runde": "1.490",
     "porto": "2",
     "anzahl": "50",
     "sichtung": "100"
@@ -59,7 +57,7 @@
    },
    "ablauf": {
     "titel": "So läuft die KI-Briefkampagne ab",
-    "einleitung": "Fünf Schritte. Sie wissen vor jedem, was er kostet.",
+    "einleitung": "Drei Schritte. Sie wissen vor jedem, was er kostet.",
     "schritte": [
      {
       "titel": "Kennenlerngespräch",
@@ -71,44 +69,26 @@
       "aussteigen": "Jederzeit. Es kostet nichts."
      },
      {
-      "titel": "KI-Kundenrecherche",
+      "titel": "Pilot: {anzahl} Briefe an Ihre Wunschkunden",
       "zeile": "Festpreis {recherche} € netto",
-      "satz": "Wir legen fest, welche Kunden Sie sich wünschen. Die KI sichtet mindestens {sichtung} Firmen und bewertet, wie gut sie zu Ihren Fallstudien passen. Ich prüfe jeden Treffer. Ihre Bestandskunden nehmen wir vorher heraus. Auf der Liste stehen nur Firmen, die noch nicht bei Ihnen kaufen.",
-      "preis": "{recherche} € netto, fest.",
-      "dauer": "Rund eine Woche.",
-      "danach": "Rangliste mit {sichtung} Firmen. Für die besten {anzahl} je ein Steckbrief mit Produkt, Ansprechperson, passender Fallstudie, Aufhänger und Fundstellen. Firmen mit Werbewiderspruch sind aussortiert.",
-      "aussteigen": "Die Liste gehört Ihnen, auch wenn Sie danach aufhören."
-     },
-     {
-      "titel": "Briefe an die besten {anzahl}",
-      "zeile": "Festpreis {briefe} € netto",
-      "satz": "{anzahl} persönliche Briefe auf Ihrem Briefkopf, jeder mit der passenden Fallstudie. Sie geben jeden Brief frei.",
-      "preis": "{briefe} € netto, fest. Dazu Druck und Porto nach Beleg, etwa {porto} € je Brief.",
+      "satz": "Wir legen fest, welche Kunden Sie sich wünschen. Die KI sichtet mindestens {sichtung} Firmen, ich prüfe jeden Treffer. Ihre Bestandskunden nehmen wir vorher heraus. Die besten {anzahl} bekommen einen persönlichen Brief auf Ihrem Briefkopf, jeder mit der passenden Fallstudie. Sie geben jeden Brief frei. Der Code im Brief führt auf eine Zielseite fürs Handy: Ihre Fallstudie in einer Minute, darunter „Termin ausmachen“ und „Projekt anfragen“.",
+      "preis": "{recherche} € netto, fest. Dazu Druck und Porto nach Beleg, etwa {porto} € je Brief.",
       "dauer": "Rund drei Wochen, bis die Briefe im Kasten sind.",
-      "danach": "{anzahl} verschickte Briefe.",
-      "aussteigen": "Schritte 3 und 4 gehören zusammen. Danach ohne Folgekosten."
-     },
-     {
-      "titel": "Der Weg auf Ihre Website",
-      "zeile": "Festpreis {weg} € netto",
-      "satz": "Jeder Brief trägt einen Code. Er führt auf eine Zielseite fürs Handy: Ihre passende Fallstudie in einer Minute, darunter „Termin ausmachen“ und „Projekt anfragen“. Im Preis: bis zu drei Zielseiten, Terminbuchung und Anfrageformular direkt an Ihren Vertrieb, Auswertung, Betrieb der Seiten für drei Monate.",
-      "preis": "{weg} € netto, fest.",
-      "dauer": "Läuft mit den Briefen mit.",
-      "danach": "Termine und Anfragen kommen direkt bei Ihrem Vertrieb an. Nach vier Wochen eine Auswertung: wie viele Briefe geöffnet wurden, wie viele Termine und Anfragen daraus entstanden sind.",
-      "aussteigen": "Schritte 3 und 4 gehören zusammen."
+      "danach": "{anzahl} verschickte Briefe, die Liste mit Steckbrief je Firma, eine Zielseite mit Terminbuchung und Anfrageformular direkt an Ihren Vertrieb. Nach vier Wochen eine Auswertung: wie viele Briefe geöffnet wurden, wie viele Termine und Anfragen daraus entstanden sind.",
+      "aussteigen": "Nach dem Piloten ohne Folgekosten. Die Liste gehört Ihnen."
      },
      {
       "titel": "Weitere Runden",
       "zeile": "{runde} € netto je weitere {anzahl} Firmen",
-      "satz": "Recherche, Briefe und Zielseite für weitere {anzahl} Firmen. Nur wenn die erste Runde etwas gebracht hat.",
+      "satz": "Recherche, Briefe und Auswertung für weitere {anzahl} Firmen. Nur wenn der Pilot etwas gebracht hat.",
       "preis": "{runde} € netto je Runde. Dazu Druck und Porto.",
-      "dauer": "Rund vier Wochen je Runde.",
+      "dauer": "Rund drei Wochen je Runde.",
       "danach": "{anzahl} weitere Briefe und eine Auswertung.",
       "aussteigen": "Nach jeder Runde."
      }
     ],
-    "summe": "Erste Runde zusammen: {erste} € netto, dazu Druck und Porto.",
-    "lohnt": "Wann sich das lohnt: Der Pilot kostet je angeschriebenem Wunschkunden {jefirma} €. Er hat sich gelohnt, wenn aus {anzahl} Briefen ein einziges Projekt entsteht.",
+    "summe": "Der Pilot: {erste} € netto, dazu Druck und Porto.",
+    "lohnt": "Wann sich das lohnt: Der Pilot kostet je angeschriebenem Wunschkunden knapp 20 €. Er hat sich gelohnt, wenn aus {anzahl} Briefen ein einziges Projekt entsteht.",
     "ehrlich": "Was ich nicht verspreche: eine bestimmte Zahl von Anfragen. Ein Pilot zeigt, ob der Weg bei Ihren Kunden funktioniert. Wenn nicht, sage ich das.",
     "wer": "Ich bin Florian Kratzer, Softwareentwickler aus Aichach, seit zehn Jahren im Beruf. Ich baue Software, mit der KI Routinearbeit im Betrieb übernimmt. Diese KI-Briefkampagne ist ein Beispiel dafür.",
     "start": "Angefangen wird mit Schritt 1: einem unverbindlichen Kennenlerngespräch. Mehr müssen Sie heute nicht entscheiden."
@@ -120,7 +100,7 @@
     ],
     [
      "Kann ich nur die Recherche bestellen?",
-     "Ja. Die Liste gehört Ihnen und Ihr Vertrieb kann damit auch ohne Briefe arbeiten."
+     "Ja, für 490 € netto. Die Liste gehört Ihnen und Ihr Vertrieb kann damit auch ohne Briefe arbeiten."
     ],
     [
      "Woher kommen die Adressen?",
