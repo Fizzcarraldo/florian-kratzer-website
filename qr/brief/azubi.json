@@ -8,24 +8,6 @@
    "preise": {
     "testlauf": "690"
    },
-   "schaubild": [
-    {
-     "titel": "Bestellung",
-     "text": "Per E-Mail, mit Ihrem Einverständnis."
-    },
-    {
-     "titel": "Testlauf",
-     "text": "Suchen, lesen, anfragen. Am Handy, wie ein Schüler."
-    },
-    {
-     "titel": "Antwortzeit",
-     "text": "Über 5 Werktage gemessen."
-    },
-    {
-     "titel": "Bericht",
-     "text": "Jede Hürde mit Bild und Uhrzeit. Dazu drei Antwortvorlagen."
-    }
-   ],
    "versprechen": "Ich bewerbe mich bei Ihnen wie ein Schüler und zeige Ihnen mit Bild und Uhrzeit die Stellen, an denen man auf dem Weg zu Ihnen hängen bleibt.",
    "warum": {
     "titel": "Was der Testlauf ist",
@@ -105,6 +87,15 @@
      "Nein. Ich frage unter meinem eigenen Namen an, nicht unter einem erfundenen. Sie als Inhaber wissen vorher Bescheid und haben schriftlich zugestimmt. Ob Sie Ihre Leute vorher einweihen, entscheiden Sie. Im Bericht steht der Ablauf, nicht, wer etwas falsch gemacht hat."
     ]
    ]
+  },
+  "video": {
+   "src": "/qr/brief/film/azubi.mp4",
+   "bild": "/qr/brief/film/azubi.jpg",
+   "dauer": 58,
+   "dauertext": "knapp eine Minute",
+   "kistimme": true,
+   "ton": true,
+   "zeile": "Der Weg von Ihrer Anzeige bis zu Ihnen. Ich gehe ihn einmal ab."
   }
  }
 }
