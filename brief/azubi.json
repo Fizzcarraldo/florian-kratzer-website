@@ -1,0 +1,110 @@
+{
+ "demo": {
+  "titel": "Bewerber-Testlauf: Ablauf und Festpreis",
+  "blatt": {
+   "zeile": "Der Weg von Ihrer Anzeige bis zu Ihnen. Ich gehe ihn einmal ab.",
+   "zeile2": "Bewerber-Testlauf für Ausbildungsbetriebe, zum Festpreis.",
+   "bereit": "Bestellen können Sie ohne Gespräch, per E-Mail. Wie das geht, steht unter „Ablauf und Preise“. Der Knopf ist für alle, die lieber erst reden.",
+   "preise": {
+    "testlauf": "690"
+   },
+   "schaubild": [
+    {
+     "titel": "Bestellung",
+     "text": "Per E-Mail, mit Ihrem Einverständnis."
+    },
+    {
+     "titel": "Testlauf",
+     "text": "Suchen, lesen, anfragen. Am Handy, wie ein Schüler."
+    },
+    {
+     "titel": "Antwortzeit",
+     "text": "Über 5 Werktage gemessen."
+    },
+    {
+     "titel": "Bericht",
+     "text": "Jede Hürde mit Bild und Uhrzeit. Dazu drei Antwortvorlagen."
+    }
+   ],
+   "versprechen": "Ich bewerbe mich bei Ihnen wie ein Schüler und zeige Ihnen mit Bild und Uhrzeit die Stellen, an denen man auf dem Weg zu Ihnen hängen bleibt.",
+   "warum": {
+    "titel": "Was der Testlauf ist",
+    "punkte": [
+     "80 % der Jugendlichen suchen Ausbildungsplätze über Online-Stellenanzeigen (Bertelsmann Stiftung 2026, 624 Befragte). Dort beginnt der Weg zu Ihnen.",
+     "Ich gehe diesen Weg einmal selbst: Stelle suchen, Anzeige am Handy lesen, anfragen, auf Antwort warten. Was ich dabei sehe, halte ich mit Bild und Uhrzeit fest.",
+     "Das ist eine Dienstleistung zum Festpreis, kein Programm und kein Abo. Geprüft wird ein Ausbildungsberuf an einem Standort."
+    ]
+   },
+   "nutzen": {
+    "titel": "Was nicht dazugehört",
+    "punkte": [
+     "Eine neu geschriebene Anzeige. Das wäre ein eigener, späterer Schritt.",
+     "Der Umbau Ihrer Karriereseite.",
+     "Vermittlung oder Vorauswahl von Bewerbern.",
+     "Ein Vergleich mit anderen Betrieben."
+    ]
+   },
+   "ablauf": {
+    "titel": "So läuft der Testlauf ab",
+    "einleitung": "Vier Schritte, ein Festpreis für das Ganze. Ein Gespräch brauchen Sie dafür nicht.",
+    "schritte": [
+     {
+      "titel": "Bestellung mit Einverständnis",
+      "zeile": "per E-Mail · ohne Gespräch",
+      "satz": "Sie schreiben mir eine E-Mail an webmaster@florian-kratzer.com. Hinein gehören: die Links zu Ihrer Anzeige und Ihrer Karriereseite, der Ausbildungsberuf, der Standort, eine Ansprechperson und Ihr Einverständnis als Inhaber, dass ich zweimal testweise bei Ihnen anfrage.",
+      "preis": "{testlauf} € netto für alle vier Schritte, fest.",
+      "dauer": "Eine E-Mail.",
+      "danach": "Ich bestätige Ihnen den Auftrag schriftlich. Vorher teste ich nichts.",
+      "aussteigen": "Vor der Bestellung jederzeit. Diese Seite bestellt nichts von selbst."
+     },
+     {
+      "titel": "Testlauf nach Prüfliste",
+      "zeile": "feste Prüfliste mit 20 Punkten",
+      "satz": "Ich suche Ihre Stelle so, wie ein Schüler sie sucht: über eine Suchmaschine und über eine Ausbildungsbörse. Dann lese ich Anzeige und Karriereseite am Handy und gehe die Prüfliste durch.",
+      "preis": "Im Festpreis enthalten.",
+      "dauer": "Beginnt nach Ihrem Einverständnis.",
+      "danach": "Jede Stelle, an der man hängen bleibt, ist mit Bildschirmfoto und Uhrzeit festgehalten.",
+      "aussteigen": "Ziehen Sie Ihr Einverständnis zurück, höre ich auf."
+     },
+     {
+      "titel": "Antwortzeit messen",
+      "zeile": "zwei Anfragen · 5 Werktage",
+      "satz": "Ich frage zweimal bei Ihnen an, über zwei Kanäle und unter meinem eigenen Namen. Das mache ich nur mit Ihrem schriftlichen Einverständnis als Inhaber. Dann messe ich, wann eine Antwort kommt.",
+      "preis": "Im Festpreis enthalten.",
+      "dauer": "5 Werktage.",
+      "danach": "Sie wissen, wie lange jemand auf eine Antwort aus Ihrem Betrieb wartet.",
+      "aussteigen": "Ziehen Sie Ihr Einverständnis zurück, frage ich nicht weiter an."
+     },
+     {
+      "titel": "Bericht und drei Vorlagen",
+      "zeile": "höchstens zwei Seiten plus Bildanhang",
+      "satz": "Sie bekommen den Bericht: jede Hürde mit Bildschirmfoto und Uhrzeit, sortiert nach Wirkung und Aufwand. Dazu drei fertige Antwortvorlagen.",
+      "preis": "Im Festpreis enthalten.",
+      "dauer": "8 Arbeitstage nach Ihrem Einverständnis.",
+      "danach": "Den Bericht und drei Vorlagen zum Übernehmen: Eingang der Bewerbung, Einladung zum Schnuppertag, Absage. Beides gehört Ihnen.",
+      "aussteigen": "Danach folgt nichts von selbst."
+     }
+    ],
+    "summe": "Alles zusammen: {testlauf} € netto, Festpreis.",
+    "lohnt": "Möglicher nächster Schritt, wenn Sie ihn wollen: Ich schreibe Ihre Anzeige neu. Das ist ein eigener Auftrag und im Festpreis nicht enthalten. Sie können nach dem Bericht auch einfach aufhören.",
+    "ehrlich": "Was ich nicht verspreche: Bewerbungen. Finde ich keine Hürde, steht auch das im Bericht. Liegt es am Bewerbermarkt, ändert der Testlauf daran nichts.",
+    "wer": "Ich bin Florian Kratzer, Softwareentwickler aus Aichach, seit zehn Jahren im Beruf. Den Testlauf mache ich selbst und unter meinem Namen.",
+    "start": "Bestellen können Sie per E-Mail, wie in Schritt 1 beschrieben. Wenn Sie lieber erst reden: 20 Minuten am Telefon, kostenlos."
+   },
+   "fragen": [
+    [
+     "Es gibt doch einfach keine Bewerber?",
+     "Das kann sein. Rund jeder zweite Kleinbetrieb mit Ausbildungsangebot hat unbesetzte Stellen (BIBB-Betriebspanel, Stand 2020/2021). Liegt es am Bewerbermarkt, ändert der Testlauf daran nichts. Er zeigt, ob auf dem Weg zu Ihnen etwas im Weg steht. Finde ich keine Hürde, steht auch das im Bericht."
+    ],
+    [
+     "690 € für zwei Seiten?",
+     "Die zwei Seiten sind das Ergebnis, nicht die Arbeit. Dahinter stehen die Suche, die Prüfliste mit 20 Punkten, zwei Anfragen und 5 Werktage Messung. Der Bericht ist kurz, damit Sie ihn lesen. Dazu kommen der Bildanhang und drei fertige Antwortvorlagen."
+    ],
+    [
+     "Täuschen Sie meine Leute?",
+     "Nein. Ich frage unter meinem eigenen Namen an, nicht unter einem erfundenen. Sie als Inhaber wissen vorher Bescheid und haben schriftlich zugestimmt. Ob Sie Ihre Leute vorher einweihen, entscheiden Sie. Im Bericht steht der Ablauf, nicht, wer etwas falsch gemacht hat."
+    ]
+   ]
+  }
+ }
+}
