@@ -4,7 +4,7 @@
   "blatt": {
    "zeile": "Der Weg von Ihrer Anzeige bis zu Ihnen. Ich gehe ihn einmal ab.",
    "zeile2": "Bewerber-Testlauf für Ausbildungsbetriebe, zum Festpreis.",
-   "bereit": "Bestellen können Sie ohne Gespräch, per E-Mail. Wie das geht, steht unter „Ablauf und Preise“. Der Knopf ist für alle, die lieber erst reden.",
+   "bereit": "Die Stimme im Film ist mit KI erzeugt, der Text ist von mir.",
    "preise": {
     "testlauf": "690"
    },
@@ -33,11 +33,11 @@
      {
       "titel": "Bestellung mit Einverständnis",
       "zeile": "per E-Mail · ohne Gespräch",
-      "satz": "Sie schreiben mir eine E-Mail an webmaster@florian-kratzer.com. Hinein gehören: die Links zu Ihrer Anzeige und Ihrer Karriereseite, der Ausbildungsberuf, der Standort, eine Ansprechperson und Ihr Einverständnis als Inhaber, dass ich zweimal testweise bei Ihnen anfrage.",
+      "satz": "Der Knopf „Testlauf bestellen“ öffnet Ihr E-Mail-Programm mit einer vorbereiteten Bestellung an webmaster@florian-kratzer.com. Sie tragen ein: die Links zu Ihrer Anzeige und Ihrer Karriereseite, den Ausbildungsberuf, den Standort und eine Ansprechperson. Als Inhaber bestätigen Sie darin Ihr Einverständnis, dass ich zweimal testweise bei Ihnen anfrage.",
       "preis": "{testlauf} € netto für alle vier Schritte, fest.",
-      "dauer": "Eine E-Mail.",
+      "dauer": "Fünf Minuten für die E-Mail.",
       "danach": "Ich bestätige Ihnen den Auftrag schriftlich. Vorher teste ich nichts.",
-      "aussteigen": "Vor der Bestellung jederzeit. Diese Seite bestellt nichts von selbst."
+      "aussteigen": "Solange Sie nicht bestellt haben, ist nichts vereinbart."
      },
      {
       "titel": "Testlauf nach Prüfliste",
@@ -59,8 +59,8 @@
      },
      {
       "titel": "Bericht und drei Vorlagen",
-      "zeile": "höchstens zwei Seiten plus Bildanhang",
-      "satz": "Sie bekommen den Bericht: jede Hürde mit Bildschirmfoto und Uhrzeit, sortiert nach Wirkung und Aufwand. Dazu drei fertige Antwortvorlagen.",
+      "zeile": "als PDF zum Ausdrucken, höchstens zwei Seiten plus Bildanhang",
+      "satz": "Sie bekommen den Bericht als PDF zum Ausdrucken: jede Hürde mit Bildschirmfoto und Uhrzeit, sortiert nach Wirkung und Aufwand. Dazu drei fertige Antwortvorlagen.",
       "preis": "Im Festpreis enthalten.",
       "dauer": "8 Arbeitstage nach Ihrem Einverständnis.",
       "danach": "Den Bericht und drei Vorlagen zum Übernehmen: Eingang der Bewerbung, Einladung zum Schnuppertag, Absage. Beides gehört Ihnen.",
@@ -71,7 +71,7 @@
     "lohnt": "Möglicher nächster Schritt, wenn Sie ihn wollen: Ich schreibe Ihre Anzeige neu. Das ist ein eigener Auftrag und im Festpreis nicht enthalten. Sie können nach dem Bericht auch einfach aufhören.",
     "ehrlich": "Was ich nicht verspreche: Bewerbungen. Finde ich keine Hürde, steht auch das im Bericht. Liegt es am Bewerbermarkt, ändert der Testlauf daran nichts.",
     "wer": "Ich bin Florian Kratzer, Softwareentwickler aus Aichach, seit zehn Jahren im Beruf. Den Testlauf mache ich selbst und unter meinem Namen.",
-    "start": "Bestellen können Sie per E-Mail, wie in Schritt 1 beschrieben. Wenn Sie lieber erst reden: 20 Minuten am Telefon, kostenlos."
+    "start": "Bestellen können Sie gleich hier, per E-Mail und ohne Gespräch."
    },
    "fragen": [
     [
@@ -83,10 +83,27 @@
      "Die zwei Seiten sind das Ergebnis, nicht die Arbeit. Dahinter stehen die Suche, die Prüfliste mit 20 Punkten, zwei Anfragen und 5 Werktage Messung. Der Bericht ist kurz, damit Sie ihn lesen. Dazu kommen der Bildanhang und drei fertige Antwortvorlagen."
     ],
     [
+     "Sie sind doch kein Schüler?",
+     "Stimmt. Ich gehe den Weg, den ein Schüler geht: suchen, lesen, anfragen. Ich schreibe aber unter meinem eigenen Namen und gebe mich nicht als Bewerber mit erfundenen Unterlagen aus. Gemessen wird, ob und wann eine Antwort kommt und wie der Weg dorthin am Handy aussieht. Nicht gemessen wird, wie Ihr Betrieb auf einen echten Schüler reagiert."
+    ],
+    [
      "Täuschen Sie meine Leute?",
-     "Nein. Ich frage unter meinem eigenen Namen an, nicht unter einem erfundenen. Sie als Inhaber wissen vorher Bescheid und haben schriftlich zugestimmt. Ob Sie Ihre Leute vorher einweihen, entscheiden Sie. Im Bericht steht der Ablauf, nicht, wer etwas falsch gemacht hat."
+     "Ihre Leute wissen in dem Moment nicht, dass es ein Test ist, außer Sie sagen es ihnen. Das entscheiden Sie. Sie als Inhaber wissen es vorher und stimmen schriftlich zu. Ich frage unter meinem eigenen Namen an. Im Bericht steht der Ablauf, keine Person."
     ]
-   ]
+   ],
+   "bestellen": {
+    "knopf": "Testlauf bestellen · {testlauf} € netto",
+    "betreff": "Bestellung Bewerber-Testlauf",
+    "text": "Guten Tag Herr Kratzer,\n\nich bestelle den Bewerber-Testlauf zum Festpreis von {testlauf} € netto.\n\nBitte ausfüllen:\nLink zur Anzeige: \nLink zur Karriereseite: \nAusbildungsberuf: \nStandort: \nAnsprechperson im Betrieb: \n\nEinverständnis: Als Inhaber bin ich einverstanden, dass Sie für diesen Testlauf zweimal unter Ihrem eigenen Namen testweise Kontakt zu unserem Betrieb aufnehmen.\n\nName, Firma und Datum: \n\nViele Grüße\n",
+    "neben": "Lieber erst reden: 20 Minuten am Telefon, kostenlos",
+    "hinweis": "Der Knopf öffnet Ihr E-Mail-Programm mit einer vorbereiteten Bestellung. Sie füllen fünf Zeilen aus, bestätigen Ihr Einverständnis und schicken sie ab. Ich bestätige den Auftrag schriftlich. Vorher teste ich nichts.",
+    "ablauf": "Ablauf und Festpreis",
+    "haken": [
+     "Festpreis {testlauf} € netto, keine Folgekosten",
+     "Kein Abo, danach folgt nichts von selbst",
+     "Das Gespräch vorab ist kostenlos"
+    ]
+   }
   },
   "video": {
    "src": "/brief/film/azubi.mp4",
